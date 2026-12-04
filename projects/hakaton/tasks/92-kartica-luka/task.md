@@ -1,10 +1,14 @@
-## Za Luku — 2026-12-04 23:22
+## Za Luku — 2026-12-04 23:31
 
-**Stanje:** Kartica je dopunjena redom `v2` i čeka završni review. Nema akcije za Luku osim slanja kapije.
+**Stanje:** Task je zatvoren. Nema akcije za Luku.
 
-**Adresa:** `http://localhost:4100/` — server radi iz clone-a `C:\Users\Luka\hakaton`, grana `proba-luka`, na Lukinom laptopu.
+**Adresa:** `http://localhost:4100/` — server radi iz worktree-a taska `C:\Users\Luka\hakaton-92`, grana `proba-luka`, na Lukinom laptopu.
 
-**Od poslednjeg puta:** Luka je u commit-u stanja `1da7bdc` („92: v2") dopunio kriterijum 1: treći red kartice je reč `v2`. Claude je dodao taj red. Test prolazi (3/3). Strana sada prikazuje „Luka: Odgovor na pitanje - ne mora da stoji nikakva recenica. v2", jer `app.py` spaja sve redove posle imena u jednu rečenicu. Commit `4309014` je na `origin/proba-luka`.
+**Od poslednjeg puta:** GPT je u završnom review-u (krug 1) potvrdio kriterijume 1, 2 i 4 i našao jedan medium za kriterijum 3: server je radio iz glavnog checkout-a, ne iz worktree-a taska. Claude je to primenio: glavni checkout `C:\Users\Luka\hakaton` je sada na `main`, worktree taska je `C:\Users\Luka\hakaton-92` (grana `proba-luka`, `4309014`), a server na `4100` radi odatle. Test prolazi (3/3), strana prikazuje karticu. Prepravka nije materijalna, ništa ne blokira, pa je task zatvoren.
+
+**Van taska, kad ti odgovara:** spajanje `proba-luka` u `main` radiš ti, po `CLAUDE.md` (non-goal ovog taska). Worktree `C:\Users\Luka\hakaton-92` možeš ukloniti posle spajanja.
+
+**Ranije (v2):** Luka je u commit-u stanja `1da7bdc` („92: v2") dopunio kriterijum 1: treći red kartice je reč `v2`. Claude je dodao taj red. Strana prikazuje „Luka: Odgovor na pitanje - ne mora da stoji nikakva recenica. v2", jer `app.py` spaja sve redove posle imena u jednu rečenicu.
 
 **Ranije:** u `luka.md` je stajalo „Odgovor na pitanje - ne mora da stoji nikakva recenica.". To se kosilo sa kriterijumom 1 i testom (kartica bez rečenice pada test), pa je Claude pitao u terminalu. Luka je izabrao da ceo red ide na karticu doslovno (vidi `Relayed human input`). Kartica je u `proba/kartice/kartica-luka.md`, test prolazi (3/3), strana prikazuje karticu, commit `4ef1887` je na `origin/proba-luka`.
 
@@ -14,7 +18,7 @@
 
 **Posle tvog odgovora:** —
 
-**Sledeća kapija:** `review 92` → **GPT**.
+**Sledeća kapija:** nema — task je zatvoren. `Nema akcije za Luku`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -23,7 +27,7 @@
 # Task: 92-kartica-luka
 
 **Tip:** other
-**Status:** review
+**Status:** closed
 **Oznaka:** Fast
 **Lead:** Claude · **Reviewer:** GPT
 **Sealed:** ne — okvir je zatvoren u `00-init`: cilj, pristup i kriterijum su zapisani; nema Deep okidača; nema otvorenih alternativa
@@ -33,7 +37,7 @@
 **Otvoren:** 2026-12-04 06:21
 **Dira:** `proba/kartice/kartica-luka.md`
 **Autor isporuke:** Claude (Opus)
-**Next step:** `review 92` → GPT, završni review, krug 1.
+**Next step:** nema — task je zatvoren 2026-12-04 23:31. Spajanje u `main` radi Luka.
 
 ### Aktivirani elementi
 
@@ -111,6 +115,8 @@ Prepravka materijalna: ne
 **Isporuka:** kod `4309014` na `origin/proba-luka` (`proba/kartice/kartica-luka.md`, tri reda: `Luka`, rečenica, `v2`). Rađeno po stanju `1da7bdc` (kriterijum 1 sa redom `v2`). Prethodna isporuka `4ef1887` nije išla na review.
 **Provera autora:** `python3 -m unittest -v` u `proba/` → 3 testa, OK. `curl http://localhost:4100/` → „Hakaton proba: 2 kartica", red `<strong>Luka</strong>: Odgovor na pitanje - ne mora da stoji nikakva recenica. v2`
 **Napomena za recenzenta:** server radi na Lukinom laptopu, na `localhost`. Sa drugog računara proveri kriterijum 3 preko `git fetch origin proba-luka` i `PORT=4100 python3 app.py` lokalno, ili zamoli Luku za proveru u browseru.
+
+**Krug 1 (završni), apply — 2026-12-04 23:31, stanje `5884fb0`:** GPT nalaz: jedan medium, kriterijum 3 (server iz glavnog checkout-a). **Primenjen** — detalji u `claude-pass.md`, „Apply 92". Server sada radi iz worktree-a `C:\Users\Luka\hakaton-92` (grana `proba-luka`, `4309014`). Isporuka nepromenjena. Prepravka materijalna: ne. Ništa nije osporeno, nema otvorenog blocker/high/medium → task zatvoren.
 
 ---
 
