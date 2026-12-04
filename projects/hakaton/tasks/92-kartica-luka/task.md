@@ -37,9 +37,11 @@
 
 *Iz mape okidač → element i događaj → element. Element koji nije ovde nije aktiviran — u `outcome.md` se beleži kao `n/a — uslov nije aktiviran`.*
 
-| Element | Aktivirao ga | Gotovo |
-|---|---|---|
-| — nijedan | Nijedan okidač ni događaj nije aktiviran (tip `other`, jedna faza, nije softver) | — |
+
+| Element   | Aktivirao ga                                                                     | Gotovo |
+| --------- | -------------------------------------------------------------------------------- | ------ |
+| — nijedan | Nijedan okidač ni događaj nije aktiviran (tip `other`, jedna faza, nije softver) | —      |
+
 
 *Falsifier, ako je aktiviran: `isti poziv` (sa challenge-om) ili `zaseban poziv` (okidač novac, bezbednost ili nepovratnost).*
 
@@ -55,7 +57,7 @@ Na probnoj strani stoji kartica „Luka", sa rečenicom koju je Luka sam izabrao
 
 ### Acceptance kriterijumi
 
-1. Postoji `proba/kartice/kartica-luka.md`. Prvi red je `Luka`, a drugi rečenica iz `luka.md` ovog taska, doslovno.
+1. Postoji `proba/kartice/kartica-luka.md`. Prvi red je `Luka`, a drugi rečenica iz `luka.md` ovog taska, doslovno. Treći red kartice je reč `v2` .
 2. `python3 -m unittest` u folderu `proba/` prolazi.
 3. Server radi iz worktree-a ovog taska na portu `4100`, a adresa `http://localhost:4100/` stoji na kartici na vrhu ovog fajla.
 4. Promena je commit-ovana na grani ovog taska.
@@ -76,10 +78,12 @@ Radi se u worktree-u onoga ko vodi task, ne u glavnom checkout-u. Port je `4100`
 
 ### Noseći ulazi
 
-| Ulaz | Status |
-|---|---|
-| Rečenica za karticu | user assertion — `luka.md` ovog taska |
+
+| Ulaz                     | Status                                    |
+| ------------------------ | ----------------------------------------- |
+| Rečenica za karticu      | user assertion — `luka.md` ovog taska     |
 | Probni projekat `proba/` | verified locally — test prolazi na `main` |
+
 
 ---
 
@@ -117,5 +121,5 @@ Prepravka materijalna: ne
 *(Odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo onaj ko vodi task.)*
 
 **2026-12-04 23:10, terminal (Claude Code, pitanje sa ponuđenim odgovorima).**
-Pitanje [Claude]: „Task 92: u luka.md piše „Odgovor na pitanje - ne mora da stoji nikakva recenica." Kriterijum 1 traži da drugi red kartice bude rečenica iz luka.md, a test u proba/test_app.py pada ako kartica nema rečenicu (izmena testa je non-goal). Šta da stoji na kartici?"
+Pitanje \[Claude\]: „Task 92: u luka.md piše „Odgovor na pitanje - ne mora da stoji nikakva recenica." Kriterijum 1 traži da drugi red kartice bude rečenica iz luka.md, a test u proba/test\_app.py pada ako kartica nema rečenicu (izmena testa je non-goal). Šta da stoji na kartici?"
 Lukin izbor: „Ceo red, doslovno (Preporučeno)" — drugi red: „Odgovor na pitanje - ne mora da stoji nikakva recenica."
