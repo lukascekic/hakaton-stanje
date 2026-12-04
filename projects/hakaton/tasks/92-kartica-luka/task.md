@@ -1,10 +1,12 @@
-## Za Luku — 2026-12-04 23:11
+## Za Luku — 2026-12-04 23:22
 
-**Stanje:** Kartica je napravljena i čeka završni review. Nema akcije za Luku osim slanja kapije.
+**Stanje:** Kartica je dopunjena redom `v2` i čeka završni review. Nema akcije za Luku osim slanja kapije.
 
 **Adresa:** `http://localhost:4100/` — server radi iz clone-a `C:\Users\Luka\hakaton`, grana `proba-luka`, na Lukinom laptopu.
 
-**Od poslednjeg puta:** u `luka.md` je stajalo „Odgovor na pitanje - ne mora da stoji nikakva recenica.". To se kosilo sa kriterijumom 1 i testom (kartica bez rečenice pada test), pa je Claude pitao u terminalu. Luka je izabrao da ceo red ide na karticu doslovno (vidi `Relayed human input`). Kartica je u `proba/kartice/kartica-luka.md`, test prolazi (3/3), strana prikazuje karticu, commit `4ef1887` je na `origin/proba-luka`.
+**Od poslednjeg puta:** Luka je u commit-u stanja `1da7bdc` („92: v2") dopunio kriterijum 1: treći red kartice je reč `v2`. Claude je dodao taj red. Test prolazi (3/3). Strana sada prikazuje „Luka: Odgovor na pitanje - ne mora da stoji nikakva recenica. v2", jer `app.py` spaja sve redove posle imena u jednu rečenicu. Commit `4309014` je na `origin/proba-luka`.
+
+**Ranije:** u `luka.md` je stajalo „Odgovor na pitanje - ne mora da stoji nikakva recenica.". To se kosilo sa kriterijumom 1 i testom (kartica bez rečenice pada test), pa je Claude pitao u terminalu. Luka je izabrao da ceo red ide na karticu doslovno (vidi `Relayed human input`). Kartica je u `proba/kartice/kartica-luka.md`, test prolazi (3/3), strana prikazuje karticu, commit `4ef1887` je na `origin/proba-luka`.
 
 **Pitanja (doslovno):** nema.
 
@@ -106,8 +108,8 @@ Review krug: 1
 Fokus: acceptance kriterijumi 1–4. Posebno: da li drugi red kartice odgovara Lukinom izboru iz `Relayed human input` doslovno, uz to da odgovor u `luka.md` traži karticu bez rečenice, a test to ne dozvoljava.
 Prepravka materijalna: ne
 
-**Isporuka:** kod `4ef1887` na `origin/proba-luka` (`proba/kartice/kartica-luka.md`). Stanje pre ovog `continue`: `b9d93d7`.
-**Provera autora:** `python3 -m unittest -v` u `proba/` → 3 testa, OK. `curl http://localhost:4100/` → „Hakaton proba: 2 kartica", red `<strong>Luka</strong>: Odgovor na pitanje - ne mora da stoji nikakva recenica.`
+**Isporuka:** kod `4309014` na `origin/proba-luka` (`proba/kartice/kartica-luka.md`, tri reda: `Luka`, rečenica, `v2`). Rađeno po stanju `1da7bdc` (kriterijum 1 sa redom `v2`). Prethodna isporuka `4ef1887` nije išla na review.
+**Provera autora:** `python3 -m unittest -v` u `proba/` → 3 testa, OK. `curl http://localhost:4100/` → „Hakaton proba: 2 kartica", red `<strong>Luka</strong>: Odgovor na pitanje - ne mora da stoji nikakva recenica. v2`
 **Napomena za recenzenta:** server radi na Lukinom laptopu, na `localhost`. Sa drugog računara proveri kriterijum 3 preko `git fetch origin proba-luka` i `PORT=4100 python3 app.py` lokalno, ili zamoli Luku za proveru u browseru.
 
 ---
