@@ -1,18 +1,18 @@
-## Za Luku — 2026-12-04 06:21
+## Za Luku — 2026-12-04 23:11
 
-**Stanje:** Probni task je spreman i čeka odgovor na jedno pitanje. „Za Luku" ovde znači: za onoga ko vodi task, a to je Luka.
+**Stanje:** Kartica je napravljena i čeka završni review. Nema akcije za Luku osim slanja kapije.
 
-**Od poslednjeg puta:** task je napravljen iz probnog grafa.
+**Adresa:** `http://localhost:4100/` — server radi iz clone-a `C:\Users\Luka\hakaton`, grana `proba-luka`, na Lukinom laptopu.
 
-**Pitanja (doslovno):**
+**Od poslednjeg puta:** u `luka.md` je stajalo „Odgovor na pitanje - ne mora da stoji nikakva recenica.". To se kosilo sa kriterijumom 1 i testom (kartica bez rečenice pada test), pa je Claude pitao u terminalu. Luka je izabrao da ceo red ide na karticu doslovno (vidi `Relayed human input`). Kartica je u `proba/kartice/kartica-luka.md`, test prolazi (3/3), strana prikazuje karticu, commit `4ef1887` je na `origin/proba-luka`.
 
-1. [priprema] Koju rečenicu hoćeš na svojoj kartici na probnoj strani? Napiši je u `luka.md` ovog taska i sačuvaj fajl (Ctrl+S).
+**Pitanja (doslovno):** nema.
 
 **Odluke:** nema.
 
-**Posle tvog odgovora:** Claude pravi karticu, pokreće test i server, i upisuje adresu ovde.
+**Posle tvog odgovora:** —
 
-**Sledeća kapija:** `continue 92` → **Claude**, u tvom worktree-u, pošto upišeš odgovor.
+**Sledeća kapija:** `review 92` → **GPT**.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -21,7 +21,7 @@
 # Task: 92-kartica-luka
 
 **Tip:** other
-**Status:** intake
+**Status:** review
 **Oznaka:** Fast
 **Lead:** Claude · **Reviewer:** GPT
 **Sealed:** ne — okvir je zatvoren u `00-init`: cilj, pristup i kriterijum su zapisani; nema Deep okidača; nema otvorenih alternativa
@@ -30,7 +30,8 @@
 **Vodi:** Luka
 **Otvoren:** 2026-12-04 06:21
 **Dira:** `proba/kartice/kartica-luka.md`
-**Next step:** Luka upisuje rečenicu u `luka.md`, pa šalje `continue 92` → Claude.
+**Autor isporuke:** Claude (Opus)
+**Next step:** `review 92` → GPT, završni review, krug 1.
 
 ### Aktivirani elementi
 
@@ -38,7 +39,7 @@
 
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
-| | | |
+| — nijedan | Nijedan okidač ni događaj nije aktiviran (tip `other`, jedna faza, nije softver) | — |
 
 *Falsifier, ako je aktiviran: `isti poziv` (sa challenge-om) ili `zaseban poziv` (okidač novac, bezbednost ili nepovratnost).*
 
@@ -96,10 +97,14 @@ Radi se u worktree-u onoga ko vodi task, ne u glavnom checkout-u. Port je `4100`
 
 ## Review
 
-Opseg: završni | faza N *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: završni
 Review krug: 1
-Fokus:
-Prepravka materijalna: da | ne
+Fokus: acceptance kriterijumi 1–4. Posebno: da li drugi red kartice odgovara Lukinom izboru iz `Relayed human input` doslovno, uz to da odgovor u `luka.md` traži karticu bez rečenice, a test to ne dozvoljava.
+Prepravka materijalna: ne
+
+**Isporuka:** kod `4ef1887` na `origin/proba-luka` (`proba/kartice/kartica-luka.md`). Stanje pre ovog `continue`: `b9d93d7`.
+**Provera autora:** `python3 -m unittest -v` u `proba/` → 3 testa, OK. `curl http://localhost:4100/` → „Hakaton proba: 2 kartica", red `<strong>Luka</strong>: Odgovor na pitanje - ne mora da stoji nikakva recenica.`
+**Napomena za recenzenta:** server radi na Lukinom laptopu, na `localhost`. Sa drugog računara proveri kriterijum 3 preko `git fetch origin proba-luka` i `PORT=4100 python3 app.py` lokalno, ili zamoli Luku za proveru u browseru.
 
 ---
 
@@ -110,3 +115,7 @@ Prepravka materijalna: da | ne
 ## Relayed human input
 
 *(Odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo onaj ko vodi task.)*
+
+**2026-12-04 23:10, terminal (Claude Code, pitanje sa ponuđenim odgovorima).**
+Pitanje [Claude]: „Task 92: u luka.md piše „Odgovor na pitanje - ne mora da stoji nikakva recenica." Kriterijum 1 traži da drugi red kartice bude rečenica iz luka.md, a test u proba/test_app.py pada ako kartica nema rečenicu (izmena testa je non-goal). Šta da stoji na kartici?"
+Lukin izbor: „Ceo red, doslovno (Preporučeno)" — drugi red: „Odgovor na pitanje - ne mora da stoji nikakva recenica."
