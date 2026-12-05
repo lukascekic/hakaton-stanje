@@ -4,7 +4,7 @@
 
 **Odlučio sam (lako se vraća):** Tvoje odgovore na 18 i 19 preneo sam doslovno u `Relayed human input`. · Izveštaje DR-6, DR-7 i DR-8 sam commit-ovao, da ih vide i drugi računari.
 
-Stanje: `building` — drugi krug preporuka je u toku. Claude je završio (`claude-pass.md`, „Preporuka 2 — 00"); čekaju se GPT i Gemini.
+Stanje: `building` — drugi krug preporuka je završen: Claude, GPT i Gemini imaju „Preporuka 2 — 00" i `RECOMMEND_READY 00`. Lead ih još nije spojio.
 
 Od poslednjeg puta: Stigla su sva tri izveštaja. · DR-6: prolaznika zaustavljaju ljudi koji vidljivo igraju i čovek sa štanda, a ne QR ni ekran; rezultat igre treba da traži objašnjenje. · DR-7 i DR-8: protiv igre u realnom vremenu, a za igru koja se vrti na telefonu i serveru šalje samo rezultat. · Air sesije su u terminalu i „Review Code" se ne koristi (tvoja odluka). · Tableta i iPhone-a nema; ekran štanda ide u prozoru browsera na laptopu.
 
@@ -15,7 +15,7 @@ Odluke:
 
 Posle tvog odgovora: —
 
-Sledeća kapija: kad `gpt-pass.md` i `gemini-pass.md` budu imali „Preporuka 2 — 00" i `RECOMMEND_READY 00`, pošalji `continue 00` → Claude (Fable).
+Sledeća kapija: `continue 00` → Claude (Fable).
 
 *(Piše samo lead.)*
 
@@ -33,7 +33,7 @@ Sledeća kapija: kad `gpt-pass.md` i `gemini-pass.md` budu imali „Preporuka 2 
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Drugi krug preporuka: Claude je završio; čekaju se GPT i Gemini (`RECOMMEND_READY 00` posle „Preporuka 2 — 00"). Zatim `continue 00` → Claude (Fable): spojena tabela bodova i lista za izbor. Graf tek posle izbora ideje; zatim `review 00` → GPT.
+**Next step:** Drugi krug preporuka je završen (Claude, GPT, Gemini). `continue 00` → Claude (Fable): spojena tabela bodova i lista za izbor. Graf tek posle izbora ideje; zatim `review 00` → GPT.
 
 ### Aktivirani elementi
 
