@@ -6,7 +6,7 @@
 
 **Odlučio lead (lako se vraća):** prema tasku 03 aplikacija je jedan proces sa jednim HTTP portom i jednim folderom podataka, podešava se kroz promenljive okruženja, TLS ostaje proxy-ju, a isporučuje se kao Docker kontejner. Važi za oba jezika, pa task 03 ne čeka izbor stack-a. Detalji: `claude-pass.md`.
 
-Stanje: `building` — Claude-ova preporuka je napisana; čeka se GPT-ova.
+Stanje: `building` — obe preporuke su gotove (oba pass-a imaju `RECOMMEND_READY 01`). Sledeća je sinteza lead-a.
 Od poslednjeg puta: Upisana je tvoja odluka o stack-u. · Napisana je preporuka lead-a za proveru rezultata i čuvanje stanja (`claude-pass.md`, „Preporuka — 01").
 
 Pitanja (doslovno): nema. Pitanje 9 o memoriji servera je povučeno, jer je trebalo samo za Kotlin.
@@ -19,7 +19,7 @@ Odluke:
 Za demo (pravilo 4): framing diff u `claude-pass.md`, deo „Odluke koje je video samo GPT", je stvaran primer poređenja dva agenta. Ako ova sesija teče u Air-u, sačuvaj sliku.
 
 Posle tvog odgovora: pišem sintezu dve preporuke, proveravam dokumentaciju i pišem nacrt arhitekture.
-Sledeća kapija: `continue 01` → Claude (Fable), čim `gpt-pass.md` završi sa `RECOMMEND_READY 01`. Ako GPT još nije dobio kapiju: `recommend 01` → GPT (Astra). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research, kad stigneš.
+Sledeća kapija: `continue 01` → Claude (Fable). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research, kad stigneš.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -39,7 +39,7 @@ Sledeća kapija: `continue 01` → Claude (Fable), čim `gpt-pass.md` završi sa
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** Claude-ova preporuka je gotova; čeka se `RECOMMEND_READY 01` u `gpt-pass.md`. Zatim `continue 01` → Claude (Fable): sinteza, ciljana provera dokumentacije, zapis odluka, nacrt `docs/arhitektura.md`; pa `falsify 01` → GPT dok lead piše `docs/ugovor.md`. Stack je TypeScript (Lukina odluka, 00:50).
+**Next step:** obe preporuke su gotove. `continue 01` → Claude (Fable): sinteza, ciljana provera dokumentacije, zapis odluka, nacrt `docs/arhitektura.md`; pa `falsify 01` → GPT dok lead piše `docs/ugovor.md`. Stack je TypeScript (Lukina odluka, 00:50).
 
 ### Aktivirani elementi
 
