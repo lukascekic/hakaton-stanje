@@ -1,0 +1,105 @@
+Opis izazova
+BoothBait — igra za štand
+
+Ciljevi za publiku i tim na štandu
+● Igre za grupu — Telefoni služe kao kontroleri, a svi prate igru
+na zajedničkom ekranu. Lako je uključiti se, a zabavno je i
+gledati.
+● Brza smena igrača — Kratki potezi privlače publiku. Cilj je da
+studenti pitaju „Čekaj, jesi li probao onu JetBrains igru?“
+● Lako upravljanje — Pokretanje jednim klikom, lak reset,
+jednostavna podešavanja i statistika uživo za tim bez
+tehničkog iskustva.
+
+Napravi igru uz JetBrains Air
+
+Pokreni agente za programiranje paralelno u IDE-u Codex, Gemini, Copilot, Claude, Junie Lite ili agente preko ACP-a) i napravi igru
+
+za štand.
+
+Scenario i izazov
+
+● 24 sata za pripremu — Studentski hakaton sa 500
+učesnika. Imaš sto, plišane Kodee igračke i nalepnice.
+Prošlogodišnja igra ne radi.
+● Privuci pažnju za 5 sekundi — Igra je jasna s 10 metara, a
+runde od 5 minuta mogu da se igraju tokom celog 24
+časovnog događaja.
+● Uključi JetBrains alate — Prikaži IntelliJ IDEA, PyCharm ili
+WebStorm kroz refaktorisanje, inspekcije koda i prečice.
+
+Ideje za početak
+BoothBait
+
+Van ekrana
+
+Hibridna ili fizička igra koja se
+odvija i van ekrana.
+
+● Potraga za QR kodovima po
+prostoru hakatona
+
+● Upravljanje kamerom,
+pokretima ili gestovima
+
+● Rekviziti na štandu povezani sa
+softverom
+
+Hibridne i fizičke igre
+
+Alati za programere za 5 godina
+
+Dinamična igra o alatima za
+programere iz 2031.
+
+● Igrači smišljaju alate, glasaju ili
+se klade na njih
+
+● Najluđe prognoze idu na
+zajednički ekran
+
+● Na štandu se skupljaju ideje
+stotina studenata
+
+Budućnost programerskih alata
+
+Tvoja ideja
+
+Bilo koja ideja koja rešava
+stvaran problem tima na štandu.
+
+● Privuci prolaznike za najviše 5
+sekundi
+
+● Započni spontan razgovor o
+JetBrains-u
+
+● Zabeleži koga je tim upoznao
+tokom dana
+
+Slobodna tema za štand
+
+1. Tehnička realizacija 25% — Čista arhitektura. Radi uz
+   mnogo igrača, slab Wi-Fi i posle restarta. Bonus za rad bez
+   interneta.
+
+2. Igrivost i želja za novom rundom 25% — Odmah je jasno
+   kako se igra, zabavno je gledati i igrači žele još jednu rundu.
+
+3. Upotreba JetBrains Air-a 15% — Agenti obavljaju
+
+konkretan posao, a tim ih usmerava i pregleda rezultate.
+Bonus za rad s više agenata.
+
+4. Upravljanje igrom 15% — Pokretanje jednim klikom, lak
+   reset, podešavanje događaja, težine i nagrada, uz osnovnu
+   statistiku.
+
+5. Igra za štand i JetBrains alati 10% — Kratke runde,
+
+ravnomerna smena igrača i prirodna primena JetBrains alata
+u igri.
+
+6. Prezentacija i demo uživo 10% — Jasan koncept, uverljiv
+
+prikaz igre na štandu i demo koji radi uživo.
