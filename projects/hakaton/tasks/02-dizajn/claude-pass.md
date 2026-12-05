@@ -1,3 +1,59 @@
 # Claude — 02-dizajn
 
 Sealed pass, framing diff (ako je Claude lead), argumentacija i review krugovi.
+
+## Sealed pass — 02
+
+**Vreme (provereno u 00:14):** do radnog roka, nedelja 12:00, ostaje 11 h 46 min. Do granice ovog taska iz grafa, 02:00, ostaje 1 h 46 min.
+
+**Pročitano:** `task.md` i `luka.md` (prazan) ovog taska, i tri odeljka iz `00-init/task.md` koja intake imenuje. Nisam otvarao: `gpt-pass.md`, DR-9 (odeljak 5 mi treba tek za pitanje 8), fajlove sa idejama članova.
+
+**Napomena za reveal:** kapija je stigla sa Lukinog računara, a task vodi Jana. Odgovore na pitanja očekujem od Jane.
+
+**Brojevi u ovom fajlu su račun iz znanja, nivo 5,** dok se ne provere na slici i na telefonu. Polazim od: JetBrains Mono, širina znaka 0,6 veličine fonta; telefon 360 px na oko 65 mm; iPad 1024 px na oko 197 mm (9,7 inča).
+
+### Odluke koje vidim
+
+1. **Redosled unutar taska.** Osam pitanja, bar jedanaest skica i proba sa ljudima ne staju do 02:00. Prvi potrošač je task 08: ne čeka task 04, Kotlin paket mu je do 05:30, a treba mu samo kriterijum 6. Predlog faza: (1) prikaz kapija, proba, izbor i ograničenja sadržaja; (2) brojevi i fajl sa podešavanjima, za 05; (3) ekrani, za 05, 06 i 07; (4) ime i osećaj. Task 06 koristi ekrane za oživljavanje i upis, a nije u redu „Blokira".
+2. **Šta proba od jedne sekunde stvarno meri.** Pet rupa u kriterijumu 4:
+   - Prag nije zapisan: šta je prolaz, i šta radimo ako nijedna varijanta ne prođe.
+   - Proba meša čitanje i znanje. Ko ne zna Kotlin ne može da izabere kapiju ni kad je sve pročitao. Odvojeno se beleži „šta je pisalo i gde" i „koju bi izabrao".
+   - Isti gledalac i isti par u obe varijante: druga je lakša. Treba drugi par po varijanti i promenjen redosled.
+   - Članovi tima znaju parove, pa mere „prepoznaje". Stranci mere „čita prvi put". Uz ishod se upisuje koji je uslov.
+   - Tri gledaoca razlikuju „ne čita se" od „čita se". Ne rangiraju dve dobre varijante. Proba je filter, a izbor između dve koje prođu je sud tima.
+3. **Po čemu se varijante razlikuju.** Razlika mora biti krupna, a ne u boji: gde stoji problem u odnosu na kapije (vrh ekrana ili uz same kapije), čime je rešenje zapisano (simbol koda, ili sličica i reč), i koliko ranije se čipovi vide. Pogled igrača je na Kodee-ju i sledećoj platformi; najava pri vrhu ekrana je najdalje od pogleda.
+4. **Dve ili tri kapije određuju dužinu čipa.** Na 360 px, sa razmacima od 8 px: dve kapije su široke oko 168 px, tri oko 109 px. Fontom od 28 px (znak 16,8 px, visina velikog slova oko 3,7 mm) staje oko 9 znakova na dve kapije, a oko 5 na tri. `?.`, `!!`, `val` i `when` staju; `lateinit`, `data class` i `require()` na tri kapije ne staju. Ograničenje za task 08 određuje slučaj sa tri kapije.
+5. **Koliko nosi znanje.** Dve kapije preko cele širine: ko pogađa nasumice, pogodi svaku drugu. Dizajn treba da da jedan broj: koliko visine po rundi dobija onaj ko zna u odnosu na onog ko pogađa. Bez tog broja kapije su ili ukras ili kviz. Uz to: sme li red kapija da se preskoči.
+6. **Sijalica i broj kapija po rundi.** Broj kapija je trajanje runde podeljeno razmakom. Runda od 40 s sa kapijom na 8 s ima 5 kapija. Ako 3 do 4 para prvi put dolaze sa sijalicom, ostaje 1 do 2 izbora bez pomoći. Početnik koji padne za 15 do 30 s nema nijedan. Odluke: razmak kapija, i da li „prvi put" znači u ovoj rundi ili ikada za tog igrača.
+7. **Gde se čita ispravljen primer.** Pola sekunde u letu nije čitanje. Ako se primer čita na kraju runde, ograničenje je oko 35 znakova u redu; ako samo u letu, oko 10. To je deo kriterijuma 6.
+8. **Brojevi su polazne vrednosti, a ne mera.** Ciljevi „40 do 90 s" i „početnik preživi 15 s" mere se tek igranjem, a goli skakač (04) stiže oko 04:00. Do tada se računom proverava samo doslednost: visina skoka prema razmaku platformi, dohvat levo-desno u vremenu leta, kapija dostižna sa svakog mesta. Dokument treba da kaže koji se broj prvi menja kad je runda preduga ili prekratka.
+9. **Fajl sa podešavanjima je ugovor sa taskovima 01 i 05.** Format i jedinice zavise od taska 01, koji teče uporedo (polazna tačka: celi brojevi, korak 1/60 s). Odluke: gde fajl živi (task 02 dira samo `docs/` i `design/`), jedan izvor (dokument ne prepisuje brojeve rukom), i ko ga menja kad se 02 zatvori, jer će ih task 05 podešavati.
+10. **Ekran u browseru nije 360×640.** Trake browsera uzimaju visinu; iPhone SE u Safariju ostavlja oko 375×550 (iz znanja, proveriti na telefonu). Na nižem ekranu kapija se vidi kasnije, pa je manje vremena za čitanje. Treba zapisati najmanju podržanu visinu i vreme čitanja računati za nju. Fiksna širina sveta igre, da server može da ponovi rundu, pitanje je za task 01.
+11. **iPad: dva sloja po daljini.** Sa 3 m oko razlikuje slovo od oko 4,4 mm; za čitanje u prolazu treba dva do tri puta toliko. To je font od 63 do 93 px, dakle 18 do 27 znakova u redu i 6 do 10 redova na celom ekranu. Kula, dve tabele, kod i QR ne mogu svi da se čitaju sa 3 m. QR od 6 cm skenira se sa oko 0,6 m. Odluka: šta privlači sa 3 m (kula, linija rekorda, jedan do dva krupna broja), a šta se čita izbliza.
+12. **Kodee, logo i ime.** Šta je tačno dozvoljeno za Kodee-ja menja izgled i animaciju. Ime treba proveru da nije zauzeto, sa datumom pretrage, i odluku sme li da sadrži „Kodee", „Kotlin" ili „JetBrains". Žuta „izmišljena" stepenica u moći Air ne sme da se razlikuje samo bojom.
+13. **Paket „agenti i Air" u ograničenjima.** Njegovi pojmovi su reči, a ne simboli. Izabrani prikaz se proverava i na jednom paru iz tog paketa, ili se zapiše da taj paket traži sličice i da čip ima mesto za sličicu.
+
+### Obavezni redovi
+
+Najvažnija pretpostavka: čitanje prelazi u prepoznavanje. Posle dva do tri viđenja igrač prepozna par za jednu sekundu dok palcem vodi Kodee-ja. Mirna slika na jednu sekundu to ne meri: meri prvo čitanje, bez kretanja i bez posla za palac.
+
+Najverovatniji način na koji ovo pukne: varijanta prođe probu na mirnoj slici, a u igri se ne čita, jer je pogled na Kodee-ju, a kapija prolazi ekranom. To se vidi tek u tasku 05, oko 06:00, kad je task 08 već napisao sadržaj po ograničenjima iz te varijante. Drugi po redu: task ne stigne do 02:00, a ograničenja za task 08 izađu poslednja.
+
+Jedan test ili provera koji bi to razlikovao: ista varijanta na pravom telefonu, dva puta. (a) Mirna slika, jedna sekunda. (b) Kapija prolazi ekranom brzinom sa kraja runde, dok gledalac palcem prati tačku. Ako je (b) znatno lošije od (a), mirna slika nije dovoljna provera i bira se po (b). Oba su jedna HTML stranica bez koda igre; vreme meri stranica, a ne ruka.
+
+Sigurnost (za prethodna dva reda): med
+
+Deep — okidač i razlog, ili "ne": da. Pass je zato bez razrađenog rešenja.
+- **Slab oracle, kasni signal, zavisnost od korisnika.** „Lepo i zabavno" sudi tim; brojevi se mere tek igranjem; čitljivost zavisi od ljudi. Dodaje: checkpoint-e sa pet polja, rani prototip (stranica za probu iz reda iznad) i checkpoint „prva stvarna upotreba" na prvoj igrivoj verziji.
+- **Više razumnih alternativa.** Prikaz kapija i ime. Dodaje: `recommend`.
+- **Veliki domet.** Po ovom dokumentu grade 05, 06, 07 i 08; fajl sa podešavanjima i ograničenja sadržaja su ugovori. Dodaje: fokus review-a na ugovorima, što se poklapa sa oracle-om iz intake-a.
+- **Spoljno znanje.** Pravila za Kodee-ja i logo, zauzetost imena. Dodaje: ciljanu proveru zvaničnog izvora.
+
+Pitanja za Luku:
+1. Da li do 02:00 isporučujemo samo ono što blokira 08 i 05 (prikaz kapija sa izborom, ograničenja sadržaja, brojevi i fajl), a ekrane, ime i osećaj odmah posle? Preporuka: da.
+2. Ima li noćas u sali ljudi van tima za probu čitanja? Preporuka: ako nema, probu sada radi tim, a sa strancima se ponavlja ujutru; do tada ograničenja za task 08 držimo strožim.
+3. Šta su organizatori tačno dozvolili za Kodee-ja: samo zvanične slike bez izmena, ili i naše crteže? Preporuka: zvanične slike, koje se pomeraju i naginju kao celina.
+4. Koja je dijagonala iPad-a na štandu? Preporuka: ako ne znamo, računam sa 9,7 inča i najkrupnijim slovima.
+5. Sme li ime igre da sadrži „Kodee", „Kotlin" ili „JetBrains"? Preporuka: ime bez tih reči, a Kodee i logo su na ekranu.
+
+SEALED_READY 02
