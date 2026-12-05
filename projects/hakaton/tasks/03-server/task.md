@@ -1,27 +1,31 @@
-## Za Luku — 2026-12-06 00:46 (task vodi kaludev)
+## Za Luku — 2026-12-06 00:59 (task vodi kaludev)
 
-**Do roka: 11 h 15 min.** Granica taska je 02:00. Po računu faza 1 pada oko 02:05, a kraj oko 03:20 (procena, nije mereno).
+**Do roka: 11 h.** Granica taska je 02:00. Nova procena: K1 (javna adresa radi) oko 02:15, kraj oko 03:55. Preporuka za Luku: task 04 kreće na K1, ne na zatvaranje.
 
-Odlučio lead (lako se vraća; razlozi u Planu): put je telefon → Cloudflare → tvoj Caddy → naš kontejner · verzija se šalje skriptom `deploy/deploy.sh`, koja izvor šalje preko ssh i gradi image na serveru, bez repoa i ključeva na serveru · proba u fazi 1 je mali Node proces.
+Odlučio lead (lako se vraća; razlozi u Planu): igra ide na svoju Docker mrežu `hakaton-edge`, samo sa Caddy-jem · objava upisuje verziju kao ispravnu tek kad prođu i provere tvog sajta, inače se sama vraća · kopija podataka se povlači pre svake objave.
 
-Stanje: `plan` — plan je napisan. Čeka `challenge 03` i `falsify 03` kod GPT-a, i tvoje čitanje servera (K0).
-Od poslednjeg puta: Upisani su tvoji odgovori, doslovno. · Okvir je tvoj: Docker kontejner, komande kucaš ti. · Javno pročitano: DNS je na Cloudflare-u, sajt ide kroz njega, na serveru je Caddy. · Iz sale do sajta: 8 ms do Cloudflare-a i 45 ms ceo zahtev (tvoj laptop, Wi-Fi, 15 merenja; telefon još nije meren).
+Stanje: `izrada, faza 1` — nalazi GPT-a su obrađeni (7 i 5, svi primenjeni osim probe gašenja), plan je u reviziji 2. Kod za fazu 1 piše se u repou; server čeka K0.
+Od poslednjeg puta: `challenge 03` i `falsify 03` gotovi. · K0 je promenjen: **podešavanje Caddy-ja ne lepiš**, nego odgovaraš na pet činjenica. · Na pitanja 2 do 4 odgovor još nije stigao.
 
 Pitanja (doslovno):
 
-1. [Claude] Dok GPT radi, pokreni na serveru komande iz odeljka „K0" niže (ništa ne menjaju) i nalepi izlaz uz `continue 03`. Preporuka: prvo pogledaj izlaz sam; red sa lozinkom ili tokenom obriši.
+1. [Claude] Pokreni na serveru komande iz odeljka „K0" niže (ništa ne menjaju), pogledaj izlaz, i nalepi ga uz `continue 03`. Uz to odgovori na pet činjenica o Caddy-ju iz istog odeljka, svojim rečima.
 2. [Claude] Cloudflare, zona `autoservisx.rs`: koji je SSL/TLS režim (Flexible, Full ili Full strict), i da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Preporuka: samo pročitaj i javi; ništa ne menjaj.
 3. [Claude] Koje ime uzimamo: `app`, `server` ili `host`? Preporuka: `app`. DNS zapis još ne pravi i ime ne otvaraj u pregledaču dok plan to ne kaže; odgovor „ne postoji" pamti se 30 minuta.
 4. [Claude] Podaci igre: tvoj predlog je postojeći Postgres. Sa strane servera preporučujem fajl ili SQLite na našem volumenu, jer tada ne diramo tvoju produkcionu bazu. Ako task 01 ipak izabere Postgres: posebna baza i posebna uloga sa ograničenim brojem veza, a ne tabela u bazi autoservisa. Slažeš li se?
+5. [Claude, po nalazu GPT-a] Kojim adresama proveravamo da tvoj sajt stvarno radi? Treba bar jedna koja ide do aplikacije i baze, i za svaku šta očekujemo: status i jednu reč iz odgovora. Preporuka: početna strana, `www`, i jedan API poziv koji čita iz baze.
+6. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije.
+7. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
+
+Na 4, 6 i 7 možeš reći „po preporuci".
 
 Odluke:
 
-- **A. Okvir:** čitam ga kao odobren, jer si uz `continue 03` dao svoj. Ako nisi tako mislio, reci.
-- **B i C:** nisi odgovorio, pa važi podrazumevano: rade se svi elementi, i kapija pre puštanja. Svaku komandu na serveru kucaš ti, a pre prve izmene potvrđuješ spisak iz K0.
-- **D** (odlučuje Luka): otvoreno. Prenesi mu i odeljak „Za task 01" iz Plana.
+- **A, B, C:** kao na prethodnoj kartici; nisi ih osporio.
+- **D** (odlučuje Luka): otvoreno, i sada hitnije. Prenesi mu i odeljak „Za task 01" iz Plana.
 
-Posle tvog odgovora: obrađujem nalaze GPT-a, upisujem K0 i krećem fazu 1.
-Sledeća kapija: `challenge 03` → GPT (Sol). Kad završi, `falsify 03` → GPT (Sol), kao nov poziv; ne u isto vreme, jer oba pišu u `gpt-pass.md`. Kad oba završe i imaš izlaz K0: `continue 03` → Claude (Fable, ova sesija).
+Posle tvog odgovora: upisujem K0, pišem tačnu izmenu Caddy-ja za tvoju potvrdu (K0b), pa ti dajem komande faze 1, jednu po jednu.
+Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazom K0 i odgovorima.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -30,7 +34,7 @@ Sledeća kapija: `challenge 03` → GPT (Sol). Kad završi, `falsify 03` → GPT
 # Task: 03-server
 
 **Tip:** software
-**Status:** plan
+**Status:** izrada, faza 1
 **Oznaka:** Deep — okidači: tajne i bezbednost: ssh pristup serveru, ključ operatera, kriterijum 5 (oba pass-a) · veliki domet greške: na istom serveru rade tuđi servisi (oba) · kasni signal: Wi-Fi sale može da proveri samo neko u sali (GPT; kod Claude-a kao drugi način pucanja) · jaka zavisnost od korisnika: šta je na serveru zna samo kaludev (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Sol)
 **Autor okvira:** Claude (Fable) — u grafu je lead bio Claude (Opus); član je 2026-12-06 za `sealed 03` i `reveal 03` izabrao Fable. **Autor plana:** Claude (Fable), 2026-12-06. Autor isporuke upisuje se kad nastane.
@@ -42,7 +46,7 @@ Sledeća kapija: `challenge 03` → GPT (Sol). Kad završi, `falsify 03` → GPT
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** `challenge 03` → GPT (Sol), pa kad završi `falsify 03` → GPT (Sol), kao nov poziv; za to vreme kaludev kuca komande K0 na serveru. Zatim `continue 03` → Claude (Fable): nalazi, K0, faza 1.
+**Next step:** kaludev kuca komande K0 na serveru i odgovara na pitanja sa kartice; zatim `continue 03` → Claude (Fable): K0, K0b, pa koraci faze 1 na serveru. Za to vreme lead piše kod faze 1 u repou, grana `task/03-server`.
 
 ### Aktivirani elementi
 
@@ -52,12 +56,12 @@ Sledeća kapija: `challenge 03` → GPT (Sol). Kad završi, `falsify 03` → GPT
 |---|---|---|
 | Sealed pass bez razrađenog rešenja | Deep, uvek | da — 2026-12-06, oba pass-a |
 | kaludev odobrava okvir | Deep, uvek | da — 2026-12-06 00:38: uz `continue 03` dao je svoj okvir (Docker kontejner, postojeći proxy, komande kuca on). Reč „odobravam" nije napisao; lead to čita kao odobrenje i tako piše na kartici |
-| Plan sa fazama, pa `challenge 03` → GPT | događaj: deliverable je softver i ima faze | plan: da — 2026-12-06 00:46 · `challenge 03`: čeka |
-| Falsifier u zasebnom pozivu: `falsify 03` → GPT | okidač: tajne i bezbednost (oba) | |
+| Plan sa fazama, pa `challenge 03` → GPT | događaj: deliverable je softver i ima faze | da — plan 2026-12-06 00:46; `challenge 03` 00:46, sedam nalaza (četiri high, tri medium), svi primenjeni u reviziji 2 |
+| Falsifier u zasebnom pozivu: `falsify 03` → GPT | okidač: tajne i bezbednost (oba) | da — 2026-12-06 00:51, pet scenarija; primenjeni, osim probe gašenja pre puštanja (osporeno, razlog u `claude-pass.md`) |
 | Review, fokus bezbednost i tajne, u zasebnom pozivu | okidač: tajne i bezbednost (oba) | |
 | Review, fokus ugovori (sa 04 i 06) i invarijanta „ništa postojeće nije promenjeno" | okidač: veliki domet greške (oba) | |
 | Kapija pre puštanja (odluka C na kartici) | okidači: tajne i bezbednost; veliki domet greške | |
-| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | upisani K0 do K3; ishodi čekaju |
+| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | upisani K0, K0b, K1, K2, K3; ishodi čekaju |
 | Checkpoint sa kaludev-om pre prve izmene na serveru | okidač: zavisnost od korisnika (Claude) | |
 | Checkpoint „prva stvarna upotreba": telefon u sali, obe mreže | okidač: kasni signal iz sale (GPT) | |
 | Provera da član može doslovno da izvrši `deploy/README.md` | događaj: deliverable sadrži uputstvo za osobu (kriterijum 8) | |
@@ -131,7 +135,7 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 
 ## Plan
 
-*Autor plana: Claude (Fable), 2026-12-06 00:46. Verzija zahteva `e12597f`; commit koda `23822cb`. Pre izrade ga pregleda GPT: `challenge 03` i `falsify 03`.*
+*Revizija 2, 2026-12-06 00:59. Autor plana: Claude (Fable). Verzija zahteva `22f961e`; commit koda `23822cb`. Reviziju 1 je pregledao GPT (`challenge 03`, `falsify 03`); odgovor na svaki nalaz je u `claude-pass.md`. Revizija 1 je u istoriji stanja, commit `4a2d38d`.*
 
 ### Šta je utvrđeno
 
@@ -140,57 +144,74 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 | Zona `autoservisx.rs` je na Cloudflare-u i sajt ide kroz njega (adrese su Cloudflare-ove) | `dig`, 00:40 — verified externally |
 | Na serveru zahteve prima Caddy (`via: 1.1 Caddy`) | `curl`, 00:40 — verified externally |
 | Sertifikat koji telefon vidi izdaje Cloudflare (Google Trust Services), važi do 2027-01-28 | `openssl`, 00:42 |
-| Sajt šalje HSTS sa `includeSubDomains; preload`: svaki poddomen mora da radi samo preko HTTPS-a | `curl`, 00:40 |
+| Sajt šalje HSTS sa `includeSubDomains; preload`: svaki poddomen radi samo preko HTTPS-a | `curl`, 00:40 |
+| Početna strana nosi `s-maxage=60, stale-while-revalidate`: može stići iz keša aplikacije i kad baza ne radi | `curl`, 00:42 |
 | `app`, `server`, `host` ne postoje; zona nema džoker zapis; odgovor „ne postoji" pamti se 1800 s | upit pravo autoritativnom serveru, bez keša |
 | Iz sale, Wi-Fi, laptop: TCP do Cloudflare-a (Beograd) medijana 8 ms; zahtev posle TLS-a medijana 45 ms, najviše 52 ms, 15 merenja | `curl -w`, 00:42 — nivo 1 za laptop; telefon nije meren |
 | Docker, Caddy sa Let's Encrypt-om, Redis, Postgres, Nest/Next aplikacija; pun pristup | user assertion (kaludev, 00:38) |
 | Lokalno: Mac arm64, Docker klijent 29.2.1, servis nije pokrenut | lokalno, 00:40 |
-| Arhitektura i slobodna memorija servera, kako je Caddy podešen, režim Cloudflare-a | `unknown` — rešava K0 |
+| Arhitektura i rezerva servera, kako je Caddy podešen i kako dobija sertifikat, režim Cloudflare-a | `unknown` — rešava K0 |
 
 ### Put zahteva
 
-Telefon → Cloudflare (njegov sertifikat) → Caddy na serveru → kontejner `hakaton-game` na Caddy-jevoj Docker mreži, bez otvorenog porta na hostu → podaci na volumenu `hakaton-data`.
+Telefon → Cloudflare (njegov sertifikat) → Caddy na serveru → kontejner `hakaton-game` na mreži `hakaton-edge`, bez otvorenog porta na hostu → podaci na volumenu `hakaton-data`.
 
-Isti put već radi za postojeći sajt, i iz sale. Zapis u DNS-u koji zaobilazi Cloudflare bi otkrio adresu servera i tražio novi sertifikat na serveru, pa ga ne biram.
+Isti put već radi za postojeći sajt, i iz sale. Zapis u DNS-u koji zaobilazi Cloudflare bi otkrio adresu servera i tražio novi javni sertifikat na serveru, pa ga ne biram.
 
 ### Invarijante
 
-- **I1. Tuđe se ne dira.** Nijedan postojeći kontejner se ne gasi, ne restartuje i ne gradi ponovo; tuđi compose fajlovi se ne menjaju. Jedina izmena tuđeg je naš blok u podešavanju Caddy-ja: prvo kopija fajla, pa `caddy validate`, pa `caddy reload`. Nikad `restart`. Nikad `docker system prune`, `docker volume prune` ni `docker compose down` van našeg foldera.
-- **I2. Naš kontejner je ograđen.** Svoj folder i svoj compose projekat; bez `ports:`; ograničenje memorije i procesora; `restart: unless-stopped`; ograničena veličina dnevnika; proces u kontejneru nije root.
-- **I3. Tajne žive samo na serveru,** u `.env` u našem folderu, sa pravima 600; pravi ih kaludev. U repou je `.env.example` sa imenima bez vrednosti. U sesiju ne ulazi izlaz komandi koje ih ispisuju: `cat .env`, `docker inspect` bez `--format`, `docker compose config`.
-- **I4. Verzija je vidljiva.** Image nosi oznaku kratkog git SHA. `/health` vraća taj SHA, sa `Cache-Control: no-store`. To je ugovor sa taskom 04.
-- **I5. Podaci nisu u image-u.** Preživljavaju novu verziju i vraćanje prethodne.
+- **I1. Tuđe se ne dira.** Nijedan postojeći kontejner se ne gasi, ne restartuje i ne gradi ponovo; tuđi compose fajlovi se ne menjaju. Dozvoljene su tačno dve izmene tuđeg, obe potvrđene u K0b: Caddy se priključuje na mrežu `hakaton-edge` (`docker network connect`, bez restarta), i u podešavanje Caddy-ja ulazi naš blok (kopija fajla, `caddy validate`, `caddy reload`). Nikad `restart`, `docker system prune`, `docker volume prune`, ni `docker compose down` van našeg foldera.
+- **I2. Naš kontejner je ograđen.** Svoj folder i svoj compose projekat; bez `ports:`; na mreži je samo sa Caddy-jem, pa ne vidi bazu, keš ni aplikaciju; jedini mount je naš volumen; ograničenje memorije i procesora; `restart: unless-stopped`; ograničen dnevnik; proces nije root.
+- **I3. Tajne žive samo na serveru,** u `.env` u našem folderu, sa pravima 600; pravi ih kaludev. U repou je `.env.example` sa imenima bez vrednosti. U sesiju ne ulazi: podešavanje Caddy-ja, `cat .env`, `docker inspect` bez `--format`, `docker compose config`.
+- **I4. Verzija je vidljiva.** Image nosi oznaku kratkog git SHA. `/health` vraća taj SHA i oznaku instance, sa `Cache-Control: no-store`. To je ugovor sa taskom 04.
+- **I5. Podaci nisu u image-u.** Preživljavaju novu verziju i vraćanje prethodne. Vraćanje verzije nikad ne briše podatke, bazu ni ulogu.
+- **I6. Ispravna verzija je zapisana.** Na serveru fajl `current` nosi poslednju verziju koja je prošla sve provere. Menja ga samo uspešna objava ili vraćanje. Objava i vraćanje se ne izvode u isto vreme.
 
 ### Faza 0 — čitanje servera, bez izmena
 
-Komande su u checkpoint-u K0. Iz izlaza se čita: arhitektura i slobodna memorija (da li image sme da se gradi na serveru), ime Caddy kontejnera i njegove mreže, da li se Caddy podešava fajlom ili labelama, i vreme pokretanja svakog postojećeg kontejnera. Vreme pokretanja je mera za I1: posle svakog koraka mora da ostane isto.
+Komande i pet činjenica o Caddy-ju su u K0. Iz njih se čita: arhitektura i rezerva (da li image sme da se gradi na serveru), gde je Docker skladište, ime Caddy kontejnera, da li se Caddy podešava fajlom ili labelama, kako postojeći sajt dobija sertifikat, i vreme pokretanja svakog postojećeg kontejnera. To vreme je mera za I1: posle svakog koraka mora da ostane isto.
 
-Spolja: `deploy/check-existing.sh` čita adrese iz `deploy/existing.txt` (upisuje kaludev: sajt, `www`, API ako ga ima) i za svaku beleži status i rok sertifikata. Pokreće se sa laptopa, pre prve izmene i posle svakog koraka koji menja server.
+Spolja: `deploy/check-existing.sh` čita `deploy/existing.txt`. Svaki red je adresa, očekivani status i reč koja mora da bude u odgovoru. Bar jedan red ide do aplikacije i baze; redove bira kaludev (pitanje 5). Skripta šalje i parametar protiv keša i beleži rok sertifikata. Pokreće se sa laptopa pre prve izmene i posle svakog koraka koji menja server.
 
 ### Faza 1 — HTTPS, prosleđivanje, samopodizanje
 
-1. `deploy/probe/`: mali Node server bez zavisnosti. `/health` (verzija, vreme pokretanja) · upis i čitanje jednog broja u fajl na volumenu (upis u privremeni fajl, pa preimenovanje) · `/ping` · tok SSE za proveru dugih veza · stranica za telefon: polje za broj i dugme koje 50 puta pozove `/ping` i ispiše medijanu i 95. percentil.
-2. `deploy/Dockerfile` i `deploy/compose.yml` po I2. Slika: aktuelni Node LTS, zakucana verzija.
-3. Redosled na serveru; svaki korak kuca kaludev: (a) naš folder i `.env` · (b) probni kontejner se diže, spolja se još ne vidi · (c) DNS zapis u Cloudflare-u, kroz Cloudflare, kao postojeći sajt · (d) naš blok u Caddy-ju, napisan po uzoru na postojeći · (e) provere.
-4. Zašto DNS pre Caddy-ja: ako Caddy sertifikat traži proverom preko mreže, ime mora već da vodi do njega; inače se troše neuspeli pokušaji (kod Let's Encrypt-a 5 na sat po imenu; proveriti u dokumentaciji Caddy-ja kako ponavlja pokušaje, pre koraka d).
+1. `deploy/probe/`: mali Node server bez zavisnosti. `/health` (verzija, oznaka instance, vreme pokretanja) · čitanje jednog broja · upis broja samo uz žeton iz `.env` (telefon ga nosi u delu adrese posle `#`, pa ne stiže u dnevnike) · `/ping` · stranica za telefon: polje za broj i dugme koje 50 puta pozove `/ping` i ispiše medijanu i 95. percentil. Svi odgovori sa vrednošću nose `no-store`. Broj se piše u privremeni fajl, pa preimenuje.
+2. `deploy/Dockerfile.probe` i `deploy/compose.yml` po I2. Slika: aktuelni Node LTS, zakucana verzija; `init: true`.
+3. `deploy/scan-secrets.sh`: traži obrasce (privatni ključ, token, adresa baze sa lozinkom, ime iz `.env.example` sa vrednošću) u repou, njegovoj istoriji i zapisima sesije koji su na laptopu. Ispisuje fajl, red i ime obrasca, nikad vrednost. Pre upotrebe se dokazuje na izmišljenim vrednostima: podmetnute moraju biti nađene. Šta nije dostupno za pretragu (na primer zapis Air-a van laptopa) piše se kao neprovereno.
+4. Redosled na serveru; svaki korak kuca kaludev, posle K0 i K0b:
+   - (a) naš folder, `.env` sa žetonom, mreža `hakaton-edge`;
+   - (b) probni kontejner se diže; spolja se ne vidi;
+   - (c) Caddy se priključuje na `hakaton-edge`; iznutra se proverava da Caddy vidi `/health` probe, i da proba **ne** vidi bazu ni keš;
+   - (d) DNS zapis i naš blok u Caddy-ju, redom koji određuje način izdavanja sertifikata: ako Caddy sertifikat traži proverom preko mreže, DNS ide prvi; ako koristi DNS proveru ili sopstveni sertifikat, redosled nije bitan i Caddy ide prvi. Blok je kopija oblika postojećeg sajta;
+   - (e) provere.
 5. Provere faze 1:
-   - Kriterijum 1: `/health` sa telefona, Wi-Fi sale i mobilni podaci.
-   - Kriterijum 2: `deploy/kill-test.sh`. Upiše jedinstven broj preko HTTPS-a; na serveru se proces ubija sa hosta (`sudo kill -9` na PID iz `docker inspect --format '{{.State.Pid}}'`); skripta svakih 100 ms čita broj preko HTTPS-a dok ga ne vrati proces sa novijim vremenom pokretanja. Pet puta zaredom ispod 5 s. `docker kill` se ne koristi: Docker ručno zaustavljen kontejner ne diže ponovo (po dokumentaciji; potvrđuje se jednom u ovoj probi).
-   - Kriterijum 4: `check-existing.sh` i vremena pokretanja iz K0.
+   - Kriterijum 1: `/health` sa telefona, Wi-Fi sale i mobilni podaci; sertifikat važi.
+   - Kriterijum 2: `deploy/kill-test.sh`, pokreće ga kaludev sa laptopa. Broj je pre toga upisan sa telefona. Skripta pročita broj i oznaku instance, zapamti vreme, pošalje `kill -9` procesu u kontejneru (`docker exec`, na Node proces, ne na PID 1), i svakih 100 ms čita preko HTTPS-a dok ne dobije isti broj sa druge oznake instance. Jedan sat, na laptopu; mera uključuje i ssh. Pet puta zaredom ispod 5 s. `docker kill` se ne koristi: Docker ručno zaustavljen kontejner ne diže ponovo (po dokumentaciji; potvrđuje se jednom u ovoj probi).
+   - Kriterijum 4: `check-existing.sh`, i vremena pokretanja i broj restarta iz K0.
+   - Kriterijum 5: `scan-secrets.sh`.
    - Kriterijum 6: brojevi sa telefona, obe mreže, na karticu.
-   - Cloudflare, mereno a ne po sećanju: posle koliko sekundi se prekida veza bez saobraćaja (SSE bez otkucaja) · da li kešira `.js` bez zaglavlja (`cf-cache-status`) · da li 200 zahteva za 20 s sa jedne adrese dobije proveru za botove (`cf-mitigated`).
-6. Checkpoint K1.
+6. Checkpoint K1. Adresa se daje tasku 04.
+7. Posle K1, ne blokira 04: 200 zahteva za 20 s sa adrese sale, da li Cloudflare traži proveru za botove (`cf-mitigated`) · da li Cloudflare kešira `.js` bez zaglavlja (`cf-cache-status`). Proba dugih veza (SSE) radi se samo ako ih ugovor taska 01 traži.
 
 ### Faza 2 — pravi stack, slanje i vraćanje, podaci
 
-Kreće kad task 01 javi stack i čuvanje stanja.
+Kreće kad task 01 javi stack i čuvanje stanja. Probni image i njegove rute tada nestaju.
 
 1. `deploy/Dockerfile` za pravi stack; kontekst je koren repoa.
-2. `deploy/deploy.sh`, pokreće ga kaludev sa laptopa. Odbija ako radni folder nije čist ili commit nije na GitHub-u · `git archive HEAD` šalje preko ssh u `docker build -t hakaton-game:<sha>` na serveru, pa na serveru nema repoa ni ključa za njega · upiše prethodnu oznaku u `releases.log` · `docker compose up -d` sa novom oznakom · čeka do 60 s da `/health` vrati novi SHA · pokrene `check-existing.sh`. Ako `/health` ne vrati novi SHA, skripta sama vrati prethodnu verziju i to kaže.
-3. `deploy/rollback.sh`: prethodna oznaka iz `releases.log`, `docker compose up -d`, čeka `/health`. Image se ne gradi ponovo. Čuva se poslednjih pet naših image-a; brišu se samo po imenu `hakaton-game:<oznaka>`.
-4. Ako K0 pokaže da server nema rezerve (manje od 1,5 GB slobodne memorije ili jedno jezgro): image gradi GitHub Actions i šalje ga u GHCR, a server ga samo preuzima. Komande za kaludev-a ostaju iste.
-5. Podaci i kopije, kriterijum 7. Podrazumevano: fajl ili SQLite na `hakaton-data`. Pomoćni kontejner u našem compose projektu pravi kopiju na 5 minuta u `backups/` i čuva poslednjih 48. `deploy/pull-backup.sh` povlači kopije na laptop; to je odvojena lokacija. Proba vraćanja: poslednja kopija se vrati na probno mesto i iz nje se pročita upisani podatak. Ako 01 izabere Postgres: `deploy/pg-init.sql` pravi posebnu bazu i ulogu sa najviše 10 veza, kopija je `pg_dump` samo naše baze, a vraćanje se proba u probnu bazu.
-6. `deploy/scan-secrets.sh`, kriterijum 5: traži obrasce (privatni ključ, token, adresa baze sa lozinkom, imena iz `.env.example` sa vrednošću) u repou, njegovoj istoriji i zapisima sesija. Ispisuje fajl, red i ime obrasca, nikad vrednost.
+2. `deploy/deploy.sh`, pokreće ga kaludev sa laptopa:
+   - odbija ako radni folder nije čist ili commit nije na GitHub-u;
+   - na serveru uzima zaključavanje (jedna objava ili vraćanje u datom trenutku); ako zatekne tuđe, staje i ispisuje ko ga drži i od kada;
+   - proverava rezervu diska i memorije (pitanje 6) i odbija ispod praga;
+   - povlači kopiju podataka na laptop (`pull-backup.sh`);
+   - `git archive HEAD` šalje preko ssh u `docker build -f deploy/Dockerfile -t hakaton-game:<sha> -` na serveru; na serveru nema repoa ni ključa za njega;
+   - `docker compose up -d` sa novom oznakom;
+   - tri provere: `/health` vraća novi SHA (do 60 s) · spremnost · `check-existing.sh`;
+   - tek kad sve tri prođu, upisuje novi SHA u `current`, a stari u `previous`;
+   - ako bilo koja padne, ili `compose up` ne uspe: vraća verziju iz `current`, proverava njen tačan SHA i postojeće servise, i kaže šta je palo. Ako ni vraćanje ne prođe, staje i ispisuje viđeno i očekivano stanje; zaključavanje ostaje.
+3. `deploy/rollback.sh`: isto zaključavanje; diže verziju iz `previous`, bez gradnje; proverava tačan SHA i postojeće servise; zatim zamenjuje `current` i `previous`. `deploy/status.sh` ispisuje `current`, `previous`, zaključavanje, starost poslednje kopije i članove mreže. Čuva se poslednjih pet naših image-a; brišu se samo po imenu `hakaton-game:<oznaka>`.
+4. Proba gradnje iz iste arhive, sa `-f deploy/Dockerfile`, lokalno pre prve objave (traži pokrenut Docker Desktop).
+5. Ako K0 pokaže da server nema rezerve: image gradi GitHub Actions i šalje u GHCR, server ga samo preuzima. Pre prelaska se potvrđuje: gradnja za arhitekturu servera, prijava na serveru bez ispisa tajne, i vraćanje bez ponovne gradnje. Komande za kaludev-a ostaju iste.
+6. Podaci i kopije, kriterijum 7. Podrazumevano: fajl ili SQLite na `hakaton-data`. Pomoćni kontejner u našem compose projektu pravi kopiju na 5 minuta u `backups/` i čuva poslednjih 48. SQLite se kopira podržanim snimkom aktivne baze (`.backup`), nikad kopiranjem fajla; običan fajl aplikacija piše atomskom zamenom. Kopija se piše u privremeni fajl pa preimenuje, pa prethodna ostaje čitljiva i kad nema mesta. Kopija starija od 15 minuta čini pomoćni kontejner `unhealthy`. `pull-backup.sh` pokreće `deploy.sh` pre svake objave, i kaludev ručno pre početka igranja. Ako 01 izabere Postgres: `deploy/pg-init.sql` pravi posebnu bazu i ulogu sa najviše 10 veza; kopija je `pg_dump` samo naše baze; kaludev proverava da uloga nema prava nad postojećim bazama. To traži izmenu prava u produkcionoj bazi, pa je i to razlog za pitanje 4.
 7. `deploy/README.md`, najviše jedna strana; kaludev ga izvršava doslovno, na čist terminal.
 8. Checkpoint-i K2 i K3.
 
@@ -199,54 +220,64 @@ Kreće kad task 01 javi stack i čuvanje stanja.
 | Korak na serveru | Vraćanje |
 |---|---|
 | naš folder i kontejner | `docker compose down` u našem folderu; volumen ostaje |
+| Caddy na mreži `hakaton-edge` | `docker network disconnect hakaton-edge <caddy>` |
 | DNS zapis | brisanje zapisa u Cloudflare-u |
 | blok u Caddy-ju | vraćanje kopije, `caddy validate`, `caddy reload` |
 | nova verzija | `deploy/rollback.sh` |
-| baza i uloga, ako ih bude | `DROP DATABASE`, `DROP ROLE`, samo naše |
+| baza i uloga, ako ih bude | samo pri gašenju: `DROP DATABASE`, `DROP ROLE`, naše |
+
+### Gašenje
+
+Vlasnik i rok: pitanje 7 na kartici. Redosled: poslednja kopija na laptop · blok iz Caddy-ja · Caddy sa mreže · `docker compose down` · DNS zapis · odluka o volumenu i kopijama · `check-existing.sh`. Ako servis ostaje duže, kaludev je taj koji gleda obnovu sertifikata i starost kopija. Proba celog gašenja pre puštanja se ne radi; razlog je u `claude-pass.md`.
 
 ### Provere otkaza
 
-Piše ih GPT u `review 03`. Predlog obuhvata: ubijanje procesa usred upisa · slanje verzije koja pada pri pokretanju · pun disk u našem volumenu. Ponovno pokretanje celog servera se ne proba, jer bi oborilo tuđe servise; proverava se čitanjem (`systemctl is-enabled docker`, politika ponovnog pokretanja).
+Piše ih GPT u `review 03`. Predlog obuhvata: ubijanje procesa usred upisa · verzija koja pada pri pokretanju · verzija sa dobrim SHA uz pad provere postojećih servisa · pun volumen pri kopiranju (lokalno, na malom volumenu) · stari image nad podacima koje je pisala nova verzija. Ponovno pokretanje celog servera se ne proba, jer bi oborilo tuđe servise; proverava se čitanjem (`systemctl is-enabled docker`, politika ponovnog pokretanja).
 
 ### Otvoreni rizici
 
-- **R1.** Cloudflare može da zaustavi mnogo telefona iza jedne adrese sale. Meri se u fazi 1 (200 zahteva). Izlaz: pravilo samo za naše ime.
-- **R2.** Caddy je zajednički. Čuva ga I1.
-- **R3.** Gradnja image-a opterećuje server sa produkcijom. Odlučuje K0; rezerva je GHCR.
-- **R4.** Zajednički Postgres širi domet greške na produkcionu bazu. Pitanje 4 na kartici.
+- **R1.** Cloudflare može da zaustavi mnogo telefona iza jedne adrese sale. Meri se posle K1. Izlaz: pravilo samo za naše ime.
+- **R2.** Caddy je zajednički. Čuvaju ga I1 i K0b.
+- **R3.** Gradnja image-a i kopije troše resurse servera sa produkcijom. Prag u `deploy.sh`; rezerva je GHCR.
+- **R4.** Zajednički Postgres širi domet greške na produkcionu bazu. Pitanje 4.
 - **R5.** Adresa igre na JetBrains štandu nosi ime tuđeg proizvoda (`autoservisx.rs`). Vrednosna stvar; ide Luki i Jani.
-- **R6.** Vreme: svaki korak na serveru čeka kaludev-a. Faza 1 oko 02:05, kraj oko 03:20.
+- **R6.** Vreme. K1 oko 02:15, kraj oko 03:55; svaki korak na serveru čeka kaludev-a. U 02:00 Luka dobija ishod K0 i K1, šta ostaje i novu procenu.
+- **R7.** Veza Caddy-ja sa mrežom `hakaton-edge` nestaje ako kaludev ponovo napravi Caddy kontejner. `status.sh` to pokazuje; komanda je u README-u.
 
 ### Za task 01
 
 *Lead taska 03 ne piše u tuđu karticu; kaludev prenosi Luki.*
 
 - **Odgovor na pitanje 3 sa kartice 01:** server ima Docker; naš proces je kontejner i donosi svoj runtime. Moduli koji se prevode grade se u image-u, ne na hostu.
-- **Cloudflare je na putu.** Veza bez saobraćaja se prekida; očekujem oko 100 s, meri se u fazi 1. Ugovor treba da ima otkucaj na najviše 30 s, ako ima dugih veza.
+- **Cloudflare je na putu.** Veza bez saobraćaja se prekida; očekujem oko 100 s. Ako ugovor ima duge veze, treba otkucaj na najviše 30 s, i tada javite, da se izmeri.
 - **Keš.** Cloudflare može da kešira `.js`. `index.html` i `sw.js` treba da nose `Cache-Control: no-cache`, a ostali fajlovi ime sa hešom. Inače telefon posle slanja verzije vidi staru.
-- **Čuvanje stanja.** Sa strane servera najmanje rizika nosi fajl ili SQLite na našem volumenu. Postgres postoji i može, uz posebnu bazu i ulogu.
+- **Čuvanje stanja.** Sa strane servera najmanje rizika nosi fajl ili SQLite na našem volumenu. Postgres postoji i može, uz posebnu bazu i ulogu, ali traži izmenu prava u produkcionoj bazi.
+- **Format podataka.** Vraćanje verzije ne vraća podatke. Izmena formata koja nije kompatibilna unazad traži svoj korak; to ide i tasku 06.
 - **`/health`** vraća SHA verzije. Task 04 tako zna šta je na javnoj adresi.
+- **Task 04** može da krene kad prođe K1; ne mora da čeka zatvaranje taska 03. Odlučuje Luka.
 
 ---
 
 ## Checkpoints
 
 ```
-K0 — pre prve izmene na serveru (zavisnost od korisnika)
+K0 — čitanje servera (zavisnost od korisnika)
 Granica rizika: prva komanda koja menja server.
-Šta mora da važi: polazno stanje je upisano; kaludev je potvrdio da je spisak kontejnera potpun i da se ništa sa njega ne dira; postoji kopija podešavanja Caddy-ja.
-Oracle / provera: izlaz komandi niže, i `deploy/check-existing.sh` sa laptopa.
-Uslov za stop ili rollback: spisak nije potvrđen, ili neka adresa iz `existing.txt` već sada ne odgovara.
+Šta mora da važi: polazno stanje je upisano; kaludev je potvrdio da je spisak kontejnera potpun i da se ništa sa njega ne dira; `existing.txt` ima redove koje je izabrao kaludev i svi prolaze; rezerva diska i memorije je iznad praga.
+Oracle / provera: izlaz komandi niže, pet činjenica o Caddy-ju, i `deploy/check-existing.sh` sa laptopa.
+Uslov za stop ili rollback: spisak nije potvrđen, ili neki red iz `existing.txt` već sada ne prolazi.
 Ishod:
 ```
 
 Komande za K0. Ništa ne menjaju. Kuca ih kaludev na serveru:
 
 ```bash
-uname -srm; nproc; free -m; df -h /
-docker version --format 'docker {{.Server.Version}}'; docker compose version --short
+id -un; uname -srm; nproc; free -m
+docker info --format 'root={{.DockerRootDir}} docker={{.ServerVersion}}'; docker compose version --short
+df -h / "$(docker info --format '{{.DockerRootDir}}')"; docker system df
 docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}\t{{.Networks}}'
 docker ps -q | xargs docker inspect --format '{{.Name}} started={{.State.StartedAt}} restarts={{.RestartCount}} policy={{.HostConfig.RestartPolicy.Name}}'
+docker network ls --format '{{.Name}}' | xargs -n1 docker network inspect --format '{{.Name}}: {{range .Containers}}{{.Name}} {{end}}'
 docker compose ls
 docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}'
 systemctl is-enabled docker
@@ -254,31 +285,46 @@ systemctl is-enabled docker
 docker inspect CADDY --format '{{range .Mounts}}{{.Source}} -> {{.Destination}}{{println}}{{end}}'
 ```
 
-Podešavanje Caddy-ja otvori sam. Ako u njemu nema tokena ni lozinki, nalepi ga celog. Ako ima, nalepi samo blok za `autoservisx.rs` i reci da li fajl ima red `import`.
+Podešavanje Caddy-ja **ne lepiš**. Otvori ga sam i odgovori:
+
+1. Da li se Caddy podešava fajlom (Caddyfile) ili labelama na kontejnerima?
+2. Ima li fajl red `import`?
+3. Na šta pokazuje `reverse_proxy` u bloku za `autoservisx.rs`: ime kontejnera i port?
+4. Ima li taj blok red `tls`? Ako ima, koja mu je prva reč posle `tls`: `internal`, putanja do fajla, ili ništa pa blok sa `dns`? Vrednosti ne prepisuj.
+5. Ima li na vrhu fajla opšti blok sa `acme_dns` ili `email`? Samo da ili ne.
+
+```
+K0b — pre prve izmene tuđeg (veliki domet greške)
+Granica rizika: Caddy dobija novu mrežu i naš blok.
+Šta mora da važi: lead je iz K0 ispisao tačne komande i tačan blok, i kako se svaka vraća; kaludev ih je pročitao i potvrdio; postoji kopija podešavanja Caddy-ja; iznutra je provereno da Caddy vidi `/health` probe.
+Oracle / provera: kaludev-ova potvrda u chatu, doslovno preneta; `caddy validate` prolazi pre `caddy reload`.
+Uslov za stop ili rollback: `caddy validate` ne prolazi → ništa se ne učitava. Posle učitavanja bilo koji red iz `existing.txt` pada → vraćanje kopije i ponovno učitavanje.
+Ishod:
+```
 
 ```
 K1 — prva stvarna upotreba (kasni signal iz sale)
 Granica rizika: javna adresa se daje tasku 04.
-Šta mora da važi: `/health` odgovara sa telefona preko Wi-Fi mreže sale i preko mobilnih podataka; kill test prolazi pet puta ispod 5 s; postojeći servisi su nepromenjeni; brojevi kašnjenja su na kartici.
-Oracle / provera: telefon u sali; `deploy/kill-test.sh`; `deploy/check-existing.sh`; vremena pokretanja iz K0.
-Uslov za stop ili rollback: bilo koji postojeći servis je promenjen → vraćanje Caddy bloka i gašenje našeg kontejnera. Wi-Fi sale ne propušta → adresa se ne daje tasku 04 dok se ne zna zašto.
+Šta mora da važi: `/health` odgovara sa telefona preko Wi-Fi mreže sale i preko mobilnih podataka; kill test prolazi pet puta ispod 5 s, sa brojem upisanim sa telefona; postojeći servisi su nepromenjeni; proba ne vidi bazu ni keš; pretraga tajni je čista i dokazana na podmetnutim vrednostima; brojevi kašnjenja su na kartici.
+Oracle / provera: telefon u sali; `deploy/kill-test.sh`; `deploy/check-existing.sh`; vremena pokretanja iz K0; `deploy/scan-secrets.sh`.
+Uslov za stop ili rollback: postojeći servis je promenjen → vraćanje Caddy bloka i gašenje našeg kontejnera. Wi-Fi sale ne propušta → adresa se ne daje tasku 04 dok se ne zna zašto. Nađena prava tajna → stop dok je kaludev ne zameni.
 Ishod:
 ```
 
 ```
 K2 — slanje i vraćanje verzije na pravom stack-u
 Granica rizika: `deploy.sh` postaje komanda kojom se objavljuje `main`.
-Šta mora da važi: nova verzija se vidi na `/health`; vraćanje vraća prethodni SHA; podatak upisan pre slanja postoji posle slanja i posle vraćanja; verzija koja pada pri pokretanju se sama vraća.
-Oracle / provera: `deploy.sh`, `rollback.sh`, čitanje `/health` i upisanog podatka.
-Uslov za stop ili rollback: podatak nestane, ili `/health` ostane na pogrešnoj verziji → objave staju dok se ne popravi.
+Šta mora da važi: nova verzija se vidi na `/health`; vraćanje vraća tačan prethodni SHA; podatak upisan pre slanja postoji posle slanja i posle vraćanja; verzija koja pada pri pokretanju se sama vraća; verzija sa dobrim SHA uz pad provere postojećih servisa se sama vraća; dve objave u isto vreme: druga staje. Na kopiji podataka: stara verzija upiše, nova upiše, stari image čita i piše.
+Oracle / provera: `deploy.sh`, `rollback.sh`, `status.sh`, čitanje `/health` i upisanog podatka.
+Uslov za stop ili rollback: podatak nestane, ili `/health` ostane na pogrešnoj verziji → objave staju dok se ne popravi. Format nije kompatibilan unazad → zapis u primopredaji tasku 06.
 Ishod:
 ```
 
 ```
 K3 — kopija i njeno vraćanje
 Granica rizika: task 06 počinje da upisuje prave rezultate.
-Šta mora da važi: kopija nastaje na 5 minuta; poslednja kopija se vraća na probno mesto i sadrži upisani podatak; kopija postoji i van servera.
-Oracle / provera: proba vraćanja; `deploy/pull-backup.sh`.
+Šta mora da važi: dve uzastopne kopije na 5 minuta; kopija nastala dok aplikacija piše vraća se na probno mesto i sadrži upisani podatak; kopija povučena na laptop se čita; kad nema mesta, prethodna kopija ostaje čitljiva i greška se vidi.
+Oracle / provera: proba vraćanja na probnom volumenu; `deploy/pull-backup.sh`; `deploy/status.sh`.
 Uslov za stop ili rollback: kopija se ne može vratiti → task 06 dobija lokaciju podataka tek kad proba prođe.
 Ishod:
 ```
