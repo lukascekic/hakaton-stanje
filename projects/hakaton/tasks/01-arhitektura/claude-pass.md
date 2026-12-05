@@ -254,3 +254,108 @@ Može, i bolja je od Playwright WebKit-a. Safari na macOS-u je pravi Safari: ist
 Ne pokriva ono što je samo na telefonu: dodir, ponašanje pri zaključavanju ekrana, browser unutar druge aplikacije, režim štednje, mali ekran. Ako je na Mac mini-ju već instaliran Xcode, njegov simulator pokreće Safari sa iPhone-a i to je najbliže uređaju. Instalirati ga sada ne vredi, jer je preuzimanje veliko.
 
 Predlog za task 04: stranica za proveru koja sama odigra snimljenu rundu i javi serveru svoj otisak i naziv browsera. Tada svaki uređaj koji je otvori postaje dokaz, i Mac mini i telefon bilo koga u sali.
+
+---
+
+## Preporuka — 01
+
+*`recommend 01`, 2026-12-06 00:50. Do roka je ostalo 11 h 10 min. Verzija zahteva: `4a2d38d`. GPT-ovu preporuku nisam čitao.*
+
+*Stack je odlučio Luka uz ovu kapiju: „Biram typescript" (H). Zato preporuka pokriva proveru rezultata, čuvanje stanja i ono što unutar TypeScript-a još treba izabrati. Kotlin ne ulazi u kritični put; skripte opterećenja i gašenja pišu se u TypeScript-u.*
+
+### A. Provera rezultata
+
+**Alternative**
+
+- **A1. Server ponavlja rundu** iz semena, paketa, podešavanja i zapisa poteza, i sam izračuna visinu.
+- **A2. Server proverava samo da li je rezultat moguć:** visina prema trajanju, trajanje prema satu, ograničenje učestalosti.
+- **A3. Ponavljanje, uz prekidač za popustljiv režim.** Kao A1, ali operater ili onaj ko podiže server može jednim podešavanjem da pređe na A2.
+
+**Preporuka: A3.** Pravila:
+
+1. **Visina koju izračuna server je rezultat.** Visina koju javi telefon služi samo da se otkrije razilaženje.
+2. **Verzije moraju da se poklope.** Zapis runde nosi verziju simulacije, otisak paketa i otisak podešavanja. Ako se ne poklapaju sa serverom, runda se odbija sa razlogom koji igrač vidi („igra je ažurirana, ova runda se ne računa"), a telefon preuzima novu verziju. To pogađa samo runde koje su bile u toku ili na čekanju u trenutku objave.
+3. **Neslaganje pri istim verzijama:** upisuje se serverova visina, runda nosi oznaku neslaganja, telefon prikaže serverov broj, a brojač neslaganja vidi operater. Brojač veći od nule znači grešku u našem kodu ili pokušaj prevare.
+4. **Prekidač za popustljiv režim** je sigurnosni ventil. Ako se pred demo pokaže da se simulacija razilazi i da to ne možemo brzo da popravimo, prelazi se na proveru mogućeg i tvrdnja u demou se sužava.
+5. **Pravo na oživljavanje nije deo ponavljanja.** Oživljavanje je potez u zapisu, sa oznakom. Server posebno proverava da ta oznaka postoji, da pripada toj rundi i da je iskorišćena jednom.
+
+**Šta A3 traži od koda igre**
+
+- `sim/` je čist TypeScript: ne uvozi ništa iz browsera ni iz Node-a i ne čita sat ni slučajne brojeve.
+- Korak je 1/60 s. Telefon meri stvarno vreme i poziva onoliko koraka koliko treba; simulacija stvarno vreme ne vidi. Crtanje sme da koristi razlomke, simulacija ne.
+- Samo celi brojevi: položaji u delovima piksela, svaka operacija svedena na 32 bita, množenje kroz `Math.imul`. Bez `Math.sin` i srodnih funkcija.
+- Sopstveni generator slučajnih brojeva sa semenom.
+- Potezi su lista događaja (korak, vrsta, vrednost). Simulacija čita poteze iz iste liste koja se šalje serveru, pa ono što je odigrano i ono što je zapisano ne mogu da se raziđu.
+- Paket i podešavanja su ulazni podaci simulacije, a ne kod.
+- Otisak stanja se računa na kraju i na svakih 600 koraka; kad se otisci raziđu, vidi se u kom delu runde.
+- Lint pravilo na folderu `sim/` zabranjuje `Math.random`, `Date`, `performance` i funkcije sa razlomcima. To delom nadoknađuje ono što bi Kotlin dao tipom `Int`.
+- Granice protiv zatrpavanja: najveći broj koraka, najveći broj poteza i najveća veličina zahteva.
+
+**Kompromisi i rizici**
+
+- A1 i A3 traže disciplinu u `sim/` dok task 05 doteruje osećaj igre. Brane je lint, snimljena runda u testovima i brojač neslaganja.
+- Odbijanje pri razlici verzija gubi runde oko objave. Blaža varijanta, primanje stare verzije kao neproverene u prvih petnaest minuta posle objave, košta malo koda, ali otvara rupu: ko javi staru verziju, izbegne ponavljanje. Zato preporučujem strogu.
+- Ne pokrivamo: bot koji igra savršeno i igru usporenu alatom. Oba daju ispravan zapis poteza. To se prihvata.
+- A2 je najjeftiniji i nema rizik razilaženja. Odbacujem ga kao glavni put jer lažan zahtev sa najvećom mogućom visinom prolazi, i jer bez ponavljanja nema ni nastavka zamrznute runde iz zapisa ni „duha".
+
+**Dokazi i nivo**
+
+- Svođenje na 32 bita i `Math.imul` su tačno određeni standardom jezika (A).
+- Da naš kod daje isto u Chrome-u, Safari-ju i Node-u nije dokazano; pokazuje ga test sa snimljenom rundom, prvi korak taska 04 (biće nivo 1).
+- Ostalo je moja procena (5).
+
+**Pretpostavke:** jedan serverski proces · runda do deset minuta · pravila igre iz taska 02 mogu da se izraze celim brojevima.
+
+**Sigurnost:** med do high. Slaba tačka je disciplina, a ne ideja.
+
+**Šta bi promenilo preporuku:** test pokaže razilaženje koje ne možemo da popravimo za pola sata (prekidač na popustljiv režim) · task 02 traži fiziku koja bez razlomaka ne daje dobar osećaj (razlomci samo u crtanju; ako ni to nije dovoljno, popustljiv režim).
+
+### B. Čuvanje stanja
+
+**Alternative**
+
+- **B1. Dnevnik u koji se samo dopisuje.** Jedan red po prihvaćenoj komandi. Stanje je u memoriji i pri startu se ponovo izračuna iz dnevnika.
+- **B2. SQLite,** ugrađeni modul Node-a ili biblioteka sa prevedenim delom.
+- **B3. Jedan fajl sa celim stanjem,** koji se pri svakoj izmeni zameni novim.
+
+**Preporuka: B1.** Pravila:
+
+1. **Redosled za svaku komandu:** provera da li je ključ komande već viđen · upis reda · čekanje da red stigne na disk · izmena stanja u memoriji · odgovor. Sve se dešava u jednom neprekinutom koraku. Zato dva ista zahteva u istom trenutku ne mogu da se preteknu, a potvrda nikad ne ide pre upisa.
+2. **Ponovljen zahtev dobija isti odgovor** kao prvi, jer se uz ključ pamti i ishod.
+3. **Pri startu:** ako poslednji red nije ceo, odbacuje se. Taj red nikad nije potvrđen, pa ga telefon šalje ponovo.
+4. **U dnevnik idu:** prihvaćena runda sa serverovim rezultatom i zapisom poteza · stanja oživljavanja · upis rezultata na štandu · izmena podešavanja operatera · početak novog događaja.
+5. **Ne čuva se:** položaj za kulu i brojači učestalosti. Posle restarta se pune sami za dve sekunde.
+6. **Kod za upis se ne čuva,** nego se računa iz tajne i tekućeg minuta. Zato preživljava restart bez ijednog upisa.
+7. **Reset operatera je novi red u dnevniku,** a ne brisanje. Lak je, a ništa ne uništava.
+
+**Zašto ne B2:** ugrađeni SQLite je u Node-u 24 još „release candidate", ne stabilan (dokumentacija Node-a, nivo 2). Biblioteka sa prevedenim delom je rizik u kontejneru. Šema bi se menjala dok pet taskova izrade radi uporedo. I najvažnije: u bazi greška u kodu kvari samu istinu. U dnevniku istina ostaje netaknuta, pa se greška u računanju stanja popravlja novom objavom.
+
+**Zašto ne B3:** upis raste sa veličinom stanja i istorija se gubi. Dovoljan je samo za sasvim malo stanje.
+
+**Kompromisi i rizici**
+
+- Čekanje na disk blokira proces nekoliko milisekundi po komandi. Pri 1,3 komande u sekundi to je zanemarljivo; brzinu diska na kaludev-ovom serveru niko nije merio.
+- Oblik reda se menja kako taskovi napreduju. Svaki red nosi vrstu i verziju; nepoznat red zaustavlja start glasno, umesto da se tiho preskoči.
+- Stanje u memoriji znači jedan proces. Za štand je to dovoljno.
+- Dnevnik za ceo dan je po računu iz sealed pass-a 3 do 75 MB. Sažimanje nije potrebno.
+
+**Dokaz koji ovaj izbor daje:** nezavisna skripta pročita dnevnik, sama izračuna tabelu i uporedi je sa onim što server prikazuje. Ista skripta je provera posle `kill -9`. Piše je drugi model, a ne onaj ko piše server.
+
+**Granica tvrdnje:** pad procesa i restart kontejnera (nivo 1, kad skripta prođe). Nestanak struje ne tvrdimo, iako čekamo disk.
+
+**Sigurnost:** high.
+
+**Šta bi promenilo preporuku:** potreba za više procesa ili za trajanjem dužim od jednog događaja · čekanje na disk duže od oko 50 ms na kaludev-ovom serveru (tada se više redova upisuje odjednom).
+
+### C. Unutar TypeScript-a
+
+Ove izbore lead može da donese sam, jer se lako vraćaju. Navodim ih da GPT-ova preporuka ima sa čim da se uporedi.
+
+- **Jedan proces i jedna adresa:** isti Node proces daje igru, stranicu za iPad, panel operatera i `/api`. Nema podešavanja za više adresa i dovoljan je jedan sertifikat.
+- **Ugovor kao kod:** jedan folder sa opisima poruka iz kojih nastaju i tipovi za telefon i server, i provera ulaza na serveru. To nadoknađuje drugu prednost Kotlina. Primeri iz `docs/ugovor.md` postaju probni podaci u tasku 04.
+- **Server:** mali poznat okvir sa ugrađenom proverom ulaza, ne goli `http`. Agenti sa poznatim okvirom greše manje.
+- **Telefon:** Vite, TypeScript i Canvas 2D, bez okvira za igru. Stranice za iPad i operatera biraju svoje unutar svog foldera.
+- **Service worker je dodatak:** igra radi i bez njega. Stranicu traži prvo sa mreže, a keš koristi kad mreže nema. Tako telefon sa mrežom uvek dobije novu verziju.
+- **Kontejner se sam vraća posle pada.** To je deo dokaza: posle `kill -9` niko ne kuca komandu. Ovo treba tasku 03.
+
+RECOMMEND_READY 01

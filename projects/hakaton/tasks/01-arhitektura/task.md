@@ -1,25 +1,25 @@
-## Za Luku — 2026-12-06 00:42 (task vodi Luka)
+## Za Luku — 2026-12-06 00:51 (task vodi Luka)
 
-**Do roka: 11 h 18 min.** Granica ovog taska je 02:00; po računu se završava oko 02:40.
+**Do roka: 11 h 09 min.** Granica ovog taska je 02:00; po računu se završava oko 02:40.
+
+**Odlučio Luka: stack je TypeScript** („Biram typescript", 00:50, chat). Za task 03 to znači Node u Docker kontejneru.
 
 **Odlučio lead (lako se vraća):** prema tasku 03 aplikacija je jedan proces sa jednim HTTP portom i jednim folderom podataka, podešava se kroz promenljive okruženja, TLS ostaje proxy-ju, a isporučuje se kao Docker kontejner. Važi za oba jezika, pa task 03 ne čeka izbor stack-a. Detalji: `claude-pass.md`.
 
-Stanje: `building` — okvir je odobren. Sledeći element su nezavisne preporuke oba modela.
-Od poslednjeg puta: Upisani su tvoji odgovori, doslovno pod `Relayed human input`. · Odgovor na pitanja o Kotlinu i o Mac mini-ju je u `claude-pass.md`, odeljak „Posle Lukinih odgovora". · Prompt za deep research je `research/dr-10-prompt.md`.
+Stanje: `building` — Claude-ova preporuka je napisana; čeka se GPT-ova.
+Od poslednjeg puta: Upisana je tvoja odluka o stack-u. · Napisana je preporuka lead-a za proveru rezultata i čuvanje stanja (`claude-pass.md`, „Preporuka — 01").
 
-Pitanja (doslovno):
-
-9. [Claude] **Koliko memorije ima kaludev-ov server?** Treba samo ako stack bude Kotlin. Preporuka: ako je ispod 2 GB, Kotlin se gradi van servera.
+Pitanja (doslovno): nema. Pitanje 9 o memoriji servera je povučeno, jer je trebalo samo za Kotlin.
 
 Odluke:
 
-- **C. Stack: Kotlin ili TypeScript.** Odluka je tvoja. Argumenti i preporuka lead-a su u `claude-pass.md` i u chatu. Ovde ih ne prepisujem, da GPT-ova preporuka ostane nezavisna. Možeš da odlučiš odmah, uz sledeću kapiju, ili posle obe preporuke.
+- **C. Stack: TypeScript** — odlučeno, vidi gore.
 - **Upisano po tvojoj reči:** A, B (opcija 2) i D su prihvaćeni · pravila o zamrzavanju nema (4) · nadimak je slobodan tekst, a provera jezičkim modelom je u `Deferred` (5) · iPhone i iPad nemamo; proba ide u Safari-ju na tvom Mac mini-ju, a tvrdnja se sužava na probano (6) · obim rada bez mreže po preporuci (7) · oživljavanje: kod se koristi jednom, isti uređaj ne može dvaput (8).
 
 Za demo (pravilo 4): framing diff u `claude-pass.md`, deo „Odluke koje je video samo GPT", je stvaran primer poređenja dva agenta. Ako ova sesija teče u Air-u, sačuvaj sliku.
 
-Posle tvog odgovora: pišem sintezu dve preporuke, javljam stack tasku 03 i pišem nacrt arhitekture.
-Sledeća kapija: `recommend 01` → Claude (Fable) i GPT (Astra), uporedo. Zatim `continue 01` → Claude (Fable). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research, kad stigneš.
+Posle tvog odgovora: pišem sintezu dve preporuke, proveravam dokumentaciju i pišem nacrt arhitekture.
+Sledeća kapija: `continue 01` → Claude (Fable), čim `gpt-pass.md` završi sa `RECOMMEND_READY 01`. Ako GPT još nije dobio kapiju: `recommend 01` → GPT (Astra). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research, kad stigneš.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -39,7 +39,7 @@ Sledeća kapija: `recommend 01` → Claude (Fable) i GPT (Astra), uporedo. Zatim
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** `recommend 01` → oba modela, uporedo. Zatim `continue 01` → Claude (Fable): sinteza, Lukina odluka o stack-u javljena tasku 03, ciljana provera dokumentacije, nacrt `docs/arhitektura.md`; pa `falsify 01` → GPT dok lead piše `docs/ugovor.md`.
+**Next step:** Claude-ova preporuka je gotova; čeka se `RECOMMEND_READY 01` u `gpt-pass.md`. Zatim `continue 01` → Claude (Fable): sinteza, ciljana provera dokumentacije, zapis odluka, nacrt `docs/arhitektura.md`; pa `falsify 01` → GPT dok lead piše `docs/ugovor.md`. Stack je TypeScript (Lukina odluka, 00:50).
 
 ### Aktivirani elementi
 
@@ -209,3 +209,9 @@ Odgovori na pitanja 1 do 8 i odluke A do D sa kartice od 00:15. Verzija zahteva:
 > A, B i D prihvatam, a za C treba da odlucimo jel kotlin ili typescript, kad mi odgovoris na pitanje
 
 Kako je lead to pročitao: B je prihvaćeno po preporuci sa kartice, to jest opcija 2. Odgovor na pitanje iz tačke 2 i na pitanje o Mac mini-ju je u `claude-pass.md`, odeljak „Posle Lukinih odgovora".
+
+### 2026-12-06 oko 00:50 — chat (sesija lead-a), uz kapiju `recommend 01`
+
+Odluka C sa kartice od 00:42. Verzija zahteva: `4a2d38d`. Doslovno:
+
+> Biram typescript; reccomend 01
