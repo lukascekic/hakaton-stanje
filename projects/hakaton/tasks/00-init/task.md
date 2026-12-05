@@ -1,36 +1,32 @@
-## Za Luku — 2026-12-05 12:24
+## Za Luku — 2026-12-05 12:50
 
-**Do roka:** 23 h 35 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 23 h 9 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Gemini pass uzimam kao dodatni izvor ideja, po tvojoj reči, a ne kao zamenu za GPT. · Kaludev-ov fajl je vraćen u `research/ideje-clanova-kaludev.md` i ulazi u `recommend 00`. · Svoju preporuku za pitanje 8 menjam na GPT-ovu: prezenter i „oko žirija" su dve osobe. · Moje pitanje o stack-u i GPT-ovo o uređajima za probu uklonjena su kao duplikati pitanja 1, 2 i 4. Razlozi su u `claude-pass.md`, odeljak „Framing diff".
+**Odlučio sam (lako se vraća):** Četiri deep research prompta napisao sam odmah, da ne čekamo još jedan krug; šalješ one koje hoćeš. · Tekst sa prezentacije je unet doslovno u intake („Dopuna braindumpa 2"). · Povlačim svoju preporuku uz pitanje 10; izbor između jedne stanice i telefona ostaje za `recommend 00`. · Proba na hodniku pre izrade je izbrisana iz okvira, po tvom odgovoru 4.
 
-Stanje: `revealed` — sva tri sealed pass-a su pročitana, framing diff je u `claude-pass.md`. Oznaka je **Deep**. Čekam da odobriš okvir i odgovoriš na pitanja.
+Stanje: `revealed` — odgovori 1–6 i pretpostavke umesto odgovora organizatora su primljeni (`luka.md`). Okvir još nije izričito odobren, a pitanja 7–13 nemaju odgovor.
 
-Od poslednjeg puta: Tri pass-a se slažu u glavnom: jedna igra, najtanji put prvo, proba na ljudima van tima pre paralelne izrade, i za svaki kriterijum dokaz koji se vidi u demou. · Jedino pravo neslaganje su pitanja 7–9: jedna osoba ili dve. · Niže u fajlu su okvir za odobrenje, spojena pitanja za organizatora (9) i spojene teme za deep research (6).
+Od poslednjeg puta: Deep research ide paralelno sa `recommend 00`, kako si predložio; četiri prompta su u `research/`. · Tekst sa prezentacije pomera težinu ka grupnoj igri sa telefonima kao kontrolerima: to je prvi cilj na slajdu organizatora. · Bez probe na hodniku, deep research je jedini spoljni izvor za izbor ideje.
 
-Pitanja (doslovno): *za 1–6 treba par reči; za 7–13 dovoljno je „po preporuci", ili broj i šta menjaš.*
-1. [Gemini] Koji stack (jezici/okviri) sva trojica najbrže i najsigurnije pišete, i koje JetBrains IDE-ove već imate instalirane i koristite? → Preporuka: stack koji bar dvoje odlično zna.
-2. [Claude] Koju opremu imamo za izradu i demo: drugi ekran ili projektor, koliko telefona, kakva je mreža u sali? → Preporuka: dok ne znamo, računamo samo na Lukin laptop i telefone preko sopstvenog hotspot-a.
-3. [Gemini] Imate li na licu mesta dodatni hardver (eksterni monitor, web kameru, gamepad/klikere, mobilni hotspot) ili računamo isključivo na jedan laptop? → Preporuka: osnovni put radi na jednom laptopu; sve ostalo je nadogradnja.
-4. [Claude] Pristaješ li na probu na hodniku pre izrade (30 minuta jednog člana), i ima li oko vas ljudi van tima koje smemo da zaustavimo? → Preporuka: da.
-5. [Lead] Ima li još ideja članova osim kaludev-ovog fajla (Jana, ti)? Po jedna rečenica; ulaze u `recommend 00`.
-6. [Claude] Teku li ova i GPT sesija u Air-u? Ako da, sačuvaj sliku sada: dva agenta, isti zadatak, nezavisno, pa poređenje na `reveal 00`. To je dokaz za „comparison of their results" (pravilo 4).
+Pitanja (doslovno): *samo otvorena; brojevi su isti kao pre.*
+5. [Lead] Ima li još ideja članova osim kaludev-ovog fajla (Jana, ti)? Po jedna rečenica; ulaze u `recommend 00`. *(Rekao si da ih pišeš pre kapije.)*
 7. [GPT] Ko vodi demo, a ko će prvi odgledati tri minuta kao član žirija? → GPT predlaže dve osobe, i da prezenter već pri prvom stvarnom zadatku sačuva trag rada u Air-u.
-8. [Claude] Ko gleda kao žiri i prezentuje, i spavate li u smenama? → Preporuka: dve osobe (izmenjeno, vidi gore); san 3–4 h po osobi između 02:00 i 08:00.
-9. [Gemini] Na kom jeziku pravimo UI igre i prezentaciju (engleski ili srpski), i ko od vas troje preuzima ulogu prezentera i „očiju žirija"? → Preporuka: UI na engleskom; jezik prezentacije pitamo organizatora.
-10. [Gemini] Da li je za vas prihvatljiv koncept koji potpuno radi offline na jednom računaru (bez telefona publike) ako procenimo da Wi-Fi/hotspot nosi prevelik rizik, ili vam je „telefoni kao kontroleri" prioritet? → Preporuka: jezgro radi na jednom uređaju bez mreže; telefoni samo ako hotspot prođe ranu probu.
+8. [Claude] Ko gleda kao žiri i prezentuje, i spavate li u smenama? → Preporuka: dve osobe; san 3–4 h po osobi između 02:00 i 08:00.
+9. [Gemini] Na kom jeziku pravimo UI igre i prezentaciju (engleski ili srpski), i ko od vas troje preuzima ulogu prezentera i „očiju žirija"? → Preporuka: UI na engleskom.
+10. [Gemini] Da li je za vas prihvatljiv koncept koji potpuno radi offline na jednom računaru (bez telefona publike) ako procenimo da Wi-Fi/hotspot nosi prevelik rizik, ili vam je „telefoni kao kontroleri" prioritet? → Ranija preporuka je povučena; tekst sa prezentacije govori u prilog telefonima.
 11. [Claude] Važi li da se ideja zaključava najkasnije u 15:00, a ako odgovori i istraživanje do tada ne stignu, bira se po pravilima dana? → Preporuka: da.
 12. [Claude] Isključujemo li prikupljanje ličnih podataka igrača, to jest ostaje samo nadimak? → Preporuka: da; u suprotnom se aktivira okidač „lični podaci".
-13. [Claude] Prihvataš li Deep za 00 sa tri elementa navedena gore? → Oznaka je sada Deep po pravilu, a elementi su u tabeli niže. Preporuka: da. Odbijanje se upisuje u `decisions.md`.
+13. [Claude] Prihvataš li Deep za 00 sa tri elementa navedena gore? → Oznaka je Deep po pravilu. Preporuka: da. Odbijanje se upisuje u `decisions.md`.
+14. [Lead] Odobravaš li okvir (odeljak „Okvir — predlog za odobrenje", sa izmenama odmah ispod njega)? → Dovoljno je „okvir odobren, 7–13 po preporuci", ili šta menjaš.
+15. [Lead] Ostaju li provere 2 i 3: ljudi van tima igraju verziju koja radi, i na pola puta operater i štoperica? → Preporuka: da. Bez njih nema nijednog dokaza za „igrači žele još jednu rundu".
 
 Odluke:
-- **Okvir** (odeljak „Okvir — predlog za odobrenje"): odobri ili ispravi. Od toga zavisi `recommend 00`.
-- **Deep research:** preporuka je da sada ne čekamo nijednu temu. Kaludev-ov fajl već pokriva formate igara za štand i Air (nivo 3, neprovereno), a dve stvari koje sam označava kao nepotvrđene brže rešava proba od 15 minuta nego istraživanje. Kad ideja bude izabrana, Gemini dobija nalog da je obori (pravilo 7). Ako hoćeš drugačije, izaberi teme iz liste niže.
-- **Organizator:** prva tri pitanja iz liste niže menjaju izbor. Pitaj ih dok modeli rade `recommend 00`.
+- **Deep research, šta poslati** (tabela u odeljku „Deep research — pripremljeni promptovi"): DR-1 i DR-2 na GPT, DR-4 na Gemini, DR-3 na bilo koji. Preporuka: sva četiri odmah. DR-1 i DR-4 hrane izbor ideje i treba da stignu pre 15:00. Svaki fajl se kopira ceo; izveštaje sačuvaj u `research/` pod imenom iz tabele.
+- **Air u demou:** po postavci se projekat bez Air walkthrough-a u demou ne boduje. Sačuvane sesije su u redu, ali moraju da budu u samom demou, a sa Janinog i kaludev-ovog laptopa na tvoj stižu samo kao slike. Preporuka: svako sačuva sliku kad nastane dobar trenutak (pravilo 4).
 
-Posle tvog odgovora: `recommend 00` (oba modela, paralelno) → `continue 00` (lead): sinteza, najviše tri ideje sa problemom, tokom i dokazom, proba na hodniku za dve najbolje, izbor do 15:00, pa graf.
+Posle tvog odgovora: `recommend 00` (oba modela, paralelno) → `continue 00` (lead): sinteza, izveštaji deep research-a, najviše tri ideje, izbor do 15:00, pa graf.
 
-Sledeća kapija: upiši odgovore u `luka.md` ovog taska, pa pošalji `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno. Ako odgovaraš u chatu, odgovori prvo meni, da prenesem doslovno u `task.md` pre nego što GPT krene.
+Sledeća kapija: (1) pošalji deep research promptove; (2) u `luka.md` dopiši ideje članova, odobrenje okvira i 7–13; (3) `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno.
 
 *(Piše samo lead.)*
 
@@ -196,6 +192,120 @@ Sealed pass ostaje bez razrađenog rešenja, kako traži workflow. Uz ono što o
 
 > Jos jedna ispravka pre pocetka, organizatori su potvrdili da trackovi iz postavke nisu zapravo trackovi vec samo predozi ideja i ne moraju da se postuju, nije track u smislu da se ideje grupisu po njima.
 
+### Dopuna braindumpa 2 — tekst sa prezentacije organizatora
+
+*(Luka, 2026-12-05 oko 12:50, chat; njegova poruka je doslovno pod `Relayed human input`. Tekst je kopiran sa prezentacije koju su organizatori držali, iz fajla `deo-iz-prezentacije.txt` u korenu stanja. Ispod je ceo, doslovno. Status: `user assertion`. Ušao je posle sealed pass-ova, a pre odobrenja okvira; oba modela ga čitaju na `recommend 00`.)*
+
+```text
+Opis izazova
+BoothBait — igra za štand
+
+Ciljevi za publiku i tim na štandu
+● Igre za grupu — Telefoni služe kao kontroleri, a svi prate igru
+na zajedničkom ekranu. Lako je uključiti se, a zabavno je i
+gledati.
+● Brza smena igrača — Kratki potezi privlače publiku. Cilj je da
+studenti pitaju „Čekaj, jesi li probao onu JetBrains igru?“
+● Lako upravljanje — Pokretanje jednim klikom, lak reset,
+jednostavna podešavanja i statistika uživo za tim bez
+tehničkog iskustva.
+
+Napravi igru uz JetBrains Air
+
+Pokreni agente za programiranje paralelno u IDE-u Codex, Gemini, Copilot, Claude, Junie Lite ili agente preko ACP-a) i napravi igru
+
+za štand.
+
+Scenario i izazov
+
+● 24 sata za pripremu — Studentski hakaton sa 500
+učesnika. Imaš sto, plišane Kodee igračke i nalepnice.
+Prošlogodišnja igra ne radi.
+● Privuci pažnju za 5 sekundi — Igra je jasna s 10 metara, a
+runde od 5 minuta mogu da se igraju tokom celog 24
+časovnog događaja.
+● Uključi JetBrains alate — Prikaži IntelliJ IDEA, PyCharm ili
+WebStorm kroz refaktorisanje, inspekcije koda i prečice.
+
+Ideje za početak
+BoothBait
+
+Van ekrana
+
+Hibridna ili fizička igra koja se
+odvija i van ekrana.
+
+● Potraga za QR kodovima po
+prostoru hakatona
+
+● Upravljanje kamerom,
+pokretima ili gestovima
+
+● Rekviziti na štandu povezani sa
+softverom
+
+Hibridne i fizičke igre
+
+Alati za programere za 5 godina
+
+Dinamična igra o alatima za
+programere iz 2031.
+
+● Igrači smišljaju alate, glasaju ili
+se klade na njih
+
+● Najluđe prognoze idu na
+zajednički ekran
+
+● Na štandu se skupljaju ideje
+stotina studenata
+
+Budućnost programerskih alata
+
+Tvoja ideja
+
+Bilo koja ideja koja rešava
+stvaran problem tima na štandu.
+
+● Privuci prolaznike za najviše 5
+sekundi
+
+● Započni spontan razgovor o
+JetBrains-u
+
+● Zabeleži koga je tim upoznao
+tokom dana
+
+Slobodna tema za štand
+
+1. Tehnička realizacija 25% — Čista arhitektura. Radi uz
+   mnogo igrača, slab Wi-Fi i posle restarta. Bonus za rad bez
+   interneta.
+
+2. Igrivost i želja za novom rundom 25% — Odmah je jasno
+   kako se igra, zabavno je gledati i igrači žele još jednu rundu.
+
+3. Upotreba JetBrains Air-a 15% — Agenti obavljaju
+
+konkretan posao, a tim ih usmerava i pregleda rezultate.
+Bonus za rad s više agenata.
+
+4. Upravljanje igrom 15% — Pokretanje jednim klikom, lak
+   reset, podešavanje događaja, težine i nagrada, uz osnovnu
+   statistiku.
+
+5. Igra za štand i JetBrains alati 10% — Kratke runde,
+
+ravnomerna smena igrača i prirodna primena JetBrains alata
+u igri.
+
+6. Prezentacija i demo uživo 10% — Jasan koncept, uverljiv
+
+prikaz igre na štandu i demo koji radi uživo.
+```
+
+*Šta je novo u odnosu na postavku (beleška lead-a):* prvi cilj na slajdu su grupne igre sa telefonima kao kontrolerima i zajedničkim ekranom · „runde od 5 minuta mogu da se igraju tokom celog 24 časovnog događaja" · agenti se pokreću paralelno u IDE-u · novi primeri uz ideje: rekviziti na štandu povezani sa softverom, najluđe prognoze na zajedničkom ekranu, beleženje koga je tim upoznao tokom dana.
+
 ### Ideje članova (unete na `reveal 00`)
 
 *(Po Lukinoj odluci od 2026-12-05 ideje članova ulaze tek posle sealed pass-a. Prolaze isti izbor kao i predlozi modela. Oba modela ih čitaju na `recommend 00`.)*
@@ -258,6 +368,19 @@ Sealed pass ostaje bez razrađenog rešenja, kako traži workflow. Uz ono što o
 
 ---
 
+## Okvir — šta menjaju Lukini odgovori i tekst sa prezentacije
+
+*(Lead, 2026-12-05 12:50. Odgovori su u `luka.md`. Okvir iznad i dalje čeka izričito odobrenje: pitanje 14 na kartici.)*
+
+- **Proba na hodniku pre izrade otpada.** Odgovor 4: „necemo to da radimo". Provera 1 iz okvira se briše. Izbor ideje tada počiva na preporukama modela, na sudu tima i na deep research-u, pa deep research ide odmah, paralelno sa `recommend 00`. Provere 2 i 3, na verziji koja radi, ostaju u predlogu dok Luka ne kaže drugačije (pitanje 15).
+- **Stack nije ograničenje** (odgovor 1). IDE-ovi su IntelliJ IDEA i WebStorm, pa se JetBrains sadržaj igre bira iz ta dva.
+- **Oprema** (odgovori 2 i 3): mreža je dobra, 3 telefona, 3 laptopa, bez dodatnog hardvera. Na projektor se ne računa.
+- **Pretpostavke umesto odgovora organizatora,** jer pitanja sada ne mogu da se postave: sudi se na bini, a žiri nije poznat · u walkthrough-u se najverovatnije pokazuju sačuvane Air sesije, uz repo stanja · oprema za demo postoji. Za trajanje prezentacije pitanje je poslato i odgovor se čeka.
+- **Air** (odgovor 6): sve se radi u Air sesijama; Luka bi sesije pokazao kasnije, ako budu pitali, uz repo stanja. Napomena lead-a: po postavci se projekat bez Air walkthrough-a u demou ne boduje, pa sačuvane sesije moraju da budu u samom demou. Sesije sa Janinog i kaludev-ovog laptopa na Lukin stižu samo kao slike.
+- **Tekst sa prezentacije** pomera težinu ka grupnoj igri sa telefonima kao kontrolerima. To je prvi cilj na slajdu, a „runde od 5 minuta" na jednoj stanici daju oko 11 igrača na sat (framing diff, tačka 3). Lead zato povlači raniju preporuku uz pitanje 10 i ostavlja izbor za `recommend 00`. Cilj i dokazi iz okvira se ne menjaju, pa novi sealed pass nije potreban.
+
+---
+
 ## Pitanja za organizatora i mentore (spojeno iz tri pass-a)
 
 *Poređana po tome koliko menjaju šta gradimo. Prva tri pitaj odmah.*
@@ -286,6 +409,24 @@ Mentorima: **(a)** Šta se u praksi kvari kod igara na štandu? **(b)** Na koju 
 - **R4.** Air: obrasci rada više agenata koje možemo da izvedemo i pokažemo za 45–60 s. [Claude, Gemini] Ne blokira; to je aktivirana ciljana provera dokumentacije. Kaludev-ov fajl ima odeljak sa linkovima.
 - **R5.** Muke i kvarovi na štandovima koje vode netehnički ljudi. [Claude, Gemini] Ne blokira.
 - **R6.** Posle izbora ideje Gemini dobija isti problem sa nalogom da obori ono što se sprema (pravilo 7).
+
+---
+
+## Deep research — pripremljeni promptovi
+
+*(Po Lukinoj reči od 2026-12-05 oko 12:43, deep research ide paralelno sa `recommend 00`. Promptovi su pisani po meta-promptu v2.1. Svaki fajl se kopira ceo. Izveštaj se čuva u `<state>/research/` pod imenom iz poslednje kolone; lead ih čita na `continue 00`.)*
+
+| # | Tema | Mod | Kome | Prompt | Izveštaj |
+|---|---|---|---|---|---|
+| DR-1 | Mehanike grupnih igara sa telefonima kao kontrolerima: šta radi kod publike koja prilazi, a šta propada | SYNTHESIS | GPT | `research/dr-1-prompt.md` | `research/dr-1-izvestaj.md` |
+| DR-2 | Telefoni na serveru sa laptopa: loša mreža, rad bez interneta, restart | SYNTHESIS | GPT | `research/dr-2-prompt.md` | `research/dr-2-izvestaj.md` |
+| DR-3 | Banka JetBrains sadržaja „čekaj, to ume?" za IntelliJ IDEA i WebStorm | SYNTHESIS | GPT ili Gemini | `research/dr-3-prompt.md` | `research/dr-3-izvestaj.md` |
+| DR-4 | Obaranje favorita iz kaludev-ovog fajla („Shortcut Hero: Kodee's Throne") | DISCONFIRM | Gemini | `research/dr-4-prompt.md` | `research/dr-4-izvestaj.md` |
+
+- DR-1 i DR-4 hrane izbor ideje i treba da stignu pre 15:00. DR-2 i DR-3 hrane izradu i ne blokiraju izbor.
+- Nijedna tema nema dva prompta u istom modu. Kaludev-ov fajl je raniji SYNTHESIS o izboru koncepta, pa njegov favorit dobija DISCONFIRM. DR-1 pita uže: obrasce unutar jednog formata.
+- Air ostaje ciljana provera zvanične dokumentacije (aktiviran element); radi je lead na `continue 00`.
+- Odnos prema temama R1–R6 iznad: R1 → DR-1 i DR-4 · R2 → DR-3 · R3 → DR-2 · R4 → provera dokumentacije · R5 nije poslat · R6 ostaje za izabranu ideju, ako se razlikuje od favorita.
 
 ---
 
@@ -343,3 +484,5 @@ Revisit trigger:
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
 
 - **2026-12-05 12:15, chat (Claude Code sesija lead-a), uz kapiju `reveal 00`:** „reveal 00; btw dao sa i geminiju da uradi sealed, cisto zbog ideje"
+- **2026-12-05 oko 12:43, chat (ista sesija), bez kapije:** „upisao sam odgovore, ali moj predlog je da pokrenemo neke deep research-e za koje smo sigurni, dok agenti rade recommend, kako bi to sve radili paralelno. nisam jos pustio recommend gate"
+- **2026-12-05 oko 12:50, chat (ista sesija), bez kapije:** „btw, dodat je kopiran tekst sa prezentacije koju su drzali, nalazi se u golderu hakaton-stanje, deo-iz-prezentacije.txt, mozda da malo vise kontkesta o zadatku"
