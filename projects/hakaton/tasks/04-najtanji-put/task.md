@@ -1,6 +1,6 @@
 ## Za Luku — 2026-12-05 23:38 (task vodi Luka)
 
-Stanje: `čeka odobrenje grafa` — task još nije počeo.
+Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
 Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
 Pitanja (doslovno): nema.
 Odluke: nema.
@@ -14,7 +14,7 @@ Sledeća kapija: kad su taskovi 01 i 03 zatvoreni: `sealed 04` → Claude (Fable
 # Task: 04-najtanji-put
 
 **Tip:** software
-**Status:** čeka odobrenje grafa
+**Status:** intake
 **Oznaka:** *(upisuje `reveal 04`)* — očekivani okidači: ugovor u upotrebi (prvi kod koji ga sprovodi)
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -25,7 +25,7 @@ Sledeća kapija: kad su taskovi 01 i 03 zatvoreni: `sealed 04` → Claude (Fable
 **Dira:** kostur repoa `hakaton`: `sim/`, `client/`, `server/`, `tablet/`, `operator/`, `nalozi/`, koren (README, podešavanja). `content/` pripada tasku 08.
 **Zavisi od:** 01 (arhitektura i ugovor) i 03 (server), oba zatvorena · **Blokira:** izradu u 05, 06 i 07
 **Sesija za slanje:** ne kao celina — sesije po nalozima se ne šalju; lead-ova sesija je rezervni kandidat
-**Next step:** čeka odobrenje grafa; zatim `sealed 04` → oba modela.
+**Next step:** graf je odobren; `sealed 04` → oba modela, kad su ispunjene zavisnosti.
 
 ### Aktivirani elementi
 

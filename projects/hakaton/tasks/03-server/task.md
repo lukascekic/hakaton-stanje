@@ -1,6 +1,6 @@
 ## Za Luku — 2026-12-05 23:38 (task vodi kaludev)
 
-Stanje: `čeka odobrenje grafa` — task još nije počeo.
+Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
 Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
 Pitanja (doslovno): nema.
 Odluke: nema.
@@ -14,7 +14,7 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 # Task: 03-server
 
 **Tip:** software
-**Status:** čeka odobrenje grafa
+**Status:** intake
 **Oznaka:** *(upisuje `reveal 03`)* — očekivani okidači: tajne i bezbednost (pristup serveru, ključevi) · veliki domet greške (na istom serveru već rade druge stvari)
 **Lead:** Claude (Opus) · **Reviewer:** GPT (Sol)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -25,7 +25,7 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** čeka odobrenje grafa; zatim `sealed 03` → oba modela.
+**Next step:** graf je odobren; `sealed 03` → oba modela, kad su ispunjene zavisnosti.
 
 ### Aktivirani elementi
 

@@ -1,6 +1,6 @@
 ## Za Luku — 2026-12-05 23:38 (task vodi Jana)
 
-Stanje: `čeka odobrenje grafa` — task još nije počeo.
+Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
 Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
 Pitanja (doslovno): nema.
 Odluke: nema.
@@ -14,7 +14,7 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass može i ranije, �
 # Task: 08-sadrzaj
 
 **Tip:** other
-**Status:** čeka odobrenje grafa
+**Status:** intake
 **Oznaka:** *(upisuje `reveal 08`)* — očekivani okidači: Luka ne bi mogao da vidi da je odgovor pogrešan (tačnost Kotlin tvrdnji pred ljudima iz JetBrains-a) · više razumnih alternativa (koji parovi)
 **Lead:** Claude (Opus) · **Reviewer:** GPT (Sol)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -25,7 +25,7 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass može i ranije, �
 **Dira:** `content/`
 **Zavisi od:** 01 (format paketa) i 02 (ograničenja prikaza) · nacrt parova je u `00-init/task.md`, odeljak „Odgovori na 22–24 i Lukina ideja o Kotlinu"
 **Sesija za slanje:** kandidat — agent proverava svaki Kotlin par u IntelliJ IDEA
-**Next step:** čeka odobrenje grafa; zatim `sealed 08` → oba modela.
+**Next step:** graf je odobren; `sealed 08` → oba modela, kad su ispunjene zavisnosti.
 
 ### Aktivirani elementi
 

@@ -1,6 +1,6 @@
 ## Za Luku — 2026-12-05 23:38 (task vodi Jana)
 
-Stanje: `čeka odobrenje grafa` — task još nije počeo.
+Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
 Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
 Pitanja (doslovno): nema.
 Odluke: nema.
@@ -14,7 +14,7 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass i `reveal` idu do
 # Task: 07-ipad-i-operater
 
 **Tip:** software
-**Status:** čeka odobrenje grafa
+**Status:** intake
 **Oznaka:** *(upisuje `reveal 07`)* — očekivani okidači: zavisnost od korisnika (operater koji igru nije pravio)
 **Lead:** Claude (Opus) · **Reviewer:** GPT (Sol)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -25,7 +25,7 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass i `reveal` idu do
 **Dira:** `tablet/`, `operator/`
 **Zavisi od:** 01 (ugovor) i 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · podatke daje server iz 06; do tada primeri iz `docs/ugovor.md`
 **Sesija za slanje:** kandidat — operater koji igru nije pravio izvodi start, promenu paketa i reset
-**Next step:** čeka odobrenje grafa; zatim `sealed 07` → oba modela.
+**Next step:** graf je odobren; `sealed 07` → oba modela, kad su ispunjene zavisnosti.
 
 ### Aktivirani elementi
 

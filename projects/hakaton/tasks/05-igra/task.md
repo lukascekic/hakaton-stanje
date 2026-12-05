@@ -1,6 +1,6 @@
 ## Za Luku — 2026-12-05 23:38 (task vodi Luka)
 
-Stanje: `čeka odobrenje grafa` — task još nije počeo.
+Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
 Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
 Pitanja (doslovno): nema.
 Odluke: nema.
@@ -14,7 +14,7 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass i `reveal` idu do
 # Task: 05-igra
 
 **Tip:** software
-**Status:** čeka odobrenje grafa
+**Status:** intake
 **Oznaka:** *(upisuje `reveal 05`)* — očekivani okidači: slab oracle i zavisnost od korisnika (zabavno je ili nije)
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -25,7 +25,7 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass i `reveal` idu do
 **Dira:** `sim/`, `client/src/game/`, `client/src/ui/`
 **Zavisi od:** 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · sadržaj stiže iz 08
 **Sesija za slanje:** kandidat — pregled i usmeravanje agenta na osećaju igre
-**Next step:** čeka odobrenje grafa; zatim `sealed 05` → oba modela.
+**Next step:** graf je odobren; `sealed 05` → oba modela, kad su ispunjene zavisnosti.
 
 ### Aktivirani elementi
 

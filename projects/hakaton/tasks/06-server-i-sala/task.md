@@ -1,6 +1,6 @@
 ## Za Luku — 2026-12-05 23:38 (task vodi kaludev)
 
-Stanje: `čeka odobrenje grafa` — task još nije počeo.
+Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
 Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
 Pitanja (doslovno): nema.
 Odluke: nema.
@@ -14,7 +14,7 @@ Sledeća kapija: kad je task 01 zatvoren (sealed pass i `reveal` idu dok traje t
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** čeka odobrenje grafa
+**Status:** intake
 **Oznaka:** *(upisuje `reveal 06`)* — očekivani okidači: istovremeni zahtevi i stanje koje mora da preživi restart
 **Lead:** Claude (Opus) · **Reviewer:** GPT (Sol)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -25,7 +25,7 @@ Sledeća kapija: kad je task 01 zatvoren (sealed pass i `reveal` idu dok traje t
 **Dira:** `server/`, `client/src/hall/`, `client/src/net/`, `client/public/sw.js`
 **Zavisi od:** 01 (ugovor) za sealed pass; 04 (najtanji put) za izradu
 **Sesija za slanje:** kandidat — proba gašenja servera usred slanja rundi
-**Next step:** čeka odobrenje grafa; zatim `sealed 06` → oba modela.
+**Next step:** graf je odobren; `sealed 06` → oba modela, kad su ispunjene zavisnosti.
 
 ### Aktivirani elementi
 

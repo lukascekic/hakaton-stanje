@@ -1,6 +1,6 @@
 ## Za Luku — 2026-12-05 23:38 (task vodi Luka)
 
-Stanje: `čeka odobrenje grafa` — task još nije počeo.
+Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
 Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
 Pitanja (doslovno): nema.
 Odluke: nema.
@@ -14,7 +14,7 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 # Task: 09-demo
 
 **Tip:** other
-**Status:** čeka odobrenje grafa
+**Status:** intake
 **Oznaka:** *(upisuje `reveal 09`)* — očekivani okidači: zavisnost od korisnika (žiri) i kasni signal
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -25,7 +25,7 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 **Dira:** `<state>/prezentacija/`
 **Zavisi od:** ničega za skupljanje; proba demoa traži 05, 06 i 07
 **Sesija za slanje:** ne — ovaj task bira pet sesija iz ostalih
-**Next step:** čeka odobrenje grafa; zatim `sealed 09` → oba modela.
+**Next step:** graf je odobren; `sealed 09` → oba modela, kad su ispunjene zavisnosti.
 
 ### Aktivirani elementi
 

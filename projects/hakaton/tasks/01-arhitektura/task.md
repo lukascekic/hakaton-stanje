@@ -1,6 +1,6 @@
 ## Za Luku — 2026-12-05 23:38 (task vodi Luka)
 
-Stanje: `čeka odobrenje grafa` — task još nije počeo.
+Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
 Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
 Pitanja (doslovno): nema.
 Odluke: nema.
@@ -14,7 +14,7 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 # Task: 01-arhitektura
 
 **Tip:** research/decision
-**Status:** čeka odobrenje grafa
+**Status:** intake
 **Oznaka:** *(upisuje `reveal 01`)* — očekivani okidači: više razumnih alternativa (stack, čuvanje stanja, provera rezultata) · ugovor koji koriste svi taskovi izrade · istovremeni zahtevi i stanje koje mora da preživi restart · sveže spoljno znanje (šta browser na iPhone-u i iPad-u ume)
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -25,7 +25,7 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** čeka odobrenje grafa; zatim `sealed 01` → oba modela.
+**Next step:** graf je odobren; `sealed 01` → oba modela, kad su ispunjene zavisnosti.
 
 ### Aktivirani elementi
 

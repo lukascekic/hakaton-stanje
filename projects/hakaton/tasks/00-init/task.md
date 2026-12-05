@@ -1,24 +1,15 @@
-## Za Luku — 2026-12-05 23:55
+## Za Luku — 2026-12-05 23:58
 
-**Do roka:** 12 h 4 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 12 h 1 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Od osam nalaza primenio sam pet koji bi zaustavili rad, i jedan usput; dva su odložena. · Rokove nisam preračunavao, po tvojoj reči. · Prepravku ne vodim kao materijalnu, pa nema novog kruga pregleda.
+Stanje: `closed` — graf je odobren i task 00 je zatvoren.
+Od poslednjeg puta: Upisano je tvoje odobrenje grafa. · Taskovi 01–09 su u `intake`. · Popunjen je `outcome.md`.
+Pitanja (doslovno): nema.
+Odluke: nema.
+Posle tvog odgovora: —
+Sledeća kapija: za task 00 nema. Dalje: `sealed 01` (ti), `sealed 02` (Jana), `sealed 03` (kaludev) i `sealed 09` (ti), svaki na oba modela. Provera tempa je u 02:00 (C0).
 
-Stanje: `review` — pregled je obrađen; čeka se samo tvoje odobrenje grafa.
-
-Od poslednjeg puta: GPT nije našao nijedan blocker. · Ispravljeno: `content/` pripada samo tasku 08 · probe sa strancima su poželjne, a ne uslov · kad se nešto iseče, kriterijumi koji to traže otpadaju tvojom odlukom · kaludev objavljuje `main` na javnu adresu posle svakog spajanja · task 01 prvo odlučuje stack i odmah ga javlja tasku 03.
-
-Pitanja (doslovno):
-31. [Lead] Odobravaš li graf (verzija 2, sa dopunama posle pregleda)? → Preporuka: da. Odgovori „odobravam graf", pa `apply 00`.
-
-Odluke:
-- **Dizajn vodi Jana** (pitanje 30): tako stoji u grafu, i odobrenje grafa to potvrđuje. Ako hoćeš drugačije, reci uz odobrenje.
-- **Pitanje 29** ostaje: Jana i kaludev treba da imaju kloniran repo stanja i oba modela u Air-u pre `sealed 02` i `sealed 03`.
-- **iPhone** (ostaje od 18:30): pozajmi jedan na deset minuta čim prva verzija proradi.
-
-Posle tvog odgovora: `apply 00` (lead): upisujem odobrenje, taskovi 01–09 prelaze u `intake`, i task 00 se zatvara. Zatim `sealed 01`, `sealed 02`, `sealed 03` i `sealed 09`, svaki na oba modela.
-
-Sledeća kapija: `apply 00` → Claude (Fable), posle tvog odobrenja.
+Nema akcije za Luku.
 
 *(Piše samo lead.)*
 
@@ -27,7 +18,7 @@ Sledeća kapija: `apply 00` → Claude (Fable), posle tvog odobrenja.
 # Task: 00-init
 
 **Tip:** research/decision
-**Status:** review
+**Status:** closed
 **Oznaka:** Deep — okidači: više razumnih alternativa · slab oracle, kasni signal i zavisnost od korisnika · sveže spoljno znanje (Air). Navode ih sva tri sealed pass-a; `decisions.md` nema Lukino odbijanje.
 **Lead:** Claude · **Reviewer:** GPT
 **Gemini:** dodatni sealed pass radi ideja, po Lukinoj reči (2026-12-05, `Relayed human input`). Nije zamena za GPT: GPT pass ima sentinel.
@@ -36,7 +27,7 @@ Sledeća kapija: `apply 00` → Claude (Fable), posle tvog odobrenja.
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Luka odobrava graf (pitanje 31). Zatim `apply 00` → Claude (Fable): upis odobrenja, taskovi 01–09 u `intake`, zatvaranje taska 00. Zatim `sealed 01`, `sealed 02`, `sealed 03` i `sealed 09`.
+**Next step:** task je zatvoren. Dalje: `sealed 01` (vodi Luka), `sealed 02` (vodi Jana), `sealed 03` (vodi kaludev) i `sealed 09` (vodi Luka), svaki na oba modela.
 
 ### Aktivirani elementi
 
@@ -50,7 +41,7 @@ Sledeća kapija: `apply 00` → Claude (Fable), posle tvog odobrenja.
 | Ciljana provera zvanične dokumentacije za Air | okidač: sveže spoljno znanje (Claude; Gemini u blažem obliku) | da, 2026-12-05; nalaz u `claude-pass.md` |
 | `recommend 00`, krug 2: Claude, GPT i Gemini boduju sve ideje po zajedničkim merilima, pa sinteza lead-a | Lukina reč iz chata, 2026-12-05 oko 17:40 (`Relayed human input`); novi odgovori organizatora menjaju okvir | da, 2026-12-05; sinteza u `claude-pass.md` |
 | Checkpoint-i sa pet polja · rani prototip ili provera sa Lukom · checkpoint „prva stvarna upotreba" | okidač: slab oracle, kasni signal, zavisnost od korisnika (sva tri pass-a) | da, 2026-12-05; četiri checkpoint-a u odeljku „Checkpoints" |
-| Provera da član može doslovno da izvrši svoj deo grafa | događaj: deliverable je plan za osobu (GPT) | delimično: prolaz lead-a je u odeljku „Odluka i graf"; zatvaraju ga `review 00` i potvrda članova |
+| Provera da član može doslovno da izvrši svoj deo grafa | događaj: deliverable je plan za osobu (GPT) | da: prolaz lead-a, zatim `review 00` krug 1 (GPT), i Lukina potvrda da Jana i kaludev imaju repoe i agente |
 | Zapis u `decisions.md`: pravila dana i izbor ideje | odluka ispunjava kriterijum za zapis; pravila dana po intake-u | da, 2026-12-05 |
 
 *Nije aktivirano: falsifier, security fokus i rollout gate (nema okidača) · plan i `challenge` (deliverable je graf, nije softver; `review 00` ga pokriva) · unakrsno ispitivanje (tek ako sinteza nađe materijalno neslaganje) · `confirm` (tek posle materijalne prepravke).*
@@ -1131,7 +1122,7 @@ Ishod:
 
 ## Review
 
-Odobrenje grafa:
+Odobrenje grafa: „apply 00; odobravam graf; jana i kaludev vec imaju klonirane repoe i pristup agentima" — Luka, chat (ista sesija), 2026-12-05 oko 23:58, uz kapiju `apply 00`. Odnosi se na graf verzija 2 sa dopunama posle pregleda (commit stanja `d3aae65`).
 
 Opseg: završni
 Review krug: 1
@@ -1139,6 +1130,8 @@ Fokus: izvršivost grafa. Može li svaki član doslovno da izvrši svoj deo: zav
 Prepravka materijalna: ne — izmene su uske i idu po predlozima reviewera; podela na taskove, redosled, ko vodi i odluke nisu menjani.
 
 Krug 1 (GPT, `REVIEW_READY 00 krug 1`): primenjeno R1 (primopredaje), R2, R3, R4, R5 i R7; odloženo R6, R8 i deo R1 o rokovima. Ništa nije osporeno. Detalji su u `claude-pass.md`, „Apply 00 — review krug 1".
+
+Zatvaranje: završni review, krug 1, bez otvorenih nalaza; graf je odobren. Task 00 je zatvoren 2026-12-05 u 23:58. Taskovi 01–09 su u `intake`.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -1204,3 +1197,4 @@ Revisit trigger: C0 u 02:00.
 - **2026-12-05 oko 23:05, chat (ista sesija), bez kapije:**
   > Ne svidjaju mi se taskovi. Prva stvar, imamo dovoljno vremena, ne bih zrtvovao potencijalni kvalitet zbog toga, pogotovo jer se dobija 25% poena za technical execution. Koristimo sealed pass, mozemo i deep, tek smo na pola vremena, a ako bas do 02:00 ne budemo bili dobri sa vremenom razmislicemo o brzem pristupu. Zar ne bi bilo bolje da jedan(prvi) task bira arhitekturu i tehnicke projektne odluke, drugi moze dizajn deo ili nesto vezano za to, treci moze konfiguraciju servera i ostalo.
 - **2026-12-05 oko 23:50, chat (ista sesija), uz kapiju `apply 00`:** „apply 00; adresiraj samo blockere, nemamo vremena da se bavimo sitniciama, procenom vremena i rizika, agenti uvek precene koliko im vremena treba da urade nesto."
+- **2026-12-05 oko 23:58, chat (ista sesija), uz kapiju `apply 00`:** „apply 00; odobravam graf; jana i kaludev vec imaju klonirane repoe i pristup agentima"
