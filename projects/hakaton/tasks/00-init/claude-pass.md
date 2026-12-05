@@ -115,3 +115,64 @@ Kad ideja bude izabrana, po pravilu 7 ide Gemini-ju sa nalogom da je obori.
 - Ne dajem preporuku među pravcima. To je posao `recommend 00`, i ne želim da unapred usmerim izbor.
 
 SEALED_READY 00
+
+## Framing diff — 00
+
+*Lead: Claude (Fable), 2026-12-05 12:24. Do roka: 23 h 35 min. Formalni par su `claude-pass.md` i `gpt-pass.md`. `gemini-pass.md` je dodatni izvor ideja, po Lukinoj reči (`task.md`, `Relayed human input`); nije zamena za GPT, jer GPT pass ima sentinel. Diff se oslanja samo na ta tri pass-a. Ideje članova su ušle posle, u poseban odeljak `task.md`. Oznaka „+G" znači da isto vidi i Gemini.*
+
+**Odluke koje smo videli obojica:**
+
+1. Koji potez igrača istovremeno privlači gledaoca i pokazuje konkretnu mogućnost JetBrains alata. +G
+2. Koliko ljudi igra odjednom i gde živi stanje: jedna stanica, ili zajednički ekran sa telefonima. +G
+3. Šta operater zatekne posle prekida. +G
+4. Koju tvrdnju o zabavi i otpornosti možemo da pokažemo pred žirijem, to jest dokaz po kriterijumu. +G
+5. Ko prezentuje i ko gleda kao žiri. +G
+6. Proba sa ljudima van tima pre paralelne izrade.
+7. Oznaka Deep: više alternativa, slab oracle i kasni signal. +G
+
+**Odluke koje sam video samo ja:**
+
+- Stack (+G), i podela rada sa jednim ugovorom pre paralelnog rada (+G delom).
+- Vremenski plan: rok za izbor ideje, zamrzavanje funkcija, san.
+- Lični podaci igrača: da ili ne.
+- Okidač „sveže spoljno znanje" za Air (+G, u blažem obliku).
+- Raspodela oko 60 čovek-sati po težinama; prezentacija zaslužuje oko 6 h.
+
+**Odluke koje je video samo drugi model (GPT):**
+
+- Koliki gubitak nedovršene runde je prihvatljiv posle pada: `unknown`. Od toga zavisi koliko sitno se stanje čuva.
+- Ciljani protok je `unknown`; 500 je veličina događaja, a ne obećan broj igrača.
+- Ulazak novog igrača usred partije i predaja mesta sledećem deo su najtanjeg puta, a ne dodatak.
+- Proba mora da bude nema: autor ne najavljuje potez i ne objašnjava rezultat.
+- Prezenter i „oko žirija" treba da budu dve osobe. Ja i Gemini smo predložili jednu. **Menjam svoju preporuku na dve:** prezenter ne može da gleda sopstveni nastup kao žiri, a i workflow kaže da autor ne zatvara sopstvenu proveru.
+- Izvodljivost grafa proverava član: iz svoje kartice pokuša da započne prvi korak. To je događaj „deliverable je plan za osobu".
+
+**Šta dodaje Gemini (dodatni izvor):**
+
+- Pitanje organizatoru šta znači „offline": bez interneta, ili i bez lokalne mreže.
+- Jezik UI-a i prezentacije; koje IDE-ove tim već ima.
+- Pravac „igra u pravom IDE-u" sa odvojenim javnim ekranom, što odgovara na moju zamerku da se P6 ne vidi sa deset metara.
+- Non-goals: čist kviz sa ponuđenim odgovorima; plaćeni spoljni API-ji u toku partije.
+- Moderacija imena igrača na velikom ekranu, kao muka operatera.
+- „Žiri sudi kroz kratku prezentaciju" Gemini vodi kao najvažniju pretpostavku. Ja sam isto napisao kao činjenicu („Žiri ne vidi štand, vidi demo"). To je greška u mom pass-u: nije provereno, i sada je prva zajednička pretpostavka ispod.
+
+**Gde se pass-ovi razlikuju:**
+
+- Prezenter i „oko žirija": jedna osoba (Claude, Gemini) ili dve (GPT). Jedino pravo neslaganje. Odlučuje Luka; preporuka: dve.
+- Najvažnija pretpostavka. Claude: zabavu možemo da proverimo pre izrade. GPT: prolaznik vidi potez i posledicu, i ume da kaže šta je alat uradio. Gemini: žiri sudi kroz kratku prezentaciju. Različite su, ne isključuju se, i sve tri nose.
+- Provera. Claude: statična slika, 5 ljudi, pre izrade. GPT: gruba verzija, 3 studenta, sa deset metara, bez najave. Gemini: na pola puta operater, rad bez mreže, gašenje procesa i štoperica. To su tri provere u tri trenutka, i postaju tri checkpoint-a.
+- Deep research o mehanikama za štand: blokira izbor (Claude, Gemini) ili ne blokira (GPT).
+- Sigurnost: med, med, high.
+
+**Zajedničke pretpostavke koje nijedan nije dokazao** (izračunato gde može):
+
+1. **Žiri sudi po kratkom demou i ne igra sam.** Nedokazano; prvo pitanje organizatoru. Ako žiri obilazi stolove i igra, težište se pomera sa pripremljenog toka na igru bez objašnjenja.
+2. **Prezentacija traje 3 minuta.** 180 s = problem do 20 s + rešenje koje radi do 90. sekunde + Air 45–60 s + oko 30 s za operatera i dokaze. Runda u demou staje u najviše 60 s; isti broj daju Claude i Gemini. Sa 5 minuta dobija se još oko 120 s: dovoljno da se uživo pokažu gašenje procesa, rad bez mreže i poređenje agenata.
+3. **Kratke runde su ispravno čitanje postavke,** iako u njoj piše „5 minutes to play". Protok na sat = igrača po rundi × 3600 / (runda + smena, u sekundama). Jedna stanica, 90 s + 30 s: 30 na sat. Jedna stanica, 5 min + 30 s: 11 na sat (GPT: najviše 12). Primer potrebe: ako svaki treći od 500 odigra jednom za 8 sati, to je 167 partija, 21 na sat. Jedna stanica je, dakle, dovoljna samo dok ciklus traje do oko 170 s; runda od 5 minuta traži bar dvoje igrača odjednom. „Svaki treći" i „8 sati" su moj primer, a ne podatak.
+4. **Oko nas ima ljudi van tima za probu.** Nedokazano; pitanje za Luku. Koliko proba razlikuje: sa 5 ljudi i pragom 4 od 5, ideja koju razume polovina ljudi prolazi u 19% slučajeva, a ideja koju razume 80% ljudi pada u 26%. Sa 3 čoveka i pragom 2 od 3, ideja koju razume polovina prolazi u 50% slučajeva, a dobra pada u 10%. Proba hvata jasan promašaj; nije merenje. Bolje služi za poređenje dve ideje nego kao prolaz za jednu. Predlog: 5 ljudi, po GPT-ovom protokolu (sa deset metara, bez najave, doslovni odgovori, vreme do prvog samostalnog poteza).
+5. **Najtanji put proradi dovoljno rano za probu sa strancima.** 3 osobe × oko 20 h = oko 60 čovek-sati. Svaki sat odlaganja izbora košta 3 čovek-sata, to jest 5%. Okvir i izbor do 15:00 troše 12,5% vremena. Kapacitet je moja procena: san i ceremonija taskova nisu odbijeni.
+6. **Air walkthrough može da se pokaže sa Lukinog laptopa.** Sesije nastaju na tri laptopa, a prezentuje se sa jednog. Ako organizator traži Air uživo, sesije sa druga dva laptopa ulaze samo kao slike. Posledica, kakav god bio odgovor: bar jedna cela stvarna sesija (zahtev, izmena, provera) nastaje na Lukinom laptopu, a slike sa ostalih stižu u `prezentacija/` od prvog taska.
+7. **JetBrains funkcija može da postane potez koji razume i neko ko IDE nikad nije koristio.** Nedokazano; proverava se pitanjem posle igre: „Šta je alat uradio?"
+8. **„Offline" znači rad bez interneta na laptopu operatera.** Nedokazano; pitanje organizatoru (Gemini).
+
+**Efektivna oznaka: Deep.** Okidače navode sva tri pass-a, a `decisions.md` nema Lukino odbijanje. Aktivirani elementi su u tabeli u `task.md`.
