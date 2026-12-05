@@ -1,6 +1,6 @@
-## Za Luku — 2026-12-06 00:45 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 00:37 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 11 h 15 min.** Granica ovog taska je 02:00. Po računu se probija: ono što čekaju 08 i 05 stiže oko 02:45, a ceo task oko 04:30 (odluka B).
+**Do roka: 11 h 23 min.** Granica ovog taska je 02:00. Po računu se probija: ono što čekaju 08 i 05 stiže oko 02:45, a ceo task oko 04:30 (odluka B).
 **Odlučio lead:** brojevi u fajlu sa podešavanjima su celi, u px skice od 360 i u ms; pretvaranje u korake simulacije radi `sim/`, a potvrđuje task 01. To je odgovor na pitanje 8.
 
 Stanje: `revealed` — oba sealed pass-a su gotova: Claude i Gemini, koji menja GPT. U okviru se slažu. Oznaka je Deep. Čekam odobrenje okvira i odgovore.
@@ -57,7 +57,7 @@ Sledeća kapija: `continue 02` → Claude (Fable); šalje Luka, sa odgovorima u 
 
 ### Aktivirani elementi
 
-*Upisao `reveal 02`, 2026-12-06 00:45, iz okidača koje imenuju sealed pass-ovi. Element koji nije ovde nije aktiviran.*
+*Upisao `reveal 02`, 2026-12-06 00:37, iz okidača koje imenuju sealed pass-ovi. Element koji nije ovde nije aktiviran.*
 
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|

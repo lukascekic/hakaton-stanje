@@ -62,7 +62,7 @@ SEALED_READY 02
 
 ## Framing diff — 02
 
-*Napisao lead na `reveal 02`, 2026-12-06 00:45. Drugi pass je `gemini-pass.md`: Gemini (Neon) menja GPT (Astra). `gpt-pass.md` je prazan obrazac, bez `SEALED_READY`.*
+*Napisao lead na `reveal 02`, 2026-12-06 00:37. Drugi pass je `gemini-pass.md`: Gemini (Neon) menja GPT (Astra). `gpt-pass.md` je prazan obrazac, bez `SEALED_READY`.*
 
 *Računi su iz znanja, nivo 5, dok se ne provere na slici i na telefonu. Slaganje dva modela nije dokaz.*
 
@@ -125,11 +125,11 @@ Za tekst koji se čita pogledom, standard za ekrane u vozilu (ISO 15008, iz znan
 
 Oba pass-a računaju na „oko 1 s" pri kraju runde, a nijedan nije vezao taj broj za brzinu. Traka za palac na dnu, koju Gemini preporučuje, košta oko 20% vremena čitanja na malom ekranu. Brzina preko ovih granica je moguća samo ako se čipovi vide ranije, već u najavi.
 
-**C. Kalendar.** Oba pass-a računaju da ono što drugi čekaju stigne oko 02:00. Račun (procene lead-a; sealed je trajao 17 minuta, reveal oko 30):
+**C. Kalendar.** Oba pass-a računaju da ono što drugi čekaju stigne oko 02:00. Račun (procene lead-a; sealed je trajao 17 minuta, reveal oko 10; vremena niže su računata od 00:45, pa imaju oko 8 minuta rezerve):
 
 | Kada | Šta |
 |---|---|
-| 00:45 | kartica |
+| 00:37 | kartica |
 | oko 00:55 | odgovori i `continue 02` |
 | oko 01:20 | `recommend 02`, oba modela |
 | oko 01:30 | sinteza i plan |
