@@ -78,3 +78,77 @@ Na početku kapije, 5. decembra u 14.20, do predaje je ostalo oko 21 h 40 min. V
 **Dokaz za žiri.** Za tehnički deo bih ugasio mrežu i proces između dve pošiljke, ponovo pokrenuo istim dugmetom i pokazao poslednji zaključeni potez i rezultat bez dvostrukog boda. Predlog granice gubitka je samo pošiljka u letu; odluka pripada timu. Za operatera, neko ko igru nije pravio pokreće događaj, menja težinu, čita broj završenih partija i pokreće novu rundu. U oba kruga treba pri ruci imati stvaran Air trag sa zahtevom, pregledanom izmenom i proverom, uključujući jednu sesiju dostupnu na Lukinom laptopu. U finalu bi isti promašeni paket povezao igru, IDE i priču o tome šta je tim proverio.
 
 RECOMMEND_READY 00
+
+## Preporuka 2 — 00
+
+Na početku kapije (5. decembar u 18.23) ostalo je oko 17 h 37 min do predaje. Verzija zahteva ove kapije je `78f0c57`, odgovori organizatora koje je Luka preneo su u `9b36faf`, commit koda je `23822cb`.
+
+**Preporučujem B1, Don't Ship That! (89/100).** Student skenira QR i odmah dobija svoju traku. Na kutiji je ikona jednog plišanca, a na otpremnici tri. Prvi dodir koči pogrešnu pošiljku. Potom igrač zada uslov „zaustavi kad se količine razlikuju“ i vidi kada će kočnica sama reagovati. iPad uz stalno dostupan QR kratko prikaže konkretan promašaj ili spasavanje iz upravo završene partije. Zaposleni tada ima prirodno pitanje: „Na čemu bi ti ovako zaustavio svoj program?“ Svako može odmah da započne svoju partiju, pa priča na štandu može da traje dok drugi igraju.
+
+**Ako tim bira po ambiciji, moj izbor je N-GPT-1 (88/100).** Razlika od jednog boda zavisi od procene koliko će ljudi samostalno razumeti prvi pokret. U prvom krugu preporučio sam tastaturu i laptop. Novi odgovor organizatora daje prednost odvojenim partijama na telefonima i zajedničkom trenutku na iPad-u. Ni prvi dodir ni naredna partija ne zavise od slobodnog mesta za stolom.
+
+### Nove ideje i prvih deset sekundi
+
+**N-GPT-1 · Bring Back the Bridge.** Dok kolona Kodeeja juri ka rupi, palcem listaš istoriju izabranog dela mosta i vraćaš verziju koja ih spasava. **0–10 s:** Na iPad-u kolona pada, zatim kratko vidimo kako ju je prethodni igrač spasao; pri prvom otvaranju to je označen primer. Posle QR-a na telefonu su slomljen raspon i tri njegove sličice. Prvi dodir zdrave verzije odmah zakrpi rupu pred prvom figuricom. Sledeći most ima kasnije izgrađenu rampu koju vredi sačuvati. U toj sceni igrač otkrije zašto je korisno vratiti samo deo promene.
+
+**N-GPT-2 · Keep Both!** Dve paralelne izmene popravljaju različite delove iste staze, a igrač dodirom spaja njihove korisne delove da bi Kodee prošao. **0–10 s:** iPad prikazuje dva neuspešna prolaza jedan pored drugog i QR. Na telefonu leva verzija ima most, desna izlaznu rampu. Prvi dodir nedostajuće rampe umeće je uz već sačuvan most i odmah pušta Kodeeja niz stazu. Ostali počinju istog časa na svojim telefonima. Primeri i automatska provera prolaza su unapred pripremljeni.
+
+### Tabela bodova
+
+Ocene su moja procena (nivo 5). Težine M1–M8 su redom 20, 15, 15, 15, 10, 10, 10 i 5. Zbir je ponderisana ocena na 100. Ocena petice za kapacitet ili operatera znači da je format pogodan za tu proveru; test opterećenja i rad na uređajima tek predstoje.
+
+| ID | Ideja | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | Zbir | Obrazloženje |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| A1 | Bug Dash | 3 | 5 | 4 | 4 | 3 | 4 | 4 | 5 | 78 | Trka daje razlog za revanš i raspravu o grešci. Čitanje prvog isečka odlaže start. |
+| A2 | Kodee Says / IDE Myth Beat | 4 | 5 | 3 | 3 | 2 | 3 | 4 | 5 | 72 | Ritam privlači pažnju. Posle ispadanja sledi odmah novi lični pokušaj. Tvrdnja pokazuje manje od stvarne akcije. |
+| A3 | Dva isečka, jedan izbor | 2 | 5 | 3 | 5 | 3 | 3 | 4 | 4 | 71 | Objašnjenje razlike otvara razgovor. Dva isečka na uskom telefonu traže čitanje pre prvog izbora. |
+| A4 | Nađi liniju | 3 | 5 | 4 | 5 | 4 | 3 | 4 | 5 | 81 | Dodir otkriva zašto je vrednost pogrešna. Veličina fonta ograničava dužinu primera. |
+| A5 | Pogodi reč iz Kotlina | 2 | 5 | 3 | 3 | 2 | 3 | 4 | 5 | 64 | Lako prima nove igrače. Poznavanje rečnika i tastatura na ekranu stvaraju prepreku početniku. |
+| B1 | Don't Ship That! | 4 | 5 | 4 | 5 | 5 | 4 | 4 | 5 | 89 | Kočenje se odmah razume. Uslovni prekid daje povod za razgovor. Razlikovanje izmena bez sitnog koda ostaje rizično. |
+| B2 | Padajući objekti | 4 | 5 | 4 | 2 | 2 | 3 | 5 | 5 | 74 | Jedan dodir pokreće igru. Ako je dovoljno uočiti boju, razgovor o alatima kratko traje. |
+| B3 | Patchfall / Typefall | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 5 | 84 | Slaganje i brzina podstiču revanš. Tri zone na telefonu rade dok kartice ostaju čitljive. |
+| B4 | Refactor Raid / Refactor Crew | 4 | 4 | 4 | 5 | 5 | 5 | 3 | 4 | 85 | Zajednički udar vraća pogled na iPad. Akcija menja kod. Balans talasa za jednog i trideset traži probu. |
+| B5 | Kodee Runner | 4 | 5 | 4 | 2 | 1 | 3 | 5 | 5 | 72 | Brz ulazak i jasan lični rekord. Samo prisustvo maskote daje zaposlenom malo povoda za priču o alatu. |
+| B6 | KodeeClicker | 5 | 5 | 2 | 2 | 2 | 3 | 5 | 5 | 72 | Gotovo trenutni prvi potez. Početna radoznalost može splasnuti čim pojačanje postane samo veći broj. |
+| C1 | Loptice sa moćima | 4 | 5 | 4 | 3 | 4 | 5 | 3 | 4 | 80 | Loptice i tempiranje moći su vidljivi. Treba pokazati čija odluka menja ishod u gužvi. |
+| C2 | Choose your fighter | 4 | 4 | 3 | 2 | 2 | 4 | 3 | 4 | 65 | Borba privlači pogled. Rangiranje agenata nema dokaz u simulaciji. Solo protivnik i ravnoteža traže dodatni rad. |
+| C3 | Borba u realnom vremenu | 3 | 4 | 4 | 3 | 2 | 5 | 2 | 3 | 66 | Taktički revanš ima dubinu. Kasni ulazak, zamena odsutnog rivala i različito mrežno kašnjenje ugrožavaju pravičnost. |
+| C4 | Business Card Battle | 3 | 4 | 4 | 3 | 2 | 4 | 3 | 4 | 67 | Karta se lako pokazuje drugome. Početni kviz odlaže borbu. Snimljeni protivnik omogućava trenutni duel. |
+| D1 | Dan u JetBrains-u | 2 | 5 | 3 | 4 | 2 | 3 | 3 | 4 | 64 | Izbori otvaraju razgovor o radu. Duži tekst i provera autentičnosti svake situacije otežavaju demonstraciju. |
+| D2 | Planete | 3 | 5 | 4 | 3 | 3 | 3 | 4 | 4 | 72 | Mapa poziva na istraživanje. Pronalazak naziva proizvoda daje slabiju priču od sopstvenog poteza u alatu. |
+| D3 | Klađenje i berza 2031 | 3 | 5 | 3 | 3 | 1 | 3 | 4 | 4 | 65 | Prognoza podstiče raspravu. Kratak automatski obračun je potreban i kad igra samo jedna osoba. |
+| D4 | QR lov „Lost Kodees” | 2 | 5 | 3 | 2 | 2 | 3 | 3 | 4 | 58 | Lov prima mnoštvo igrača. Dodatno skeniranje stvara trenje i odvodi igrače od razgovora na štandu. |
+| N-GPT-1 | Bring Back the Bridge | 4 | 5 | 4 | 5 | 5 | 5 | 3 | 4 | 88 | Jednim potezom spasavaš kolonu. Lični snimak na iPad-u okuplja ljude. Čitljivost vremenske trake i ponavljanje simulacije nose rizik. |
+| N-GPT-2 | Keep Both! | 3 | 5 | 3 | 5 | 5 | 4 | 3 | 4 | 79 | Spajanje izmena stvara konkretno pitanje. Dve razlike i zajednički cilj moraju biti razumljivi na malom ekranu. |
+
+**Uslovi za bodovane varijante.** A1 ima individualnu trku na vreme. A2 odmah ponovo prima igrača posle greške. Za B4/C1 novi igrač ulazi u talas koji već traje, a talas može da završi i jedna osoba. C2/C3 odmah daju automatskog protivnika, C4 može da koristi sačuvanu kartu protivnika. Za C2 žiri bi video ishod igre prema zadatim pravilima; iz njega se ne može izvesti kvalitet stvarnog modela. Za D3 koriste se isključivo poeni igre i automatski poznat ishod runde. D4 na listi podrazumeva dozvolu za raspored QR nalepnica i koristi isto skeniranje telefonom kao ulazak; bez te dozvole izvedivost dodatno pada.
+
+### Pet najboljih i najjeftinija provera koja menja redosled
+
+| Mesto | Najveći rizik | Provera koja bi oborila ideju | Slojevi koje bih dodao |
+|---|---|---|---|
+| 1 · B1 | Traka je zabavna, ali uslovni prekid deluje kao objašnjenje zalepljeno na kraj. | Na dve ispravne i jednoj pogrešnoj pošiljci igrač postavi pravilo pa predvidi sledeće zaustavljanje. Ako razume samo ručnu kočnicu, padaju M4 i M5. | X1, rezultat posle pokušaja uz mogućnost da na iPad-u pokaže baš svoj promašaj. |
+| 2 · N-GPT-1 | Igrač misli da vraća vreme celom svetu i ne primećuje zašto treba čuvati druge izmene. | Napraviti jednu scenu sa rupom i naknadno dodatom rampom. Ako samostalno ne spase prvu figuru ili ne ume da pokaže šta je ostalo sačuvano, birao bih B1. | X1, uz kratko poređenje dva prolaza na istoj stazi. |
+| 3 · B4 | Pojedinac u grupi dobije utisak da bi boss pao i bez njegovog poteza. | Odigrati isti talas sa jednim i tri telefona, a treći priključiti usred igre. Ako novajlija ne može da pokaže koju je promenu izazvao, snižavam M2 i M4. | X7, Air okuplja agentski tim, a igračeva odluka o popravci daje zajednički udar. |
+| 4 · B3 | Boja već otkriva odgovor ili opis pločice traži čitanje dok pada. | Na običnom telefonu odigrati šest pločica, među njima dve iste boje sa različitim ispravnim odredištima. Ako pravilo ne može da se nauči iz prve greške, snižavam M1 i M4. | X1, lični rekord uz isti raspored pločica za revanš. |
+| 5 · A4 | Kratak program otvara dobar razgovor samo osobi koja već razume primer. | Prikazati tri vrednosti kroz četiri linije i dati igraču da dodirne gde je nastala greška. Ako mora da uveća ekran ili da sluša autora pre poteza, C1 ide ispred A4. | X1, najbrže ispravno nalaženje u istom izazovu. |
+
+Za bilo kog finalistu merio bih dve odvojene stvari na prvoj igrivoj verziji: vreme od skeniranja do prvog poteza (cilj ispod 15 s) i šta igrač sam kaže osobi sa štanda posle runde. Broj skeniranja ili pogled na tabelu ne dokazuju razgovor. Po Lukinoj odluci osoba van tima je poželjna kad je dostupna.
+
+### Najveći overkill koji igrač može da razume
+
+U **Bring Back the Bridge** jedan palac spasava kolonu odmah. Ambicija je na strani sistema. Svi igraju isti raspored kvarova nezavisno. iPad iz redosleda dodira rekonstruiše njihove prolaze i pušta desetine Kodeeja preko istog mosta, svakog po popravkama vlasnika. Na zahtev igrača izdvoji presudni trenutak: njen most drži, prethodni rekorder na istom mestu pada. Niko ne čeka učitavanje protivnika ili sledeću rundu. Na pauzi između dve kolone zaposleni može da pokaže šta je igrač obnovio i pita šta bi njemu značilo da vrati samo jednu izmenu.
+
+**Prvi rez ako vreme ponestane** je istovremena animacija desetina prolaza. Ostaju lični prolaz i jedan snimljeni rival. Sledeći rez je automatski izbor dramatičnog trenutka. Najmanja verzija i dalje ima most, obnovu jednog dela, vidljivu posledicu i rezultat. Najjeftinija tehnička provera ambiciozne verzije je dvaput pustiti isti zabeleženi niz dodira i uporediti koji je Kodee stigao do cilja, pa reprodukciju prekinuti i ponoviti na drugom uređaju.
+
+### Sporno, dokazi i granica preporuke
+
+- **Sito.** Vratio bih *Live Merge Conflict* u promenjenom obliku N-GPT-2. Učesnici mogu istovremeno rešavati pripremljene parove izmena dodirom; prolazak kroz stazu daje rezultat bez voditelja.
+- **Težine.** Za zvaničnu tabelu zadržao sam zadate težine. Za drugi pogled na izbor prebacio bih 5 sa M6 na M4: cilj koji je naručilac posebno pomenuo je razgovor. Pri tom pomeranju B1 dobija 90, N-GPT-1 ostaje na 88, A4 dobija 83, a C1 pada na 78. Poredak prvih pet ostaje isti.
+- **A i H.** Oprema, telefoni, ulazak bez reda i cilj štanda potiču iz razgovora sa organizatorima koji je preneo Luka. Tim bira ideju; ograničenja trajanja proba i dostupnost uređaja uzimam sa kartice. Prikaz na iPad-u i prvi potez u telefonu moraju stati u demo uživo od 5–10 minuta. Air trag stvarnog rada treba da bude spreman i za pitanja žirija.
+- **A za funkciju proizvoda.** IntelliJ IDEA može da vrati odabrani deo prethodne verzije fajla kroz Local History. To opravdava analogiju sa delom mosta. Zajednička reprodukcija partija je funkcija koju bi tim izradio. [IntelliJ IDEA Help, Local History](https://www.jetbrains.com/help/idea/local-history.html)
+- **Nivo 3.** DR-1 i DR-6 favorizuju vidljivu reakciju drugih ljudi i jedan potez čija se posledica vidi. DR-6 posebno odvaja privlačenje pažnje od skeniranja QR koda. DR-7 daje razlog za isti izazov i revanš bez čekanja na protivnika. DR-3 pomaže kod izbora IDE radnji sa vidljivim ishodom; DR-4 i dalje upozorava na prethodno znanje. Nijedan izveštaj nije izmerio ovih 21 igru na našem štandu.
+- **Mreža i pretpostavke.** DR-2 razmatra lokalni server sa dodatnom opremom. Za novi okvir relevantniji je DR-8 (nivo 3). Radna pretpostavka je javna HTTPS adresa, QR na iPad-u i samostalna partija na telefonu. Offline dokaz bi bio prekid interneta posle učitavanja, završetak partije i tačno jedan upisan rezultat po povratku veze, čak i pri ponovljenom slanju. Prvi ulazak sa potpuno novog telefona bez interneta i kapacitet od 30 istovremenih igrača zahtevaju zasebnu proveru. Dostupnost pravog iPad-a i iPhone-a je i dalje otvorena.
+- **Sigurnost je srednja za uži izbor, niska za precizan redosled.** B1 ima prednost dok je grešku moguće prepoznati na telefonu bez objašnjenja. Ako N-GPT-1 prođe probu sa mostom, a posmatrač spontano priđe da pita kako je vraćen samo jedan deo, njemu bih dao prvo mesto. Ako se ljudi sa telefonima okreću jedni ka drugima samo u zajedničkom talasu i mogu da objasne svoj pojedinačni doprinos, izabrao bih B4.
+
+RECOMMEND_READY 00
