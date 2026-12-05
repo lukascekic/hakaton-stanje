@@ -5,7 +5,7 @@ Izvor istine za status zadataka. `PORTFOLIO.md` se generiše iz ovog fajla — n
 | id | naziv | tip | status | oznaka | čeka na | dira | čeka Luku od |
 |---|---|---|---|---|---|---|---|
 | 00 | init | research/decision | closed | Deep | — (graf odobren 2026-12-05 23:58). Vodi: Luka | `<state>/tasks/`, `TASKS.md`, `decisions.md`, `research/` | — |
-| 01 | arhitektura | research/decision | intake | — | kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`); zatim `sealed 01` → oba modela. Vodi: Luka | `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md` | 2026-12-05 23:58 |
+| 01 | arhitektura | research/decision | revealed | Deep | Lukino odobrenje okvira i odgovore na pitanja sa kartice; zatim `continue 01` → Claude (Fable). Vodi: Luka | `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md` | 2026-12-06 00:15 |
 | 02 | dizajn | research/decision | intake | — | kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`); zatim `sealed 02` → oba modela. Vodi: Jana | `docs/dizajn.md` i `design/` u repou `hakaton` | 2026-12-05 23:58 |
 | 03 | server | software | intake | — | kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`); zatim `sealed 03` → oba modela. Vodi: kaludev | `deploy/` u repou `hakaton`; sam server (van repoa) | 2026-12-05 23:58 |
 | 04 | najtanji-put | software | intake | — | kad su taskovi 01 i 03 zatvoreni; zatim `sealed 04` → oba modela. Vodi: Luka | kostur repoa `hakaton`: `sim/`, `client/`, `server/`, `tablet/`, `operator/`, `nalozi/`, koren (README, podešavanja) | — |
