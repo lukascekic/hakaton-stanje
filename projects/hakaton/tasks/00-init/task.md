@@ -1,26 +1,24 @@
-## Za Luku — 2026-12-05 22:33
+## Za Luku — 2026-12-05 22:57
 
-**Do roka:** 13 h 26 min (nedelja, 2026-12-06 12:00). **Rok za izbor ideje: 23:00** (tvoja odluka).
+**Do roka:** 13 h 2 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** U skakaču je odgovor mesto na koje skočiš (kapija), a ne pitanje koje iskoči. · Runda traje do pada, sa najviše jednim oživljavanjem. · Pogrešna kapija nije kraj: roj bugova priđe bliže.
+**Odlučio sam (lako se vraća):** Svih šest taskova je `Sealed: ne`, zbog vremena; sealed pass bi uzeo oko pola sata po tasku. · Task 01 radite sve troje uporedo, po nalozima A, B i C. · Stack predlažem TypeScript svuda; odlučuje plan taska 01. · Vremena „najkasnije do" su granice posle kojih se seče, a ne raspored.
 
-Stanje: `building` — skakač sa kapijama i sloj za salu su razrađeni; čeka se izbor do 23:00.
+Stanje: `review` — odluka je zapisana i graf je napravljen; čeka se pregled grafa.
 
-Od poslednjeg puta: Slažem se da je skakač bolji od loptica: viši plafon veštine, prostija fizika, jači razlog za „još jednu". Moja ocena je 83 (loptice 78). · Razrađen je sloj za salu: oživljavanje regrutom, upis rezultata na štandu, izazov. Sve je u odeljku „Skakač sa kapijama i sloj „igra se u sali"".
+Od poslednjeg puta: Zapisana je odluka: skakač sa kapijama, Kotlin prvi, Air kao moć, sloj za salu. · Napravljeno je šest taskova: 01 najtanji put (svi), 02 igra (Luka), 03 server i sala (kaludev), 04 iPad i operater (Jana), 05 sadržaj (Jana), 06 demo (Luka). · Upisana su tri checkpoint-a: goli skakač do 02:30, kapije u brzini do 04:30, prva stvarna upotreba od 07:30.
 
 Pitanja (doslovno):
-20. [Lead] Koju igru gradimo: (1) skakač naviše sa kapijama; (2) loptice koje se odbijaju i izbor jednog od tri oružja; (3) „Air Swarm" prerađen u vizuelni pregled bez rečenica; ili (4) jednu od vaše dve ideje, koje još nisu upisane? → Preporuka: (1).
-24. [Lead] Hoćeš li sada probu javne adrese, kao `DIRECT` u zasebnoj sesiji koja se ne šalje (oko 40 minuta rada agenta)? → Preporuka: da. Štedi oko 1,5 do 2 sata i rešava pitanje gde je server.
-25. [Lead] Gde hostujemo server: imate li već nalog ili mašinu sa javnom adresom? → Preporuka: ono što neko od vas već ima i zna. Ako nemate ništa, reci, pa predlažem jedno.
-26. [Lead] Koji paket sadržaja ide prvi: Kotlin, ili agenti i Air? → Preporuka: Kotlin prvi, jer se njegovi čipovi (`?.`, `!!`) čitaju u trenutku, a to je u brzoj igri presudno. Air ulazi kao moć od prvog dana, a kao paket čim mu nacrtamo sličice.
-27. [Lead] Sloj za salu: gradimo li i oživljavanje regrutom i upis na štandu? → Preporuka: oba, i to oživljavanje prvo, jer se u demou vidi za trideset sekundi.
+28. [Lead] Slažeš li se da svi taskovi izrade idu bez sealed pass-a (`Sealed: ne`)? → Preporuka: da. Okvir je odlučen u tasku 00, a do roka je oko 13 h.
+29. [Lead] Imaju li Jana i kaludev kloniran repo stanja i oba modela u Air-u? → Ako nemaju, to je prvi posao dok GPT pregleda graf.
 
 Odluke:
+- **Odobrenje grafa:** graf odobravaš ti, posle čistog pregleda. Tvoje reči upisujem u `Odobrenje grafa:` na `apply 00`. Bez toga taskovi 01–06 ne kreću.
 - **iPhone** (ostaje od 18:30): pozajmi jedan na deset minuta čim prva verzija proradi.
 
-Posle tvog odgovora: `continue 00` (lead): zapis odluke u `decisions.md`, pravila dana, i graf sa folderima taskova. Zatim `review 00` → GPT.
+Posle tvog odgovora: `review 00` → GPT (Astra) pregleda graf. Zatim `apply 00` → Claude (Fable). Kad je graf odobren: `continue 01` i `continue 06`.
 
-Sledeća kapija: odgovori na 20 i 24–27 u `luka.md` ili u chatu, pa `continue 00` → Claude (Fable).
+Sledeća kapija: `review 00` → GPT (Astra).
 
 *(Piše samo lead.)*
 
@@ -29,7 +27,7 @@ Sledeća kapija: odgovori na 20 i 24–27 u `luka.md` ili u chatu, pa `continue 
 # Task: 00-init
 
 **Tip:** research/decision
-**Status:** building
+**Status:** review
 **Oznaka:** Deep — okidači: više razumnih alternativa · slab oracle, kasni signal i zavisnost od korisnika · sveže spoljno znanje (Air). Navode ih sva tri sealed pass-a; `decisions.md` nema Lukino odbijanje.
 **Lead:** Claude · **Reviewer:** GPT
 **Gemini:** dodatni sealed pass radi ideja, po Lukinoj reči (2026-12-05, `Relayed human input`). Nije zamena za GPT: GPT pass ima sentinel.
@@ -38,7 +36,7 @@ Sledeća kapija: odgovori na 20 i 24–27 u `luka.md` ili u chatu, pa `continue 
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Tim bira igru do 23:00 (pitanje 20) i odgovara na 24–27. Zatim `continue 00` → Claude (Fable): zapis odluke, pravila dana i graf. Posle grafa `review 00` → GPT.
+**Next step:** `review 00` → GPT (Astra): pregled grafa. Zatim `apply 00` → Claude (Fable). Kad Luka odobri graf: `continue 01` i `continue 06`.
 
 ### Aktivirani elementi
 
@@ -51,9 +49,9 @@ Sledeća kapija: odgovori na 20 i 24–27 u `luka.md` ili u chatu, pa `continue 
 | `recommend 00`: nezavisne preporuke oba modela, pa sinteza lead-a | okidač: više razumnih alternativa (sva tri pass-a) | da, 2026-12-05; sinteza u `claude-pass.md` |
 | Ciljana provera zvanične dokumentacije za Air | okidač: sveže spoljno znanje (Claude; Gemini u blažem obliku) | da, 2026-12-05; nalaz u `claude-pass.md` |
 | `recommend 00`, krug 2: Claude, GPT i Gemini boduju sve ideje po zajedničkim merilima, pa sinteza lead-a | Lukina reč iz chata, 2026-12-05 oko 17:40 (`Relayed human input`); novi odgovori organizatora menjaju okvir | da, 2026-12-05; sinteza u `claude-pass.md` |
-| Checkpoint-i sa pet polja · rani prototip ili provera sa Lukom · checkpoint „prva stvarna upotreba" | okidač: slab oracle, kasni signal, zavisnost od korisnika (sva tri pass-a) | |
-| Provera da član može doslovno da izvrši svoj deo grafa | događaj: deliverable je plan za osobu (GPT) | |
-| Zapis u `decisions.md`: pravila dana i izbor ideje | odluka ispunjava kriterijum za zapis; pravila dana po intake-u | |
+| Checkpoint-i sa pet polja · rani prototip ili provera sa Lukom · checkpoint „prva stvarna upotreba" | okidač: slab oracle, kasni signal, zavisnost od korisnika (sva tri pass-a) | da, 2026-12-05; tri checkpoint-a u odeljku „Checkpoints" |
+| Provera da član može doslovno da izvrši svoj deo grafa | događaj: deliverable je plan za osobu (GPT) | delimično: prolaz lead-a je u odeljku „Odluka i graf"; zatvaraju ga `review 00` i potvrda članova |
+| Zapis u `decisions.md`: pravila dana i izbor ideje | odluka ispunjava kriterijum za zapis; pravila dana po intake-u | da, 2026-12-05 |
 
 *Nije aktivirano: falsifier, security fokus i rollout gate (nema okidača) · plan i `challenge` (deliverable je graf, nije softver; `review 00` ga pokriva) · unakrsno ispitivanje (tek ako sinteza nađe materijalno neslaganje) · `confirm` (tek posle materijalne prepravke).*
 
@@ -936,6 +934,69 @@ Lukina dva predloga ulaze ovako: „poseban blok sa pitanjem" postaje kapija, a 
 
 ---
 
+## Odluka i graf (`continue 00`, 2026-12-05 22:57)
+
+*Lukin odgovor iz chata uz kapiju (doslovno u `Relayed human input`): 20 — da · 26 — po preporuci · 27 — da · 24 i 25 — kaludev ima server sa javnom adresom, pristup preko ssh; proba nije neophodna odmah. Verzija zahteva: `d6933ab`.*
+
+### Šta gradimo
+
+- **Igra:** skakač naviše. Kodee skače sa platforme na platformu, igrač ga palcem vodi levo i desno, brzina raste, pad je kraj runde. Rezultat je visina.
+- **Sadržaj:** princip „neprijatelj i oružje". Problem je najavljen pri vrhu ekrana, a rešenja su kapije: platforme sa čipom. Prava kapija izbaci uvis, pogrešna približi roj bugova koji se penje odozdo.
+- **Paketi:** Kotlin ide prvi. Air je moć u igri od prvog dana. Paket „agenti i Air" je drugi.
+- **Sloj za salu:** oživljavanje regrutom, pa upis rezultata na štandu kodom od tri sličice.
+- **iPad:** kula sa Kodee-jem za svakog ko igra, tabela sata, tabela regruta, kod za upis, QR za ulaz.
+- **Server:** kaludev-ov server sa javnom adresom. Isti kod se pokreće i lokalno.
+- **Granica:** uzimamo mehaniku žanra. Ime, lik, izgled i nivoi su naši.
+
+Razrada je u odeljcima „Skakač sa kapijama i sloj „igra se u sali"" i „DR-9, tri Lukina pravca i izbor mehanike". Zapis odluke je u `decisions.md`.
+
+### Graf
+
+| # | Task | Vodi | Radi | Dira | Zavisi od | Najkasnije do |
+|---|---|---|---|---|---|---|
+| 01 | `01-najtanji-put`: goli skakač od telefona do iPad-a, na javnoj adresi; zaključan ugovor | Luka | svi | ceo repo (kostur), `docs/ugovor.md` | odobren graf | 02:30 |
+| 02 | `02-igra`: kapije, roj, brzina, moći, kraj runde, osećaj | Luka | svi | `sim/`, `client/src/game/`, `client/src/ui/` | 01 | 07:00 |
+| 03 | `03-server-i-sala`: tabela sata, restart, loša mreža; oživljavanje i upis | kaludev | sam | `server/`, `deploy/`, `client/src/hall/`, `client/src/net/`, `client/public/sw.js` | 01 | 07:30 |
+| 04 | `04-ipad-i-operater`: ekran za iPad i panel operatera | Jana | sam | `tablet/`, `operator/` | 01 | 07:00 |
+| 05 | `05-sadrzaj`: paket Kotlin, proveren prevođenjem; paket „agenti i Air" | Jana | sam | `content/` | ugovor iz 01 | 03:30 (Kotlin) |
+| 06 | `06-demo`: tok demoa, pet sesija za slanje, rezerva, predaja | Luka | svi | `<state>/prezentacija/` | — (skuplja od početka) | 11:00 |
+
+- 01 ide prvi i sam. Kad se zatvori, 02, 03, 04 i 05 idu uporedo. Njihovi folderi se ne preklapaju. 06 teče od početka.
+- U 01 trojica rade uporedo, po nalozima: A (Luka) `sim/` i `client/`; B (kaludev) `server/` i `deploy/`; C (Jana) `tablet/` i `operator/`. Ugovor piše lead taska 01, pre naloga.
+- Jana vodi dva taska. 05 je kratak i ima izvršnu proveru, pa teče u drugoj sesiji dok ona vodi 04.
+- Vremena „najkasnije do" važe ako je graf odobren do 00:15. Nisu raspored po satima, nego granice posle kojih se seče.
+
+### Polazni ugovor (zaključava ga task 01 u `docs/ugovor.md`)
+
+- **Stack (predlog; odluku donosi plan taska 01):** TypeScript svuda. `sim/` je čist TypeScript koji dele telefon i server, pa server može sam da ponovi rundu. Telefon: Canvas 2D, bez okvira. Server: Node.js, HTTP i JSON, bez WebSocket-a. Luka je rekao da stack nije ograničenje.
+- **Determinizam:** korak od 1/60 s, celi brojevi, generator slučajnih brojeva sa semenom. U `sim/` nema `Math.random`, vremena sa sata ni DOM-a.
+- **Zapis runde:** seme, paket, sat, igrač, zapis poteza po koraku, i visina koju tvrdi telefon. Server ponovi rundu i čuva svoju visinu.
+- **API (polazni oblik):** `POST /api/player` · `GET /api/round` · `POST /api/run` · `POST /api/pos` · `POST /api/revive`, `GET /api/revive/:token`, `POST /api/revive/:token/redeem` · `POST /api/bank` · `GET /api/tablet` · `/api/op/*` uz ključ operatera.
+- **Paket:** JSON sa parovima. Par: neprijatelj (sličica, najviše dve reči), pravi čip, zamke sa razlogom, ispravljen primer, pitanje za čoveka sa štanda.
+- **Vlasništvo foldera:** kao u koloni „Dira". Ko mora da menja tuđi folder ili ugovor, prvo pita Luku.
+
+### Pet sesija za slanje
+
+Svaki rad agenta je zasebna sesija, a šalje se pet ukupno. Kandidati su sesije lead-a ovih taskova: 00 (tri modela boduju iste ideje, lead spaja), 01 (plan, challenge, tri naloga, spajanje), 02 (pregled i usmeravanje; poređenje tri agenta na prikazu kapija), 03 (gašenje servera usred slanja), 05 (agent proverava Kotlin u IDE-u), 04 (operater). Konačnih pet bira task 06.
+
+Sesija-kandidat počinje čitanjem kartice, ima bar jedan krug pregleda i završava se proverom koja prolazi. Sitne ispravke idu u druge sesije. Nalozi A, B i C iz taska 01 su zasebne sesije i ne šalju se.
+
+### Šta se seče, ovim redom
+
+Kodee koji gleda prolaznike · tresenje telefona · izazov i „duh" · paket „agenti i Air" · tabela regruta · upis na štandu · oživljavanje. **Ne seče se:** jasan prvi potez, kapije sa Kotlin parovima, Air kao moć, restart bez gubitka, start jednim dodirom.
+
+### Provera da član može doslovno da izvrši svoj deo (prolaz lead-a)
+
+| Član | Redom | Šta mu treba, i gde to piše |
+|---|---|---|
+| Luka | `continue 01`, zatim `continue 02`; `continue 06` od početka | Kartice 01, 02 i 06. Naloge A, B i C piše lead taska 01 u `nalozi/` u repou |
+| kaludev | `DIRECT nalog` B u tasku 01; zatim `continue 03` | Kartica 03. Prvi korak naloga B: HTTPS na njegovom serveru (domen i sertifikat su `unknown`) |
+| Jana | `DIRECT nalog` C u tasku 01; zatim `continue 05` i `continue 04` | Kartice 04 i 05. Za 05 treba IntelliJ IDEA sa Kotlinom |
+
+Svaki task ima: ko vodi, kome ide prva kapija, od čega zavisi, kriterijume sa proverom koja se može izvesti, i pravila dana. Ne mogu da proverim: da li Jana i kaludev imaju kloniran repo stanja i oba modela u Air-u. Ovaj prolaz je lead-ov; nezavisno ga proverava `review 00`, a potvrđuju članovi.
+
+---
+
 ## Pitanja za organizatora i mentore (spojeno iz tri pass-a)
 
 *Poređana po tome koliko menjaju šta gradimo. Prva tri pitaj odmah.*
@@ -1002,13 +1063,32 @@ Mentorima: **(a)** Šta se u praksi kvari kod igara na štandu? **(b)** Na koju 
 
 ## Checkpoints
 
-*Samo kad je aktiviran (okidač slab oracle, ili plan ima granice rizika).*
+*Aktivirano: slab oracle, kasni signal, zavisnost od korisnika. Tri checkpoint-a; prvi je rani prototip, treći je „prva stvarna upotreba". Ishod upisuje lead taska u kom checkpoint pada, i prenosi ga ovde.*
 
 ```
-Granica rizika:
-Šta mora da važi:
-Oracle / provera:
-Uslov za stop ili rollback:
+C1 — rani prototip (kraj taska 01, najkasnije 02:30)
+Granica rizika: gradimo dubinu na igri koja se ne razume ili se loše vodi palcem.
+Šta mora da važi: troje nas je odigralo golog skakača, svako na svom telefonu, preko javne adrese. Dvoje ljudi iz drugih timova, bez ijedne naše reči, krene da igra za manje od 5 s.
+Oracle / provera: štoperica od otvaranja stranice do prvog namernog poteza; pitanje posle runde: „Šta se ovde radi?"
+Uslov za stop ili rollback: ako nijedan od dvoje ne krene za 5 s, ili se vođenje palcem pokaže loše: prvo se popravlja vođenje, pa tek onda task 02. Ako se ne popravi za sat vremena, tim bira između ovoga i loptica (opcija 2 iz pitanja 20).
+Ishod:
+```
+
+```
+C2 — kapije u brzini (task 02, najkasnije 04:30)
+Granica rizika: igrač ne stiže da pročita problem i čipove, pa bira nasumično.
+Šta mora da važi: četvoro ili petoro ljudi van tima, bez objašnjenja; do trećeg susreta sa istim parom biraju pravu kapiju. Srednja runda traje 40 do 90 s.
+Oracle / provera: igra beleži izbor na svakoj kapiji; gleda se udeo pravih izbora na prvom, drugom i trećem susretu, i trajanje runde.
+Uslov za stop ili rollback: ako udeo pravih ne raste: veći čipovi, samo dve kapije, sporiji rast brzine, i to tim redom. Ako ni tada ne raste: kapije ostaju, ali pogrešna ne kažnjava.
+Ishod:
+```
+
+```
+C3 — prva stvarna upotreba (07:30 do 09:00)
+Granica rizika: sloj za salu niko ne koristi, ili server ne izdrži salu.
+Šta mora da važi: bar jedan stranac je oživeo drugog skeniranjem, i bar jedan je došao da upiše rezultat. Server je preživeo jedno namerno gašenje dok ljudi igraju.
+Oracle / provera: statistika na panelu operatera (regruti, upisi), i zapis o gašenju i restartu.
+Uslov za stop ili rollback: ako oživljavanje ne radi pouzdano do 09:00, isključuje se prekidačem na panelu i u demou se ne tvrdi. Posle 09:00 nema nove izrade (pravilo 5).
 Ishod:
 ```
 
@@ -1018,9 +1098,9 @@ Ishod:
 
 Odobrenje grafa:
 
-Opseg: završni | faza N *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: završni
 Review krug: 1
-Fokus:
+Fokus: izvršivost grafa. Može li svaki član doslovno da izvrši svoj deo: zavisnosti, `Dira:` bez preklapanja kod uporednih taskova, kriterijumi sa proverom koja se može izvesti, granice u vremenu. I da li graf pokriva svih šest merila iz postavke i pet sesija za slanje.
 Prepravka materijalna: da | ne
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
@@ -1071,3 +1151,4 @@ Revisit trigger:
   > I jos jedna stvar, jel moze samo da se uzme oprobana mehanika i doda se ovaj prinicp sa kotlinom, i kakva igrica (tj. mehanika kakve igrice) nam najbolje odgovara tu, da zadovoljava kriterijume i ogranicenja koje imamo? Da idemo na to da igra bude zarazna, a pritom da ima elemente jetbrainsa?
 - **2026-12-05 oko 22:20, chat (ista sesija), bez kapije:**
   > Svidja mi se ideja, i ovaj tvoj predlog je neka varijacija na onu igricu koja cesto izlazi kao reklama, gde korisnik puca neke minione/zombije i onda dobije jace oruzije i puca ih vise. Drugi primer slicne ideje je nesto kao doodle jump, sa istim slojem preko. Mislim da je doodle jump cak i bolji jer ima veci skill ceiling, ova prva igrica mi deluje kao nesto gde bi vecina uzela max poena ako znaju odgovore, a za doodle jump pored znanja zahteva malo i skill jer se brzina povecava vremenom. Mogu npr. neki blokovi za skakanje da budu posebni, pa kad korisnik skoci na njih dobije pitanje vezano za one probleme i resenja i ako odgovori tacno baci ga visoko gore, ili mozemo na drugi nacin da ubacimo te probleme i resenja, npr, neko ga juri i gadja necim, a on bira resenje protiv njega kao moc. Kljucno pitanje ovde je kako da problemi i resenja budu dobro predstavljeni, jer je fokus na brzini. Pored svega ovoga, razradi mi ovaj sloj za igru koja se igra u sali (kako bi islo u konkrentnom slucaju, npr. za dodatni zivot/nastavak igre moras da nadjes nekog da skenira qr kod na tvom ekranu i krene sam da igra, i to ti daje dodatni zivot).
+- **2026-12-05 oko 22:45, chat (ista sesija), uz kapiju `continue 00`:** „20 - da; 26 - slazem se sa preporukom; 27 - da; 24 i 25 - Kaludev ima server sa javnom adresom, pristupa mu preko ssh, vec hostuje neke stvari na njemu, mislim da proba nije neophodna odmah; continue 00"
