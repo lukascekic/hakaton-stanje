@@ -1,4 +1,4 @@
-# Claude — 00
+=# Claude — 00
 
 Sealed pass, framing diff (ako je Claude lead), argumentacija i review krugovi.
 
