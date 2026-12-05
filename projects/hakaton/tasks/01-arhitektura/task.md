@@ -1,6 +1,6 @@
-## Za Luku — 2026-12-06 00:52 (task vodi Luka)
+## Za Luku — 2026-12-06 00:42 (task vodi Luka)
 
-**Do roka: 11 h 08 min.** Granica ovog taska je 02:00; po računu se završava oko 02:50.
+**Do roka: 11 h 18 min.** Granica ovog taska je 02:00; po računu se završava oko 02:40.
 
 **Odlučio lead (lako se vraća):** prema tasku 03 aplikacija je jedan proces sa jednim HTTP portom i jednim folderom podataka, podešava se kroz promenljive okruženja, TLS ostaje proxy-ju, a isporučuje se kao Docker kontejner. Važi za oba jezika, pa task 03 ne čeka izbor stack-a. Detalji: `claude-pass.md`.
 
