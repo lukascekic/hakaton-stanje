@@ -35,3 +35,8 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 7. **Deep research.** Predlaži ga slobodno, kad god bi odluka bila bolja uz znanje koje nije u kodu ni u zvaničnoj dokumentaciji; do sada nam je bio vrlo koristan, a tokena ima dovoljno. Prompt piši po meta-promptu. Temu koja blokira Luka šalje na GPT; za važnu odluku Gemini u isto vreme dobija isti problem sa nalogom da obori ono što se sprema. Traži izlaz koji vodi odluci. Dva ista prompta se ne šalju. Dok izveštaj ne stigne, rad koji od njega ne zavisi teče dalje.
 8. **Šta se seče prvo.** Drugi primer u demou, pa funkcije koje nisu na putu koji pokazujemo, pa doterivanje izgleda. Put koji pokazujemo seče se poslednji.
 
+## 2026-12-05 — Sealed pass na svakom tasku (task 00-init)
+
+**Odluka:** Svaki task iz grafa ima sealed pass; može i Deep kad okidač okine. Tempo se proverava u 02:00; ako tada zaostajemo, Luka odlučuje o bržem pristupu. · **Zašto:** vremena ima, a kvalitet se ne žrtvuje, jer „Technical Execution" nosi 25%. · **Alternative i zašto ne:** `Sealed: ne` na svim taskovima izrade (predlog lead-a u verziji 1 grafa): Luka ga je odbio.
+**Osnov:** H — Luka, chat, 2026-12-05 oko 23:05 (`00-init/task.md`, `Relayed human input`).
+**Nedokazano:** koliko sealed pass i `reveal` stvarno traju po tasku; procena lead-a je 30 do 45 minuta. · **Confidence:** med · **Reverzibilnost:** trivijalna
