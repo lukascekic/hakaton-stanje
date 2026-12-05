@@ -126,3 +126,56 @@ Ne predlažem da se zbog vremena išta od ovoga izostavi; to je Lukina odluka. K
 Ne pitam ponovo ono na šta organizator nije odgovorio u tasku 00: da li žiri gleda kod, i šta znači „offline". Radna pretpostavka za prvo: žiri otvori repo na dva minuta, pa README ima jednu sliku arhitekture i jednu komandu koja pokreće testove i skriptu gašenja. Za drugo: stavka 4.
 
 SEALED_READY 01
+
+---
+
+## Framing diff — 01
+
+*`reveal 01`, 2026-12-06 00:12. Do roka je ostalo 11 h 48 min. Verzija zahteva: `8bc347b`. Oba pass-a imaju sentinel. Brojevi stavki u zagradi su iz mog sealed pass-a.*
+
+### Odluke koje smo videli obojica
+
+- **Ponovljeno slanje i najviše jedan upis, i posle restarta.** GPT-u je to najvažnija pretpostavka, a meni invarijanta (stavka 3) i čvor B.
+- **Šta preživljava restart, posebno za svaku vrstu stanja:** potvrđena runda, zamrznuta runda, kod za upis, podešavanje operatera.
+- **Ponavljanje simulacije važi samo za određenu verziju pravila i paketa.** Dve implementacije moraju jednako da protumače verziju, redosled poteza, ponovljen zahtev i odgovor na grešku (moje stavke 7 i 9).
+- **Obim tvrdnje za rad bez mreže.** Telefon koji je igru već otvorio može da odigra rundu i dobije potvrdu kasnije. Telefon koji adresu otvara prvi put bez mreže ne može ništa (stavka 4).
+- **Oživljavanje:** kod se koristi jednom, a istu osobu sa dva uređaja prihvatamo.
+- **Dokaz za „Technical Execution":** jedna ponovljiva provera po obećanju, uključujući niz igrača zaredom.
+- **Pozajmljen iPhone je zaseban dokaz od Playwright WebKit-a.** Beleže se uređaj, verzija i ishod.
+- **Deep, i isti okidači:** više alternativa, istovremeni zahtevi, ugovor koji svi koriste, sveže znanje o Safari-ju.
+
+### Odluke koje sam video samo ja
+
+- Stack i istina o rezultatu su jedna odluka, jer ponavljanje traži jednu simulaciju na oba mesta.
+- Verzije se razilaze u radu, a ne samo u tumačenju: objava posle svakog spajanja, a telefon drži stari kod u kešu (stavka 7). Pravilo za neslaganje ponavljanja (stavka 6).
+- Tri vrste poruka; položaj za kulu ne ide na disk (stavka 8).
+- Vreme i sat; seme i identitet bez mreže (stavke 10 i 11).
+- Granica sa taskom 02: moći su potezi, pa zapis poteza mora da bude proširiv (stavka 12).
+- iPad kao najdugovečniji klijent (stavka 13); dve vrste podešavanja (stavka 14); zamrzavanje ugovora i simulacije (stavka 15).
+- Nadimci na javnom ekranu, ograničenje po IP adresi, pogađanje koda za upis.
+- Brojevi opterećenja i kalendar taska.
+
+### Odluke koje je video samo GPT
+
+- **Šta igrač vidi.** Runda završena na telefonu i runda koju je server prihvatio su dva stanja. Ugovor mora da kaže šta piše na ekranu dok se čeka potvrda, posle ponovnog slanja i posle odbijanja. Ja sam imao prelaze stanja, a ne ekran.
+- **Zaglavljeno „čeka potvrdu".** Na ponovljen zahtev server mora da vrati isti prihvaćen ishod, a ne grešku „već postoji". Inače je rezultat na tabeli, a telefon zauvek čeka.
+- **Dva ista zahteva u istom trenutku,** a ne samo jedan za drugim. Moj test je pokrivao samo redno ponavljanje.
+- **Pravo na oživljavanje je zaseban dokaz.** Ponavljanje simulacije potvrđuje visinu. Ne potvrđuje da je igrač smeo da nastavi, ni ko mu je pomogao.
+- **Merilo izvodljivosti za svaki izbor:** može li tim da izvede ugovor i ponovi proveru do roka.
+- **Zasebno osporavanje bezbednosne pretpostavke** pre nego što se ugovor koristi. Ja sam pisao da bi falsifier bio `n/a`, jer task nema plan. GPT-ovo čitanje je strože i po mapi okidača ispravno: okidač dodaje element, a odbiti ga može samo Luka. Predmet osporavanja je nacrt arhitekture, jer je on plan za taskove 04 do 08.
+
+### Zajedničke pretpostavke koje nijedan nije dokazao
+
+1. **Telefon sačuva nepotvrđenu rundu i svoj identitet dok mreža ne dođe.** Račun: zapis runde je 2 do 16 KB. Deset rundi na čekanju je 20 do 160 KB, to jest 0,4 do 3% od oko 5 MB koliko browseri obično daju za prosto čuvanje. Prostor nije problem. Nedokazano je da čuvanje uopšte postoji tamo gde se igra otvori: privatni režim, browser unutar druge aplikacije.
+2. **Ponovno slanje je redak slučaj.** Račun kaže da nije. Ako se izgubi 2% odgovora, od 1.500 do 5.000 rundi dnevno put ponovnog slanja prolazi 30 do 100 rundi; ako se izgubi 10%, 150 do 500. Učestalost u sali niko nije merio. Zaključak važi i za najmanju brojku: to je glavni put i testira se kao glavni put.
+3. **Restart je redak događaj.** Nije: svaka objava je restart, a objava ide posle svakog spajanja. Uz desetak do dvadeset spajanja do demoa, to je toliko restarta. Pri punom opterećenju od 1,3 predaje u sekundi i restartu od oko 3 s, u svakom restartu su oko 4 runde u letu. GPT-ov scenario se dakle dešava pri objavi, a ne samo pri kvaru.
+4. **Ista simulacija daje isto u Safari-ju, Chrome-u i na serveru.** Ne može da se izračuna; razlikuje je test iz mog sealed pass-a, kao prvi korak taska 04.
+5. **Mehanizam stiže da se napravi.** Task 06 ima od 04:00 do 08:30, to jest 4,5 sata. Po proceni iz taska 00, oživljavanje traži oko 2 sata, a upis oko 1 sat. Za restart, lošu mrežu i dve skripte ostaje oko 1,5 sat. To je malo za deo koji nosi 25%. Posledica za arhitekturu: dnevnik, prijem istog zapisa najviše jednom i red čekanja na telefonu treba da uđu u najtanji put (task 04), a ne u dubinu.
+6. **Task se zatvara do 02:00.** Račun, ako kapija traje oko 15 minuta, a Luka odgovara za 10: odgovor do 00:25 · `recommend` do 00:40 · sinteza i stack javljen tasku 03 oko 00:50 · nacrt arhitekture do 01:15 · falsifier do 01:30 · ugovor do 01:55 · dva pregleda do 02:20 · `apply` i potvrda članova oko 02:40. Ako falsifier teče dok pišem ugovor, kraj je oko 02:25. Granica od 02:00 se probija u oba slučaja, za 25 do 40 minuta.
+7. **Pozajmljen iPhone postoji i stiže na vreme.** To je Lukin podatak (pitanje 6).
+
+### Šta iz ovoga sledi za okvir
+
+- Okvir je moj raspored u dva čvora i ugovor, dopunjen GPT-ovim stavkama: ekran igrača kao deo ugovora, isti odgovor na ponovljen zahtev, dva ista zahteva u istom trenutku, i zaseban dokaz za pravo na oživljavanje.
+- Test koji razlikuje su dva testa, po jedan iz svakog pass-a. Ne zamenjuju jedan drugog: moj hvata razilaženje simulacije i verzija, GPT-ov izgubljen odgovor uz restart.
+- Neslaganja u okviru nema. Razlika je bila samo u falsifier-u, i tu prihvatam GPT-ovo čitanje.

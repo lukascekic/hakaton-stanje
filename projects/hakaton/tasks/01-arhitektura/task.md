@@ -1,11 +1,34 @@
-## Za Luku — 2026-12-05 23:38 (task vodi Luka)
+## Za Luku — 2026-12-06 00:15 (task vodi Luka)
 
-Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
-Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
-Pitanja (doslovno): nema.
-Odluke: nema.
-Posle tvog odgovora: —
-Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `sealed 01` → Claude (Fable) i GPT (Astra).
+**Do roka: 11 h 45 min.** Granica ovog taska je 02:00. Po računu se probija za 25 do 40 minuta (odluka B).
+
+Stanje: `revealed` — oba sealed pass-a su gotova i u okviru se slažu. Oznaka je Deep. Čekam tvoje odobrenje okvira i odgovore.
+Od poslednjeg puta: Napisan je framing diff (`claude-pass.md`). · Upisani su okidači i aktivirani elementi.
+
+Pitanja (doslovno):
+
+1. [Claude] **Šta vas troje najbrže čitate kad pregledate kod agenata: TypeScript ili Kotlin?** Preporuka: ako odgovor nije jasno Kotlin kod bar dvoje, TypeScript svuda.
+2. [Claude] **Da li ti je Kotlin u samom kodu igre važan zbog JetBrains žirija, toliko da platimo sporiji prvi put koji radi?** Preporuka: ne. Kotlin nosi sadržaj, a paket se proverava prevođenjem u IntelliJ IDEA.
+3. [Claude] **Šta je na kaludev-ovom serveru: koji sistem, i šta sme da se instalira (Node, Docker)?** Preporuka: ako se ne zna do `reveal`, računamo na Linux, donosimo svoj runtime i ne koristimo module koji se prevode na serveru.
+4. [Claude] **Prihvataš li pravilo da se posle 09:30 na javnu adresu ne šalje izmena simulacije ni paketa?** Preporuka: da. Do tada svaka runda nosi verziju.
+5. [Claude] **Nadimak na iPad-u: slobodan tekst, ili samo sastavljen iz naših lista reči?** Preporuka: samo iz lista. Ekran je javan i nosi JetBrains ime, a operater nema kada da briše. Pitanje dodiruje i task 02.
+6. [Claude] **Ko pozajmljuje iPhone i kada, i da li se zna koji je iPad na štandu?** Preporuka: dogovoriti iPhone za oko 04:00, kad task 04 ima put koji radi. Do tada igra mora da radi i bez service worker-a, Wake Lock-a i trajnog čuvanja, a oni su dodatak.
+7. [GPT] Da li za offline bonus obećavamo da igrač koji je već otvorio igru može da završi još jednu rundu bez mreže i dobije potvrdu kad se veza vrati? Preporučujem taj obim jer ga možemo pokazati od početka do kraja.
+8. [GPT] Da li za oživljavanje zahtevamo dokaz da je pomogla druga osoba? Preporučujem da garantujemo da se isti kod može iskoristiti samo jednom i da otvoreno prihvatimo mogućnost da ista osoba koristi dva uređaja.
+
+Sa preporukama u 7 i 8 se slažem. Možeš da odgovoriš i sa „sve po preporuci", uz 3 i 6, koja traže podatak.
+
+Odluke:
+
+- **A. Okvir.** Dva čvora i ugovor: (1) stack zajedno sa proverom rezultata; (2) jedan mehanizam za lošu mrežu, pad servera i rad bez mreže. Ugovor uz putanje zapisuje verzije, greške, ekran igrača i dozvoljene prelaze stanja. Preporuka: odobri.
+- **B. Elementi i vreme.** Aktivirano je sve iz tabele niže. Opcije: (1) sve redom, kraj oko 02:40 · (2) sve, a falsifier teče kod GPT-a dok ja pišem ugovor, kraj oko 02:25 · (3) odbijaš neki element. Preporuka: 2.
+- **C. Stack.** Ako je odgovor na 1 „TypeScript", a na 2 „ne", stack je TypeScript i Node, i odmah ga javljam tasku 03. `recommend` tada poredi samo proveru rezultata i čuvanje stanja. Preporuka: tako.
+- **D. Deep research, ne blokira:** šta se na telefonima sa događaja lomi kod igre koja se otvara iz QR koda i radi bez mreže (opis u `claude-pass.md`). Preporuka: da; prompt pišem u `continue 01`.
+
+Za demo (pravilo 4): framing diff u `claude-pass.md`, deo „Odluke koje je video samo GPT", je stvaran primer poređenja dva agenta. Ako ova sesija teče u Air-u, sačuvaj sliku.
+
+Posle tvog odgovora: upisujem odgovore, javljam stack tasku 03 ako ga odgovori 1 i 2 odlučuju, i stajem za `recommend 01` na oba modela.
+Sledeća kapija: `continue 01` → Claude (Fable), sa odgovorima u istoj poruci ili u `luka.md`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -14,8 +37,8 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 # Task: 01-arhitektura
 
 **Tip:** research/decision
-**Status:** intake
-**Oznaka:** *(upisuje `reveal 01`)* — očekivani okidači: više razumnih alternativa (stack, čuvanje stanja, provera rezultata) · ugovor koji koriste svi taskovi izrade · istovremeni zahtevi i stanje koje mora da preživi restart · sveže spoljno znanje (šta browser na iPhone-u i iPad-u ume)
+**Status:** revealed
+**Oznaka:** Deep — okidači: više razumnih alternativa (stack sa proverom rezultata, čuvanje stanja; oba pass-a) · istovremeni zahtevi i stanje koje mora da preživi restart (oba) · ugovor koji koriste svi taskovi izrade, veliki domet (oba) · sveže spoljno znanje o Safari-ju na iPhone-u i iPad-u (oba) · bezbednost: pravila poverenja za javni unos rezultata i oživljavanje, ključ operatera (GPT; Claude u uskom obliku) · slab oracle i kasni signal: nemamo iPhone ni iPad (Claude; GPT traži prvi prolaz na uređaju). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
@@ -25,17 +48,30 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** graf je odobren; `sealed 01` → oba modela, kad su ispunjene zavisnosti.
+**Next step:** Luka odobrava okvir i odgovara na pitanja sa kartice; zatim `continue 01` → Claude (Fable): upis odgovora, stack javljen tasku 03 ako ga odgovori odlučuju, pa `recommend 01` → oba modela.
 
 ### Aktivirani elementi
 
-*Popunjava `reveal 01`, iz okidača koje imenuju sealed pass-ovi.*
+*Upisao `reveal 01`, 2026-12-06 00:15, iz okidača koje imenuju sealed pass-ovi. Element koji nije ovde nije aktiviran.*
 
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
-| | | |
+| Sealed pass bez razrađenog rešenja | Deep, uvek | da — 2026-12-06, oba pass-a |
+| Luka odobrava okvir | Deep, uvek | |
+| `recommend 01`: nezavisne preporuke oba modela, pa sinteza lead-a. Obim: provera rezultata zajedno sa stack-om; čuvanje stanja | okidač: više razumnih alternativa (oba pass-a) | |
+| Unakrsno ispitivanje, samo o tački neslaganja | događaj: materijalno neslaganje u sintezi | uslovno; zna se posle sinteze |
+| Ciljana provera zvanične dokumentacije, sa datumom stranice: service worker, Wake Lock i čuvanje podataka u Safari-ju na iPhone-u i iPad-u; ugrađeni SQLite, ako se bira | okidač: sveže spoljno znanje (oba pass-a); kriterijum 4 | |
+| Falsifier u zasebnom pozivu, `falsify 01` → GPT. Predmet: nacrt `docs/arhitektura.md`, jer je on plan za taskove 04 do 08 | okidači: bezbednost (GPT; Claude u uskom obliku) i istovremeni zahtevi (oba) | |
+| Pregled sa fokusom na ugovor i invarijante, uz probu „lažni server i lažni klijent samo iz ugovora" | okidač: ugovor u upotrebi, veliki domet (oba pass-a); kriterijum 2 | |
+| Pregled sa fokusom na bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba), bezbednost (GPT) | |
+| Kapija puštanja: ugovor se zaključava i javlja taskovima izrade tek posle čistog završnog pregleda | okidači: ugovor u upotrebi, istovremeni zahtevi, bezbednost | |
+| Checkpoint-i sa pet polja · checkpoint „prva stvarna upotreba" na pozajmljenom iPhone-u · test jednakosti simulacije kao prvi korak taska 04 | okidač: slab oracle i kasni signal (Claude; GPT traži prvi prolaz na uređaju) | |
+| Provera da čitalac može doslovno da radi po ugovoru: kriterijum 2 (drugi model) i kriterijum 6 (Jana i kaludev) | događaj: deliverable je uputstvo za ljude | |
+| Zapis u `decisions.md` za svaku odluku koja se skupo vraća | odluka ispunjava kriterijum za zapis; kriterijum 5 | |
 
-*Falsifier, ako je aktiviran: `isti poziv` (sa challenge-om) ili `zaseban poziv` (okidač novac, bezbednost ili nepovratnost).*
+*Falsifier: `zaseban poziv` (okidač bezbednost).*
+
+*Nije aktivirano:* plan i `challenge` — deliverable su dva dokumenta koja se prave direktno, pa uslov „softver ili više faza" ne važi.
 
 ---
 
