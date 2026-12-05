@@ -9,3 +9,29 @@ C:\Users\L\Desktop\Workflow\Agents\discussion\decisions.md
 ```
 
 Ovde takođe ide jedan red kad Luka svesno bira Fast uprkos Deep okidaču (D28).
+
+---
+
+## 2026-12-05 — Šta gradimo (task 00-init)
+
+**Odluka:** Gradimo skakača naviše sa kapijama. Sadržaj je princip „neprijatelj i oružje": problem je najavljen, a rešenja su platforme sa čipom. Paket Kotlin ide prvi; Air je moć u igri od prvog dana; paket „agenti i Air" je drugi. Sloj za salu: oživljavanje regrutom, pa upis rezultata na štandu. Server je na kaludev-ovom serveru sa javnom adresom. · **Zašto:** tim je rekao da mu se raniji predlozi ne sviđaju mnogo i da je prvo zarazna igra, a zatim JetBrains elementi. Skakač ima visok plafon veštine, prostu fiziku i brz povratak u igru. Kapija ne traži čitanje pitanja ni drugi potez. · **Alternative i zašto ne:** loptice koje se odbijaju (prve po DR-9): niži plafon veštine, teža fizika. „Air Swarm" i „Don't Ship That!" (prvi po bodovima tri modela): tim ih nije hteo. Bug koji silazi i čip: po DR-9 samo padanje liči na reklamnu igricu. Igra u realnom vremenu: odbacuju je sva tri modela i DR-7.
+**Osnov:** H — Lukin izbor u chatu, 2026-12-05 oko 22:45 (`00-init/task.md`, `Relayed human input`) · A — organizatori: jedan iPad, bez reda, igra na telefonima, svrha je pažnja i razgovor, tema Air · 3 — DR-6, DR-7, DR-9 · 5 — ocene lead-a (83 za skakača; nisu slepe).
+**Nedokazano:** niko ništa nije igrao. Ne zna se da li se kapije čitaju u brzini, koliko traje runda, ni da li će ljudi tražiti nekoga da ih oživi. To proveravaju checkpoint-i C1, C2 i C3 u `00-init/task.md`. · **Confidence:** med · **Reverzibilnost:** skupa (posle taska 01 povratak na drugu igru košta više sati).
+
+## 2026-12-05 — Pravila dana (task 00-init)
+
+**Odluka:** Pravila dana ispod važe za svaki task ovog projekta i prepisana su u intake svakog taska, pod „Ograničenja". · **Zašto:** traži ih intake taska 00. · **Alternative i zašto ne:** nema.
+**Osnov:** H — Luka, intake taska 00.
+**Nedokazano:** — · **Confidence:** high · **Reverzibilnost:** trivijalna
+
+Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno sa upisanim rokom, u intake svakog taska, pod „Ograničenja", i upiši ga u `decisions.md`. Sva pravila su podrazumevano ponašanje: odstupi kad postavka to traži, i reci zašto. Kad član tima kaže drugačije, važi njegova reč; pravila ne menjaš, samo zapišeš šta je rekao.
+
+1. **Bodovi.** Najviše rada ide onome što nosi najviše bodova. Dok težine ne znamo: ako organizator daje meru, glavni zahtev je ona; ako je ne daje, biramo usko, najbolje jednu stvar koju možemo da pokažemo kako radi.
+2. **Najtanji put.** Prvo put koji radi od početka do kraja, pa tek onda dubina. Polazimo od problema koji nervira, a ne od alata. Ono što tim već zna ima prednost.
+3. **Dokaz.** Uz ono što tvrdimo piše šta je dokaz. „Radi na primeru" nije „izmereno". U demou sme da bude pripremljeno ono što je sporo ili nepouzdano, ali ne ono što tvrdimo; na kartici piše šta je pripremljeno.
+4. **Demo i Air.** Demo je cela prezentacija: problem, pa rešenje koje radi u prvih 90 sekundi, pa kako smo koristili Air. Za deo o Air-u treba stvarna sesija jednog zadatka: zahtev, izmena, provera. Kad u tvom tasku nastane takav trenutak, na primer greška koju ste ti ili član uhvatili pri pregledu izmena, reci članu da sačuva sliku i zabeleži to na kartici. Ništa ne izvodi ponovo samo radi demoa, i tačno navedi šta je rađeno u Air-u, a šta drugim alatom.
+5. **Vreme.** Radni rok: nedelja, 2026-12-06 12:00 · potvrdio organizator. Kad se rok promeni, onaj ko vodi prvi task ispravlja ga ovde, u `decisions.md` i u intake-u svakog otvorenog taska. Na početku svake kapije proveri koliko je ostalo do roka i reci to: na vrhu kartice ako vodiš task, a u svom pass fajlu ako ga ne vodiš. Ako je manje od tri sata, a kapija traži novu izradu: reci da je vreme za novu izradu prošlo, predloži umesto nje popravku na putu koji se pokazuje, dovršavanje provere te verzije ili sužavanje tvrdnje na dokazano, i pitaj člana da li ipak želi da nastavi. Ako želi, nastavi bez odbijanja; zapiši da je tako rekao, i u tom tasku ne pitaj ponovo. Ako je manje od dva sata: podseti da rezerva za demo, slike ili snimak, treba da postoji, da se prezentacija jednom izgovori naglas, i da neko preda rad i proveri da je primljen.
+6. **Kratko za ljude.** Kartica staje na jedan ekran. Pitanje postavi tako da se na njega može odgovoriti jednom rečenicom, i uvek daj preporuku. Tehničku odluku koja se lako vraća donesi sam. Svaku takvu odluku zapiši, sa razlogom. Ako vodiš task: jedan red na vrhu kartice, šta si odlučio, a niže u fajlu detalje i zašto. Ako ga ne vodiš: u svom pass fajlu. Ako radiš po nalogu: u primopredaji. Onaj ko vodi task prenosi tuđe odluke na vrh kartice. To čita član kad hoće, i model koji radi review.
+7. **Deep research.** Predlaži ga slobodno, kad god bi odluka bila bolja uz znanje koje nije u kodu ni u zvaničnoj dokumentaciji; do sada nam je bio vrlo koristan, a tokena ima dovoljno. Prompt piši po meta-promptu. Temu koja blokira Luka šalje na GPT; za važnu odluku Gemini u isto vreme dobija isti problem sa nalogom da obori ono što se sprema. Traži izlaz koji vodi odluci. Dva ista prompta se ne šalju. Dok izveštaj ne stigne, rad koji od njega ne zavisi teče dalje.
+8. **Šta se seče prvo.** Drugi primer u demou, pa funkcije koje nisu na putu koji pokazujemo, pa doterivanje izgleda. Put koji pokazujemo seče se poslednji.
+
