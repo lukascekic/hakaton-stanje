@@ -22,7 +22,7 @@ Sledeća kapija: kad su taskovi 01 i 03 zatvoreni: `sealed 04` → Claude (Fable
 **Radi:** svi
 **Vodi:** Luka
 **Otvoren:** 2026-12-05 23:38
-**Dira:** kostur repoa `hakaton`: `sim/`, `client/`, `server/`, `tablet/`, `operator/`, `content/`, `nalozi/`, koren (README, podešavanja)
+**Dira:** kostur repoa `hakaton`: `sim/`, `client/`, `server/`, `tablet/`, `operator/`, `nalozi/`, koren (README, podešavanja). `content/` pripada tasku 08.
 **Zavisi od:** 01 (arhitektura i ugovor) i 03 (server), oba zatvorena · **Blokira:** izradu u 05, 06 i 07
 **Sesija za slanje:** ne kao celina — sesije po nalozima se ne šalju; lead-ova sesija je rezervni kandidat
 **Next step:** čeka odobrenje grafa; zatim `sealed 04` → oba modela.
@@ -54,7 +54,7 @@ Jedan put koji radi od početka do kraja, na javnoj adresi: telefon otvori igru,
 3. Posle `kill -9` procesa servera i ponovnog pokretanja, rezultat je i dalje na stranici za iPad.
 4. Kod poštuje `docs/ugovor.md` i vlasništvo foldera. Svako odstupanje je zapisano na kartici i vraćeno tasku 01, a ne rešeno u hodu.
 5. Isti kod se pokreće lokalno jednom komandom; komanda piše u README.
-6. Checkpoint C1 iz `00-init/task.md`: troje nas je odigralo sa svojih telefona, i dvoje ljudi iz drugih timova krene da igra za manje od 5 s. Ishod je upisan.
+6. Checkpoint C1 iz `00-init/task.md`: troje nas je odigralo sa svojih telefona. Poželjno, a ne uslov: dvoje ljudi iz drugih timova krene da igra za manje od 5 s; ako ih nema, važi proba tima sa zapisom. Ishod je upisan.
 
 ### Non-goals
 

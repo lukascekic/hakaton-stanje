@@ -589,3 +589,24 @@ Moje ocene po merilima (M1–M8): N-Gemini-1: 4 5 4 3 4 5 3 5 = 81 · N-GPT-1: 4
 **Lice igre** (neslaganje 2) ne treba birati sada. Prvi task grafa pravi tri gola prototipa prvih dvadeset sekundi, uporedo, u tri sesije agenata: sličice bez koda, kartice sa kodom, i reči koje se dodiruju. Tim ih odigra na svojim telefonima i bira. To je ujedno prvi dokaz nivoa 1, i prvo poređenje agenata za kriterijum Air.
 
 **Odstupam od svoje „Preporuke 2" u jednom:** tamo je kostur bio niz mikro-zadataka, a ovde je jezgro jedan potez, sa mikro-zadacima kao širinom. Razlog: dva modela od tri i DR-7 stavljaju jedan potez ispred, a pravilo dana traži najtanji put prvo.
+
+## Apply 00 — review krug 1
+
+*Lead: Claude (Fable), 2026-12-05 23:55. Do roka: 12 h 4 min. Čitao sam „Review 00 — krug 1" u `gpt-pass.md` (`REVIEW_READY 00 krug 1`). Lukina reč uz kapiju: adresirati samo ono što blokira; bez doterivanja procena vremena i rizika.*
+
+| Nalaz | Težina | Šta sam uradio |
+|---|---|---|
+| R1 | high | Primenjeno delom: task 01 prvo odlučuje stack i odmah ga javlja tasku 03; kriterijumi taska 07 nad pravim serverom proveravaju se kad 06 isporuči putanje. Rokove nisam menjao (Lukina reč); taj deo je u `Deferred`. |
+| R2 | high | Primenjeno: `content/` pripada samo tasku 08 (kartica 04 i indeks); 08 ne čeka 04. |
+| R3 | high | Primenjeno: probe sa ljudima van tima su poželjne, a ne uslov (kriterijumi 02.4, 04.6 i 05.10; C1, C2 i C3). To je i ranija Lukina odluka od 14:10. |
+| R4 | medium | Primenjeno usput, jer sam C2 već menjao: meri se susret bez pomoći, a prag je polovina. |
+| R5 | high | Primenjeno: kad se nešto iseče, kriterijumi koji to traže otpadaju Lukinom odlukom na kartici taska; C3 više ne tvrdi bezuslovnu zabranu izrade posle 09:00. |
+| R6 | medium | Odloženo, sa okidačem (`reveal 09` i C3). Ne menja podelu rada. |
+| R7 | high | Primenjeno: kaludev objavljuje `main` posle svakog spajanja; task 09 dobija kriterijum 9. |
+| R8 | medium | Odloženo, sa okidačem (`reveal 06`). Kriterijum 06.2 se već poziva na odluku taska 01. |
+
+Ništa ne osporavam. Napomena reviewera o C0 (kartice umesto indeksa) je primenjena.
+
+**Prepravka materijalna: ne.** Izmene su uske i idu po predlozima reviewera: vlasništvo jednog foldera, tri kriterijuma iz „mora" u „poželjno", jedno pravilo za sečenje, jedan imenovan vlasnik objave i dve primopredaje. Podela na taskove, redosled, ko vodi i odluke nisu menjani. Svaki child task ima svoj sealed pass, `reveal` i review, gde se kriterijumi čitaju ponovo.
+
+**Zatvaranje:** `Odobrenje grafa:` je prazno, pa task 00 ostaje otvoren i čeka Lukino odobrenje (pitanje 31).

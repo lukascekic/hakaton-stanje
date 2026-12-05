@@ -58,7 +58,7 @@ Igra koju čovek posle pada odmah pokrene ponovo, i u kojoj se Kotlin i Air vide
 7. Brojevi igre se čitaju iz fajla sa podešavanjima iz taska 02; promena broja ne traži izmenu koda.
 8. Igra drži 60 sličica u sekundi na telefonima tima, i radi u WebKit-u (Playwright WebKit, dok ne stigne pozajmljen iPhone).
 9. Osećaj: stavke koje je izabrao dizajn, najmanje prvih pet sa liste iz DR-9.
-10. Checkpoint C2 iz `00-init/task.md`: ljudi van tima do trećeg susreta sa parom biraju pravu kapiju. Ishod je upisan.
+10. Checkpoint C2 iz `00-init/task.md`: na susretima bez pomoći igrači biraju pravu kapiju bar u polovini slučajeva. Poželjno sa ljudima van tima; ako ih nema, igra tim. Ishod je upisan.
 
 ### Non-goals
 

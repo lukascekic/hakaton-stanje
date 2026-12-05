@@ -63,7 +63,7 @@ Dizajn igre zapisan pre izrade: pravila sa brojevima, kako se problem i rešenje
 1. `docs/dizajn.md` pokriva svih osam pitanja.
 2. Brojevi iz pitanja 1 zapisani su i kao fajl sa podešavanjima koji task 05 čita, a ne samo kao tekst.
 3. Za prikaz kapija postoje najmanje dve varijante, kao slike u stvarnoj veličini telefona (`design/`). Tim bira jednu, i razlog je zapisan.
-4. Proba čitanja: tri osobe van tima vide sliku kapije jednu sekundu, pa kažu šta je problem i koju bi kapiju izabrale. Ishod je upisan za svaku varijantu.
+4. Proba čitanja: slika kapije se pokaže jednu sekundu, pa gledalac kaže šta je problem i koju bi kapiju izabrao. Poželjno sa tri osobe van tima; ako ih nema, sa članovima koji varijantu nisu crtali. Ishod je upisan za svaku varijantu.
 5. Svaki ekran iz pitanja 4, 5 i 6 ima skicu u stvarnoj veličini: telefon 360×640, iPad 1024×768.
 6. Ograničenja za sadržaj su zapisana: koliko reči i znakova staje na neprijatelja, na čip i u ispravljen primer. Njih koristi task 08.
 7. Ništa nije preuzeto iz postojeće igre: ime, lik, izgled i nivoi su naši. Kodee i logo se koriste onako kako su organizatori dozvolili.

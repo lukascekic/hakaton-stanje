@@ -59,6 +59,7 @@ Agent ovog taska na kraju svake kapije šalje i fajlove iz `prezentacija/` koje 
 6. Demo je jednom izgovoren naglas, sa štopericom; trajanje je na kartici.
 7. Rad je predat i prijem je potvrđen. Način predaje je `unknown`: pitati organizatora čim task krene.
 8. Pozajmljen iPhone: igra je odigrana na njemu bar jednom pre demoa; ishod je upisan.
+9. Pre generalne probe: QR u sali otvara commit koji se pokazuje, sa proverenim paketom Kotlin. Na toj verziji je odigrana runda telefonom i rezultat se vidi na ekranu za iPad. Objavu radi kaludev, komandom iz taska 03.
 
 ### Non-goals
 

@@ -1,25 +1,24 @@
-## Za Luku — 2026-12-05 23:38
+## Za Luku — 2026-12-05 23:55
 
-**Do roka:** 12 h 21 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 12 h 4 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Šest foldera iz verzije 1 zamenio sam sa devet novih; stari su u istoriji repoa (`cf8ab6f`). · Sealed pass i `reveal` taskova 05 do 08 rade se dok traje izrada u tasku 04, da nema praznog hoda. · Sesija taska 03 se ne šalje, jer radi sa pristupom serveru. · Moj predlog stack-a više nije deo grafa, nego ulaz za task 01.
+**Odlučio sam (lako se vraća):** Od osam nalaza primenio sam pet koji bi zaustavili rad, i jedan usput; dva su odložena. · Rokove nisam preračunavao, po tvojoj reči. · Prepravku ne vodim kao materijalnu, pa nema novog kruga pregleda.
 
-Stanje: `review` — graf je prepravljen po tvojoj reči (verzija 2); čeka se pregled grafa.
+Stanje: `review` — pregled je obrađen; čeka se samo tvoje odobrenje grafa.
 
-Od poslednjeg puta: Prvi talas su tri taska odluka, uporedo: 01 arhitektura (ti), 02 dizajn (Jana), 03 server (kaludev). · Drugi talas je izrada: 04 najtanji put, 05 igra, 06 server i sala, 07 iPad i operater, 08 sadržaj; 09 demo teče od početka. · Svaki task ima sealed pass. · Dodat je checkpoint C0: provera tempa u 02:00.
+Od poslednjeg puta: GPT nije našao nijedan blocker. · Ispravljeno: `content/` pripada samo tasku 08 · probe sa strancima su poželjne, a ne uslov · kad se nešto iseče, kriterijumi koji to traže otpadaju tvojom odlukom · kaludev objavljuje `main` na javnu adresu posle svakog spajanja · task 01 prvo odlučuje stack i odmah ga javlja tasku 03.
 
 Pitanja (doslovno):
-29. [Lead] Imaju li Jana i kaludev kloniran repo stanja i oba modela u Air-u? → Ako nemaju, to je prvi posao dok GPT pregleda graf.
-30. [Lead] Ko vodi dizajn (02)? Po podešavanju projekta zajedničke taskove vodiš ti, ali bi tada vodio dva uporedo. → Preporuka: Jana vodi, a svi troje odlučujete na `reveal`-u i pri izboru varijante.
+31. [Lead] Odobravaš li graf (verzija 2, sa dopunama posle pregleda)? → Preporuka: da. Odgovori „odobravam graf", pa `apply 00`.
 
 Odluke:
-- **Sealed pass** (tvoja odluka, oko 23:05): koristi se na svakom tasku, može i Deep. Tempo proveravaš u 02:00 (C0).
-- **Odobrenje grafa:** graf odobravaš ti, posle čistog pregleda. Tvoje reči upisujem u `Odobrenje grafa:` na `apply 00`. Bez toga taskovi ne kreću.
+- **Dizajn vodi Jana** (pitanje 30): tako stoji u grafu, i odobrenje grafa to potvrđuje. Ako hoćeš drugačije, reci uz odobrenje.
+- **Pitanje 29** ostaje: Jana i kaludev treba da imaju kloniran repo stanja i oba modela u Air-u pre `sealed 02` i `sealed 03`.
 - **iPhone** (ostaje od 18:30): pozajmi jedan na deset minuta čim prva verzija proradi.
 
-Posle tvog odgovora: `review 00` → GPT (Astra) pregleda graf. Zatim `apply 00` → Claude (Fable). Kad je graf odobren: `sealed 01`, `sealed 02`, `sealed 03` i `sealed 09`, svaki na oba modela.
+Posle tvog odgovora: `apply 00` (lead): upisujem odobrenje, taskovi 01–09 prelaze u `intake`, i task 00 se zatvara. Zatim `sealed 01`, `sealed 02`, `sealed 03` i `sealed 09`, svaki na oba modela.
 
-Sledeća kapija: `review 00` → GPT (Astra).
+Sledeća kapija: `apply 00` → Claude (Fable), posle tvog odobrenja.
 
 *(Piše samo lead.)*
 
@@ -37,7 +36,7 @@ Sledeća kapija: `review 00` → GPT (Astra).
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** `review 00` → GPT (Astra): pregled grafa, verzija 2. Zatim `apply 00` → Claude (Fable). Kad Luka odobri graf: `sealed 01`, `sealed 02`, `sealed 03` i `sealed 09`, svaki na oba modela.
+**Next step:** Luka odobrava graf (pitanje 31). Zatim `apply 00` → Claude (Fable): upis odobrenja, taskovi 01–09 u `intake`, zatvaranje taska 00. Zatim `sealed 01`, `sealed 02`, `sealed 03` i `sealed 09`.
 
 ### Aktivirani elementi
 
@@ -977,10 +976,19 @@ Razrada je u odeljcima „Skakač sa kapijama i sloj „igra se u sali"" i „DR
 - **Sealed pass:** svaki task ga ima. To je Lukina odluka, i pokriva i Deep kad okidač okine.
 - **Zašto ovako:** odluke koje se skupo vraćaju donose se jednom, uz dva nezavisna pogleda, pre ijedne linije koda. Posle toga taskovi izrade rade uporedo po ugovoru, bez dogovaranja.
 - **Najtanji put ostaje prvi task izrade** (pravilo 2 i intake): 04 spaja arhitekturu i server u jedan put koji radi, pre dubine.
-- **Bez praznog hoda:** sealed pass i `reveal` taskova 05 do 08 rade se dok traje izrada u tasku 04, čim su 01 i 02 zatvoreni. Izrada im kreće kad se 04 zatvori.
+- **Bez praznog hoda:** sealed pass i `reveal` taskova 05, 06 i 07 rade se dok traje izrada u tasku 04, čim su 01 i 02 zatvoreni. Izrada im kreće kad se 04 zatvori. Task 08 ne čeka task 04.
 - **Ko vodi:** po podešavanju projekta zajedničke taskove vodi Luka. Predlog je da dizajn (02) vodi Jana, da Luka ne vodi dva taska uporedo. To je pitanje 30 na kartici.
 - **Cena, pošteno:** sealed pass i `reveal` uzimaju oko 30 do 45 minuta po tasku (procena, nije mereno). Izrada dubine tada ima oko četiri i po sata, od 04:00 do 08:30. Zato je red sečenja važan, i zato postoji provera tempa u 02:00.
 - Vremena „najkasnije do" važe ako je graf odobren do 00:30. Nisu raspored po satima, nego granice posle kojih se seče.
+
+### Dopune posle pregleda (review krug 1, 23:55)
+
+- **Stack ide prvi (R1):** task 01 prvo odlučuje stack i odmah ga javlja tasku 03. Druga faza taska 03 kreće tada; ne čeka kraj taska 01.
+- **Pravi server za task 07 (R1):** kriterijumi taska 07 koji traže pravi server proveravaju se kad task 06 isporuči putanje. Do tada važe nad primerima iz ugovora.
+- **`content/` (R2):** pripada samo tasku 08. Task 08 ne čeka task 04.
+- **Probe sa ljudima (R3):** probe sa ljudima van tima su poželjne, a ne uslov; to je Lukina odluka od 14:10. Kad stranaca nema, radi se proba tima, uz zapis ko je igrao, šta se videlo i šta još treba potvrditi sa novim igračem. Broj dostupnih ljudi ne zadržava zatvaranje taska.
+- **Sečenje (R5):** kad se nešto iseče po redu sečenja, kriterijumi koji to traže otpadaju Lukinom odlukom, koju lead tog taska upiše na karticu. Demo tada pokazuje ono što je ostalo.
+- **Objava (R7):** kaludev objavljuje `main` na javnu adresu posle svakog spajanja, komandom iz taska 03. Task 09 pre generalne probe proveri da QR u sali otvara commit koji se pokazuje.
 
 ### Polazna tačka za task 01 (nije odluka)
 
@@ -1087,7 +1095,7 @@ Mentorima: **(a)** Šta se u praksi kvari kod igara na štandu? **(b)** Na koju 
 C0 — provera tempa (02:00; Lukina reč iz chata oko 23:05)
 Granica rizika: sealed pass na svakom tasku pojede vreme za izradu.
 Šta mora da važi: taskovi 01, 02 i 03 su zatvoreni ili su u završnom review-u.
-Oracle / provera: red svakog taska u `TASKS.md` u 02:00.
+Oracle / provera: kartice taskova 01, 02 i 03 u 02:00 (kartice, a ne indeks, jer indeks može da kasni).
 Uslov za stop ili rollback: ako nisu, Luka odlučuje da li taskovi izrade prelaze na brži pristup (`Sealed: ne`). Odluku upisuje lead u `decisions.md`.
 Ishod:
 ```
@@ -1095,27 +1103,27 @@ Ishod:
 ```
 C1 — rani prototip (kraj taska 04, najkasnije 04:00)
 Granica rizika: gradimo dubinu na igri koja se ne razume ili se loše vodi palcem.
-Šta mora da važi: troje nas je odigralo golog skakača, svako na svom telefonu, preko javne adrese. Dvoje ljudi iz drugih timova, bez ijedne naše reči, krene da igra za manje od 5 s.
+Šta mora da važi: troje nas je odigralo golog skakača, svako na svom telefonu, preko javne adrese. Poželjno, a ne uslov: dvoje ljudi iz drugih timova, bez ijedne naše reči, krene da igra za manje od 5 s. Ako stranaca nema, važi proba tima, uz zapis ko je igrao, šta se videlo i šta još treba potvrditi sa novim igračem.
 Oracle / provera: štoperica od otvaranja stranice do prvog namernog poteza; pitanje posle runde: „Šta se ovde radi?"
-Uslov za stop ili rollback: ako nijedan od dvoje ne krene za 5 s, ili se vođenje palcem pokaže loše: prvo se popravlja vođenje, pa tek onda task 05. Ako se ne popravi za sat vremena, tim bira između ovoga i loptica (opcija 2 iz pitanja 20).
+Uslov za stop ili rollback: ako se igra ne razume za 5 s, ili se vođenje palcem pokaže loše: prvo se popravlja vođenje, pa tek onda task 05. Ako se ne popravi za sat vremena, tim bira između ovoga i loptica (opcija 2 iz pitanja 20).
 Ishod:
 ```
 
 ```
 C2 — kapije u brzini (task 05, najkasnije 06:30)
 Granica rizika: igrač ne stiže da pročita problem i čipove, pa bira nasumično.
-Šta mora da važi: četvoro ili petoro ljudi van tima, bez objašnjenja; do trećeg susreta sa istim parom biraju pravu kapiju. Srednja runda traje 40 do 90 s.
-Oracle / provera: igra beleži izbor na svakoj kapiji; gleda se udeo pravih izbora na prvom, drugom i trećem susretu, i trajanje runde. Prva, jeftina provera je u tasku 02: slika kapije prikazana jednu sekundu.
-Uslov za stop ili rollback: ako udeo pravih ne raste: veći čipovi, samo dve kapije, sporiji rast brzine, i to tim redom. Ako ni tada ne raste: kapije ostaju, ali pogrešna ne kažnjava.
+Šta mora da važi: na susretima bez pomoći (drugi i treći susret sa istim parom) igrači biraju pravu kapiju bar u polovini slučajeva. Srednja runda traje 40 do 90 s. Poželjno je da igraju ljudi van tima; ako ih nema, igra tim, i to se zapiše.
+Oracle / provera: igra beleži izbor na svakoj kapiji; prvi susret, koji ima pomoć, prikazuje se odvojeno. Prva, jeftina provera je u tasku 02: slika kapije prikazana jednu sekundu.
+Uslov za stop ili rollback: ako je udeo pravih bez pomoći ispod polovine: veći čipovi, samo dve kapije, sporiji rast brzine, i to tim redom. Ako ni tada ne raste: kapije ostaju, ali pogrešna ne kažnjava.
 Ishod:
 ```
 
 ```
 C3 — prva stvarna upotreba (08:00 do 09:00)
 Granica rizika: sloj za salu niko ne koristi, ili server ne izdrži salu.
-Šta mora da važi: bar jedan stranac je oživeo drugog skeniranjem, i bar jedan je došao da upiše rezultat. Server je preživeo jedno namerno gašenje dok ljudi igraju.
+Šta mora da važi: oživljavanje skeniranjem i upis rezultata su izvedeni od kraja do kraja na javnoj adresi; poželjno sa strancima, a ako ih nema, u timu. Server je preživeo jedno namerno gašenje dok se igra.
 Oracle / provera: statistika na panelu operatera (regruti, upisi), i zapis o gašenju i restartu.
-Uslov za stop ili rollback: ako oživljavanje ne radi pouzdano do 09:00, isključuje se prekidačem na panelu i u demou se ne tvrdi. Posle 09:00 nema nove izrade (pravilo 5).
+Uslov za stop ili rollback: ako oživljavanje ne radi pouzdano do 09:00, isključuje se prekidačem na panelu i u demou se ne tvrdi; kriterijumi koji ga traže tada otpadaju Lukinom odlukom. O novoj izradi posle 09:00 odlučuje Luka, po pravilu 5.
 Ishod:
 ```
 
@@ -1128,7 +1136,9 @@ Odobrenje grafa:
 Opseg: završni
 Review krug: 1
 Fokus: izvršivost grafa. Može li svaki član doslovno da izvrši svoj deo: zavisnosti, `Dira:` bez preklapanja kod uporednih taskova, kriterijumi sa proverom koja se može izvesti, granice u vremenu. I da li graf pokriva svih šest merila iz postavke i pet sesija za slanje.
-Prepravka materijalna: da | ne
+Prepravka materijalna: ne — izmene su uske i idu po predlozima reviewera; podela na taskove, redosled, ko vodi i odluke nisu menjani.
+
+Krug 1 (GPT, `REVIEW_READY 00 krug 1`): primenjeno R1 (primopredaje), R2, R3, R4, R5 i R7; odloženo R6, R8 i deo R1 o rokovima. Ništa nije osporeno. Detalji su u `claude-pass.md`, „Apply 00 — review krug 1".
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -1141,9 +1151,21 @@ Odluka za krug N (opseg): *(nastavi · promeni pristup · stani — prihvata riz
 *(Samo research/decision. Svaka stavka mora imati revisit trigger.)*
 
 ```
-Nalaz:
-Zašto sada ne blokira:
-Revisit trigger:
+Nalaz: R6 (GPT, krug 1) — završna proba ne meri vreme od skeniranja do prvog poteza, dobrovoljni revanš, ni temu koju igrač pomene posle runde.
+Zašto sada ne blokira: ne menja podelu rada ni redosled; to je dopuna merenja u probi.
+Revisit trigger: `reveal 09`, i C3 kad sloj za salu proradi.
+```
+
+```
+Nalaz: R8 (GPT, krug 1) — kriterijum 06.2 („izmenjeni potezi se odbijaju") može da prejudicira odluku taska 01 o tome šta server proverava.
+Zašto sada ne blokira: kriterijum se već poziva na odluku taska 01; tačan primer zavisi od te odluke.
+Revisit trigger: `reveal 06`, kad je task 01 zatvoren.
+```
+
+```
+Nalaz: R1, deo o rokovima (GPT, krug 1) — rokovi za 03 i 07 poklapaju se sa rokovima njihovih ulaza.
+Zašto sada ne blokira: Lukina reč uz `apply 00`: procene vremena se ne doteruju. Primopredaje iz R1 su upisane u graf.
+Revisit trigger: C0 u 02:00.
 ```
 
 ---
@@ -1181,3 +1203,4 @@ Revisit trigger:
 - **2026-12-05 oko 22:45, chat (ista sesija), uz kapiju `continue 00`:** „20 - da; 26 - slazem se sa preporukom; 27 - da; 24 i 25 - Kaludev ima server sa javnom adresom, pristupa mu preko ssh, vec hostuje neke stvari na njemu, mislim da proba nije neophodna odmah; continue 00"
 - **2026-12-05 oko 23:05, chat (ista sesija), bez kapije:**
   > Ne svidjaju mi se taskovi. Prva stvar, imamo dovoljno vremena, ne bih zrtvovao potencijalni kvalitet zbog toga, pogotovo jer se dobija 25% poena za technical execution. Koristimo sealed pass, mozemo i deep, tek smo na pola vremena, a ako bas do 02:00 ne budemo bili dobri sa vremenom razmislicemo o brzem pristupu. Zar ne bi bilo bolje da jedan(prvi) task bira arhitekturu i tehnicke projektne odluke, drugi moze dizajn deo ili nesto vezano za to, treci moze konfiguraciju servera i ostalo.
+- **2026-12-05 oko 23:50, chat (ista sesija), uz kapiju `apply 00`:** „apply 00; adresiraj samo blockere, nemamo vremena da se bavimo sitniciama, procenom vremena i rizika, agenti uvek precene koliko im vremena treba da urade nesto."
