@@ -1,0 +1,94 @@
+{
+  "project": "[Project name]",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "[Project name]",
+      "claim": "[One sentence: who can now do what, that they could not do before.]",
+      "team": "[Name One · Name Two · Name Three]",
+      "notes": "On screen while we set up. Nothing is said here; the clock starts with the next slide."
+    },
+    {
+      "kind": "statement",
+      "kicker": "Problem",
+      "headline": "[One person, one painful moment, in one sentence.]",
+      "support": "[What happens today without us: the cost, the wait, or the mistake. No market history.]",
+      "seconds_5": 25,
+      "seconds_3": 15,
+      "notes": "Make the judges feel the frustration. One concrete situation, not a category of users."
+    },
+    {
+      "kind": "statement",
+      "kicker": "What we built",
+      "headline": "[We built X, which lets Y do Z.]",
+      "support": "[The one thing it does well. If the organizer gave a measure, say our result here.]",
+      "seconds_5": 15,
+      "seconds_3": 10,
+      "notes": "One sentence, then straight to the demo. Do not explain the technology yet."
+    },
+    {
+      "kind": "points",
+      "kicker": "Live demo",
+      "headline": "[The one flow we show, from the problem to the result.]",
+      "points": [
+        "[Step 1: the real input we start from.]",
+        "[Step 2: what our system does with it. This part is real, not prepared.]",
+        "[Step 3: the result the user gets, and why it matters.]"
+      ],
+      "demo": true,
+      "seconds_5": 135,
+      "seconds_3": 80,
+      "notes": "Switch to the product. One person talks, one person drives. Say why each step matters, not what is being clicked. If it stalls: one retry, then the backup: screenshots by default, the recording only if the organizers allow video. For 3 minutes drop the second example, keep the main flow."
+    },
+    {
+      "kind": "metric",
+      "kicker": "Result",
+      "value": "[00%]",
+      "label": "[What this number measures, in plain words.]",
+      "how": "[How we measured it: on what data, how many cases, compared to what.]",
+      "seconds_5": 20,
+      "seconds_3": 10,
+      "notes": "Only a number we actually measured on the version we are showing. If there is no measure, change this slide to kind 'evidence' with a before-and-after screenshot."
+    },
+    {
+      "kind": "evidence",
+      "kicker": "How we used Air",
+      "headline": "[One decision where Air changed the outcome, in one sentence.]",
+      "image_note": "real screenshot: our Air session and the review note we sent back",
+      "caption": "[What we handed to the agent, what we caught in review, how we verified it.]",
+      "seconds_5": 45,
+      "seconds_3": 30,
+      "notes": "Required by the organizers: the final demo must show how we used JetBrains Air. Preferred: the author opens the real Air session on their own laptop and shows one task: the request and context, the change, the check. If switching laptops is not practical, show the same steps with screenshots captured during the build. Say what the agent did and what we decided or caught, and what was done outside Air. Nothing is re-run in Air just for the demo. This slot stays in every version."
+    },
+    {
+      "kind": "points",
+      "kicker": "How it works",
+      "headline": "[The hard part we solved, in one sentence.]",
+      "points": [
+        "[What we built ourselves, and what comes from a model, an API or a framework.]",
+        "[The one deliberate trade-off, and why we made it.]",
+        "[What is real in the demo and what was prepared for it.]"
+      ],
+      "seconds_5": 30,
+      "seconds_3": 15,
+      "notes": "For engineer judges this is where trust is won. Be direct about what works and what does not. For 3 minutes say only points 1 and 3."
+    },
+    {
+      "kind": "statement",
+      "kicker": "Limits and next",
+      "headline": "[What it does not do yet, and the next thing we would build.]",
+      "support": "[One honest limitation. One concrete next step.]",
+      "seconds_5": 10,
+      "seconds_3": 0,
+      "notes": "Dropped in the 3-minute version; the limitation moves into the closing sentence."
+    },
+    {
+      "kind": "statement",
+      "kicker": "In one sentence",
+      "headline": "[Who, with what, gets which result.]",
+      "seconds_5": 10,
+      "seconds_3": 10,
+      "notes": "Say it and stop. If there is time left, do not fill it."
+    }
+  ]
+}
