@@ -57,3 +57,99 @@ Pitanja za Luku:
 5. Sme li ime igre da sadrži „Kodee", „Kotlin" ili „JetBrains"? Preporuka: ime bez tih reči, a Kodee i logo su na ekranu.
 
 SEALED_READY 02
+
+---
+
+## Framing diff — 02
+
+*Napisao lead na `reveal 02`, 2026-12-06 00:45. Drugi pass je `gemini-pass.md`: Gemini (Neon) menja GPT (Astra). `gpt-pass.md` je prazan obrazac, bez `SEALED_READY`.*
+
+*Računi su iz znanja, nivo 5, dok se ne provere na slici i na telefonu. Slaganje dva modela nije dokaz.*
+
+### Odluke koje smo videli obojica
+
+1. **Prikaz problema i rešenja je glavni čvor,** i mirna slika na jednu sekundu ne meri čitanje u pokretu. Razlika je u tome kada stiže signal: ja tražim stranicu za probu sa kapijom u pokretu još u ovom tasku (oko 02:15), a Gemini to ostavlja prvom prototipu u tasku 05 (oko 06:00).
+2. **Tri kapije određuju dužinu čipa** (Gemini računa oko 105 px po kapiji, ja oko 109 px), a paket „agenti i Air" je teži slučaj od Kotlin simbola.
+3. **Fajl sa podešavanjima je ugovor sa taskovima 01 i 05.** Jedinice moraju da odgovaraju simulaciji.
+4. **Ograničenja sadržaja su ugovor za task 08:** neprijatelj, čip, ispravljen primer. Gemini dodaje i pitanje za čoveka sa štanda.
+5. **iPad:** pet blokova se ne čita odjednom sa 3 m.
+6. **Kodee i logo:** od sredstava zavisi izgled. Ja pitam šta je dozvoljeno, Gemini da li fajlove već imamo.
+7. **Ime** mora da važi za sve pakete i da bude naše.
+8. **Oblik uz boju,** posebno žuta stepenica u moći Air.
+9. **Granica 02:00** se probija ako se ekrani doteruju pre ugovora za 05, 07 i 08.
+10. **Deep,** sa istim glavnim okidačima: slab oracle i više alternativa.
+
+### Odluke koje sam video samo ja
+
+1. Rupe u probi čitanja: čitanje pomešano sa znanjem; isti par u obe varijante; tim meri „prepoznaje", a stranci „čita prvi put"; tri gledaoca ne rangiraju. Prag je dao Gemini: dva od tri.
+2. Koliko nosi znanje: nasumičan izbor pogađa svaku drugu kapiju, pa treba jedan broj. Sme li red kapija da se preskoči.
+3. Sijalica i broj kapija po rundi: početnik možda nema nijedan izbor bez pomoći.
+4. Ispravljen primer se ne čita za pola sekunde u letu; mesto čitanja menja ograničenje.
+5. Brojevi su polazne vrednosti; šta se računom može proveriti pre igranja.
+6. Ekran u browseru je niži od 640 px.
+7. Redosled po potrošačima: task 08 je prvi; task 06 koristi ekrane, a nije u redu „Blokira".
+8. Provera da ime nije zauzeto, i zaštićene reči u imenu.
+9. Jedan izvor za brojeve, i ko menja fajl kad se task zatvori.
+
+### Odluke koje je video samo drugi model
+
+1. **Upravljanje jednim palcem:** prevlačenje u donjoj zoni ili dodir polovine ekrana, i palac koji zaklanja donji deo. Ovo sam propustio, a nosi mnogo: menja preciznost izbora kapije, visinu polja igre (račun B), i zapis poteza u ugovoru taska 01.
+2. Kapija mora da bude dovoljno široka i za sigurno sletanje, a ne samo za tekst.
+3. Kako ekrani izgledaju kad operater isključi oživljavanje ili upis, ili kad se oni iseku.
+4. **Panel operatera po postavci traži i ime događaja, težinu i nagrade.** Provereno: `00-init/task.md`, red 117, kriterijum Operator Experience (15%). Pitanje 6 u intake-u taska 02 to nema.
+5. Proba se radi sa telefonom u ruci i palcem na mestu, na tri kapije i na oba tipa čipa. Skica iPad-a se u istoj sesiji gleda sa 3 m.
+6. Prelaz sa dve na tri kapije je broj u pravilima.
+7. Font za UI, pored JetBrains Mono za kod.
+8. `recommend` sužen na najrizičnije izbore.
+9. Događaj „deliverable je uputstvo": review proverava da 05, 07 i 08 mogu doslovno da rade po dokumentu.
+
+### Zajedničke pretpostavke koje nijedan nije dokazao
+
+**A. Čip na tri kapije se čita.** Od 105 do 109 px po kapiji, tekstu ostaje oko 93 px; na dve kapije oko 153 px. Znak je širok 0,6 veličine fonta. Ugao je visina velikog slova na 35 cm od oka.
+
+| Font | Znakova, tri kapije | Znakova, dve kapije | Visina slova | Ugao |
+|---|---|---|---|---|
+| 28 px | 5 | 9 | 3,7 mm | 36′ |
+| 24 px | 6 | 10 | 3,2 mm | 31′ |
+| 20 px | 7 | 12 | 2,6 mm | 26′ |
+| 16 px | 9 | 15 | 2,1 mm | 21′ |
+
+Za tekst koji se čita pogledom, standard za ekrane u vozilu (ISO 15008, iz znanja) preporučuje 20′ i više, za miran tekst. Naš tekst se kreće i ima jednu sekundu, pa računam sa 24 do 28 px. **Zaključak: tri kapije nose 5 do 6 znakova.** „Review" (6) je na granici, „Worktree" (8) ne staje. Paket „agenti i Air" na tri kapije traži sličicu, ili ostaje na dve.
+
+**B. Jedna sekunda čitanja na kraju runde određuje najveću brzinu.** Kapija mora da bude vidljiva bar 1 s pre nego što Kodee stigne do nje: brzina penjanja ≤ visina vidljiva iznad Kodee-ja / 1 s. Kodee stoji na trećini polja igre odozdo; HUD uzima oko 40 px.
+
+| Ekran | Bez trake za palac | Sa trakom od 96 px |
+|---|---|---|
+| 360×640, kako piše u intake-u | 400 px/s | 336 px/s |
+| iPhone SE u Safariju, oko 528 px visine sveta | 325 px/s | 261 px/s |
+
+Oba pass-a računaju na „oko 1 s" pri kraju runde, a nijedan nije vezao taj broj za brzinu. Traka za palac na dnu, koju Gemini preporučuje, košta oko 20% vremena čitanja na malom ekranu. Brzina preko ovih granica je moguća samo ako se čipovi vide ranije, već u najavi.
+
+**C. Kalendar.** Oba pass-a računaju da ono što drugi čekaju stigne oko 02:00. Račun (procene lead-a; sealed je trajao 17 minuta, reveal oko 30):
+
+| Kada | Šta |
+|---|---|
+| 00:45 | kartica |
+| oko 00:55 | odgovori i `continue 02` |
+| oko 01:20 | `recommend 02`, oba modela |
+| oko 01:30 | sinteza i plan |
+| oko 02:05 | varijante kao slike i stranica za probu |
+| oko 02:20 | proba sa ljudima; dok traje, pišem brojeve i fajl |
+| oko 02:30 | izbor, ograničenja sadržaja, brojevi |
+| oko 02:45 | review prve faze prihvaćen |
+| oko 03:40 | ekrani |
+| oko 04:30 | ime, osećaj, završni review i `apply` |
+
+Granica 02:00 se probija za oko 45 minuta za ono što čekaju 08 i 05, a za oko dva i po sata za ceo task. Task 08 posle toga ima oko 2 h 45 min do 05:30, što je dovoljno. Ekrani stižu oko 03:40, tik pred početak izrade u 05 i 07 (04:00). Po grafu `sealed 05` i `sealed 07` čekaju da se 02 zatvori, dakle 04:30; ako krenu na prihvaćenu fazu, kreću oko 02:45 i oko 03:50.
+
+**D. iPad sa 3 m.** Font od 63 do 93 px daje 18 do 27 znakova u redu i 6 do 10 redova (račun iz sealed pass-a). Gemini predlaže da kod od tri sličice stalno stoji krupno, da se čita sa 3 m. Sličica koja se prepoznaje pogledom sa 3 m treba oko 1°, to jest oko 52 mm ili 272 px. Tri takve zauzimaju 816 od 1024 px širine. Kod čitljiv sa 3 m i kula ne staju zajedno. Sa 1,5 m dovoljno je oko 136 px po sličici. QR od 10 cm skenira se sa oko 1 m.
+
+**E. Ljudi za probu noćas.** Oba pass-a kažu „poželjno troje van tima". Ima li ih u sali posle ponoći: `unknown` (pitanje 2).
+
+**F. Koliko igrača uopšte vidi tri kapije.** Oba pass-a uzimaju tri kapije kao najteži slučaj. Ako prelaz dolazi posle 45. sekunde, a početnik pada za 15 do 30 s, većina igrača sa štanda vidi samo dve. Ne može da se izračuna dok nema brojeva. Posledica za dizajn: tri kapije mogu da ostanu za kasnu igru, gde se parovi već prepoznaju, a par u paketu može da nosi oznaku „staje na tri kapije".
+
+### Gde se pass-ovi ne slažu
+
+- **Jedinice u fajlu.** Gemini: širina 1000 i ms, bez čekanja taska 01. Ja: zavisi od taska 01. Odluka lead-a, jer se lako vraća: celi brojevi, u px skice od 360 i u ms. Tako se broj čita pravo sa skice, a pretvaranje u korake simulacije radi `sim/`. Task 01 potvrđuje.
+- **Kod od tri sličice sa 3 m.** Račun D. Ide u `recommend 02`, uz raspored iPad-a.
+- **Proba u pokretu sada ili u tasku 05.** Uzimam oba: Gemini-jevu probu sa telefonom u ruci i moju stranicu sa kapijom u pokretu, na istoj stranici.
