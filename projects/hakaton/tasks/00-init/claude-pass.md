@@ -489,3 +489,103 @@ Luka (`luka.md`) predlaže da ne polazimo od pitanja šta privlači pažnju, neg
 - **Šta bi promenilo preporuku:** proba sa troje ljudi padne → B1 kao jezgro · tim hoće najmanji rizik → B3 sa zajedničkim boss-om · organizatori kažu da Air mora da bude u prvom planu → treći čin postaje cela igra (B1 sa tri trake) · druga dva modela nađu rupu u prvoj ideji koju ja ne vidim.
 
 RECOMMEND_READY 00
+
+## Sinteza preporuka 2 — 00
+
+*Lead: Claude (Fable), 2026-12-05 18:43. Do roka: 17 h 16 min. Sva tri pass fajla imaju „Preporuka 2 — 00" i `RECOMMEND_READY 00`. Zbirove u tuđim tabelama proverio sam na uzorku, po dva reda iz svake; slažu se sa formulom.*
+
+**Tri preporuke, svaka u jednoj rečenici:**
+
+- **Claude, N-Claude-1 „Friday Deploy" (84):** 60 sekundi mikro-zadataka u tri čina: ručno, sa IDE-om, sa agentima u Air-u.
+- **GPT, B1 „Don't Ship That!" (89):** traka sa pošiljkama bez ijedne linije koda; kočiš pogrešnu, pa zadaš uslov. Bod iza je njegov N-GPT-1 „Bring Back the Bridge" (88).
+- **Gemini, N-Gemini-1 „Air Swarm: Production Meltdown" (93):** kartice prevlačiš levo ili desno, uz IDE i Air moći i zajedničkog boss-a na iPad-u. Sigurnija varijanta je N-Gemini-3 „Merge or Revert!" (87).
+
+### Spojena tabela: 19 ideja sa liste
+
+*Sortirano po proseku. GPT u proseku daje oko 10 bodova više od druga dva modela (72,6 prema 63,5 i 62,6), pa redosled govori više od samog broja.*
+
+| ID | Ideja | Claude | GPT | Gemini | Prosek | Raspon |
+|---|---|---|---|---|---|---|
+| B1 | Don't Ship That! | 77 | 89 | 83 | 83,0 | 77–89 |
+| B3 | Patchfall / Typefall | 73 | 84 | 81 | 79,3 | 73–84 |
+| B4 | Refactor Raid / Refactor Crew | 72 | 85 | 80 | 79,0 | 72–85 |
+| A1 | Bug Dash | 72 | 78 | 66 | 72,0 | 66–78 |
+| A4 | Nađi liniju | 65 | 81 | 65 | 70,3 | 65–81 |
+| B2 | Padajući objekti | 67 | 74 | 70 | 70,3 | 67–74 |
+| C1 | Loptice sa moćima | 59 | 80 | 70 | 69,7 | 59–80 |
+| B5 | Kodee Runner | 70 | 72 | 66 | 69,3 | 66–72 |
+| A3 | Dva isečka, jedan izbor | 61 | 71 | 67 | 66,3 | 61–71 |
+| B6 | KodeeClicker | 67 | 72 | 57 | 65,3 | 57–72 |
+| A2 | Kodee Says / IDE Myth Beat | 69 | 72 | 53 | 64,7 | 53–72 |
+| D2 | Planete | 58 | 72 | 63 | 64,3 | 58–72 |
+| D3 | Klađenje i berza 2031 | 66 | 65 | 60 | 63,7 | 60–66 |
+| A5 | Pogodi reč iz Kotlina | 63 | 64 | 60 | 62,3 | 60–64 |
+| D1 | Dan u JetBrains-u | 61 | 64 | 56 | 60,3 | 56–64 |
+| C2 | Choose your fighter | 57 | 65 | 50 | 57,3 | 50–65 |
+| C4 | Business Card Battle | 49 | 67 | 54 | 56,7 | 49–67 |
+| C3 | Borba u realnom vremenu | 50 | 66 | 47 | 54,3 | 47–66 |
+| D4 | QR lov „Lost Kodees" | 50 | 58 | 42 | 50,0 | 42–58 |
+
+### Nove ideje
+
+*Svaku je bodovao samo njen autor. Tuđe sam bodovao i ja, ali ne naslepo: video sam autorove ocene.*
+
+| ID | Ideja | Autor | Ocena autora | Ocena Claude-a |
+|---|---|---|---|---|
+| N-Gemini-1 | Air Swarm: Production Meltdown — kartice levo ili desno, IDE i Air moći, zajednički boss na iPad-u | Gemini | 93 | 81 |
+| N-GPT-1 | Bring Back the Bridge — vrati stariju verziju jednog dela mosta i spasi kolonu Kodee-ja (Local History) | GPT | 88 | 76 |
+| N-Gemini-3 | Merge or Revert! — kartice sa kodom, „X-Ray" kao inspekcija; na kraju profil i kod koji te je prevario | Gemini | 87 | 78 |
+| N-Claude-1 | Friday Deploy — 60 s mikro-zadataka: ručno, pa IDE, pa Air | Claude | 84 | — |
+| N-Gemini-2 | Air Clash: Async Agent Arena — izaberi tri agenta; bitka protiv sačuvanog tima | Gemini | 81 | 64 |
+| N-GPT-2 | Keep Both! — spoji korisne delove dve uporedne izmene da Kodee prođe | GPT | 79 | 72 |
+| N-Claude-3 | Booth Split — dilema minuta, ceo štand glasa | Claude | 75 | — |
+| N-Claude-2 | Incident! — ekipa viče naredbe jedni drugima | Claude | 66 | — |
+
+Moje ocene po merilima (M1–M8): N-Gemini-1: 4 5 4 3 4 5 3 5 = 81 · N-GPT-1: 4 5 3 4 4 4 2 4 = 76 · N-Gemini-3: 3 5 3 5 4 3 4 5 = 78 · N-GPT-2: 3 5 3 4 5 3 2 4 = 72 · N-Gemini-2: 3 5 4 2 2 4 2 3 = 64.
+
+**Autor svoju ideju ocenjuje više.** Moja ocena tuđe nove ideje je za 7 do 17 bodova niža od autorove. Ista korekcija verovatno važi i za moj „Friday Deploy": 84 treba čitati kao sedamdeset i nešto.
+
+### Slaganje
+
+1. **Prva tri mesta sa liste su ista kod sva tri modela:** B1, pa B3 i B4. B1 je prvi kod svih.
+2. **Tri glavna predloga su ista igra sa tri lica.** Zajedničko je sve ovo: runda od 45 do 60 s, jedan prst, svako na svom telefonu, isto seme za sve · igrač pregleda ono što ide ka produkciji i zaustavlja pogrešno · moć IDE-a se otključa u toku runde · Air su agenti koji rade uporedo · server sam ponovo odigra rundu i tako proverava rezultat · telefon igra dalje kad veza pukne · iPad pokazuje zajednički trenutak i tabelu po satu · na kraju stoji ono što te je prevarilo, i pitanje za čoveka sa štanda.
+3. **Niko ne predlaže igru u realnom vremenu.** C3, C2, C4 i D4 su na dnu kod sva tri. Ako tim hoće borbu, sva tri kažu isto: protiv sačuvanog protivnika, nikad uživo.
+4. **Ista najjeftinija proba kod sva tri:** gola stranica na telefonu, troje ljudi, bez objašnjenja; meri se vreme do prvog tačnog poteza.
+5. Tabela po satu i „najbliži rival" umesto tabele celog dana. (sva tri)
+6. „Kodee Says" sa pokretom telefona prolazi sito, ali ga niko ne stavlja u vrh. (Claude, Gemini)
+7. Formati sa čitanjem i kucanjem (A2, A5, D1) su nisko kod sva tri.
+
+### Materijalno neslaganje
+
+1. **Jedan potez do kraja, ili mnogo mikro-zadataka.** GPT i Gemini: jedan potez (kočnica ili levo-desno), uz moći. Claude: dvadeset različitih mikro-zadataka. Njihov argument: raznovrsnost traži da se svaki novi zadatak shvati za sekundu, i svaki je nova prilika za zabunu. Moj: raznovrsnost donosi revanš i najbolje koristi uporedne sesije agenata.
+2. **Kako izgleda „pogrešna izmena".** GPT: bez koda, sličica i broj koji se ne slažu. Gemini: kartica sa tri do četiri linije koda. Claude: reči iz koda koje se dodiruju, bez čitanja. Što je više pravog koda, veza sa alatom je jača, a prvi potez sporiji.
+3. **C1, loptice sa moćima:** Claude 59, GPT 80, Gemini 70. GPT je ocenio oblik u kom novi igrač ulazi u talas koji već traje.
+4. **Težine.** Claude i GPT bi dali više povodu za razgovor (M4). Gemini bi dao više tehničkom utisku (M6) i operateru (M8). Vrh ostaje isti u svakoj varijanti.
+
+**Kako se ovo rešava.** Prvo i drugo su pitanja koja rešava proba, a ne nova rasprava: ili stranac shvati potez za dve sekunde, ili ne shvati. Uz to se ne isključuju: jedan potez je najtanji put, a mikro-zadaci se dodaju kao širina kad jezgro proradi. Treće ne menja izbor. Četvrto je Lukin sud. Unakrsno ispitivanje zato ne predlažem.
+
+### Dokaz koji nedostaje
+
+1. **Nivoa 1 nema.** Niko ništa nije igrao; sve ocene su nivo 5.
+2. Nove ideje nisu bodovala sva tri modela. Po pravilu iz „Drugog kruga" to treba uraditi pre izbora; predlažem da to zameni proba prototipa, a odlučuje Luka (pitanje 22).
+3. Safari na iPhone-u: uređaja nemamo, a žiri ga verovatno ima.
+4. Javni server iz sale: kašnjenje i prekidi nisu mereni.
+5. Sadržaj: svaka situacija u igri treba da bude proverena u našem IDE-u.
+
+### Lista za izbor
+
+- **A — „Pregled pre produkcije".** To je B1 i sve oko njega: N-Gemini-1, N-Gemini-3, treći čin N-Claude-1. Igrač jednim prstom pregleda izmene koje idu ka produkciji i zaustavlja pogrešnu. Zatim dobija više agenata uporedo (Air), pa inspekcije IDE-a koje same obeleže sumnjivo. B1 ima prosek 83,0 i prvo mesto kod sva tri modela.
+- **B — „Bring Back the Bridge"** (N-GPT-1). Bez koda: kolona Kodee-ja, most, i vraćanje starije verzije jednog dela (Local History). Najlepše za gledanje na iPad-u. Rizik su crtanje nivoa i grafika; Air-a u igri nema. Autor 88, Claude 76.
+- **C — „Patchfall" sa zajedničkim boss-om** (B3 i B4). Po DR-7 najsigurniji tip igre. Slabija veza sa alatom i slabiji povod za razgovor. Proseci 79,3 i 79,0.
+- **D — Asinhrona arena** (N-Gemini-2, C1). Za tim koji hoće borbu: biraš tri agenta i boriš se protiv sačuvanog tima. Najveći rizik (balans, grafika) i najslabiji povod za razgovor. Autor 81, Claude 64; C1 ima prosek 69,7.
+
+**Preporuka lead-a: A.** Ne zato što je u njoj i moj predlog, nego zato što su do nje nezavisno došla sva tri modela. Redosled izrade:
+
+1. **Jezgro:** jedan potez, 60 s, isto seme, i kraj sa „evo šta te je prevarilo". To je B1, i to je najtanji put.
+2. **Poruka:** više agenata uporedo (Air), pa inspekcije IDE-a koje obeleže sumnjivo.
+3. **Otpornost:** server ponovo odigra rundu; tabela po satu; zajednički trenutak na iPad-u.
+4. **Širina, tu ide „overkill":** još vrsta zadataka (mikro-zadaci iz mog predloga), „duh" rivala, botovi, pojačanje od čoveka sa štanda.
+
+**Lice igre** (neslaganje 2) ne treba birati sada. Prvi task grafa pravi tri gola prototipa prvih dvadeset sekundi, uporedo, u tri sesije agenata: sličice bez koda, kartice sa kodom, i reči koje se dodiruju. Tim ih odigra na svojim telefonima i bira. To je ujedno prvi dokaz nivoa 1, i prvo poređenje agenata za kriterijum Air.
+
+**Odstupam od svoje „Preporuke 2" u jednom:** tamo je kostur bio niz mikro-zadataka, a ovde je jezgro jedan potez, sa mikro-zadacima kao širinom. Razlog: dva modela od tri i DR-7 stavljaju jedan potez ispred, a pravilo dana traži najtanji put prvo.

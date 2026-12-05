@@ -1,21 +1,24 @@
-## Za Luku — 2026-12-05 18:30
+## Za Luku — 2026-12-05 18:43
 
-**Do roka:** 17 h 29 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 17 h 16 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Tvoje odgovore na 18 i 19 preneo sam doslovno u `Relayed human input`. · Izveštaje DR-6, DR-7 i DR-8 sam commit-ovao, da ih vide i drugi računari.
+**Odlučio sam (lako se vraća):** Tuđe nove ideje bodovao sam i sam, da ne ostanu samo sa ocenom autora; ocene nisu slepe. · Unakrsno ispitivanje ne predlažem: razlike među modelima rešava proba, ne nova rasprava. · U sintezi odstupam od svoje „Preporuke 2": jezgro je jedan potez, a mikro-zadaci su širina koja se dodaje posle.
 
-Stanje: `building` — drugi krug preporuka je završen: Claude, GPT i Gemini imaju „Preporuka 2 — 00" i `RECOMMEND_READY 00`. Lead ih još nije spojio.
+Stanje: `building` — tri tabele su spojene; čeka se izbor tima. Graf pravim čim izaberete.
 
-Od poslednjeg puta: Stigla su sva tri izveštaja. · DR-6: prolaznika zaustavljaju ljudi koji vidljivo igraju i čovek sa štanda, a ne QR ni ekran; rezultat igre treba da traži objašnjenje. · DR-7 i DR-8: protiv igre u realnom vremenu, a za igru koja se vrti na telefonu i serveru šalje samo rezultat. · Air sesije su u terminalu i „Review Code" se ne koristi (tvoja odluka). · Tableta i iPhone-a nema; ekran štanda ide u prozoru browsera na laptopu.
+Od poslednjeg puta: Prva tri mesta sa liste su ista kod sva tri modela: B1 „Don't Ship That!" (prosek 83,0), pa B3 i B4. · Tri glavna predloga su ista igra sa tri lica: jedan prst, 45 do 60 s, pregledaš ono što ide ka produkciji. · Niko ne predlaže igru u realnom vremenu. · Autor svoju novu ideju ocenjuje za 7 do 17 bodova više nego ja.
 
-Pitanja (doslovno): nema novih.
+Pitanja (doslovno):
+20. [Lead] Koju opciju gradimo: A („Pregled pre produkcije": B1 i sve oko njega), B („Bring Back the Bridge"), C („Patchfall" sa zajedničkim boss-om) ili D (asinhrona arena)? → Preporuka: A. Opcije su u odeljku „Spojena tabela i lista za izbor".
+21. [Lead] Ako je A: kako biramo lice igre, to jest da li je pogrešna izmena sličica bez koda (GPT), kartica sa kodom (Gemini) ili reči koje se dodiruju (Claude)? → Preporuka: ne birati sada. Prvi task grafa pravi sva tri kao gole prototipe, uporedo, a tim bira posle deset minuta igranja na svojim telefonima.
+22. [Lead] Hoćeš li još jedan krug ocena, u kom GPT i Gemini boduju tuđe nove ideje? → Preporuka: ne. Proba prototipa je jači dokaz od još jednog kruga ocena.
 
 Odluke:
-- **iPhone:** žiri će verovatno skenirati i iPhone-om, a mi ga nemamo za probu. Preporuka: pozajmi iPhone na deset minuta čim prva verzija proradi. Do tada proveravamo u WebKit-u kroz Playwright, što nije isto što i Safari na telefonu.
+- **iPhone** (ostaje od 18:30): pozajmi jedan na deset minuta čim prva verzija proradi.
 
-Posle tvog odgovora: —
+Posle tvog odgovora: `continue 00` (lead): zapis odluke u `decisions.md`, pravila dana, i graf sa folderima taskova. Prvi task su tri prototipa prvog poteza; uporedo idu server, ekran za iPad i panel operatera. Zatim `review 00` → GPT.
 
-Sledeća kapija: `continue 00` → Claude (Fable).
+Sledeća kapija: upiši odgovore na 20–22 u `luka.md` (ili mi odgovori u chatu), pa `continue 00` → Claude (Fable).
 
 *(Piše samo lead.)*
 
@@ -33,7 +36,7 @@ Sledeća kapija: `continue 00` → Claude (Fable).
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Drugi krug preporuka je završen (Claude, GPT, Gemini). `continue 00` → Claude (Fable): spojena tabela bodova i lista za izbor. Graf tek posle izbora ideje; zatim `review 00` → GPT.
+**Next step:** Tim bira opciju (pitanja 20–22 na kartici). Zatim `continue 00` → Claude (Fable): zapis odluke, pravila dana i graf. Posle grafa `review 00` → GPT.
 
 ### Aktivirani elementi
 
@@ -45,7 +48,7 @@ Sledeća kapija: `continue 00` → Claude (Fable).
 | Luka odobrava okvir | Deep, uvek | da, 2026-12-05, `luka.md` |
 | `recommend 00`: nezavisne preporuke oba modela, pa sinteza lead-a | okidač: više razumnih alternativa (sva tri pass-a) | da, 2026-12-05; sinteza u `claude-pass.md` |
 | Ciljana provera zvanične dokumentacije za Air | okidač: sveže spoljno znanje (Claude; Gemini u blažem obliku) | da, 2026-12-05; nalaz u `claude-pass.md` |
-| `recommend 00`, krug 2: Claude, GPT i Gemini boduju sve ideje po zajedničkim merilima, pa sinteza lead-a | Lukina reč iz chata, 2026-12-05 oko 17:40 (`Relayed human input`); novi odgovori organizatora menjaju okvir | |
+| `recommend 00`, krug 2: Claude, GPT i Gemini boduju sve ideje po zajedničkim merilima, pa sinteza lead-a | Lukina reč iz chata, 2026-12-05 oko 17:40 (`Relayed human input`); novi odgovori organizatora menjaju okvir | da, 2026-12-05; sinteza u `claude-pass.md` |
 | Checkpoint-i sa pet polja · rani prototip ili provera sa Lukom · checkpoint „prva stvarna upotreba" | okidač: slab oracle, kasni signal, zavisnost od korisnika (sva tri pass-a) | |
 | Provera da član može doslovno da izvrši svoj deo grafa | događaj: deliverable je plan za osobu (GPT) | |
 | Zapis u `decisions.md`: pravila dana i izbor ideje | odluka ispunjava kriterijum za zapis; pravila dana po intake-u | |
@@ -593,6 +596,73 @@ Fajl se završava sa `RECOMMEND_READY 00`.
 
 ---
 
+## Spojena tabela i lista za izbor (`continue 00`, posle drugog kruga)
+
+*(Lead, 2026-12-05 18:43. Cela sinteza, sa slaganjem, neslaganjem i dokazom koji nedostaje, je u `claude-pass.md`, odeljak „Sinteza preporuka 2 — 00". Ovde je ono od čega zavisi izbor tima.)*
+
+**19 ideja sa liste, tri modela.** Sortirano po proseku. GPT u proseku daje oko 10 bodova više od druga dva modela, pa redosled govori više od samog broja.
+
+| ID | Ideja | Claude | GPT | Gemini | Prosek | Raspon |
+|---|---|---|---|---|---|---|
+| B1 | Don't Ship That! | 77 | 89 | 83 | 83,0 | 77–89 |
+| B3 | Patchfall / Typefall | 73 | 84 | 81 | 79,3 | 73–84 |
+| B4 | Refactor Raid / Refactor Crew | 72 | 85 | 80 | 79,0 | 72–85 |
+| A1 | Bug Dash | 72 | 78 | 66 | 72,0 | 66–78 |
+| A4 | Nađi liniju | 65 | 81 | 65 | 70,3 | 65–81 |
+| B2 | Padajući objekti | 67 | 74 | 70 | 70,3 | 67–74 |
+| C1 | Loptice sa moćima | 59 | 80 | 70 | 69,7 | 59–80 |
+| B5 | Kodee Runner | 70 | 72 | 66 | 69,3 | 66–72 |
+| A3 | Dva isečka, jedan izbor | 61 | 71 | 67 | 66,3 | 61–71 |
+| B6 | KodeeClicker | 67 | 72 | 57 | 65,3 | 57–72 |
+| A2 | Kodee Says / IDE Myth Beat | 69 | 72 | 53 | 64,7 | 53–72 |
+| D2 | Planete | 58 | 72 | 63 | 64,3 | 58–72 |
+| D3 | Klađenje i berza 2031 | 66 | 65 | 60 | 63,7 | 60–66 |
+| A5 | Pogodi reč iz Kotlina | 63 | 64 | 60 | 62,3 | 60–64 |
+| D1 | Dan u JetBrains-u | 61 | 64 | 56 | 60,3 | 56–64 |
+| C2 | Choose your fighter | 57 | 65 | 50 | 57,3 | 50–65 |
+| C4 | Business Card Battle | 49 | 67 | 54 | 56,7 | 49–67 |
+| C3 | Borba u realnom vremenu | 50 | 66 | 47 | 54,3 | 47–66 |
+| D4 | QR lov „Lost Kodees" | 50 | 58 | 42 | 50,0 | 42–58 |
+
+**Nove ideje.** Svaku je bodovao samo njen autor. Tuđe je bodovao i lead, ali ne naslepo. Autor svoju ideju ocenjuje za 7 do 17 bodova više nego lead.
+
+| ID | Ideja | Autor | Ocena autora | Ocena Claude-a |
+|---|---|---|---|---|
+| N-Gemini-1 | Air Swarm: Production Meltdown — kartice levo ili desno, IDE i Air moći, zajednički boss na iPad-u | Gemini | 93 | 81 |
+| N-GPT-1 | Bring Back the Bridge — vrati stariju verziju jednog dela mosta i spasi kolonu Kodee-ja (Local History) | GPT | 88 | 76 |
+| N-Gemini-3 | Merge or Revert! — kartice sa kodom, „X-Ray" kao inspekcija; na kraju profil i kod koji te je prevario | Gemini | 87 | 78 |
+| N-Claude-1 | Friday Deploy — 60 s mikro-zadataka: ručno, pa IDE, pa Air | Claude | 84 | — |
+| N-Gemini-2 | Air Clash: Async Agent Arena — izaberi tri agenta; bitka protiv sačuvanog tima | Gemini | 81 | 64 |
+| N-GPT-2 | Keep Both! — spoji korisne delove dve uporedne izmene da Kodee prođe | GPT | 79 | 72 |
+| N-Claude-3 | Booth Split — dilema minuta, ceo štand glasa | Claude | 75 | — |
+| N-Claude-2 | Incident! — ekipa viče naredbe jedni drugima | Claude | 66 | — |
+
+**Gde se modeli slažu:**
+
+- Prva tri mesta sa liste su ista kod sva tri: B1, pa B3 i B4.
+- Tri glavna predloga (N-Claude-1, B1, N-Gemini-1) su ista igra sa tri lica: jedan prst, 45 do 60 s, pregledaš ono što ide ka produkciji, moć IDE-a se otključa u rundi, Air su agenti uporedo, server sam proveri rezultat, na kraju pitanje za čoveka sa štanda.
+- Niko ne predlaže igru u realnom vremenu. Ako borba, onda protiv sačuvanog protivnika.
+
+**Gde se razilaze:** jedan potez do kraja (GPT, Gemini) ili mnogo mikro-zadataka (Claude) · pogrešna izmena kao sličica bez koda (GPT), kao kartica sa kodom (Gemini), ili kao reči koje se dodiruju (Claude) · C1: 59, 80 i 70. Prva dva rešava proba, ne nova rasprava.
+
+**Lista za izbor:**
+
+- **A — „Pregled pre produkcije".** To je B1 i sve oko njega: N-Gemini-1, N-Gemini-3, treći čin N-Claude-1. Igrač jednim prstom pregleda izmene koje idu ka produkciji i zaustavlja pogrešnu. Zatim dobija više agenata uporedo (Air), pa inspekcije IDE-a koje same obeleže sumnjivo. B1 ima prosek 83,0 i prvo mesto kod sva tri modela.
+- **B — „Bring Back the Bridge"** (N-GPT-1). Bez koda: kolona Kodee-ja, most, i vraćanje starije verzije jednog dela (Local History). Najlepše za gledanje na iPad-u. Rizik su crtanje nivoa i grafika; Air-a u igri nema. Autor 88, Claude 76.
+- **C — „Patchfall" sa zajedničkim boss-om** (B3 i B4). Po DR-7 najsigurniji tip igre. Slabija veza sa alatom i slabiji povod za razgovor. Proseci 79,3 i 79,0.
+- **D — Asinhrona arena** (N-Gemini-2, C1). Za tim koji hoće borbu: biraš tri agenta i boriš se protiv sačuvanog tima. Najveći rizik i najslabiji povod za razgovor. Autor 81, Claude 64; C1 ima prosek 69,7.
+
+**Preporuka lead-a: A,** ovim redom izrade:
+
+1. **Jezgro:** jedan potez, 60 s, isto seme, i kraj sa „evo šta te je prevarilo". To je najtanji put.
+2. **Poruka:** više agenata uporedo (Air), pa inspekcije IDE-a.
+3. **Otpornost:** server ponovo odigra rundu; tabela po satu; zajednički trenutak na iPad-u.
+4. **Širina, tu ide „overkill":** još vrsta zadataka, „duh" rivala, botovi, pojačanje od čoveka sa štanda.
+
+**Lice igre** ne treba birati sada. Prvi task grafa pravi tri gola prototipa prvih dvadeset sekundi, uporedo, u tri sesije agenata: sličice bez koda, kartice sa kodom, reči koje se dodiruju. Tim ih odigra na svojim telefonima i bira. Ostali taskovi (server, ekran za iPad, panel operatera) ne zavise od lica i kreću u isto vreme.
+
+---
+
 ## Pitanja za organizatora i mentore (spojeno iz tri pass-a)
 
 *Poređana po tome koliko menjaju šta gradimo. Prva tri pitaj odmah.*
@@ -715,3 +785,4 @@ Revisit trigger:
   > pitanje 18 - jesu u terminalu, ne koritimo review code, to nije vazno
   > pitanje 19 - nemamo ipad, koristicemo laptop (da bude isti ekran kao sto bi bio na ipadu), iphone nemamo.
   > recommend 00
+- **2026-12-05 oko 18:37, chat (ista sesija), uz kapiju `continue 00`:** „continue 00"
