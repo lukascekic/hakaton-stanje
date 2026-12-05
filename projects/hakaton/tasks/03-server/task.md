@@ -21,7 +21,7 @@ Odluke:
 - **D** (odlučuje Luka): otvoreno. Prenesi mu i odeljak „Za task 01" iz Plana.
 
 Posle tvog odgovora: obrađujem nalaze GPT-a, upisujem K0 i krećem fazu 1.
-Sledeća kapija: `challenge 03` → GPT (Sol) i, u zasebnoj sesiji, `falsify 03` → GPT (Sol). Kad oba završe i imaš izlaz K0: `continue 03` → Claude (Fable, ova sesija).
+Sledeća kapija: `challenge 03` → GPT (Sol). Kad završi, `falsify 03` → GPT (Sol), kao nov poziv; ne u isto vreme, jer oba pišu u `gpt-pass.md`. Kad oba završe i imaš izlaz K0: `continue 03` → Claude (Fable, ova sesija).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -42,7 +42,7 @@ Sledeća kapija: `challenge 03` → GPT (Sol) i, u zasebnoj sesiji, `falsify 03`
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** `challenge 03` → GPT (Sol) i, u zasebnoj sesiji, `falsify 03` → GPT (Sol); za to vreme kaludev kuca komande K0 na serveru. Zatim `continue 03` → Claude (Fable): nalazi, K0, faza 1.
+**Next step:** `challenge 03` → GPT (Sol), pa kad završi `falsify 03` → GPT (Sol), kao nov poziv; za to vreme kaludev kuca komande K0 na serveru. Zatim `continue 03` → Claude (Fable): nalazi, K0, faza 1.
 
 ### Aktivirani elementi
 
