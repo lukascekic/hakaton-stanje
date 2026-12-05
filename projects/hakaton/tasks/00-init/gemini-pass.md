@@ -105,3 +105,100 @@ Pitanja za Luku:
 **Šta ukupno presuđuje između pravaca:** (1) odgovori organizatora o načinu ocenjivanja (bina vs sto) i offline/hotspot uslovima, (2) stack i hardver koji tim već ima, i (3) ravnoteža između garantovane tehničke otpornosti (25% + 15% Operator) i efekta gužve (25% Gameplay) u roku od 24 sata.
 
 SEALED_READY 00
+---
+
+## Preporuka — 00
+
+**Do roka:** ~21 h 14 min (nedelja, 2026-12-06 12:00).
+*Provera kanonskog dokumenta (Deep): `workflow.md` verzija `0.4.0` poklapa se sa `bootstrap.md` (`0.4.0`).*
+
+### Sažetak preporuke
+
+**Preporuka #1 (glavni izbor): „Refactor Raid: Bug Boss Arena"** — grupna drop-in igra na telefonima (1–30+ igrača) + ugrađen lokalni tastaturni režim na laptopu, gde publika u brzim **15-sekundnim talasima** (ukupna runda 75–90 s, bez ispadanja) suzbija vizuelno očigledne bagove i „AI slop" na zajedničkom ekranu birajući prave **IntelliJ IDEA / WebStorm AST moći** iz verifikovane banke (`DR-3`), uz živu animaciju transformacije koda (pre → posle) i lokalni offline server (`TypeScript + SQLite + WebSocket`).
+
+- **Rezerva / najjednostavniji plan B (ako 20-minutni mrežni test padne ili tim želi čistu 1-uređaj arkadu bez telefona):** **„Patchfall: IDE Edition"** — Janina lokalna Tetris-lite arkada, ali prerađena tako da kolone nisu generički `String/Number/Method` već 3 stvarne IDE akcije + `REJECT (AI Slop)`.
+- **Druga alternativa sa telefonima (ako tim želi najbrži kod i fizički humor):** **„Kodee Says" bez kamere** (kaludev + Luka #1), ali sa ozbiljnim rizikom da žiri igru doživi kao kviz.
+- **Odbaciti kao glavnu igru:** **„Shortcut Hero: Kodee's Throne"** (`NO-GO` po `DR-4`, plus zahteva veliki ekran i spoljnu tastaturu kojih nema po `luka.md`) i **„Spot the AI Suggestion"** kao samostalnu igru (presporo čitanje koda, samo 2 igrača — ali **ulazi kao jedan tip talasa/kartica** u preporuku #1!).
+
+---
+
+### Alternative i poređenje (trade-offs)
+
+Sve četiri ozbiljne opcije procenjene su prema novim činjenicama koje menjaju sliku u odnosu na ranije beleške članova:
+1. **Dva kruga suđenja (`user assertion`, `task.md`):** 1. krug je **žiri za našim stolom** (prolazi 10 timova); 2. krug je prezentacija (~5 min, srpski).
+2. **Stvarna oprema (`H`, `luka.md`):** 3 laptopa, 3 telefona, dobra mreža hale — **nema putnog rutera, nema spoljne tastature, na projektor se ne računa**.
+3. **Slajd organizatora (`A`/`user assertion`, `Dopuna braindumpa 2`):** Prvi cilj su *„Igre za grupu — Telefoni služe kao kontroleri, a svi prate igru na zajedničkom ekranu"*, ali Luka (`H`, `luka.md`) potvrđuje da ideja bez telefona ostaje ravnopravna ako je bolja.
+
+| Alternativa | Osnovna petlja i koga prima | Trade-off: šta dobija | Trade-off: šta gubi / najveća slabost | Uklapanje u 1. krug (sto, bez projektora) |
+|---|---|---|---|---|
+| **1. Refactor Raid: Bug Boss Arena** *(PREPORUKA — sinteza DR-1 #1/#6 + DR-3 + Luka #2 + Jana REJECT)* | Zajednički ekran prikazuje „Bug Boss-a" i ogroman, kolor-kodiran blok koda sa jednim očiglednim kvarom/haosom. Svakih 15 s (5–6 talasa = ~90 s, bez eliminacije) svi telefoni biraju **1 od 2–3 ogromna dugmeta** (npr. `⚡ ALT+ENTER`, `✂️ EXTRACT METHOD`, `🚨 REJECT AI SLOP`). Tačan izbor okida **animiranu AST transformaciju koda** (12 linija se sabija u 1, string bukne u bojama sintakse, crveni bug nestaje) i skida HP Boss-u (ili gura tug-of-war bar). Na kraju: MVP runde, lični niz (prag za nalepnicu) i kartica „3 IDE poteza koje si video". Radi i direktno tastaturom na laptopu (`1/2/3`). | • Najbolji balans **svih 6 kriterijuma**: grupni telefoni + offline server/SQLite (`25%`) + drop-in svakih 15 s bez ispadanja (`25%`) + stvarni AST efekti iz IntelliJ/WebStorm-a (`10%`).<br>• **Rešava sve 4 slomljene tačke iz DR-4:** nema presretanja prečica, nema javne treme (greške su privatne na telefonu), nema zagušenja na 1 stanici, nema propalog 45s klađenja.<br>• U 1. krugu žiriju dajemo u ruke naše **3 već povezana telefona** (0 sekundi QR trenja!), plus uživo `kill -9` + `Add 50 bots`. | • Mora pažljivo da se dizajnira vizuelni prikaz transformacije da **ne zaliči na kviz** (rešenje: vizuelni problem bez čitanja teksta, animirani HP/tug-of-war i tajming/kombo ritam).<br>• Traži 20-min mrežni test na licu mesta (Wi-Fi hale vs Windows hotspot) da bi telefoni radili pouzdano. | **Odlično:** laptop je Arena, žiri uzima 2–3 spremna telefona (ili pritiska `1/2/3` ako mreža padne); za 90 s vidi celu igru, otpornost i IDE transformacije. |
+| **2. Patchfall: IDE Edition** *(Jana + Luka #3/#4, uz zamenu kolona)* | Lokalna Tetris-lite arkada (30–45 s) na jednom laptopu: padajuće kod-kartice usmeravaju se levo/desno u 3 kolone + crvenu `REJECT` zonu za AI bugove; kombo, bug-metar, lokalni rekord. *(U odnosu na Janin original, kolone `String/Number/Method` se menjaju u konkretne IDE akcije/inspekcije da JetBrains veza ne bi bila spoljna.)* | • **Nula utiska kviza** — trenutna arkadna prepoznatljivost (<3 s) čak i na malom ekranu.<br>• **Nula mrežnog rizika:** 100% lokalno na 1 laptopu, bez hotspot/iOS/Android zamki (`DR-2`).<br>• Najmanji obim koda i sadržaja (15–30 kartica). | • **Samo 1 igrač odjednom:** protok ~23% od 500 studenata, redovi i isključivanje grupa od 2–5 ljudi (`DR-4`, CHI 2012).<br>• **Slabiji dokaz za `25% Technical Execution`:** nema stvarnog „bad Wi-Fi" i više klijenata (samo `kill -9` + lokalni fajl).<br>• Ne gađa #1 cilj sa slajda organizatora (grupna igra sa telefonima). | **Vrlo dobro** za samu igru (odmah radi za stolom), ali slabije pokazuje otpornost na mrežu/gužvu u poređenju sa Alt 1. |
+| **3. Kodee Says sa tronom i klađenjem** *(Luka #1 + kaludev `Tri igre`, bez kamere)* | Grupna eliminaciona igra na telefonima: Kodee izbacuje tvrdnju o JetBrains-u (+ „AI runda"), igrači u 5 s biraju `PRAVI / IZMIŠLJEN` (i opciono dižu ruke / čučnu), uz zamku „Kodee kaže". Ko pogreši ispada i može da se kladi da li šampion/Kodee opstaje. | • Prihvata 1–30+ igrača, deli isti otporan LAN+SQLite server kao Alt 1.<br>• Radi bez velikog ekrana (tekst je na telefonu).<br>• Visoka energija **ako** publika stvarno radi poze. | • **Najveći rizik „utiska kviza"**: bez poza (ili za stolom pred žirijem!) svodi se na 50/50 Tačno/Netačno kviz — direktno protiv uputstva postavke (*„not just quizzes"*).<br>• **Rana eliminacija:** ko pogreši u 10. sekundi samo gleda; dodavanje klađenja uvodi drugu mehaniku.<br>• **Težak sadržaj:** traži 80–100+ tvrdnji; bez vizuelnog prikaza koda učenje je površno.<br>• Fizički gestovi pred strancima imaju visok otpor (33% komfora, `DR-4`). | **Srednje:** žiri za stolom verovatno neće čučati; bez toga deluje kao brzi Kahoot. |
+| **4. Shortcut Hero: Kodee's Throne** *(kaludev #1)* **ili samostalni Spot the AI** *(Luka #2)* | Ritmičko hvatanje stvarnih IntelliJ prečica na tastaturi + duh šampiona + klađenje publike (`Shortcut Hero`); ili 1v1 čitanje 3–6 linija koda na tastaturi (`Spot the AI`). | • `Shortcut Hero`: najdirektnija mišićna memorija prečica ako imaš veliki ekran i US tastaturu.<br>• `Spot the AI`: aktuelna AI tema, dobar narativ „IDE hvata AI greške". | • **`Shortcut Hero` je oboren u `DR-4` (4/6 elemenata `BROKEN`):** browser/OS presreću prečice (`Ctrl+W`, `Ctrl+Alt+L`, `Esc`), ISO tastature lome simbole, 29,1% ne koristi VS Code / 24,3% IntelliJ, javni pritisak obara tačnost >50%, QR klađenje traje 25–46 s u rundi od 45 s, a **bez velikog ekrana i spoljne tastature ne radi**.<br>• **`Spot the AI` samostalno:** čitanje koda ne radi sa 10 m, samo 2 igrača, odbija početnike. | **Loše / neizvodljivo** za `Shortcut Hero` bez velikog ekrana; za `Spot the AI` usko (zato ulazi samo kao kategorija talasa u Alt 1). |
+
+#### Preporuka za stack i mrežu (lako izvodljivo u ~20 h sa 3 člana u Air-u)
+
+- **Stack: TypeScript (Node.js ili Bun) + SQLite (`WAL`, `synchronous=FULL`) + WebSocket (`ws`) + čist lokalni HTML/CSS/TS klijent bez ikakvih spoljnih CDN-ova.**
+  - *Zašto NE Rust (`luka.md` #5) i NE Kotlin+Ktor (`kaludev`):* Za 50 lokalnih WebSocket konekcija Node/Bun troši <1% CPU, pa Rust ne donosi merljivu prednost u igri, a usporava iteraciju agenata (kompilacija, async/borrowing) i razdvaja jezik backenda od frontenda. Kotlin+Ktor je tematski simpatičan za JetBrains, ali Gradle + neproveren `jpackage` nose veći rizik pakovanja od jednog TypeScript monorepoa koji oba naša IDE-a (WebStorm + IntelliJ IDEA) savršeno podržavaju.
+- **Mrežna topologija bez putnog rutera (prilagođeno `luka.md` + `DR-2`):**
+  - Nemamo putni ruter, pa imamo **dve putanje koje testiramo u prvih 20 minuta**: (a) Wi-Fi hale (ako nema client isolation — najbrži ulaz za publiku jer su već na mreži) i (b) **Windows 11 Mobile Hotspot sa Lukinog laptopa bez interneta** (podržava ~8–10 telefona po `DR-2`, više nego dovoljno za 3–6 telefona za stolom, dok 50 istovremenih klijenata za test/demo simulira ugrađeni `"Add 50 Bots"` generator).
+  - **Čist HTTP + `ws://` na LAN IP-u** (bez self-signed HTTPS upozorenja, bez zavisnosti od `.local` mDNS-a, bez API-ja koji traže secure context poput kamere/žiroskopa — sve po `DR-2`).
+  - **Ugrađen 0-network fallback:** Ako oba mrežna puta zakažu na tuđim telefonima, isti server na `http://localhost` nudi trenutan 1–2 player tastaturni režim + simulirane botove.
+
+---
+
+### Dokazi sa nivoima
+
+| Tvrdnja / nalaz | Izvor | Nivo dokaza | Napomena o ograničenju |
+|---|---|---|---|
+| Kriterijumi i težine (Tech 25%, Gameplay 25%, Air 15% + obavezan walkthrough, Operator 15%, Booth/JB 10%, Demo 10%); „not just quizzes"; bonus za offline | Postavka u `task.md` | **A** | Kontrakt izazova; u 2. dopuni slajd organizatora stavlja grupnu igru sa telefonima na 1. mesto (`user assertion`). |
+| Dva kruga ocenjivanja (1. za stolom → top 10, 2. prezentacija ~5 min, srpski); publika tech studenti | Odgovori organizatora (`task.md`, `Relayed human input`) | **A / user assertion** | Preneto od organizatora; detalji šta tačno ide u Air walkthrough ostaju `unknown`. |
+| Oprema: 3 laptopa, 3 telefona, dobra mreža, bez dodatnog hardvera i projektora; telefoni nisu obavezni; UI engleski; bez ličnih podataka (samo nadimak) | `luka.md` | **H** | Lukine vrednosne odluke i stvarni popis opreme. |
+| Najotpornije grupne mehanike za 2–30 telefona bez voditelja su binarni izbor / tug-of-war i kratki 20–45 s talasi sa jednim velikim dugmetom; nema dokaza da jedna mehanika kauzalno pobeđuje sve ostale; izbegavati virtuelne džojstike, slobodan tekst i duge lobije | `research/dr-1-izvestaj.md` (Jackbox, AirConsole, HCI honeypot studije) | **3** | Nezavisno istraživanje (nije još lokalno provereno); nema kontrolisane A/B studije konverzije na štandu. |
+| Wi-Fi hale često ima client isolation; Windows hotspot ima istorijski limit ~3–10 klijenata; običan LAN HTTP nema secure context (nema kamere/SW/motion); Android 17 Chrome ima local-IP permisiju; SQLite WAL + `resumeToken` + `clientActionSeq` + full snapshot rešava `kill -9` i duple akcije | `research/dr-2-izvestaj.md` (Apple/Android/Chrome/MDN/SQLite/Socket.IO doks) | **3** | Zahteva 20-minutni lokalni test na 3 stvarna telefona i Lukinom laptopu da pređe na **nivo 1**. |
+| 39 verifikovanih IntelliJ IDEA / WebStorm mogućnosti (2025.3–2026.3), od kojih 34 daju jasnu vizuelnu promenu za <5 s bez čitanja koda (3 arhetipa: Structural Collapse/Wrap, Multi-Site Flash, Semantic Color Shift); paziti na licence (Unified IDEA, besplatan WebStorm, AI Pro nije u Student Pack-u) i OS konflikte prečica | `research/dr-3-izvestaj.md` (zvanična JB dokumentacija 2026) | **3** | Odabranih 12–18 poteza moraju se jednom proveriti u našem IntelliJ/WebStorm-u (da postanu **nivo 2/1**). |
+| `Shortcut Hero` pada na 4/6 elemenata (browser/OS presretanje prečica, ISO tastature, 29,1% ne-VS Code / 24,3% IntelliJ, >50% pad tačnosti CS studenata pod pogledom publike, 25–46 s QR klađenje u 45 s rundi, solo protok ~23%, RCT N=427 pokazuje da apsolutne tabele demotivišu početnike/introverte) | `research/dr-4-izvestaj.md` (ESEC/FSE, PerDis 2026, SO 2026, Pickal 2026, MDN) | **3** | Deo studija je iz susednih domena (intervjui, učionice, Twitch); brojke protoka su matematički model. |
+| Ponderisane ocene 87/100 (`Shortcut Hero`), 84,5/100 (`Patchfall`), 83,5/100 (`Kodee Says`) | `ideje-clanova-kaludev.md`, `Tri igre...`, `ideje-clanova-jana.md` | **5** | Autorske procene pre prototipa; ništa nije izmereno na uređajima. |
+
+---
+
+### Rizici i ublažavanje
+
+1. **Rizik da „Refactor Raid" ipak zaliči na kviz sa 3 dugmeta (Visok — pogađa Gameplay 25%):**
+   - *Ublažavanje:* (a) Nema tekstualnih pitanja — na ekranu je **vizuelni kod + vizuelni kvar/haos** (crveni bag, ogromni blok, jednobojni SQL, loš AI diff); (b) dugmad su **moći/akcije sa ikonom**, ne rečenice; (c) uvesti **ritam i fizičku tenziju** — ili brzi **Power-Tap bonus** posle tačne moći da publika zajednički „razbije" Bug Boss-a, ili kratku **„Boss Fakeout" / „AI Trap"** dinamiku; (d) svaka akcija odmah pokreće krupnu, zadovoljavajuću **animaciju stvarne AST promene** (blok se sabije, boje eksplodiraju, HP bar pada).
+2. **Mreža hale blokira telefon → laptop (`client isolation`) ili hotspot puca na iOS/Android telefonima (Visok — pogađa Tech 25% i Demo 10%):**
+   - *Ublažavanje:* **Obavezan 20-minutni test (nivo 1) pre pisanja igre** na Lukinom laptopu + 3 stvarna telefona (Wi-Fi hale + offline Windows hotspot sa uključenim mobilnim podacima). Pored toga, igra od prvog commita ima **lokalni tastaturni režim (`1/2/3`)** i **3 naša telefona unapred povezana za 1. krug**.
+3. **Širenje obima u preostalih ~21 h (Visok — pogađa sve):**
+   - *Ublažavanje:* Najtanji put (1. task izrade) pravi samo: 1 server + SQLite snapshot/idempotentnost + 1 Arena ekran + 1 telefonski ekran sa 3 dugmeta + 6 verifikovanih kartica + osnovni `/admin` reset. Tek kad to prođe `kill -9` i 3 telefona, dodaju se preostale kartice (do 15–18), animacije, `Add 50 Bots`, konfiguracija nagrada/događaja i polish.
+4. **Neautentičan ili prekratak Air walkthrough (Kritičan — eliminacioni uslov + 15%):**
+   - *Ublažavanje:* Od 1. taska izrade svako radi u **odvojenom Git worktree-u u Air-u**, beleži se bar 1 stvarna odbačena/ispravljena izmena agenta i bar 1 poređenje dva agenta na istom modulu, a bar jedna cela sesija je sačuvana na Lukinom laptopu (spremna već za 1. krug za stolom).
+5. **Čitljivost na 15" laptopu u 1. krugu (Srednji — pogađa Booth Fit 10% i Gameplay 25%):**
+   - *Ublažavanje:* Krupna tipografija (najviše 4–6 linija stilizovanog koda po kartici, ogromni vizuelni blokovi u bojama po `DR-3` arhetipovima, bez sitnih tabela); provera sa 3–5 metara na samom laptopu čim najtanji put proradi.
+
+---
+
+### Pretpostavke
+
+1. **Lukin laptop može da pokrene lokalni server na slobodnom portu i da primi bar 3 telefona** (bilo preko Wi-Fi-ja hale, bilo preko Windows 11 Mobile Hotspot-a) — *neprovereno, proverava se u prvih 20 minuta izrade (nivo 1)*.
+2. **Žiri u 1. krugu za stolom ima ~3–5 minuta** i spreman je da uzme ponuđen telefon u ruku (ili klikne na laptopu) na 60–90 s, plus da pogleda `kill -9` oporavak, `/admin` panel i sačuvane Air sesije.
+3. **12–18 pažljivo izabranih AST/AI kartica iz `DR-3`** (mešavina language-agnostic + Java/Kotlin + JS/TS/React + 4–5 „AI Ship vs. IDE Catch" kartica) dovoljno je da runde od 5–6 talasa budu raznovrsne i bez ponavljanja tokom celog ocenjivanja.
+4. **Svi članovi tima mogu brzo i pouzdano da vode agente nad TypeScript + SQLite + WebSocket kodom** u WebStorm-u / IntelliJ IDEA sa Air-om (Luka je potvrdio da stack nije ograničenje, `luka.md`).
+5. **Nema potrebe za kamerom, mikrofonom ni zvukom** da bi igra bila jasna i uzbudljiva u bučnoj sali (vizuelno-prvi dizajn, zvuk opcionalan).
+
+---
+
+### Sigurnost (Confidence)
+
+- **Za odbacivanje `Shortcut Hero`-a i samostalnog `Spot the AI`-a:** **High** (konvergentni dokazi nivoa 3 iz `DR-4` + tvrda činjenica nivoa `H` da nemamo veliki ekran ni spoljnu tastaturu).
+- **Za izbor `Refactor Raid: Bug Boss Arena` (Alt 1) ispred `Kodee Says` (Alt 3) i `Patchfall` (Alt 2):** **Medium-High** — jasno pobeđuje po ukupnoj pokrivenosti svih 6 kriterijuma i nalaza iz `DR-1`–`DR-4`, ali ostaju dve neizmerene stvari dok ih ne probamo uživo: (a) da li je vizuelna mehanika dovoljno „igra" a ne „kviz" u očima prolaznika, i (b) kako se tačno ponašaju 3 telefona na mreži hale / hotspotu bez rutera.
+
+---
+
+### Šta bi promenilo moju preporuku
+
+1. **Ako 20-minutni lokalni test mreže (nivo 1) pokaže da ni Wi-Fi hale (client isolation) ni Windows hotspot bez interneta ne mogu pouzdano da povežu sva 3 telefona za <15 s:** momentalno prelazimo na **Alternativu 2 (`Patchfall: IDE Edition`)** — čista lokalna arkada bez mreže, sa 3 stvarne IDE akcije + `REJECT` kolonom, bez gubljenja vremena na mrežne zakrpe.
+2. **Ako tim (Luka, Jana, kaludev) pri pregledu proceni da želi maksimalno opipljiv arkadni „game feel" bez ikakvog rizika od poređenja sa kvizom, i svesno prihvata manji fokus na telefone:** biramo **Alternativu 2 (`Patchfall: IDE Edition`)**, a po želji kasnije dodajemo samo jednostavan telefonski „Crowd Boost / Vote Next Difficulty" sloj.
+3. **Ako organizator potvrdi da u oba kruga postoji veliki ekran i da je grupno učestvovanje cele publike (20+ telefona istovremeno) presudno, a tim želi fizički spektakl bez animacija koda:** **Alternativa 3 (`Kodee Says` bez eliminacije na 1. pitanju + vizuelni IDE reveal)** postaje ravnopravan kandidat.
+4. **Ako tim u prvih 30 min potvrdi da preferira Kotlin + Ktor umesto TypeScript-a** (zbog dodatnog poena kod JetBrains žirija) i bez muke podigne walking skeleton sa jednim klikom za pokretanje: arhitektura i igra ostaju iste (Alt 1), menja se samo serverski stack.
+
+RECOMMEND_READY 00
