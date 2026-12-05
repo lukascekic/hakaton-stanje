@@ -260,3 +260,99 @@ Air (15%) i prezentacija (10%) ne zavise od izbora igre, nego od toga kako radim
 - **Organizator javi da žiri u prvom krugu samo gleda.** A ostaje, ali se priprema tok u kome igramo mi.
 
 RECOMMEND_READY 00
+
+## Sinteza preporuka — 00
+
+*Lead: Claude (Fable), 2026-12-05 15:29. Do roka: 20 h 30 min. Formalni par su preporuke u `claude-pass.md` i `gpt-pass.md`; Gemini je i ovde dodatni izvor. Verzija zahteva: `6cc2322`; u njoj je i Lukin „Predlog za promenu pristupa".*
+
+**Tri preporuke, svaka u jednoj rečenici:**
+
+- **Claude, „Refactor Crew":** grupa na telefonima bira IDE akciju za blok koda koji pada; laptop radi i sam.
+- **GPT, „Don't Ship That!":** jedan igrač za laptopom jednim tasterom zaustavlja pogrešnu pošiljku, a zatim zada uslov i traka stane sama, što je conditional breakpoint.
+- **Gemini, „Refactor Raid: Bug Boss Arena":** grupa na telefonima u talasima od 15 s bira IDE akciju; laptop radi i sam.
+
+**Slaganje:**
+
+1. Shortcut Hero ne ide kao glavna igra, a Spot the AI ne ide kao zasebna. (sva tri)
+2. Jedan očigledan potez, i posledica koja se vidi na ekranu. (sva tri)
+3. Potez i funkcija IDE-a rešavaju isti problem; JetBrains nije objašnjenje posle igre. (sva tri)
+4. Laptop sam mora da pokrije osnovnu rundu, bez mreže. (sva tri)
+5. Dokazi za žiri su isti: gašenje procesa bez gubitka, operater koji igru nije pravio, stvarna Air sesija na Lukinom laptopu. (sva tri)
+6. Kodee Says ili Junie Says je druga opcija kod sva tri, sa istom zamerkom: bez poza ostaje kviz.
+7. Rust ne sada. TypeScript, SQLite i WebSocket predlažu Claude i Gemini; GPT stack ostavlja za kasnije.
+8. Sva tri predloga imaju isti obrt, do kog su došla nezavisno: prvo ručno, pa moć alata. Kod mene je to „100 otkucaja ili jedna prečica", kod GPT-a „gledaj svaku kutiju ili zadaj uslov", kod Gemini-ja „AST moći protiv Bug Boss-a". Slaganje modela nije dokaz, ali ovo je tačka u kojoj su se poklopili ne znajući jedan za drugog.
+
+**Materijalno neslaganje:**
+
+1. **Telefoni u prvom potezu, ili ne.** Claude i Gemini: grupna igra na telefonima je jezgro, jer je to prvi cilj organizatora i jer studenti prilaze u grupama (DR-4). GPT: između žirija i prvog poteza ne sme da stoji telefon, jer rutera nemamo (DR-2), a Luka je rekao da telefoni nisu prioritet. Od ovoga zavisi šta se gradi prvo i čime se dokazuje Technical (25%).
+2. **Koliko izbora ima potez.** GPT: jedan taster, „stani ili pusti", i jedna funkcija IDE-a pokazana do kraja. Claude i Gemini: izbor između tri ili četiri akcije, i pet ili više funkcija pokazanih kratko. GPT-ova zamerka pogađa i moj predlog: izbor između ponuđenih akcija liči na kviz. Moja zamerka njegovom: igra jedan, i student ode sa jednom funkcijom.
+
+Nijedno od ova dva ne traži novi krug rasprave, pa unakrsno ispitivanje ne predlažem. Prvo je delom činjenica, to jest da li telefoni stižu do laptopa, i rešava ga proba mreže od 20 minuta; ostatak je Lukin sud. Drugo se rešava redosledom: jedan taster je prvi potez, a izbor akcije dolazi posle njega (ideja 1 ispod).
+
+**Dokaz koji nedostaje:**
+
+1. Proba mreže: tri telefona do Lukinog laptopa, preko mreže sale i preko hotspot-a, po listi iz DR-2. (nivo 1; 20 minuta)
+2. Čemu štand služi i šta JetBrains meri. Luka pita ljude iz firme; prompt za DR-5 je spreman.
+3. Da li neko ko igru nije pravio razume potez za pet sekundi i traži još jednu rundu. (prva verzija koja radi)
+4. Tačnost sadržaja: svaka akcija proverena u našem IDE-u.
+5. Kako se žiri ponaša za stolom: uzima li telefon, i koliko ostaje.
+
+### Lukin predlog: poći od cilja štanda
+
+Luka (`luka.md`) predlaže da ne polazimo od pitanja šta privlači pažnju, nego od toga zašto JetBrains uopšte drži štandove, i da rešenje tome direktno doprinosi. Kreativnost igre je tada manje važna od uklapanja u taj cilj i od priče u demou. Demo je bez slajdova.
+
+**Slažem se. To ne ruši okvir, nego ga zaoštrava.** Pravilo 2 već kaže da se polazi od problema, a za svaku ideju se traže problem, tok i dokaz. Do sada je problem bio opisan iz ugla prolaznika; sada ga opisujemo iz ugla štanda.
+
+**Šta znam o cilju štanda** (nivo 5; moje opšte znanje, ništa nije provereno kod JetBrains-a):
+
+- **Usvajanje alata.** Student koji nauči alat nosi ga na posao, i zato firme daju besplatne studentske licence. Gleda se broj aktiviranih licenci i instalacija posle događaja.
+- **Zapošljavanje.** Prakse i juniorske pozicije; štand gradi sliku poslodavca. Gledaju se prijave i kontakti.
+- **Novi proizvod.** Ovaj hakaton gura Air i agente, pa je verovatno da je to i poruka štanda.
+- **Razgovor.** DR-4 navodi primer 800 skeniranih bedževa bez ijedne konverzije: skeniranje bez razgovora ne vredi.
+- Postavka (A) sama imenuje četiri stvari: student priđe, ode znajući nešto novo o JetBrains-u, razgovor krene, i tim zna koga je upoznao.
+
+**Šta iz toga sledi za rešenje, koja god igra bila:**
+
+1. Igra se završava jednim korakom dalje: šta si naučio, i jedan izbor, na primer besplatna studentska licenca, praksa, ili „pitaj nas o ovome". Bez ličnih podataka.
+2. Operater vidi brojke štanda, a ne samo rezultate igre: igrače, završene runde, koje su funkcije videli, i koliko ih je otvorilo sledeći korak. To je Operator Experience (15%), i to je priča u demou.
+3. Pošto slajdova nema, priča mora da bude u proizvodu: ekran koji mami je uvod, a ekran sa brojkama zaključak.
+4. Poznat tip igre je u redu, i tu se slažem sa Lukom. Kopija jedne određene postojeće igre nije: štand firme ne može da nosi tuđu igru pod svojim imenom, a ja je ne bih ni pravio. Uzimamo mehaniku koja radi; lik, izgled i ime su naši.
+
+### Najviše tri ideje
+
+**1. „Don't Ship That!" za ekipu** (spoj GPT-ovog poteza, IDE akcija iz Claude i Gemini predloga, i Lukinog cilja; preporuka lead-a)
+
+- **Problem štanda:** student ima editor i AI, i ne vidi zašto bi mu trebao IDE. Štand ima pet sekundi da mu to pokaže, i treba da zna koliko ih je to videlo.
+- **Jedan tok:** Traka nosi ka produkciji izmene koje je napisao agent. Prvo ručno: jedna je očigledno pogrešna, ekran kaže „Wrong one? Hit STOP!", i jedan taster ili jedno dugme na telefonu zaustavlja traku. Traka ubrzava, pa ručno više ne stižeš. Tada se uključuje IDE: inspekcija sama oboji sumnjivu izmenu, a ekipa bira popravku i vidi kako ona menja kod. Na kraju su rezultat ekipe, tri poteza koja si koristio, i jedan korak dalje. Operater vidi brojke.
+- **Zašto ovo:** poruka igre je rečenica iz same postavke: agenti uz determinističke alate IDE-a prave manje pogrešnih koraka, a boduje se pregled agenata umesto prihvatanja svega. Igra, proizvod i način na koji smo je pravili pričaju istu priču.
+- **Dokaz:** A za poruku (postavka) i za grupu sa telefonima (slajd organizatora). 3 za jedan potez sa vidljivim ishodom (DR-1), za akcije sa vidljivom promenom (DR-3) i za grupu umesto jedne stanice (DR-4). 5 za sam spoj; niko ga nije igrao.
+- **Najveći rizik:** pogrešna izmena mora da se vidi bez čitanja koda. Ako se ne vidi, ostaje kviz.
+
+**2. Kodee Says / Junie Says** (kaludev, Luka; druga opcija kod sva tri modela)
+
+- **Problem štanda:** student ne zna šta alati umeju, ni kako je raditi u JetBrains-u.
+- **Jedan tok:** tvrdnja, odgovor pozom i dodirom, otkrivanje sa jednim redom objašnjenja; poslednji koji ostane pobeđuje.
+- **Prednost za Lukin cilj:** tvrdnje mogu da budu i o praksi i poslu, a ne samo o alatu. Nijedna druga ideja to ne nosi prirodno, i sadržaj je najjeftiniji.
+- **Dokaz:** 3 i 5. Sva tri modela navode istu slabost: bez poza je to kviz sa čitanjem, a žiri za stolom verovatno neće čučati.
+
+**3. Arkada na jednom laptopu** (GPT-ov izvorni predlog; ili Janin „Patchfall" sa IDE akcijama kao kolonama, kako ga je preradio Gemini)
+
+- **Problem štanda:** isti kao u ideji 1.
+- **Jedan tok:** priđi, pritisni SPACE, promaši, ponovi sa uslovom, vidi isto u IntelliJ IDEA.
+- **Prednost:** najmanji obim i nikakav rizik mreže, pa ostaje više vremena za brojke štanda i demo.
+- **Dokaz:** A za samu funkciju (dokumentacija IDE-a). Protiv nje su prvi cilj organizatora (A) i nalaz da studenti prilaze u grupama (3).
+
+**Preporuka lead-a: ideja 1,** i to tako da se prvo napravi njen deo koji je ujedno ideja 3: laptop, jedan taster, traka. Telefoni se dodaju kao još mesta u istoj rundi čim proba mreže prođe. Ako proba padne, ostajemo na ideji 3 i ništa nije bačeno. Moj „Refactor Crew" i Gemini-jev „Refactor Raid" ulaze u ideju 1 kao njen drugi deo: izbor IDE akcije i promena koda na ekranu.
+
+### Ciljana provera dokumentacije za Air (aktiviran element)
+
+*Izvor: zvanične stranice „Air in IDEs" — upravljanje sesijama (datum na stranici 27. 11. 2026) i pregled izmena (3. 12. 2026). Nivo 2. Blog o EAP-u nije mogao da se otvori (HTTP 403), pa ništa iz njega nije potvrđeno.*
+
+- **Šta sesija čuva:** ime po prvom promptu, ikonu agenta, stanje, statistiku izmena i cenu, plan u pregledu sesije. Sesije mogu da se grupišu po projektu i worktree-u.
+- **Kasnije pokazivanje:** završena sesija se arhivira sa „Mark as Done" i ponovo otvara iz liste završenih. Pretraga ide kroz tekst razgovora, i aktivnih i arhiviranih sesija. „Copy Session Info" kopira ID sesije, ceo zapis razgovora ili putanju do njega. Izvoz u fajl nije opisan.
+- **Pregled izmena:** „Review Code" otvara diff; beleške se dodaju uz linije i šalju agentu, koji odgovara ili menja kod. **Samo jedna sesija može da bude u pregledu u isto vreme. Pregled traži Git repo i nije dostupan za sesije u terminalu.**
+- **Poređenje dva agenta:** ugrađenog nema. Dokumentacija nudi samo cenu po sesiji kao osnov za poređenje, pa se poredi ručno.
+- **Uspavljivanje:** zatvaranje poklopca uspavljuje računar i prekida rad. Opcija „Keep this machine awake" postoji, osim na Linux-u.
+- **Nije potvrđeno:** spisak podržanih agenata, i da li se sesije prenose između računara. Stranice kažu samo da sesije rade na tvom računaru.
+
+**Šta to znači za nas.** Luka je napisao da sve radimo preko terminala. Ako su to sesije u terminalu, Air-ov pregled izmena za njih ne postoji, a baš pregled i usmeravanje agenata nose kriterijum od 15%. Bar deo taskova izrade treba voditi kao obične agentske sesije u Air-u i na njima uraditi „Review Code" sa beleškama. Sesije sa Janinog i kaludev-ovog laptopa na Lukin stižu kao slike ili kao kopiran zapis razgovora.

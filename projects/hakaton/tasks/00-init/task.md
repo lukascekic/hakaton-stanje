@@ -1,20 +1,26 @@
-## Za Luku — 2026-12-05 14:17
+## Za Luku — 2026-12-05 15:29
 
-**Do roka:** 21 h 42 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 20 h 30 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Ideje sva tri člana i četiri deep research izveštaja su ulaz za oba modela na `recommend 00`; spisak je u odeljku „Okvir je odobren". · Izveštaje DR-3 i DR-4 sam commit-ovao, da stignu na ostale laptopove. · U svom pass fajlu sam vratio prvi red: kaludev-ov commit `f6921d2` je slučajno dodao znak „=" ispred naslova.
+**Odlučio sam (lako se vraća):** Tvoj predlog „poći od cilja štanda" uzimam kao merilo izbora i dodajem u okvir dokaz 7: korak dalje na kraju igre i brojke štanda za operatera. · Raspravu između modela o telefonima ne predlažem; rešava je proba mreže od 20 minuta. · Napisao sam prompt za deep research o cilju štanda (DR-5), jer si temu sam izabrao.
 
-Stanje: `revealed` — okvir je odobren (`luka.md`, verzija zahteva `0e12d8a`). Sve je spremno za `recommend 00`.
+Stanje: `building` — obe preporuke su spojene, i čekam da izabereš ideju. Graf pravim čim izabereš.
 
-Od poslednjeg puta: Tvoji komentari su uneti u okvir: runda u demou može do 90–120 s, proba sa ljudima van tima je poželjna a ne uslov, nema roka za izbor ideje, uloge se dele kasnije. · Ideje: tvoje (u `luka.md`), Janin „Patchfall", i kaludev-ovo poređenje tri igre sa preporukom „Kodee Says". · Stigla su sva četiri deep research izveštaja.
+Od poslednjeg puta: Sva tri modela odbacuju Shortcut Hero, i sva tri su nezavisno došla do istog obrta: prvo ručno, pa moć alata. · Jedino materijalno neslaganje: Claude i Gemini hoće grupu na telefonima, a GPT igru na samom laptopu sa jednim tasterom. · Provera dokumentacije za Air: pregled izmena („Review Code") ne radi za sesije u terminalu, a ti si napisao da sve radite preko terminala.
 
-Pitanja (doslovno): nema otvorenih.
+Pitanja (doslovno):
+16. [Lead] Koju ideju gradimo: 1 („Don't Ship That!" za ekipu), 2 (Kodee Says / Junie Says) ili 3 (arkada na jednom laptopu)? → Preporuka: 1, počev od dela koji radi na samom laptopu. Ideje su u odeljku „Tri ideje za izbor i cilj štanda".
+17. [Lead] Šta je „korak dalje" na kraju igre: studentska licenca, praksa, ili oba kao izbor? → Preporuka: oba kao izbor, dok ne čujemo ljude iz firme.
+18. [Lead] Da li su vaše Air sesije sesije u terminalu? → Ako jesu, bar deo taskova izrade treba voditi kao obične agentske sesije u Air-u i na njima uraditi „Review Code" sa beleškama. Inače nemamo šta da pokažemo za „pregled i usmeravanje agenata" (15%).
 
-Odluke: odloženo po tvojoj reči, ne blokira: ko vodi prikaz za stolom i prezentaciju, i ko gleda kao žiri (pitanja 7 i 8).
+Odluke:
+- **Proba mreže, odmah:** tri telefona do tvog laptopa, preko mreže sale i preko hotspot-a. Lista od deset koraka je u `research/dr-2-izvestaj.md`, odeljak „Twenty-minute three-phone test checklist". Od ishoda zavisi da li telefoni ulaze u ideju 1. Preporuka: jedan član to radi dok ti biraš.
+- **DR-5, cilj štanda:** prompt je u `research/dr-5-prompt.md`; pošalji ga na GPT, a izveštaj sačuvaj kao `research/dr-5-izvestaj.md`. Ne blokira izbor igre; hrani „korak dalje" i priču u demou.
+- **Ljudi iz firme:** tri pitanja su u istom odeljku kao ideje.
 
-Posle tvog odgovora: `recommend 00` (oba modela, paralelno) → `continue 00` (lead): sinteza obe preporuke i izveštaja, najviše tri ideje sa problemom, tokom i dokazom; izbor je vaš; zatim graf.
+Posle tvog odgovora: `continue 00` (lead): graf sa prvim taskom izrade (najtanji put), taskom za demo i taskom za brojke štanda; pravila dana u svaki task i u `decisions.md`; zatim `review 00` → GPT.
 
-Sledeća kapija: `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno, svaki u svojoj sesiji. Kad oba pass fajla imaju `RECOMMEND_READY 00`: `continue 00` → Claude (Fable).
+Sledeća kapija: upiši odgovor na 16–18 u `luka.md` (ili mi odgovori u chatu), pa `continue 00` → Claude (Fable).
 
 *(Piše samo lead.)*
 
@@ -23,7 +29,7 @@ Sledeća kapija: `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno,
 # Task: 00-init
 
 **Tip:** research/decision
-**Status:** revealed
+**Status:** building
 **Oznaka:** Deep — okidači: više razumnih alternativa · slab oracle, kasni signal i zavisnost od korisnika · sveže spoljno znanje (Air). Navode ih sva tri sealed pass-a; `decisions.md` nema Lukino odbijanje.
 **Lead:** Claude · **Reviewer:** GPT
 **Gemini:** dodatni sealed pass radi ideja, po Lukinoj reči (2026-12-05, `Relayed human input`). Nije zamena za GPT: GPT pass ima sentinel.
@@ -32,7 +38,7 @@ Sledeća kapija: `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno,
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** `recommend 00` → Claude (Fable) i GPT (Astra), paralelno. Kad oba pass-a imaju `RECOMMEND_READY 00`: `continue 00` → Claude (Fable).
+**Next step:** Luka bira ideju (pitanja 16–18 na kartici). Zatim `continue 00` → Claude (Fable): graf. Posle grafa `review 00` → GPT.
 
 ### Aktivirani elementi
 
@@ -42,8 +48,8 @@ Sledeća kapija: `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno,
 |---|---|---|
 | Sealed pass bez razrađenog rešenja | Deep, uvek | da — 2026-12-05 |
 | Luka odobrava okvir | Deep, uvek | da, 2026-12-05, `luka.md` |
-| `recommend 00`: nezavisne preporuke oba modela, pa sinteza lead-a | okidač: više razumnih alternativa (sva tri pass-a) | |
-| Ciljana provera zvanične dokumentacije za Air | okidač: sveže spoljno znanje (Claude; Gemini u blažem obliku) | |
+| `recommend 00`: nezavisne preporuke oba modela, pa sinteza lead-a | okidač: više razumnih alternativa (sva tri pass-a) | da, 2026-12-05; sinteza u `claude-pass.md` |
+| Ciljana provera zvanične dokumentacije za Air | okidač: sveže spoljno znanje (Claude; Gemini u blažem obliku) | da, 2026-12-05; nalaz u `claude-pass.md` |
 | Checkpoint-i sa pet polja · rani prototip ili provera sa Lukom · checkpoint „prva stvarna upotreba" | okidač: slab oracle, kasni signal, zavisnost od korisnika (sva tri pass-a) | |
 | Provera da član može doslovno da izvrši svoj deo grafa | događaj: deliverable je plan za osobu (GPT) | |
 | Zapis u `decisions.md`: pravila dana i izbor ideje | odluka ispunjava kriterijum za zapis; pravila dana po intake-u | |
@@ -423,6 +429,47 @@ prikaz igre na štandu i demo koji radi uživo.
 
 ---
 
+## Tri ideje za izbor i cilj štanda (`continue 00`)
+
+*(Lead, 2026-12-05 15:29. Cela sinteza, sa slaganjem, neslaganjem i dokazom koji nedostaje, je u `claude-pass.md`, odeljak „Sinteza preporuka — 00". Ovde je ono od čega zavisi Lukin izbor.)*
+
+**Lukin predlog (`luka.md`, verzija zahteva `6cc2322`):** poći od toga čemu štand služi, pa napraviti rešenje koje tome direktno doprinosi. Lead ga prihvata kao merilo izbora. U okvir ulaze dve izmene:
+
+- **Novo merilo izbora:** ideja mora da kaže koji problem štanda rešava.
+- **Novi dokaz 7:** igra se završava jednim korakom dalje (studentska licenca, praksa ili razgovor), a operater vidi brojke štanda: igrače, završene runde, koje su funkcije videli, i koliko ih je otvorilo sledeći korak. Bez ličnih podataka.
+- Demo je bez slajdova, pa priča mora da bude u proizvodu: ekran koji mami je uvod, a ekran sa brojkama zaključak.
+
+**Ideja 1 — „Don't Ship That!" za ekipu** (preporuka lead-a; spoj GPT-ovog poteza, IDE akcija iz Claude i Gemini predloga, i Lukinog cilja)
+
+- *Problem štanda:* student ima editor i AI, i ne vidi zašto bi mu trebao IDE. Štand ima pet sekundi da mu to pokaže, i treba da zna koliko ih je to videlo.
+- *Jedan tok:* Traka nosi ka produkciji izmene koje je napisao agent. Prvo ručno: jedna je očigledno pogrešna, ekran kaže „Wrong one? Hit STOP!", i jedan taster ili jedno dugme na telefonu zaustavlja traku. Traka ubrzava, pa ručno više ne stižeš. Tada se uključuje IDE: inspekcija sama oboji sumnjivu izmenu, a ekipa bira popravku i vidi kako ona menja kod. Na kraju su rezultat ekipe, tri poteza koja si koristio, i jedan korak dalje. Operater vidi brojke.
+- *Dokaz:* A za poruku (postavka: agenti uz alate IDE-a prave manje pogrešnih koraka) i za grupu sa telefonima (slajd organizatora). 3 za jedan potez sa vidljivim ishodom, za akcije sa vidljivom promenom i za grupu umesto jedne stanice (DR-1, DR-3, DR-4). 5 za sam spoj; niko ga nije igrao.
+- *Najveći rizik:* pogrešna izmena mora da se vidi bez čitanja koda.
+
+**Ideja 2 — Kodee Says / Junie Says** (kaludev, Luka; druga opcija kod sva tri modela)
+
+- *Problem štanda:* student ne zna šta alati umeju, ni kako je raditi u JetBrains-u.
+- *Jedan tok:* tvrdnja, odgovor pozom i dodirom, otkrivanje sa jednim redom objašnjenja; poslednji koji ostane pobeđuje.
+- *Dokaz:* 3 i 5. Jedina ideja koja prirodno nosi i sadržaj o praksi i poslu. Sva tri modela navode istu slabost: bez poza je to kviz sa čitanjem, a žiri za stolom verovatno neće čučati.
+
+**Ideja 3 — Arkada na jednom laptopu** (GPT-ov izvorni predlog; ili Janin „Patchfall" sa IDE akcijama kao kolonama)
+
+- *Problem štanda:* isti kao u ideji 1.
+- *Jedan tok:* priđi, pritisni SPACE, promaši, ponovi sa uslovom, vidi isto u IntelliJ IDEA.
+- *Dokaz:* A za samu funkciju (dokumentacija IDE-a). Najmanji obim i nikakav rizik mreže. Protiv nje su prvi cilj organizatora (A) i nalaz da studenti prilaze u grupama (3).
+
+**Kako se ideje 1 i 3 odnose:** prvi deo ideje 1, to jest laptop, jedan taster i traka, jeste ideja 3. Telefoni se dodaju kao još mesta u istoj rundi čim proba mreže prođe. Ako proba padne, ostaje ideja 3 i ništa nije bačeno.
+
+**Pitanja za ljude iz JetBrains-a** (Luka ih pita; odgovor menja „korak dalje" i priču, a ne igru):
+
+1. Kad štand na studentskom događaju prođe dobro, po čemu to znate? Koji broj gledate sutradan?
+2. Šta želite da student uradi u nedelju dana posle štanda: instalira IDE sa studentskom licencom, proba Junie ili Air, ili se prijavi za praksu?
+3. Šta vam na štandu najviše fali: da ljudi priđu, da razgovor krene, ili da posle znate s kim ste pričali?
+
+**Air — nalaz ciljane provere dokumentacije** (nivo 2; detalji u `claude-pass.md`): pregled izmena u Air-u („Review Code") nije dostupan za sesije u terminalu, a samo jedna sesija može da bude u pregledu u isto vreme. Ugrađenog poređenja dva agenta nema. Sesije se ne prenose same između računara; „Copy Session Info" kopira ceo zapis razgovora.
+
+---
+
 ## Pitanja za organizatora i mentore (spojeno iz tri pass-a)
 
 *Poređana po tome koliko menjaju šta gradimo. Prva tri pitaj odmah.*
@@ -464,6 +511,7 @@ Mentorima: **(a)** Šta se u praksi kvari kod igara na štandu? **(b)** Na koju 
 | DR-2 | Telefoni na serveru sa laptopa: loša mreža, rad bez interneta, restart | SYNTHESIS | GPT | `research/dr-2-prompt.md` | `research/dr-2-izvestaj.md` |
 | DR-3 | Banka JetBrains sadržaja „čekaj, to ume?" za IntelliJ IDEA i WebStorm | SYNTHESIS | GPT ili Gemini | `research/dr-3-prompt.md` | `research/dr-3-izvestaj.md` |
 | DR-4 | Obaranje favorita iz kaludev-ovog fajla („Shortcut Hero: Kodee's Throne") | DISCONFIRM | Gemini | `research/dr-4-prompt.md` | `research/dr-4-izvestaj.md` |
+| DR-5 | Čemu služi štand na studentskom događaju, šta se meri, i koji „korak dalje" radi | SYNTHESIS | GPT | `research/dr-5-prompt.md` | `research/dr-5-izvestaj.md` |
 
 - DR-1 i DR-4 hrane izbor ideje i treba da stignu pre 15:00. DR-2 i DR-3 hrane izradu i ne blokiraju izbor.
 - Nijedna tema nema dva prompta u istom modu. Kaludev-ov fajl je raniji SYNTHESIS o izboru koncepta, pa njegov favorit dobija DISCONFIRM. DR-1 pita uže: obrasce unutar jednog formata.
@@ -533,3 +581,4 @@ Revisit trigger:
   > 1. ciljna grupa (publika) su studenti (tech oblast)
   > 2. postoje dva kruga, u prvom krugu ziri dolazi kod nas i gleda nasa resenja i odlucuje ko ide u finale (prolazi 10 timova), a drugi krug je onda prezentacija pred svima. prezentovanje je najverovatnije na srpskom (to su rekli organizatori), vreme prezentacije nije poznato, ali nema hard limit (sa tajmerom), idemo sa pretpostavkom da ce da nam dozvole da produzimo malo ako zatreba. razumna pretpostavka je 5 minuta.
 - **2026-12-05 oko 14:14, chat (ista sesija), bez kapije:** „Napisao sam odgovore i ideje u moj fajl, a pored toga su ostali clanovi dodali njihove u research folder (dva fajla) i u root folder hakaton-stanje. Jel mogu sad da pokrenem recommend?"
+- **2026-12-05 oko 15:22, chat (ista sesija), uz kapiju `continue 00`:** „continue 00; pogledaj i moj fajl opet"
