@@ -1,9 +1,9 @@
-## Za Luku — 2026-12-05 11:56
+## Za Luku — 2026-12-05 12:00
 
 **Do roka:** 24 h (nedelja, 2026-12-06 12:00).
 
 Stanje: `sealed` — task `00-init` je napravljen, braindump je prenet doslovno iz chata.
-Od poslednjeg puta: novi task. Preflight za Claude Code: `workflow.md` je verzija 0.4.0, ista kao bootstrap; pisanje u stanje radi.
+Od poslednjeg puta: dodata je tvoja ispravka o trackovima, doslovno, kao „Dopuna braindumpa" odmah ispod braindumpa (12:00). Oba sealed pass-a je vide. Preflight za Claude Code: `workflow.md` je verzija 0.4.0, ista kao bootstrap; pisanje u stanje radi.
 Pitanja (doslovno): nema.
 Odluke: ideje članova (kaludev-ov fajl i ostale) ne ulaze u braindump ni u sealed pass; ulaze tek na `reveal 00` (Lukina odluka, 2026-12-05). · Init je uradio Claude Opus 5.5; po `config.md` zajedničke taskove rade Fable i Astra, pa `sealed 00` i lead dalje idu na Fable.
 Posle tvog odgovora: —
@@ -157,6 +157,12 @@ Sealed pass ostaje bez razrađenog rešenja, kako traži workflow. Uz ono što o
 - **Pravila dana** u intake-u svakog taska i u `decisions.md`.
 
 *(kraj braindumpa)*
+
+### Dopuna braindumpa
+
+*(preneto iz chata, 2026-12-05 12:00 — doslovno; Luka je poslao ispravku pre početka sealed pass-a. Ima prednost nad stavkom „Trackovi" u braindumpu.)*
+
+> Jos jedna ispravka pre pocetka, organizatori su potvrdili da trackovi iz postavke nisu zapravo trackovi vec samo predozi ideja i ne moraju da se postuju, nije track u smislu da se ideje grupisu po njima.
 
 ### Cilj
 
