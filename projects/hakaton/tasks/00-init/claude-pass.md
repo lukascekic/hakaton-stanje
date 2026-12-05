@@ -356,3 +356,136 @@ Luka (`luka.md`) predlaže da ne polazimo od pitanja šta privlači pažnju, neg
 - **Nije potvrđeno:** spisak podržanih agenata, i da li se sesije prenose između računara. Stranice kažu samo da sesije rade na tvom računaru.
 
 **Šta to znači za nas.** Luka je napisao da sve radimo preko terminala. Ako su to sesije u terminalu, Air-ov pregled izmena za njih ne postoji, a baš pregled i usmeravanje agenata nose kriterijum od 15%. Bar deo taskova izrade treba voditi kao obične agentske sesije u Air-u i na njima uraditi „Review Code" sa beleškama. Sesije sa Janinog i kaludev-ovog laptopa na Lukin stižu kao slike ili kao kopiran zapis razgovora.
+
+## Preporuka 2 — 00
+
+*Claude (Fable), 2026-12-05 18:30. Do roka: 17 h 29 min. Verzija zahteva: `9b36faf`, uz Lukine odgovore na 18 i 19 iz chata (`Relayed human input`). Pročitano: `task.md`, `luka.md`, DR-1 do DR-4, DR-6, DR-7 i DR-8, fajlovi članova, preporuke prvog kruga. Tuđu „Preporuku 2" nisam otvarao.*
+
+**Šta su doneli novi izveštaji** (nivo 3; niko ih nije proveravao):
+
+- **DR-6:** prolaznika zaustavljaju ljudi koji vidljivo nešto rade i čovek sa štanda. QR i tablet to ne rade: u jednoj studiji iz 2026. kod skenirao je 0,30% ljudi koji su prošli pored njega. Igra na telefonu spolja izgleda kao kucanje poruke, pa mora da proizvede nešto što se vidi i čuje. Rezultat treba da traži objašnjenje od čoveka. Više igranja nije isto što i više razgovora.
+- **DR-7:** za pet sekundi se razume samo pravilo za jedan prst, bez čitanja. Na „još jednu" najviše teraju vidljiv napredak i ponovni start za manje od sekunde. Tabela celog dana obeshrabri većinu; bolja je tabela po satu i „najbliži rival". Publika iz struke kažnjava temu koja je samo nalepljena: predmet mora da bude u potezu.
+- **DR-7 i DR-8:** protiv zajedničke arene u realnom vremenu i protiv duela uživo. Za: igra se vrti na telefonu iz zajedničkog semena, a serveru se šalje samo rezultat. DR-8 je tanak, i njegove tvrdnje o verzijama iPadOS-a ne uzimam kao proverene.
+- **Programeri varaju rezultat** (DR-6, dva slučaja sa konferencija). Server zato mora sam da proveri svaku rundu.
+
+### 1. Nove ideje
+
+**N-Claude-1 — „Friday Deploy"** (radni naziv; odgovor na pitanje o „overkill-u")
+
+- *Jedna rečenica:* petak je, 16:59, i imaš 60 sekundi da pošalješ što više popravki pre 17:00: prvo ručno, zatim sa moćima IDE-a, na kraju sa agentima u Air-u čiji rad samo pregledaš.
+- *iPad:* veliki sat „FRIDAY 16:59:23", natpis „Ship it before 17:00", QR, i kartice igrača koji su u toku. Svakog punog minuta stiže ishod deploy-a, uz kratak zvuk.
+- *Telefon:* bez menija i bez nadimka. Odmah prvi mikro-zadatak, sa jednom naredbom: „RENAME: tap every `tmp`".
+- *Prvi dodir:* reč `tmp`; ona se promeni uz zvuk.
+- *Tok od 60 s:* do 20. sekunde radiš ručno. Od 20. isti zadaci dobijaju jedno dugme (Rename, Reformat, conditional breakpoint, quick-fix) i idu tri puta brže. Od 40. tri agenta rade tri zadatka uporedo, a ti samo odobriš ili odbiješ rezultat; jedan je pogrešan.
+- *Kraj:* „By hand 4 · IDE 9 · Air 10", funkcija na kojoj si pao, i jedno pitanje za čoveka sa štanda.
+- *Čovek sa štanda:* kartice igrača na iPad-u liče na listu sesija u Air-u. Dodirom na karticu šalje igraču pojačanje, a igrač ga preuzima tako što mu se javi.
+- *Zašto je ovo „overkill" koji vredi:* dvadeset mikro-zadataka je obim koji običan tim ne stiže, a za igrača je svaki jedan pokret od pet sekundi. Svaki mikro-zadatak pravi zasebna sesija agenta po istom ugovoru, pa se slab zadatak izbaci bez štete za ostale.
+
+**N-Claude-2 — „Incident!"**
+
+- *Jedna rečenica:* produkcija je pala, i ekipa od dvoje do četvoro viče jedni drugima naredbe, jer tvoj telefon pokazuje naredbu za tuđe dugme.
+- *iPad:* „PRODUCTION IS DOWN — grab a crew", QR, i brojač rešenih incidenata.
+- *Telefon:* četiri velika dugmeta sa IDE akcijama i naredba za nekog drugog: „Tell someone: RUN TESTS!"
+- *Prvi dodir:* svoje dugme, kad ga neko izvikne.
+
+**N-Claude-3 — „Booth Split"**
+
+- *Jedna rečenica:* svakog minuta nova dilema za programere („println or debugger?"), ceo štand glasa jednim dodirom, a traka na iPad-u se vuče na jednu stranu.
+- *iPad:* pitanje minuta i traka sa dve boje.
+- *Telefon:* ekran podeljen na dve polovine.
+- *Prvi dodir:* svoja strana; odmah vidiš podelu i svoj „tip".
+- Bolje radi kao sloj na iPad-u između rundi nego kao zasebna igra.
+
+### 2. Tabela bodova
+
+*Zbir = Σ (ocena × težina) / 5. Svoje tri ideje sam bodovao sam, a druga dva modela ih još nisu videla; to je pristrasnost koju treba ispraviti pre izbora.*
+
+| ID | Ideja | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | Zbir | Obrazloženje |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| N-Claude-1 | Friday Deploy | 4 | 5 | 4 | 4 | 5 | 5 | 2 | 5 | 84 | Prvi dodir odmah, a potez jeste funkcija alata. Obim je rizik, ali se mikro-zadaci seku jedan po jedan. |
+| B1 | Don't Ship That! | 4 | 5 | 3 | 3 | 5 | 3 | 4 | 4 | 77 | Jedan potez, a pravilo je conditional breakpoint. Posle dve runde nema ničeg novog. |
+| N-Claude-3 | Booth Split | 4 | 5 | 2 | 5 | 2 | 2 | 5 | 5 | 75 | Jedan potez i tema oko koje se ljudi spore. Nema veštine, pa najbolje radi kao sloj. |
+| B3 | Patchfall / Typefall | 4 | 5 | 4 | 2 | 3 | 3 | 4 | 4 | 73 | DR-7 ovaj tip stavlja na prvo mesto. Tipovi su znanje jezika, pa je veza sa alatom slabija. |
+| A1 | Bug Dash | 3 | 4 | 3 | 5 | 3 | 3 | 4 | 4 | 72 | Najbolji povod za razgovor među igrama. Čitanje koda na telefonu usporava, i liči na kviz. |
+| B4 | Refactor Raid / Refactor Crew | 4 | 4 | 3 | 3 | 4 | 4 | 3 | 4 | 72 | Boss na iPad-u je zajednička tačka za grupu. Izbor između akcija traži čitanje. |
+| B5 | Kodee Runner | 5 | 5 | 4 | 1 | 1 | 3 | 4 | 4 | 70 | Jasno i zarazno, ali JetBrains je samo izgled. Nema teme za razgovor. |
+| A2 | Kodee Says / IDE Myth Beat | 3 | 3 | 3 | 5 | 3 | 2 | 5 | 4 | 69 | „Čekaj, to ume?" otvara razgovor. Ispadanje traži grupu; sam igrač dobija kviz. |
+| B2 | Padajući objekti | 5 | 5 | 3 | 1 | 1 | 2 | 5 | 4 | 67 | Najlakše za razumevanje. Bez veze sa alatom i bez povoda za razgovor. |
+| B6 | KodeeClicker | 4 | 5 | 2 | 2 | 3 | 2 | 5 | 4 | 67 | Dodir je jasan, ali za 60 do 120 s nema luka. Spolja izgleda kao kucanje poruke. |
+| D3 | Klađenje i berza 2031 | 3 | 4 | 3 | 4 | 2 | 3 | 4 | 3 | 66 | Mišljenja o budućim alatima otvaraju razgovor. Pravila nisu jasna na prvi pogled. |
+| N-Claude-2 | Incident! | 5 | 3 | 4 | 2 | 2 | 4 | 2 | 3 | 66 | Vika i smeh privlače najviše. Traži bar dvoje i vezu u realnom vremenu. |
+| A4 | Nađi liniju | 2 | 4 | 3 | 4 | 4 | 3 | 3 | 4 | 65 | Inspekcija kao razrešenje je prava veza sa alatom. Čitanje isečka traje duže od pet sekundi. |
+| A5 | Pogodi reč iz Kotlina | 2 | 5 | 2 | 4 | 3 | 1 | 5 | 4 | 63 | Kucanje i razmišljanje se spolja ne vide. Dobar povod za pitanje o jeziku. |
+| A3 | Dva isečka, jedan izbor | 2 | 4 | 2 | 5 | 3 | 2 | 3 | 4 | 61 | Jaka tema: pregled AI predloga. Dva isečka na telefonu su čitanje, i svaki primer traži proveru. |
+| D1 | Dan u JetBrains-u | 2 | 5 | 2 | 4 | 3 | 1 | 4 | 4 | 61 | Vodi ka razgovoru o poslu. Mnogo čitanja, 2 do 4 minuta, malo ponovnog igranja. |
+| C1 | Loptice sa moćima | 4 | 3 | 3 | 2 | 2 | 4 | 2 | 3 | 59 | Lepo za gledanje. Igrač malo odlučuje, JetBrains je izgled, a balans i sinhronizacija su rizik. |
+| D2 | Planete | 2 | 5 | 2 | 3 | 3 | 2 | 3 | 4 | 58 | Traži predznanje o IDE-jevima i mnogo grafike. Prvi potez je spor. |
+| C2 | Choose your fighter | 4 | 3 | 3 | 2 | 1 | 3 | 3 | 3 | 57 | Protivreči poruci Air-a: ti agenti su u Air-u tvoj tim. |
+| C3 | Borba u realnom vremenu | 2 | 2 | 5 | 1 | 2 | 5 | 1 | 2 | 50 | Najdublja igra i najveći utisak. Uvod traje duže od pet sekundi; mreža i balans su najrizičniji. |
+| D4 | QR lov „Lost Kodees" | 1 | 5 | 3 | 2 | 1 | 2 | 4 | 2 | 50 | Ne vidi se na štandu, i traži nalepnice po sali. |
+| C4 | Business Card Battle | 2 | 3 | 2 | 3 | 2 | 2 | 3 | 3 | 49 | Karta je rezultat koji se pokazuje. Sama borba karata je slaba igra. |
+
+### 3. Pet najboljih
+
+**1. N-Claude-1 „Friday Deploy" (84).** To je i moja preporuka za gradnju.
+
+- *Najveći rizik:* mikro-zadatak mora da se razume za sekundu i po, bez čitanja koda. Drugi rizik je obim.
+- *Najjeftinija proba koja je obara:* tri mikro-zadatka kao gola stranica na telefonu, za 45 minuta. Troje ljudi van tima, bez ijedne reči objašnjenja. Ako dvoje od troje ne povuče tačan prvi potez za dve sekunde, ili niko sam ne traži još jednu rundu, ideja pada i gradi se B1.
+- *Slojevi:* X1 kao tabela po satu sa najbližim rivalom · X6 kao deploy svakog minuta · X7 kao treći čin · pojačanje od čoveka sa štanda · pitanje minuta iz N-Claude-3 na iPad-u.
+
+**2. B1 „Don't Ship That!" (77).** Ulazi u prvu ideju kao njen treći čin.
+
+- *Najveći rizik:* pogrešna izmena mora da se vidi bez čitanja; jedan potez dosadi posle dve runde.
+- *Proba:* deset kartica na traci; da li stranac uoči pogrešnu za manje od sekunde.
+- *Slojevi:* X1, X7.
+
+**3. N-Claude-3 „Booth Split" (75).**
+
+- *Najveći rizik:* nije igra sa veštinom, pa donosi malo za Gameplay i Technical (zajedno 50%).
+- *Proba:* jedno pitanje na laptopu i tri telefona; da li se ljudi oko stola posvađaju.
+- *Slojevi:* sam je sloj.
+
+**4. B3 „Patchfall / Typefall" (73).**
+
+- *Najveći rizik:* tipovi su znanje jezika, a ne JetBrains alata; tema lako ostane samo izgled.
+- *Proba:* tri kolone i deset pločica; da li stranac zna gde ide prva.
+- *Slojevi:* X1, X6 (zajednički boss), X4.
+
+**5. A1 „Bug Dash" i B4 „Refactor Raid" (po 72).**
+
+- *Najveći rizik:* čitanje koda na telefonu, i utisak kviza. DR-7 zakazane runde za grupu stavlja na peto mesto iz istog razloga.
+- *Proba:* pet pitanja; koliko sekundi prođe do prvog odgovora, i da li igrač čita ili pogađa.
+- *Slojevi:* X1, X5.
+
+**Kako se ovo slaže u jednu igru.** Prva ideja je kostur, a ostale četiri ulaze u nju: B1 je treći čin · boss iz B4 je deploy svakog minuta na iPad-u · „dodirni liniju sa bagom" iz A1 i A4 je jedan od mikro-zadataka · N-Claude-3 je pitanje minuta na iPad-u.
+
+### 4. Lukino pitanje: najveći „overkill" koji ostaje prost za igrača
+
+**Odgovor: širina i dokaz, a ne mreža u realnom vremenu.** Četiri stvari, i svaka se radi u zasebnim sesijama agenata:
+
+1. **Dvadeset mikro-zadataka.** Jedan ugovor (ulaz, ishod, trajanje, seme), pa po jedna sesija agenta za svaki. Isti zadatak mogu da naprave dva agenta, a mi biramo bolji. To je baš ono što kriterijum za Air traži: različiti agenti na različitim delovima, i poređenje rezultata.
+2. **Igra koja se može ponoviti do u dodir.** Seme i zapis dodira su cela runda. Server je odigra ponovo i sam izračuna rezultat, pa varanje ne prolazi. Iz istog zapisa dobijamo „duh" protivnika, botove koji igraju prave tuđe runde, i dugme „dodaj 100 igrača" za žiri.
+3. **Server se gasi usred runde i ništa se ne gubi.** Telefon igra dalje sam, a rezultat pošalje kad se veza vrati. To je rečenica iz kriterijuma Technical Execution, pokazana uživo.
+4. **Sadržaj proveren u pravom IDE-u.** Svaka situacija u igri je stvarna inspekcija ili refaktoring, proveren u našem IntelliJ-u ili WebStorm-u.
+
+**Šta se seče, ovim redom:** treći čin (Air) · „duh" i izazov prijatelju · animacija deploy-a na iPad-u · broj mikro-zadataka, do četiri · podešavanja za operatera. **Ne seče se:** jasan prvi dodir, čuvanje stanja posle restarta, pokretanje jednim dodirom.
+
+**Zašto ne borba u realnom vremenu (C3).** DR-7 i DR-8 je stavljaju u najrizičniju grupu: veza puca kad se telefon zaključa ili promeni mrežu, a uvod traje duže od pet sekundi. Kriterijum Technical Execution traži baš loš Wi-Fi i restart; igra u realnom vremenu to otežava, a igra koja šalje samo rezultat to dobija gotovo besplatno. Uz to nemamo iPhone za probu. Ako tim ipak hoće borbu: bori se protiv sačuvanog sastava prethodnog posetioca, bez veze uživo. Tako se spasavaju i C1 i C2.
+
+### 5. Sporno
+
+- **Sito:** „Kodee Says" sa pozama može da se vrati kao pokret telefona (nagib, tresenje), jer je server pod HTTPS-om. To bi bio pokret koji se vidi spolja, što DR-6 traži. Ne predlažem ga kao jezgro: iOS za senzor traži dozvolu, a iPhone za probu nemamo. Može da bude jedan mikro-zadatak.
+- **Težine:** po DR-6 bih podigao M4 (povod za razgovor) sa 15 na 20 i spustio M3 („još jednu") sa 15 na 10, jer puno igranja ne znači puno razgovora. Vrh se tada menja ovako: N-Claude-1 84 · N-Claude-3 78 · B1 77 · A1 74 · B4 72.
+- **M1 meri dve stvari:** da li se igra vidi spolja, i da li je prvi potez jasan. Po DR-6 je prva važnija nego što sam mislio. Skoro nijedna ideja sa liste je ne rešava sama; rešava je ono što se dešava oko iPad-a.
+- **C2:** u obliku „Air protiv drugih agenata" ne bih ga gradio ni uz visok zbir, zbog postavke.
+
+### 6. Dokaz, pretpostavke, pouzdanost
+
+- **Dokaz:** A: jedan iPad, bez reda, igra služi pažnji i razgovoru, Air je tema (reč organizatora) · 3: DR-6 i DR-7 za sve što piše gore o pažnji, tipu igre i tabeli; DR-8 slabije · 5: sve moje ocene i sama ideja „Friday Deploy". Nivoa 1 nema: niko ništa nije igrao.
+- **Pretpostavke:** server je na internetu, a telefoni imaju mobilne podatke ili Wi-Fi · žiri skenira svojim telefonima, verovatno i iPhone-om · na demou mi igramo ljude sa štanda · ekran štanda je prozor browsera na laptopu.
+- **Air (15%):** sesije su u terminalu i „Review Code" se ne koristi; to je Lukina odluka (H). Dokaz da smo agente pregledali i usmeravali onda su kapije, krugovi review-a i odbijeni nalazi u `hakaton-stanje`, i poređenje dva agenta na istom mikro-zadatku.
+- **iPhone:** nemamo ga, a žiri ga verovatno ima. Do pozajmljenog uređaja proveravamo u WebKit-u kroz Playwright; to nije isto što i Safari na telefonu.
+- **Pouzdanost:** visoka da jezgro treba da bude igra za jedan prst koja se vrti na telefonu i šalje samo rezultat, sa temom u samom potezu · srednja da je „Friday Deploy" najbolji kostur · niska za svaki pojedinačan zbir; razlika manja od pet bodova ne znači ništa.
+- **Šta bi promenilo preporuku:** proba sa troje ljudi padne → B1 kao jezgro · tim hoće najmanji rizik → B3 sa zajedničkim boss-om · organizatori kažu da Air mora da bude u prvom planu → treći čin postaje cela igra (B1 sa tri trake) · druga dva modela nađu rupu u prvoj ideji koju ja ne vidim.
+
+RECOMMEND_READY 00

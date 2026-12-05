@@ -1,24 +1,21 @@
-## Za Luku — 2026-12-05 17:51
+## Za Luku — 2026-12-05 18:30
 
-**Do roka:** 18 h 8 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 17 h 29 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Pitanja 16 i 17 povlačim: novi odgovori organizatora menjaju okvir, pa izbor ide kroz drugi krug preporuka. · Merila i težine za bodovanje postavio sam ja (osam merila, zbir 100). · Ideje koje traže tastaturu, kameru sa velikim ekranom, hardver ili voditelja ne boduju se; spisak je u odeljku, i model sme da vrati ideju u izmenjenom obliku. · Radna pretpostavka: server je na internetu, a isti kod radi i lokalno na laptopu. · DR-5 povlačim, jer su organizatori sami rekli čemu igra služi.
+**Odlučio sam (lako se vraća):** Tvoje odgovore na 18 i 19 preneo sam doslovno u `Relayed human input`. · Izveštaje DR-6, DR-7 i DR-8 sam commit-ovao, da ih vide i drugi računari.
 
-Stanje: `building` — spreman je drugi krug: lista od 19 ideja koje se boduju, merila, i tri prompta za deep research.
+Stanje: `building` — drugi krug preporuka je u toku. Claude je završio (`claude-pass.md`, „Preporuka 2 — 00"); čekaju se GPT i Gemini.
 
-Od poslednjeg puta: Na štandu je samo jedan iPad, pa sve ide dodirom, a igra se na telefonu igrača. · Igra služi da privuče pažnju i otvori razgovor; ciljeve štanda ljudi postižu u razgovoru. · Organizatori ne žele red, pa mnogo ljudi igra odjednom. To rešava neslaganje iz sinteze u korist telefona; „jedan laptop, jedan taster" u tom obliku otpada.
+Od poslednjeg puta: Stigla su sva tri izveštaja. · DR-6: prolaznika zaustavljaju ljudi koji vidljivo igraju i čovek sa štanda, a ne QR ni ekran; rezultat igre treba da traži objašnjenje. · DR-7 i DR-8: protiv igre u realnom vremenu, a za igru koja se vrti na telefonu i serveru šalje samo rezultat. · Air sesije su u terminalu i „Review Code" se ne koristi (tvoja odluka). · Tableta i iPhone-a nema; ekran štanda ide u prozoru browsera na laptopu.
 
-Pitanja (doslovno):
-18. [Lead] Da li su vaše Air sesije sesije u terminalu? → Ostaje otvoreno od 15:29. Ako jesu, deo taskova izrade vodimo kao obične agentske sesije u Air-u, jer „Review Code" ne radi za sesije u terminalu.
-19. [Lead] Imate li iPad ili drugi tablet za demo, i ima li među telefonima iPhone? → Preporuka: ako tableta nema, ekran štanda pokazujemo u prozoru browsera na laptopu, a Safari proverimo na pozajmljenom iPhone-u ili iPad-u.
+Pitanja (doslovno): nema novih.
 
 Odluke:
-- **Deep research, odmah:** DR-6 (pažnja i razgovor na štandu sa tabletom) → GPT · DR-7 (tipovi kratkih igara i šta tera na „još jednu") → Gemini · DR-8 (iPad kao jedini uređaj, mreža, rad bez interneta) → GPT. Promptovi su `research/dr-6-prompt.md` do `dr-8-prompt.md`; izveštaje sačuvaj kao `dr-6-izvestaj.md` do `dr-8-izvestaj.md`. Preporuka: pokreni sva tri. DR-6 i DR-7 hrane bodovanje; DR-8 može da stigne i kasnije.
-- **Merila:** odeljak „Drugi krug: poređenje svih ideja". Preporuka: prihvati. Ako menjaš težine, upiši u `luka.md` pre kapije.
+- **iPhone:** žiri će verovatno skenirati i iPhone-om, a mi ga nemamo za probu. Preporuka: pozajmi iPhone na deset minuta čim prva verzija proradi. Do tada proveravamo u WebKit-u kroz Playwright, što nije isto što i Safari na telefonu.
 
-Posle tvog odgovora: `recommend 00` svim modelima. Svaki boduje ideje sa liste, dodaje do tri nove (bar jednu kao odgovor na pitanje o „overkill-u") i daje svojih pet najboljih. Zatim `continue 00` (lead): spojena tabela, razlike među modelima, i lista za vaš izbor. Graf tek posle izbora.
+Posle tvog odgovora: —
 
-Sledeća kapija: kad izveštaji DR-6 i DR-7 budu u `research/`, pošalji `recommend 00` → Claude (Fable), GPT i Gemini, paralelno.
+Sledeća kapija: kad `gpt-pass.md` i `gemini-pass.md` budu imali „Preporuka 2 — 00" i `RECOMMEND_READY 00`, pošalji `continue 00` → Claude (Fable).
 
 *(Piše samo lead.)*
 
@@ -36,7 +33,7 @@ Sledeća kapija: kad izveštaji DR-6 i DR-7 budu u `research/`, pošalji `recomm
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Luka pokreće DR-6, DR-7 i DR-8, pa šalje `recommend 00` (krug 2) → Claude (Fable), GPT i Gemini. Zatim `continue 00` → Claude (Fable): spojena tabela bodova i lista za izbor. Graf tek posle izbora ideje; zatim `review 00` → GPT.
+**Next step:** Drugi krug preporuka: Claude je završio; čekaju se GPT i Gemini (`RECOMMEND_READY 00` posle „Preporuka 2 — 00"). Zatim `continue 00` → Claude (Fable): spojena tabela bodova i lista za izbor. Graf tek posle izbora ideje; zatim `review 00` → GPT.
 
 ### Aktivirani elementi
 
@@ -714,3 +711,7 @@ Revisit trigger:
 - **2026-12-05 oko 15:22, chat (ista sesija), uz kapiju `continue 00`:** „continue 00; pogledaj i moj fajl opet"
 - **2026-12-05 oko 17:40, chat (ista sesija), bez kapije:**
   > Dodao sam nove informacije na osnovu razgovora sa organizatorima, kao i sve nase ideje koje imamo. Dodao sam i jedno pitanje (ono za overkill, pitanje nije jel overkill dobar pristup, vec sta bismo mogli da napravimo a da je overkill). Mozemo da pokrenemo jos neki deep research ako ima potrebe, i nakon toga treba da se uporede sve ideje ili da se boduju po necemu, to mogu da urade svi agenti (gpt, gemini i ti), pa cemo na osnovu toga svega mi da odlucimo. U obzir dolaze i vase ideje (ideje agenata), stare i nove koje smislite. Implementacija je najlaksi deo i moze da bude gotova za par sati, planiramo da radimo paralelno i da ne spavamo, plus nema prezentacije (samo demo), tako da nam je prioritet da izaberemo dobru ideju i ne bih zurio previse sa time.
+- **2026-12-05 oko 18:20, chat (ista sesija), uz kapiju `recommend 00`:**
+  > pitanje 18 - jesu u terminalu, ne koritimo review code, to nije vazno
+  > pitanje 19 - nemamo ipad, koristicemo laptop (da bude isti ekran kao sto bi bio na ipadu), iphone nemamo.
+  > recommend 00
