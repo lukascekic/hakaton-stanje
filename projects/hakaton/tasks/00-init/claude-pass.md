@@ -176,3 +176,87 @@ SEALED_READY 00
 8. **„Offline" znači rad bez interneta na laptopu operatera.** Nedokazano; pitanje organizatoru (Gemini).
 
 **Efektivna oznaka: Deep.** Okidače navode sva tri pass-a, a `decisions.md` nema Lukino odbijanje. Aktivirani elementi su u tabeli u `task.md`.
+
+## Preporuka — 00
+
+*Fable, 2026-12-05 14:50. Do roka: 21 h 9 min. Pročitano: `task.md` i `luka.md` (verzija zahteva `0e12d8a`), ideje članova iz četiri izvora, deep research DR-1 do DR-4. `gpt-pass.md` nisam otvarao posle `reveal 00`. Nivoi dokaza: A = tekst organizatora, H = Lukin sud, 3 = deep research i fajlovi članova, 5 = moja procena. Ništa ovde nije nivo 1: nijednu od ovih igara još niko nije igrao.*
+
+### Šta je presudilo
+
+1. **Organizator traži grupnu igru.** Prvi cilj na njihovom slajdu su telefoni kao kontroleri i zajednički ekran, uz „runde od 5 minuta" i brzu smenu igrača. (A)
+2. **Prvi krug se igra za stolom.** Član žirija treba da uđe u igru za desetak sekundi, na našem laptopu i telefonima, i igra mora da ima smisla sa jednim do četiri igrača. (A, preneo Luka)
+3. **Jedna stanica i prave prečice u browseru ne drže.** DR-4: browser ne može pouzdano da zadrži Ctrl+W, Ctrl+T i Ctrl+N; studenti prilaze ekranu u grupama od 2 do 5 i retko igraju sami; jedna stanica sa ciklusom od 100 s primi oko 36 partija na sat. (3. Izveštaj je namerno jednostran. Sam kaže da su dokazi o tabelama rekorda mešoviti, i da nije našao nijednu firmu koja je odustala od igre koja uči proizvod.)
+4. **Niko nije izmerio koja mehanika je najbolja.** DR-1 to kaže izričito. Oslonac imaju pravila: jedna radnja na telefonu, ishod koji se vidi na zajedničkom ekranu, ulazak u svakom trenutku, igra radi i sa jednim telefonom, bez kucanja teksta, bez kviza koji traži čitanje. Činjenica o proizvodu treba da izazove potez, a ne da bude pitanje. (3)
+5. **JetBrains funkcije se vide bez čitanja koda.** DR-3: 34 od 39 proverenih akcija daje promenu vidljivu za manje od pet sekundi, u tri oblika. Blok se skupi ili obavije (Extract Method, Surround With), više mesta se promeni odjednom (Rename), ili se promeni boja (Alt+Enter gasi crveno). Uz svaku ide i poređenje „ručno ili jednom prečicom". (3. Prečice su iz zvanične dokumentacije, ali svaku treba proveriti u našem IDE-u.)
+6. **Mreža je izvodljiva i bez posebne opreme, u maloj razmeri.** DR-2: za dugmad na telefonu dovoljni su običan HTTP i WebSocket sa laptopa; kamera i senzori pokreta na telefonu tako ne rade. Preporučeni putni ruter nemamo, a Windows hotspot je po staroj dokumentaciji primao 3–10 uređaja. Za žiri za stolom to je dovoljno; veći broj igrača pokazuju botovi. (3)
+
+### Alternative
+
+**A — Ekipa refaktoriše zajedno** (moj predlog; radni naziv „Refactor Crew"). Na zajedničkom ekranu blokovi koda padaju u „codebase" i slažu se u toranj tehničkog duga. Svaki blok nosi jedan vidljiv problem: crveno je podvučen, dupliran je, razbacan, nekorišćen, ili isto ime stoji na više mesta. Na telefonu su četiri velika dugmeta, i svako je jedna IDE akcija sa svojom prečicom. Svi biraju akciju za blok koji pada. Ako ekipa pogodi, blok se na ekranu promeni baš onako kako ta akcija menja kod: dupli blokovi se skupe u jedan poziv, crveno pozeleni, imena se promene svuda odjednom. Ako promaši, blok ostaje kao dug i toranj raste. Toranj do vrha znači „PROD DOWN"; tri minuta preživljavanja znači „SHIPPED".
+
+**B — Kodee Says / Junie Says** (kaludev, Luka). Tvrdnja o JetBrains alatu je tačna ili izmišljena. Igrači odgovaraju pozom i dodirom, ko pogreši ispada, poslednji preuzima tron, a publika se kladi.
+
+**C — Patchfall, padajući predmeti, slaganje Kotlin tipova** (Jana, Luka). Jedan igrač za laptopom usmerava padajuće kartice u pravu kolonu, ili bira loše; pamti se lokalni rekord.
+
+**D — Shortcut Hero** (kaludev). Jedan igrač na tastaturi pritiska prave prečice u ritmu; tron; klađenje.
+
+**E — Spot the AI suggestion** (Luka, kaludev). Igrač presuđuje da li je AI predlog ispravan. Traži čitanje koda, pa ne ulazi u prvu verziju; može kasnije da bude još jedna vrsta bloka u A.
+
+| Kriterijum | A | B | C | D |
+|---|---|---|---|---|
+| Technical, 25% | Lokalni server, ponovno povezivanje i botovi mogu da se pokažu uživo | Isto jezgro kao A | Bez mreže se pokazuje samo rekord posle restarta | Hvatanje prečica u browseru je nepouzdano (DR-4) |
+| Gameplay, 25% | Grupa igra zajedno, toranj daje napetost; zabava nije dokazana | Smešno dok ljudi poziraju; bez poza ostaje kviz sa čitanjem | Poznato, ali razvrstavanje tipova je lako za studente tehnike; igra jedan | Jak za vešte, isključuje početnike |
+| Operator, 15% | Runde idu same; ime događaja, težina, nagrade, statistika | Isto | Najjednostavniji | Izbor keymap-a i reset stanice |
+| Booth Fit, 10% | IDE akcija je sam potez, i vidi se šta radi | Igrač sazna da funkcija postoji | JetBrains je u demou posle igre, a ne u potezu | Prečica ostaje u prstima |
+| Prvi krug za stolom | Žiri skenira i igra za 10 s; radi i sa jednim igračem | Tražiti od žirija da čučne je rizik | Radi odmah, jedan po jedan | Jedan po jedan |
+| Cilj organizatora: grupa i telefoni | Da | Da | Ne | Ne |
+
+Air (15%) i prezentacija (10%) ne zavise od izbora igre, nego od toga kako radimo.
+
+### Preporuka
+
+**Graditi A, uz delove iz B i C.**
+
+- **Iz C** uzimam ono što se vidi: blokove koji padaju i slažu se. To su Lukina ideja 3 i Janin „Patchfall". Razlika je u tome što blok ne nestaje zato što je pogođena kolona, nego zato što je izabrana prava IDE akcija. Blokovi su obični pravougaonici koda, bez rotiranja i bez brisanja redova: igra je svoja, a ne kopija Tetrisa, čiji izgled štand jedne firme ionako ne bi smeo da koristi.
+- **Iz B** uzimam Kodee-ja kao saigrača i protivnika kad je igrač sam, nadimke koje dodeljuje server, runde koje kreću same, i jedan red posle svakog bloka o tome kako se to radi u IDE-u.
+- **Iz kaludev-ove osnove** uzimam server na laptopu sa trajnim zapisom svake akcije, admin panel i dugme za botove.
+- **Izbacujem:** tron i jednu tabelu rekorda za ceo dan, klađenje kao poseban sloj, poze i kameru kao obavezan unos, prave prečice hvatane u browseru, i svako čitanje koda. Umesto trona idu rezultat ekipe po rundi, „najbolja ekipa danas" i lični niz pogodaka.
+
+**Zašto A, a ne B.** Obe su grupne i dele isto jezgro, pa je razlika samo u potezu. U B je potez odgovor na rečenicu koju treba pročitati, a to je kviz na koji DR-1 upozorava. Poze ga čine igrom samo dok ljudi poziraju, a kaludev sam navodi da prestaju čim se računa dodir. U A igrač ne čita rečenicu nego prepoznaje sliku, i posledica poteza je sama funkcija alata.
+
+**Zašto C nije glavna.** Igra se jedan po jedan, a organizator traži grupu. JetBrains deo je u njoj objašnjenje posle igre, dok kriterijum traži da bude utkan u igru.
+
+**Hook** (Lukin komentar). Prvi otkucaj svake runde je nepoštena trka. Pola ekipe mora da „kuca ručno", to jest da tapne sto puta; druga polovina pritisne jedno dugme i završi. Ekran pita: „100 KEYSTROKES — OR ONE SHORTCUT?" Zatim svi dobiju IDE akcije i igra kreće. Na prvi pogled se vide toranj koji raste ka crvenoj liniji, blok koji se skupi kad ekipa pogodi, i veliki QR „JOIN THE CREW". Broj uz akciju prikazujemo samo ako smo ga sami izbrojali na primeru u IDE-u (pravilo 3).
+
+**Najtanji put.** Jedan laptop sa serverom i ekranom, jedan telefon sa četiri dugmeta, jedna vrsta bloka koja pada; pogodak je skupi, promašaj je ostavi. Ulazak je preko QR-a. Posle gašenja procesa toranj i rezultat su tu. Tek onda dolaze još četiri vrste blokova, bodovi, botovi, admin, i ekran koji mami kad niko ne igra. Tasteri 1–4 na laptopu rade isto što i telefon, pa igra radi i bez mreže.
+
+**Stack.** TypeScript na serveru i na stranicama, SQLite za stanje, WebSocket. Jedan jezik za server, telefon, ekran i admin je najbrži put za agente, i piše se u WebStorm-u. Rust (Lukina ideja 5) ne preporučujem: opterećenje je nekoliko desetina poruka u sekundi, pa brzina nije usko grlo, a sporije prevođenje usporava svaki krug izmene. Kotlin sa Ktor-om (kaludev) je razumna zamena ako tim hoće priču „pisano JetBrains jezikom"; bodove ipak nosi sadržaj igre, a ne jezik servera. (5)
+
+### Rizici predloga A
+
+1. **Može da se oseti kao kviz.** Ako problem na bloku traži čitanje, ili ako je promena posle pogotka bleda, ostaje biranje tačnog odgovora. Zato najviše pet vrsta problema, i svaka se prepoznaje po boji i obliku.
+2. **Pojedinac se gubi u ekipi.** Ako odlučuje većina, moj dodir ne deluje važan. Zato idu lični poeni za tačno i brzo, niz pogodaka, i na ekranu nadimak onog ko je prvi pogodio.
+3. **Put od telefona do laptopa nije proveren.** Mreža sale možda ne dozvoljava vezu između uređaja, a hotspot prima malo uređaja. Proba sa tri telefona po listi iz DR-2 traje 20 minuta, i radi se pre nego što se išta drugo gradi za telefone.
+4. **Sadržaj mora da bude tačan.** Svaku akciju i prečicu proveriti u IntelliJ IDEA ili WebStorm-u pre nego što uđe u igru.
+5. **Zabava nije dokazana.** Ovo niko nije igrao; vidi drugu stavku pod „Šta bi promenilo preporuku".
+
+### Pretpostavke
+
+- Član žirija će skenirati QR ili uzeti naš telefon. Ako neće, igramo mi, a on gleda, uz botove.
+- Pet vrsta problema se nauči na prva tri bloka, bez objašnjenja.
+- U finalu postoji projektor; za stolom je dovoljan ekran laptopa.
+- Troje ljudi uz agente dovede najtanji put do igrivog stanja za tri do četiri sata. (5; Luka kaže da implementacija ide brzo)
+
+### Sigurnost
+
+- **Pravac** (grupna igra sa telefonima u kojoj je IDE akcija potez, a ne jedna stanica): srednja do visoka. Na to pokazuju tekst organizatora, format prvog kruga i tri izveštaja.
+- **Baš ova mehanika** (blokovi koji padaju i ekipa bira akciju), a ne nadvlačenje konopca ili ispadanje kao u B: niska do srednja. Poređenja nema; odlučuje proba.
+
+### Šta bi promenilo preporuku
+
+- **Proba mreže padne na svakom putu,** i preko mreže sale i preko hotspot-a. Jezgro tada ostaje isto, ali se igra tasterima na laptopu, jedan do dva igrača, kao u C.
+- **Dve mehanike na istom jezgru.** Predlažem da dva agenta u Air-u naprave dva lica iste runde nad istim serverom: blokove koji padaju i nadvlačenje konopca. Tim odigra oba po deset minuta i bira. Tako moja najslabija procena postaje provera, a to je ujedno i poređenje rezultata dva agenta za kriterijum Air. Ako tim posle te probe kaže da je B zabavnija, B se gradi na istom serveru.
+- **GPT predloži potez sa jačom posledicom** od „izaberi akciju za blok". Tada uzimamo njegov.
+- **Organizator javi da žiri u prvom krugu samo gleda.** A ostaje, ali se priprema tok u kome igramo mi.
+
+RECOMMEND_READY 00
