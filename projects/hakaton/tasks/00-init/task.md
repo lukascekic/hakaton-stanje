@@ -1,26 +1,24 @@
-## Za Luku — 2026-12-05 15:29
+## Za Luku — 2026-12-05 17:51
 
-**Do roka:** 20 h 30 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 18 h 8 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Tvoj predlog „poći od cilja štanda" uzimam kao merilo izbora i dodajem u okvir dokaz 7: korak dalje na kraju igre i brojke štanda za operatera. · Raspravu između modela o telefonima ne predlažem; rešava je proba mreže od 20 minuta. · Napisao sam prompt za deep research o cilju štanda (DR-5), jer si temu sam izabrao.
+**Odlučio sam (lako se vraća):** Pitanja 16 i 17 povlačim: novi odgovori organizatora menjaju okvir, pa izbor ide kroz drugi krug preporuka. · Merila i težine za bodovanje postavio sam ja (osam merila, zbir 100). · Ideje koje traže tastaturu, kameru sa velikim ekranom, hardver ili voditelja ne boduju se; spisak je u odeljku, i model sme da vrati ideju u izmenjenom obliku. · Radna pretpostavka: server je na internetu, a isti kod radi i lokalno na laptopu. · DR-5 povlačim, jer su organizatori sami rekli čemu igra služi.
 
-Stanje: `building` — obe preporuke su spojene, i čekam da izabereš ideju. Graf pravim čim izabereš.
+Stanje: `building` — spreman je drugi krug: lista od 19 ideja koje se boduju, merila, i tri prompta za deep research.
 
-Od poslednjeg puta: Sva tri modela odbacuju Shortcut Hero, i sva tri su nezavisno došla do istog obrta: prvo ručno, pa moć alata. · Jedino materijalno neslaganje: Claude i Gemini hoće grupu na telefonima, a GPT igru na samom laptopu sa jednim tasterom. · Provera dokumentacije za Air: pregled izmena („Review Code") ne radi za sesije u terminalu, a ti si napisao da sve radite preko terminala.
+Od poslednjeg puta: Na štandu je samo jedan iPad, pa sve ide dodirom, a igra se na telefonu igrača. · Igra služi da privuče pažnju i otvori razgovor; ciljeve štanda ljudi postižu u razgovoru. · Organizatori ne žele red, pa mnogo ljudi igra odjednom. To rešava neslaganje iz sinteze u korist telefona; „jedan laptop, jedan taster" u tom obliku otpada.
 
 Pitanja (doslovno):
-16. [Lead] Koju ideju gradimo: 1 („Don't Ship That!" za ekipu), 2 (Kodee Says / Junie Says) ili 3 (arkada na jednom laptopu)? → Preporuka: 1, počev od dela koji radi na samom laptopu. Ideje su u odeljku „Tri ideje za izbor i cilj štanda".
-17. [Lead] Šta je „korak dalje" na kraju igre: studentska licenca, praksa, ili oba kao izbor? → Preporuka: oba kao izbor, dok ne čujemo ljude iz firme.
-18. [Lead] Da li su vaše Air sesije sesije u terminalu? → Ako jesu, bar deo taskova izrade treba voditi kao obične agentske sesije u Air-u i na njima uraditi „Review Code" sa beleškama. Inače nemamo šta da pokažemo za „pregled i usmeravanje agenata" (15%).
+18. [Lead] Da li su vaše Air sesije sesije u terminalu? → Ostaje otvoreno od 15:29. Ako jesu, deo taskova izrade vodimo kao obične agentske sesije u Air-u, jer „Review Code" ne radi za sesije u terminalu.
+19. [Lead] Imate li iPad ili drugi tablet za demo, i ima li među telefonima iPhone? → Preporuka: ako tableta nema, ekran štanda pokazujemo u prozoru browsera na laptopu, a Safari proverimo na pozajmljenom iPhone-u ili iPad-u.
 
 Odluke:
-- **Proba mreže, odmah:** tri telefona do tvog laptopa, preko mreže sale i preko hotspot-a. Lista od deset koraka je u `research/dr-2-izvestaj.md`, odeljak „Twenty-minute three-phone test checklist". Od ishoda zavisi da li telefoni ulaze u ideju 1. Preporuka: jedan član to radi dok ti biraš.
-- **DR-5, cilj štanda:** prompt je u `research/dr-5-prompt.md`; pošalji ga na GPT, a izveštaj sačuvaj kao `research/dr-5-izvestaj.md`. Ne blokira izbor igre; hrani „korak dalje" i priču u demou.
-- **Ljudi iz firme:** tri pitanja su u istom odeljku kao ideje.
+- **Deep research, odmah:** DR-6 (pažnja i razgovor na štandu sa tabletom) → GPT · DR-7 (tipovi kratkih igara i šta tera na „još jednu") → Gemini · DR-8 (iPad kao jedini uređaj, mreža, rad bez interneta) → GPT. Promptovi su `research/dr-6-prompt.md` do `dr-8-prompt.md`; izveštaje sačuvaj kao `dr-6-izvestaj.md` do `dr-8-izvestaj.md`. Preporuka: pokreni sva tri. DR-6 i DR-7 hrane bodovanje; DR-8 može da stigne i kasnije.
+- **Merila:** odeljak „Drugi krug: poređenje svih ideja". Preporuka: prihvati. Ako menjaš težine, upiši u `luka.md` pre kapije.
 
-Posle tvog odgovora: `continue 00` (lead): graf sa prvim taskom izrade (najtanji put), taskom za demo i taskom za brojke štanda; pravila dana u svaki task i u `decisions.md`; zatim `review 00` → GPT.
+Posle tvog odgovora: `recommend 00` svim modelima. Svaki boduje ideje sa liste, dodaje do tri nove (bar jednu kao odgovor na pitanje o „overkill-u") i daje svojih pet najboljih. Zatim `continue 00` (lead): spojena tabela, razlike među modelima, i lista za vaš izbor. Graf tek posle izbora.
 
-Sledeća kapija: upiši odgovor na 16–18 u `luka.md` (ili mi odgovori u chatu), pa `continue 00` → Claude (Fable).
+Sledeća kapija: kad izveštaji DR-6 i DR-7 budu u `research/`, pošalji `recommend 00` → Claude (Fable), GPT i Gemini, paralelno.
 
 *(Piše samo lead.)*
 
@@ -38,7 +36,7 @@ Sledeća kapija: upiši odgovor na 16–18 u `luka.md` (ili mi odgovori u chatu)
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Luka bira ideju (pitanja 16–18 na kartici). Zatim `continue 00` → Claude (Fable): graf. Posle grafa `review 00` → GPT.
+**Next step:** Luka pokreće DR-6, DR-7 i DR-8, pa šalje `recommend 00` (krug 2) → Claude (Fable), GPT i Gemini. Zatim `continue 00` → Claude (Fable): spojena tabela bodova i lista za izbor. Graf tek posle izbora ideje; zatim `review 00` → GPT.
 
 ### Aktivirani elementi
 
@@ -50,6 +48,7 @@ Sledeća kapija: upiši odgovor na 16–18 u `luka.md` (ili mi odgovori u chatu)
 | Luka odobrava okvir | Deep, uvek | da, 2026-12-05, `luka.md` |
 | `recommend 00`: nezavisne preporuke oba modela, pa sinteza lead-a | okidač: više razumnih alternativa (sva tri pass-a) | da, 2026-12-05; sinteza u `claude-pass.md` |
 | Ciljana provera zvanične dokumentacije za Air | okidač: sveže spoljno znanje (Claude; Gemini u blažem obliku) | da, 2026-12-05; nalaz u `claude-pass.md` |
+| `recommend 00`, krug 2: Claude, GPT i Gemini boduju sve ideje po zajedničkim merilima, pa sinteza lead-a | Lukina reč iz chata, 2026-12-05 oko 17:40 (`Relayed human input`); novi odgovori organizatora menjaju okvir | |
 | Checkpoint-i sa pet polja · rani prototip ili provera sa Lukom · checkpoint „prva stvarna upotreba" | okidač: slab oracle, kasni signal, zavisnost od korisnika (sva tri pass-a) | |
 | Provera da član može doslovno da izvrši svoj deo grafa | događaj: deliverable je plan za osobu (GPT) | |
 | Zapis u `decisions.md`: pravila dana i izbor ideje | odluka ispunjava kriterijum za zapis; pravila dana po intake-u | |
@@ -431,6 +430,8 @@ prikaz igre na štandu i demo koji radi uživo.
 
 ## Tri ideje za izbor i cilj štanda (`continue 00`)
 
+*(Zamenjeno 2026-12-05 17:51. Novi odgovori organizatora menjaju okvir: vidi „Novi odgovori organizatora i šta menjaju" i „Drugi krug: poređenje svih ideja". Pitanja 16 i 17 su povučena.)*
+
 *(Lead, 2026-12-05 15:29. Cela sinteza, sa slaganjem, neslaganjem i dokazom koji nedostaje, je u `claude-pass.md`, odeljak „Sinteza preporuka — 00". Ovde je ono od čega zavisi Lukin izbor.)*
 
 **Lukin predlog (`luka.md`, verzija zahteva `6cc2322`):** poći od toga čemu štand služi, pa napraviti rešenje koje tome direktno doprinosi. Lead ga prihvata kao merilo izbora. U okvir ulaze dve izmene:
@@ -467,6 +468,131 @@ prikaz igre na štandu i demo koji radi uživo.
 3. Šta vam na štandu najviše fali: da ljudi priđu, da razgovor krene, ili da posle znate s kim ste pričali?
 
 **Air — nalaz ciljane provere dokumentacije** (nivo 2; detalji u `claude-pass.md`): pregled izmena u Air-u („Review Code") nije dostupan za sesije u terminalu, a samo jedna sesija može da bude u pregledu u isto vreme. Ugrađenog poređenja dva agenta nema. Sesije se ne prenose same između računara; „Copy Session Info" kopira ceo zapis razgovora.
+
+---
+
+## Novi odgovori organizatora i šta menjaju
+
+*(Lead, 2026-12-05 17:51. Izvor: `luka.md`, verzija zahteva `9b36faf`, odeljci „Odgovori na pitanja", „Nove informacije nakon razgovora sa organizatorima" i „Moja razmisljanja i komentari". Status: `user assertion`. To je reč naručioca, pa tamo gde tumači postavku ima nivo A. Brojevi su iz liste „Pitanja za organizatora i mentore".)*
+
+**Šta je odgovoreno:**
+
+- **3, oprema:** na štandu je obično samo jedan iPad. Veliki ekran, miš, tastatura i laptop nisu opcija.
+- **Čemu igra služi (novo):** da privuče pažnju, da bi ljudi sa štanda mogli da razgovaraju. Prednost je ako je igra dobar povod za razgovor. Ciljeve štanda postižu kasnije, u razgovoru.
+- **Red (novo):** ne žele red ispred štanda. Zato više ljudi igra odjednom: skeniraju QR na iPad-u i igraju na svom telefonu. Mogu da se takmiče, a na iPad-u je tabela.
+- **Poznata igra (novo):** može se prilagoditi popularna igra, sa temom JetBrains-a.
+- **Air (novo):** svrha hakatona je promocija Air-a. Promocija u igri nije uslov ni izričit bonus, ali se može gledati blagonaklono.
+- **2, demo:** traje 5 do 10 minuta, sa pitanjima na kraju. Nema prezentacije ni slajdova. Air sesije gledaju oni i verovatno pitaju posle demoa; to nije deo demoa.
+- **4, offline:** bonus znači rad bez interneta.
+- **6, kod i pokretanje:** kod sigurno gledaju. Pokretanje treba da bude što jednostavnije, da ga izvedu netehnički ljudi sa štanda.
+- **7, kontakt podaci:** svejedno; ne trošiti vreme na to.
+- **8, logotipi i Kodee:** dozvoljeni i poželjni.
+
+**Šta nije odgovoreno:** 5 („5 minutes to play") · iz 8 broj plišanaca · iz 9 predaja i potvrda prijema · pitanje 18 sa kartice (da li su Air sesije u terminalu).
+
+**Šta se menja u okviru:**
+
+1. **Igra se dodirom, na telefonu igrača.** iPad je zajednički ekran: QR, tabela, živ prikaz. Dokaz 1 („igra za stolom") sada glasi: član žirija skenira QR i povuče prvi potez na svom telefonu za manje od 15 s, bez objašnjenja.
+2. **Cilj igre je pažnja, pa razgovor.** Lukin predlog „poći od cilja štanda" zato dobija drugi oblik, i Luka to sam kaže u `luka.md`: igra ne postiže cilj štanda, nego otvara razgovor. Dokaz 7 se svodi na jedno: igrač posle runde ima pitanje ili temu za čoveka sa štanda. Kontakt podaci i „korak dalje" ka licenci ili praksi ispadaju iz obima. Brojke za operatera ostaju, jer ih traži postavka: igrači i rezultati.
+3. **Bez reda.** Ovo rešava prvo materijalno neslaganje iz sinteze u korist telefona (nivo A). GPT-ov oblik „jedan laptop, jedan taster" otpada; njegov potez ostaje kao mehanika. Otpada i redosled „prvo laptop, pa telefoni" iz ideje 1.
+4. **Iz daljine se ne vidi ekran, nego ljudi.** iPad se ne vidi sa deset metara. Prolaznika zato zaustavljaju ljudi koji igraju, zvuk i ono što se dešava oko stola. Ovo je zaključak lead-a (nivo 5); proverava ga DR-6.
+5. **Telefon odvaja igrača od štanda.** Ko igra na svom telefonu može da ode, i tada razgovora nema. Igra mora da ga vrati do iPad-a ili do čoveka sa štanda. I ovo je zaključak lead-a (nivo 5), za DR-6.
+6. **Air walkthrough držimo spreman.** Postavka (A) kaže da se projekat bez Air walkthrough-a u demou ne boduje, a organizatori sada kažu da sesije gledaju posle. Na početku demoa pitamo žiri kada ga žele.
+7. **Poznat tip igre je u redu; kopija određene igre nije.** To je ograda lead-a iz sinteze. Važi i za nove predloge koji nose ime postojeće igre: uzima se mehanika, a ime, likovi, izgled i nivoi su naši.
+
+**Novo otvoreno pitanje: gde je server.** Ako je na štandu samo iPad, a igra se na telefonima, server ne može da bude laptop na stolu. Radna pretpostavka lead-a, laka za promenu:
+
+- Server je na internetu, pod HTTPS-om. Čovek sa štanda otvara jednu adresu na iPad-u.
+- Isti kod se pokreće i lokalno na laptopu. Tako u demou pokazujemo gašenje procesa i restart bez gubitka.
+- Bez interneta igra radi u smanjenom obliku, na samom uređaju. Šta je tu tačno moguće proverava DR-8.
+- Proba mreže iz DR-2 (telefoni do laptopa) više nije prvi korak. Zamenjuje je proba telefona do javnog servera, u prvom tasku izrade.
+- HTTPS vraća ono što je DR-2 isključio: senzore pokreta i kameru telefona.
+
+---
+
+## Drugi krug: poređenje svih ideja (`recommend 00`, krug 2)
+
+*(Lead, 2026-12-05 17:51, po Lukinoj reči iz chata; doslovno pod `Relayed human input`. Boduju Claude, GPT i Gemini, svaki za sebe. Odlučuje tim.)*
+
+**Ulazi** (svaki model čita sve): `task.md`, ceo · `luka.md`, ceo · izveštaji u `<state>/research/`: `dr-1` do `dr-4`, i `dr-6` do `dr-8` ako su stigli · fajlovi članova iz odeljka „Ideje članova" · preporuke prvog kruga i sinteza u pass fajlovima. Tuđu „Preporuku 2" ne čitaš pre svog `RECOMMEND_READY 00`.
+
+**Sito** (nivo A, reč organizatora). Ideja se boduje samo ako prolazi sva tri uslova:
+
+- **S1 Dodir.** Igra se samo dodirom, na telefonu igrača; na štandu je jedan iPad. Bez tastature, miša, velikog ekrana i dodatnog hardvera.
+- **S2 Bez reda.** Više ljudi igra odjednom i ulazi u bilo kom trenutku. Radi i kad je igrač sam.
+- **S3 Bez voditelja.** Igra teče sama. Čovek sa štanda je ne vodi, ne presuđuje, i ne pregleda šta su igrači napisali ili nacrtali.
+
+**Merila.** Ocena od 1 do 5 po merilu. Zbir = Σ (ocena × težina) / 5, najviše 100.
+
+| # | Merilo | Težina | Ocena 5 znači |
+|---|---|---|---|
+| M1 | Zaustavlja, i jasna je za 5 s | 20 | Prolaznik sa tri metra vidi da se nešto dešava. Od skeniranja do prvog poteza prođe manje od 15 s, bez uputstva. |
+| M2 | Bez reda | 15 | Igra 1 do 30 ljudi odjednom, ulazi se u bilo kom trenutku. Zabavno je i samom igraču i grupi od 2 do 5. |
+| M3 | „Još jednu" | 15 | Igrač sam traži revanš, vraća se da proveri tabelu, dovodi druga. |
+| M4 | Povod za razgovor | 15 | Igrač posle runde ima pitanje ili temu za čoveka sa štanda, a čovek sa štanda lak ulaz u razgovor. |
+| M5 | JetBrains i Air u mehanici | 10 | Potez u igri jeste ono što alat radi; tema nije samo izgled. |
+| M6 | Tehnički utisak | 10 | Žiriju ima šta da se pokaže: mnogo igrača, loša mreža, restart bez gubitka. Koristi ono u čemu je tim jak. |
+| M7 | Sigurnost izrade | 10 | Sadržaj, grafika, balans i proba na pravim telefonima staju u vreme koje imamo. Ocena 1 znači veliki rizik. |
+| M8 | Operater i demo | 5 | Pokreće se jednim dodirom i teče sama. U demou od 5 do 10 minuta žiri igra na svojim telefonima. |
+
+*Veza sa kriterijumima žirija:* M1–M3 su Gameplay & Replayability (25%) · M4–M5 su Booth Fit (10%) i cilj koji su organizatori izrekli · M6–M7 su Technical Execution (25%) · M8 je Operator Experience (15%) i Live Demo (10%). Use of Air (15%) zavisi od načina rada, a ne od ideje, pa se ovde ne boduje. Merila i težine je postavio lead; Luka ih menja pre kapije.
+
+**Lista ideja koje se boduju.** Svaka se ocenjuje u obliku koji prolazi sito: telefon igrača, iPad kao zajednički ekran.
+
+*A — Znanje o kodu i alatima (odgovor je potez)*
+
+- **A1 Bug Dash.** Trka: tačan odgovor su dva koraka napred, pogrešan korak nazad. Pitanja sa dve opcije o kodu (dobar ili loš isečak, linija sa bagom). Uživo, ko prvi stigne, ili na vreme, sa tabelom celog dana. [kaludev, Luka]
+- **A2 Kodee Says / IDE Myth Beat.** Tvrdnja o JetBrains alatu, odgovor „tačno ili netačno" u ritmu; ko pogreši ispada. Poze iz izvornog oblika ne prolaze S1; pokret telefona je moguć samo uz HTTPS. [Luka, kaludev, Jana]
+- **A3 Dva isečka, jedan izbor.** Spot the AI Suggestion, Fix or Flop, Clean Code Face-off: koji od dva predloga je ispravan ili bolji. [Luka, kaludev, Jana]
+- **A4 Nađi liniju.** Refactor Rush, Breakpoint Blitz: dodirni liniju sa bagom, ili mesto gde je vrednost pošla naopako. [kaludev, Jana]
+- **A5 Pogodi reč iz Kotlina.** Ključna reč, funkcija ili komanda, sa povratnom informacijom po slovima. [Luka]
+
+*B — Refleks i arkada*
+
+- **B1 Don't Ship That!** Traka nosi izmene ka produkciji; dodirom zaustavljaš pogrešnu. Zatim zadaš pravilo i traka staje sama (conditional breakpoint). [GPT]
+- **B2 Padajući objekti.** Diraj loše, pusti dobre. [Luka]
+- **B3 Patchfall / Typefall.** Usmeri padajuće pločice u pravu kolonu (tip ili popravka) i odbaci lošu; ili spajaj bug sa rešenjem i iste tipove. [Jana, Luka, Gemini]
+- **B4 Refactor Raid / Refactor Crew.** Grupa u talasima bira IDE akciju za kod na ekranu i zajedno obara Bug Boss-a. [Gemini, Claude; kaludev „Midnight Boss"]
+- **B5 Kodee Runner.** Beskrajno trčanje; Kodee beži od Bug Monster-a. [kaludev]
+- **B6 KodeeClicker.** Igra kliktanja sa pojačanjima: pojačanja su AI agenti, Air pojačava sve agente, kursori su IDE-jevi. [Luka]
+
+*C — Arena i borba*
+
+- **C1 Loptice sa moćima.** Loptice se same bore u areni. Moći su funkcije IDE-a ili agenti, a Air je boss. Igrač bira kada koristi moć. Varijanta: igrač samo gleda, a pitanja pre starta daju pojačanje. [Luka]
+- **C2 Choose your fighter.** Junie ili Air protiv drugih AI agenata. [Luka] *Napomena lead-a (A, postavka): Air pokreće Codex, Gemini, Copilot, Claude i Junie-ja. U Air-u su ti agenti tvoj tim, a ne protivnik.*
+- **C3 Borba u realnom vremenu.** Dva igrača, jedinice sa JetBrains temom, trake i kule. Lukin primer za „overkill". [Luka]
+- **C4 Business Card Battle.** Karte nastale iz kratkog kviza bore se jedan na jedan. [kaludev]
+
+*D — Priča, istraživanje, klađenje*
+
+- **D1 Dan u JetBrains-u.** Biraj svoju avanturu: sastanci, push, razgovor sa menadžerom. Runda 2 do 4 minuta, poeni i tabela. [Luka]
+- **D2 Planete.** Kodee je sunce, planete su IDE-jevi: „nađi tu funkciju na planeti koja pokreće Rust". [Luka]
+- **D3 Klađenje i berza 2031.** Hype or Flop, Tool Stock Market, Wheel of Kodee: žetoni na tvrdnje o alatima budućnosti ili na ishod. [kaludev]
+- **D4 QR lov „Lost Kodees".** QR nalepnice po sali, poeni za skeniranje, nova tura na nekoliko sati. [kaludev]
+
+**Slojevi koji idu uz bilo koju igru** (ne boduju se; uz svojih pet najboljih model kaže koje bi dodao):
+
+- **X1** tabela na iPad-u, dnevna ili po satu, sa nagradom za prva tri · **X2** tron: pobednik ostaje dok ga neko ne svrgne · **X3** publika se kladi na ishod · **X4** nasumično pojačanje · **X5** pitanja pre starta daju pojačanje · **X6** zakazan događaj za sve · **X7** Air u igri (boss, najjače pojačanje ili drugo).
+
+**Ne prolaze sito** (model sme da vrati ideju u izmenjenom obliku, uz obrazloženje):
+
+- S1, tastatura ili IDE na štandu: Shortcut Hero i „Kodee's Throne" · Kotlin Golf Live · Debug Relay · Live Merge Conflict.
+- S1, kamera sa velikim ekranom ili hardver: Kodee Says i Junie Says sa pozama · Gesture Refactor · Pair Programming Body Game · Bug Beat: Dance-to-Debug · Physical Code Claw · Human Debugger · Tower of Undo.
+- S3, voditelj ili pregled sadržaja: Quiplash 2031 · Invent-a-Tool Gacha · 2031 Tool Sketch-off · Plushie Photo Quest.
+- Van teme i slab spektakl, po oceni autora: Badge Bingo · Emoji/Object Hunt.
+
+**Šta svaki model piše,** u svom pass fajlu, pod `## Preporuka 2 — 00`:
+
+1. **Nove ideje:** najviše tri, od toga bar jedna kao odgovor na Lukino pitanje o „overkill-u". Oznake `N-Claude-1`, `N-GPT-1`, `N-Gemini-1` i dalje. Spoj dve ideje sa liste je nova ideja. Za svaku: ime, jedna rečenica, i prvih deset sekundi (šta je na iPad-u, šta na telefonu, koji je prvi dodir).
+2. **Tabela bodova:** jedan red za svaku ideju sa liste i za svaku svoju novu. Kolone tačno ovim redom: `ID · Ideja · M1 · M2 · M3 · M4 · M5 · M6 · M7 · M8 · Zbir · Obrazloženje` (najviše 20 reči).
+3. **Pet najboljih:** za svaku najveći rizik, najjeftinija proba koja bi je oborila, i slojevi X koje bi dodao.
+4. **Lukino pitanje:** šta je najveći „overkill" koji ostaje prost za igrača, i šta se u njemu seče prvo ako ponestane vremena.
+5. **Sporno:** ideja koju je sito odbacilo, a model misli da prolazi; merilo ili težina koju bi promenio.
+6. Po `recommend.md`: dokaz sa nivoom, pretpostavke, confidence, i šta bi promenilo preporuku.
+
+Fajl se završava sa `RECOMMEND_READY 00`.
+
+**Posle kruga:** `continue 00` → lead spaja tri tabele u jednu (prosek i raspon po ideji), izdvaja ideje oko kojih se modeli razilaze, i daje listu za izbor. Ako nova ideja jednog modela uđe među pet najboljih, druga dva je boduju pre izbora. Odlučuje tim.
 
 ---
 
@@ -511,8 +637,12 @@ Mentorima: **(a)** Šta se u praksi kvari kod igara na štandu? **(b)** Na koju 
 | DR-2 | Telefoni na serveru sa laptopa: loša mreža, rad bez interneta, restart | SYNTHESIS | GPT | `research/dr-2-prompt.md` | `research/dr-2-izvestaj.md` |
 | DR-3 | Banka JetBrains sadržaja „čekaj, to ume?" za IntelliJ IDEA i WebStorm | SYNTHESIS | GPT ili Gemini | `research/dr-3-prompt.md` | `research/dr-3-izvestaj.md` |
 | DR-4 | Obaranje favorita iz kaludev-ovog fajla („Shortcut Hero: Kodee's Throne") | DISCONFIRM | Gemini | `research/dr-4-prompt.md` | `research/dr-4-izvestaj.md` |
-| DR-5 | Čemu služi štand na studentskom događaju, šta se meri, i koji „korak dalje" radi | SYNTHESIS | GPT | `research/dr-5-prompt.md` | `research/dr-5-izvestaj.md` |
+| DR-5 | Čemu služi štand na studentskom događaju, šta se meri, i koji „korak dalje" radi | SYNTHESIS | — | `research/dr-5-prompt.md` | povučen 2026-12-05: organizatori su odgovorili sami |
+| DR-6 | Šta zaustavlja prolaznika kod štanda sa jednim tabletom, i šta igru čini povodom za razgovor | SYNTHESIS | GPT | `research/dr-6-prompt.md` | `research/dr-6-izvestaj.md` |
+| DR-7 | Tipovi kratkih igara na telefonu za mnogo igrača odjednom, i šta tera na „još jednu" | SYNTHESIS | Gemini | `research/dr-7-prompt.md` | `research/dr-7-izvestaj.md` |
+| DR-8 | iPad kao jedini uređaj štanda: server, mreža, restart i rad bez interneta | SYNTHESIS | GPT | `research/dr-8-prompt.md` | `research/dr-8-izvestaj.md` |
 
+- DR-6, DR-7 i DR-8 su dodati 2026-12-05 posle novih odgovora organizatora. DR-6 i DR-7 hrane drugi krug preporuka; DR-8 hrani ocenu rizika i izradu. Ne ponavljaju DR-1 i DR-2: DR-1 je pitao o grupnim igrama sa velikim zajedničkim ekranom, a DR-2 o serveru na laptopu, i obe pretpostavke su pale.
 - DR-1 i DR-4 hrane izbor ideje i treba da stignu pre 15:00. DR-2 i DR-3 hrane izradu i ne blokiraju izbor.
 - Nijedna tema nema dva prompta u istom modu. Kaludev-ov fajl je raniji SYNTHESIS o izboru koncepta, pa njegov favorit dobija DISCONFIRM. DR-1 pita uže: obrasce unutar jednog formata.
 - Air ostaje ciljana provera zvanične dokumentacije (aktiviran element); radi je lead na `continue 00`.
@@ -582,3 +712,5 @@ Revisit trigger:
   > 2. postoje dva kruga, u prvom krugu ziri dolazi kod nas i gleda nasa resenja i odlucuje ko ide u finale (prolazi 10 timova), a drugi krug je onda prezentacija pred svima. prezentovanje je najverovatnije na srpskom (to su rekli organizatori), vreme prezentacije nije poznato, ali nema hard limit (sa tajmerom), idemo sa pretpostavkom da ce da nam dozvole da produzimo malo ako zatreba. razumna pretpostavka je 5 minuta.
 - **2026-12-05 oko 14:14, chat (ista sesija), bez kapije:** „Napisao sam odgovore i ideje u moj fajl, a pored toga su ostali clanovi dodali njihove u research folder (dva fajla) i u root folder hakaton-stanje. Jel mogu sad da pokrenem recommend?"
 - **2026-12-05 oko 15:22, chat (ista sesija), uz kapiju `continue 00`:** „continue 00; pogledaj i moj fajl opet"
+- **2026-12-05 oko 17:40, chat (ista sesija), bez kapije:**
+  > Dodao sam nove informacije na osnovu razgovora sa organizatorima, kao i sve nase ideje koje imamo. Dodao sam i jedno pitanje (ono za overkill, pitanje nije jel overkill dobar pristup, vec sta bismo mogli da napravimo a da je overkill). Mozemo da pokrenemo jos neki deep research ako ima potrebe, i nakon toga treba da se uporede sve ideje ili da se boduju po necemu, to mogu da urade svi agenti (gpt, gemini i ti), pa cemo na osnovu toga svega mi da odlucimo. U obzir dolaze i vase ideje (ideje agenata), stare i nove koje smislite. Implementacija je najlaksi deo i moze da bude gotova za par sati, planiramo da radimo paralelno i da ne spavamo, plus nema prezentacije (samo demo), tako da nam je prioritet da izaberemo dobru ideju i ne bih zurio previse sa time.
