@@ -1,3 +1,128 @@
 # Claude — 01-arhitektura
 
 Sealed pass, framing diff (ako je Claude lead), argumentacija i review krugovi.
+
+---
+
+## Sealed pass — 01
+
+*Claude (Fable), 2026-12-06 00:08. Do roka (nedelja, 12:00) ostalo je 11 h 52 min. Granica ovog taska je 02:00.*
+
+*Pročitao sam: `task.md` i `luka.md` ovog taska, odeljke taska 00 na koje intake upućuje, `decisions.md`, DR-8 ceo, a DR-2 samo pretragom po ključnim rečima. Nisam otvarao `gpt-pass.md` ni fajlove sa idejama članova. Pass je bez razrađenog rešenja, jer okidači za Deep važe. Gde navodim pravac, to je jedna rečenica, a ne odluka.*
+
+### Kako čitam zadatak
+
+Devet pitanja iz intake-a nisu devet nezavisnih odluka. Vidim dva čvora, jedan ugovor koji ih zapisuje, i ostatak koji se lako vraća.
+
+- **Čvor A: stack i istina o rezultatu (pitanja 1, 2 i 8).** Ako server ponavlja rundu, simulacija mora da postoji u jednom primerku koji radi i u browseru telefona i na serveru. To sužava stack više od svega ostalog. Zato se pitanja 1 i 2 odlučuju zajedno, a pitanje 8 kaže koliko jaka provera uopšte treba da bude.
+- **Čvor B: loša mreža, pad servera i stanje (pitanja 3, 4 i 5).** Gledano sa telefona, loš Wi-Fi, server koji je pao i rad bez mreže su isti događaj: zahtev nije potvrđen. Jedan mehanizam treba da pokrije sva tri. Telefon čuva ono što nije potvrđeno i šalje ponovo, a server isti zapis prima najviše jednom. Tada tri od četiri dela merila „Technical Execution" imaju isti mehanizam i srodne dokaze.
+- **Ugovor (pitanje 6)** zapisuje odluke iz A i B. Najteži deo ugovora nisu putanje, nego verzije, greške i dozvoljeni prelazi stanja.
+- **Lako se vraća:** način veze (pitanje 5), pokretanje (pitanje 9), izbor alata za testove. To odlučuje lead i zapisuje, bez poređenja dva modela.
+
+Ista simulacija ima četiri upotrebe: igra na telefonu, provera na serveru, nastavak zamrznute runde (stanje se dobija ponavljanjem poteza do mesta pada) i „duh". To je i priča o čistoj arhitekturi za žiri: jedno jezgro bez ekrana, sata i slučajnosti, i sve ostalo oko njega.
+
+### Odluke koje vidim
+
+**Iz intake-a, sa onim što presuđuje:**
+
+1. **Stack, zajedno sa istinom o rezultatu.** Pravci: (a) TypeScript svuda, jedan proces na serveru; (b) Kotlin Multiplatform, ista simulacija prevedena za browser i za server; (c) dva jezika, a server samo proverava da li je rezultat moguć. Presuđuje: jedna simulacija na oba mesta (zbog toga (c) otpada ako hoćemo ponavljanje) · koliko brzo večeras stiže put koji radi · šta članovi najbrže čitaju pri pregledu, jer merilo za Air traži pravi pregled · šta kaludev-ov server ima · koliko žiriju znači Kotlin u samom kodu. Moj pravac pre poređenja: (a), a Kotlin nosi sadržaj.
+2. **Stanje: dnevnik upisa ili baza.** Pravci: dnevnik u koji se samo dopisuje, a stanje se pri startu ponovo izračuna iz njega · SQLite · jedan fajl sa celim stanjem koji se zamenjuje. Presuđuje: da li svaka komanda može da bude jedan zapis · da li izbor traži modul koji se prevodi na kaludev-ovom serveru · koliko je lako pokazati dokaz („stanje je uvek jednako onome što se izračuna iz dnevnika").
+3. **Šta znači „bez gubitka stanja".** Predlažem da se zapiše kao jedna invarijanta: sve što je server potvrdio preživljava `kill -9`; sve što nije potvrdio još je na telefonu i šalje se ponovo; ponovno slanje ne pravi dupli upis. Uz to ide i granica tvrdnje: `kill -9` dokazuje pad procesa, a ne nestanak struje. Tvrdimo samo ono što skripta pokaže.
+4. **Šta znači „offline" kod nas.** Organizator nije odgovorio šta podrazumeva (pitanje 4 iz taska 00). Zato tvrdnju biramo sami, usko i dokazivo: igra se otvara iz keša, runda se odigra, rezultat čeka na telefonu i stigne tačno jednom. Oživljavanje i upis čekaju mrežu, kako kaže polazna tačka.
+5. **Veza, dokazivanje, zloupotreba, pokretanje** (pitanja 5, 7, 8 i 9): stavke 12 do 15 niže.
+
+**Odluke koje intake ne imenuje, a ugovor bez njih ne može:**
+
+6. **Šta server radi kad se njegovo ponavljanje ne složi sa telefonom.** Polazna tačka kaže „server čuva svoju visinu". Ako se ponavljanje raziđe na desetoj sekundi, pošten igrač dobija besmislenu visinu. Treba pravilo: prihvati kao neproverenu, odbij sa razlogom koji igrač vidi, ili nešto treće. I brojač neslaganja koji vidi operater.
+7. **Na koju verziju se runda vezuje.** Rezultat zavisi od koda simulacije, od paketa i od težine koju podesi operater. Sve troje mora da stoji u zapisu runde. Posle svakog spajanja kaludev objavljuje `main` (dopuna R7), a telefoni drže stari kod u kešu. Zamrznuta runda čeka do deset minuta, a „duh" i duže.
+8. **Tri vrste poruka.** Komande koje moraju da stignu i smeju da se ponove (runda, oživljavanje, upis) · javljanje položaja za kulu, koje se baca kad kasni i nikad ne ide na disk · čitanja (tabla, stanje oživljavanja). Od ove podele zavise red čekanja na telefonu, opterećenje i šta se uopšte čuva.
+9. **Greške u ugovoru.** Za svaki odgovor mora da piše da li telefon pokušava ponovo ili odustaje. Bez toga jedan trajno odbijen zapis zauvek stoji u redu čekanja i blokira ostale.
+10. **Vreme i sat.** Sat telefona nije pouzdan, a runda odigrana bez mreže stiže kasnije. Kom satu pripada runda koja stigne posle punog sata, i šta važi ako je server tada bio ugašen? iPad treba da dobija „još toliko sekundi", a ne vreme po svom satu.
+11. **Seme i identitet bez mreže.** Da li svi u istom satu igraju isto seme (to traže poređenje i „duh"), i odakle telefonu seme kad mreže nema. Identitet uređaja mora da nastane na telefonu, bez servera; šta biva kad se čuvanje obriše ili kad se igra otvori u drugom browseru.
+12. **Granica sa taskom 02, koji teče uporedo.** Moći i tresenje su potezi, kao i pomeranje. Ako ugovor zapiše potez kao „levo, desno, ništa" po koraku, prva moć ga lomi. Zapis poteza mora da primi nove vrste poteza bez promene oblika. Ugovor treba da nabroji šta mu od taska 02 treba pre zamrzavanja, a šta ostavlja otvoreno kao podatak.
+13. **iPad je najdugovečniji klijent u sistemu.** Ista stranica crta ceo dan. Odluka: stranica ne čuva ništa svoje i posle osvežavanja se cela obnovi jednim čitanjem. Isto važi za panel operatera.
+14. **Podešavanja su dve različite stvari.** Ono što menja operater (ime događaja, težina, nagrade, uključeno oživljavanje) je stanje i preživljava restart. Ono što menja onaj ko podiže server (port, folder sa podacima, ključ operatera) je konfiguracija. Operater na javnom serveru ništa ne pokreće: on otvara adresu. „Jedna komanda" je za žiri i za nas.
+15. **Zamrzavanje.** Kada ugovor postaje zaključan, ko odobrava izmenu i kako je taskovi izrade saznaju. Isto pitanje za `sim/` i paket na javnoj adresi pred demo.
+
+**Dokazivanje (pitanje 7), po rečenici iz merila:**
+
+| Deo merila | Šta mislim da zaista traži | Vrsta provere |
+|---|---|---|
+| Mnogo igrača zaredom | Dug rad bez kvarenja: server posle hiljada rundi, i stranica na iPad-u posle više sati | Skripta opterećenja koja pamti svaku potvrdu · višesatni rad stranice za iPad |
+| Loš Wi-Fi | Izgubljen odgovor i dupla isporuka ne prave dupli upis | Test koji namerno izgubi potvrdu, pa pošalje isti zapis ponovo |
+| Pad i restart | Invarijanta iz stavke 3 | `kill -9` usred opterećenja, pa poređenje: sve potvrđeno je tu, ničeg nema dvaput |
+| Rad bez mreže | Tvrdnja iz stavke 4 | Isključena mreža, runda, uključena mreža, jedan upis |
+
+Za demo vidim jedan trenutak od dvadesetak sekundi: server se ugasi dok neko igra, runda se završi, server se vrati, rezultat stigne na kulu. Ostalo ide kao izlaz skripti.
+
+**Zloupotreba (pitanje 8).** Intake imenuje lažan rezultat i oživljavanje samog sebe. Vidim još tri stvari, i mislim da su za štand važnije: ružan nadimak na javnom ekranu sa JetBrains imenom · ograničenje po IP adresi, koje bi zaključalo celu salu, jer svi telefoni na Wi-Fi mreži sale izlaze sa iste adrese · pogađanje koda za upis (brojevi niže). Granica koju predlažem za raspravu: server sam izračuna sve što jeftino može, ništa ne veruje telefonu na reč, a nalozi, CAPTCHA i prepoznavanje uređaja ne dolaze u obzir. Svesno prihvatamo: bot koji igra savršeno, drugi browser na istom telefonu, deljen telefon.
+
+### Brojevi (procena, nije mereno; nivo 5)
+
+- **Opterećenje.** Postavka kaže 500 studenata. Ako u najjačem satu igra 150, a 100 je u rundi u istom trenutku: položaj na 2 s daje 50 zahteva u sekundi · runda od oko 75 s daje 1,3 predaje u sekundi · 20 igrača na ekranu oživljavanja daje 10 pitanja u sekundi · iPad jedno. Zbir je oko 62 u sekundi, a 80% toga je položaj. Jedan proces to nosi sa velikom rezervom, pod uslovom da položaj ne ide na disk.
+- **Zapis poteza.** 90 s puta 60 koraka je 5.400 koraka. Kao niz brojeva to je 11 do 16 KB; ako se pišu samo promene, 1 do 2 KB.
+- **Dnevnik za dan.** 1.500 do 5.000 rundi. Sa 2 KB po rundi to je 3 do 10 MB, sa 15 KB 22 do 75 MB. Čitanje pri startu traje ispod sekunde u prvom slučaju.
+- **Ponavljanje na serveru.** 5.400 koraka sa celim brojevima: reda veličine 10 do 50 ms po rundi, dakle nekoliko procenata jednog jezgra pri 1,3 runde u sekundi. Ovo je najslabija procena na listi.
+- **Kod za upis.** Tri sličice iz skupa od 8 daju 512 kombinacija, iz 10 daju 1.000, iz 12 daju 1.728. Sa 60 pokušaja u minutu i skupom od 8, šansa pogotka je 11,7% po minutu. Sa pet pokušaja po uređaju u minutu, oko 1%.
+- **Kalendar ovog taska.** Sada je 00:08. Ako svaka kapija traje oko 15 minuta, a Luka odgovara za 10: `reveal` do 00:30, okvir odobren do 00:40, `recommend` do 00:55, stack javljen tasku 03 oko 01:00, oba dokumenta do 01:40, dva pregleda do 02:00, `apply` i potvrda članova oko 02:15. Granica od 02:00 se probija za petnaestak minuta i kad sve ide glatko.
+
+### Najvažnija pretpostavka
+
+Ista simulacija, za isto seme i isti zapis poteza, daje isti rezultat u Safari-ju na iPhone-u, u Chrome-u na Androidu i na serveru, celom dužinom runde. Na njoj stoje provera rezultata, nastavak zamrznute runde, „duh" i priča o arhitekturi.
+
+Pretpostavka ima dva dela. Prvi je računanje: sabiranje i množenje celih brojeva daju isto svuda, ali `Math.sin` i srodne funkcije ne moraju. Drugi je disciplina: task 05 doteruje osećaj igre u istom folderu, i dovoljno je da jedan agent u simulaciju stavi vreme, slučajan broj ili razlomak.
+
+### Najverovatniji način na koji ovo pukne
+
+Telefon i server se ne slože oko poštene runde, i to se desi tiho, igraču na štandu. Dva uzroka, drugi je verovatniji:
+
+1. Simulacija nije ista na dva mesta (stavka iznad).
+2. Verzije se raziđu: telefon iz keša igra staru simulaciju ili stari paket, a server posle objave ponavlja novom. Objava ide posle svakog spajanja, pet taskova izrade radi uporedo, a service worker, koji nam treba za rad bez mreže, baš ovo pogoršava.
+
+Polazna tačka nema ni verziju u zapisu runde, ni pravilo za neslaganje.
+
+Drugi po verovatnoći: ugovor se menja pošto izrada krene, jer task 02 uporedo odlučuje moći i potez (stavka 12).
+
+### Jedan test ili provera koji bi to razlikovao
+
+Jedan snimljen fajl (seme, paket, zapis poteza) i otisak stanja na svakih 600 koraka. Isti fajl se pusti na serveru i u dva browsera kroz Playwright, Chromium i WebKit. Otisci moraju da budu jednaki. Zatim se namerno promeni verzija simulacije i ista runda se pošalje serveru: ponašanje mora da bude ono koje piše u ugovoru.
+
+Ovo je prvi korak taska 04, pre nego što se išta drugo osloni na simulaciju. U samom tasku 01 koda nema, pa je provera slabija: lažni server i lažni klijent iz kriterijuma 2 moraju samo iz ugovora da znaju šta da urade sa rundom čije se ponavljanje ne slaže, i sa rundom stare verzije.
+
+### Sigurnost (za prethodna dva reda)
+
+med. Da neslaganje verzija nastaje, prilično sam siguran: sledi iz dopune R7 i iz keša. Koliko često bi se dve implementacije JavaScript-a razišle na našem kodu ne znam; to pokazuje tek test.
+
+### Deep — okidač i razlog
+
+Predlažem Deep. Okidači, i šta svaki dodaje:
+
+| Okidač | Razlog | Dodaje |
+|---|---|---|
+| Više razumnih alternativa | Stack sa istinom o rezultatu; čuvanje stanja | `recommend`, oba modela. Predlog: samo za ta dva čvora, ostalo odlučuje lead |
+| Ugovor koji drugi koriste, veliki domet | Po ugovoru rade taskovi 04 do 08 i troje ljudi | Pregled sa fokusom na ugovor i invarijante · trenutak zamrzavanja ugovora kao kapija |
+| Istovremeni zahtevi i stanje | Ponovljena isporuka, oživljavanje kao niz prelaza koji sme da se desi jednom, restart usred upisa | Pregled sa fokusom na ispravnost podataka, u zasebnom pozivu |
+| Sveže spoljno znanje | Šta browser na iPhone-u i iPad-u ume; stanje ugrađenog SQLite modula, ako se bira | Ciljana provera u zvaničnoj dokumentaciji (kriterijum 4) |
+| Slab oracle, kasni signal | Nemamo iPhone ni iPad. Playwright WebKit nije Safari sa iPhone-a, pa tvrdnje o service worker-u, čuvanju i Wake Lock-u ne dokazuje. Da li arhitektura drži vidi se tek u taskovima 04 i 06 | Checkpoint „prva stvarna upotreba" na pozajmljenom iPhone-u, sa spiskom od pet provera · test iz prethodnog odeljka kao prvi korak taska 04 |
+| Tajne i bezbednost, u uskom obliku | Ključ operatera i javni API na privatnom serveru člana | Bezbednost ulazi u isti zasebni poziv sa ispravnošću podataka. Falsifier je vezan za plan, a ovaj task plana nema, pa bi bio `n/a`, osim ako Luka traži drugačije |
+
+Događaj: isporuka je uputstvo po kome rade ljudi i agenti, pa se proverava da li čitalac može doslovno da ga izvrši. To već pokrivaju kriterijumi 2 i 6. Jana i kaludev će ugovor čitati oko 02:00, usred svojih taskova, pa ugovor treba da ima za svakog člana kratak deo „šta tebi treba odavde".
+
+Ne predlažem da se zbog vremena išta od ovoga izostavi; to je Lukina odluka. Kalendar je u odeljku „Brojevi".
+
+**Tvrdnja iz DR-8 koju treba proveriti prvu.** DR-8 piše da Wake Lock na iPad-u postoji od verzije 18.4. Po mom sećanju, koje nisam proverio, API postoji od Safari-ja 16.4, a u 18.4 je popravljen za stranice dodate na početni ekran. Razlika je važna, jer ekran za oživljavanje drži QR kod do deset minuta na telefonu igrača.
+
+**Deep research.** Jednu temu predlažem, ne blokira: šta se u stvarnom skupu telefona na događaju od 500 studenata lomi kod igre koja se otvara iz QR koda i radi bez mreže. Na primer browser unutar druge aplikacije (da li tamo radi service worker i da li se čuvanje deli sa Safari-jem), privatni režim, brisanje čuvanja, crtanje na 30 puta u sekundi u režimu štednje i 120 na novijim iPhone-ima. DR-8 je tu tanak. Rezultat hrani spisak proba u taskovima 04 i 06. Ciljana provera za kriterijum 4 radi se u svakom slučaju.
+
+### Pitanja za Luku
+
+1. **Šta vas troje najbrže čitate kad pregledate kod agenata: TypeScript ili Kotlin?** Preporuka: ako odgovor nije jasno Kotlin kod bar dvoje, TypeScript svuda.
+2. **Da li ti je Kotlin u samom kodu igre važan zbog JetBrains žirija, toliko da platimo sporiji prvi put koji radi?** Preporuka: ne. Kotlin nosi sadržaj, a paket se proverava prevođenjem u IntelliJ IDEA.
+3. **Šta je na kaludev-ovom serveru: koji sistem, i šta sme da se instalira (Node, Docker)?** Preporuka: ako se ne zna do `reveal`, računamo na Linux, donosimo svoj runtime i ne koristimo module koji se prevode na serveru.
+4. **Prihvataš li pravilo da se posle 09:30 na javnu adresu ne šalje izmena simulacije ni paketa?** Preporuka: da. Do tada svaka runda nosi verziju.
+5. **Nadimak na iPad-u: slobodan tekst, ili samo sastavljen iz naših lista reči?** Preporuka: samo iz lista. Ekran je javan i nosi JetBrains ime, a operater nema kada da briše. Pitanje dodiruje i task 02.
+6. **Ko pozajmljuje iPhone i kada, i da li se zna koji je iPad na štandu?** Preporuka: dogovoriti iPhone za oko 04:00, kad task 04 ima put koji radi. Do tada igra mora da radi i bez service worker-a, Wake Lock-a i trajnog čuvanja, a oni su dodatak.
+
+Ne pitam ponovo ono na šta organizator nije odgovorio u tasku 00: da li žiri gleda kod, i šta znači „offline". Radna pretpostavka za prvo: žiri otvori repo na dva minuta, pa README ima jednu sliku arhitekture i jednu komandu koja pokreće testove i skriptu gašenja. Za drugo: stavka 4.
+
+SEALED_READY 01
