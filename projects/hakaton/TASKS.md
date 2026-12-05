@@ -5,7 +5,7 @@ Izvor istine za status zadataka. `PORTFOLIO.md` se generiše iz ovog fajla — n
 | id | naziv | tip | status | oznaka | čeka na | dira | čeka Luku od |
 |---|---|---|---|---|---|---|---|
 | 00 | init | research/decision | closed | Deep | — (graf odobren 2026-12-05 23:58). Vodi: Luka | `<state>/tasks/`, `TASKS.md`, `decisions.md`, `research/` | — |
-| 01 | arhitektura | research/decision | revealed | Deep | Lukino odobrenje okvira i odgovore na pitanja sa kartice; zatim `continue 01` → Claude (Fable). Vodi: Luka | `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md` | 2026-12-06 00:15 |
+| 01 | arhitektura | research/decision | building | Deep | `recommend 01` → Claude (Fable) i GPT (Astra), uporedo; zatim `continue 01` → Claude (Fable). Lukina odluka o stack-u (Kotlin ili TypeScript) je otvorena. Vodi: Luka | `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md` | 2026-12-06 00:42 |
 | 02 | dizajn | research/decision | revealed | Deep | odobrenje okvira i odgovore na pitanja sa kartice; zatim `continue 02` → Claude (Fable). Vodi: Jana; Claude sesiju drži Luka, drugi model je Gemini (Neon) | `docs/dizajn.md` i `design/` u repou `hakaton` | 2026-12-06 00:37 |
 | 03 | server | software | revealed | Deep | kaludev-ovo odobrenje okvira i odgovore na pitanja sa kartice; zatim `continue 03` → Claude (Fable). Vodi: kaludev | `deploy/` u repou `hakaton`; sam server (van repoa) | 2026-12-06 00:20 |
 | 04 | najtanji-put | software | intake | — | kad su taskovi 01 i 03 zatvoreni; zatim `sealed 04` → oba modela. Vodi: Luka | kostur repoa `hakaton`: `sim/`, `client/`, `server/`, `tablet/`, `operator/`, `nalozi/`, koren (README, podešavanja) | — |
