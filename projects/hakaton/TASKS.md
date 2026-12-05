@@ -4,4 +4,4 @@ Izvor istine za status zadataka. `PORTFOLIO.md` se generiše iz ovog fajla — n
 
 | id | naziv | tip | status | oznaka | čeka na | dira | čeka Luku od |
 |---|---|---|---|---|---|---|---|
-| 00 | init | research/decision | building | Deep | Luka bira ideju (pitanja 16–18 na kartici); zatim `continue 00` → Claude (Fable): graf. Vodi: Luka | `<state>/tasks/`, `TASKS.md`, `decisions.md`, `research/` | 2026-12-05 15:29 |
+| 00 | init | research/decision | building | Deep | Luka pokreće DR-6, DR-7 i DR-8, pa `recommend 00` (krug 2) → Claude (Fable), GPT i Gemini; zatim `continue 00` → Claude (Fable): spojena tabela bodova. Vodi: Luka | `<state>/tasks/`, `TASKS.md`, `decisions.md`, `research/` | 2026-12-05 17:51 |
