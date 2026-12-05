@@ -1,34 +1,25 @@
-## Za Luku — 2026-12-06 00:15 (task vodi Luka)
+## Za Luku — 2026-12-06 00:52 (task vodi Luka)
 
-**Do roka: 11 h 45 min.** Granica ovog taska je 02:00. Po računu se probija za 25 do 40 minuta (odluka B).
+**Do roka: 11 h 08 min.** Granica ovog taska je 02:00; po računu se završava oko 02:50.
 
-Stanje: `revealed` — oba sealed pass-a su gotova i u okviru se slažu. Oznaka je Deep. Čekam tvoje odobrenje okvira i odgovore.
-Od poslednjeg puta: Napisan je framing diff (`claude-pass.md`). · Upisani su okidači i aktivirani elementi.
+**Odlučio lead (lako se vraća):** prema tasku 03 aplikacija je jedan proces sa jednim HTTP portom i jednim folderom podataka, podešava se kroz promenljive okruženja, TLS ostaje proxy-ju, a isporučuje se kao Docker kontejner. Važi za oba jezika, pa task 03 ne čeka izbor stack-a. Detalji: `claude-pass.md`.
+
+Stanje: `building` — okvir je odobren. Sledeći element su nezavisne preporuke oba modela.
+Od poslednjeg puta: Upisani su tvoji odgovori, doslovno pod `Relayed human input`. · Odgovor na pitanja o Kotlinu i o Mac mini-ju je u `claude-pass.md`, odeljak „Posle Lukinih odgovora". · Prompt za deep research je `research/dr-10-prompt.md`.
 
 Pitanja (doslovno):
 
-1. [Claude] **Šta vas troje najbrže čitate kad pregledate kod agenata: TypeScript ili Kotlin?** Preporuka: ako odgovor nije jasno Kotlin kod bar dvoje, TypeScript svuda.
-2. [Claude] **Da li ti je Kotlin u samom kodu igre važan zbog JetBrains žirija, toliko da platimo sporiji prvi put koji radi?** Preporuka: ne. Kotlin nosi sadržaj, a paket se proverava prevođenjem u IntelliJ IDEA.
-3. [Claude] **Šta je na kaludev-ovom serveru: koji sistem, i šta sme da se instalira (Node, Docker)?** Preporuka: ako se ne zna do `reveal`, računamo na Linux, donosimo svoj runtime i ne koristimo module koji se prevode na serveru.
-4. [Claude] **Prihvataš li pravilo da se posle 09:30 na javnu adresu ne šalje izmena simulacije ni paketa?** Preporuka: da. Do tada svaka runda nosi verziju.
-5. [Claude] **Nadimak na iPad-u: slobodan tekst, ili samo sastavljen iz naših lista reči?** Preporuka: samo iz lista. Ekran je javan i nosi JetBrains ime, a operater nema kada da briše. Pitanje dodiruje i task 02.
-6. [Claude] **Ko pozajmljuje iPhone i kada, i da li se zna koji je iPad na štandu?** Preporuka: dogovoriti iPhone za oko 04:00, kad task 04 ima put koji radi. Do tada igra mora da radi i bez service worker-a, Wake Lock-a i trajnog čuvanja, a oni su dodatak.
-7. [GPT] Da li za offline bonus obećavamo da igrač koji je već otvorio igru može da završi još jednu rundu bez mreže i dobije potvrdu kad se veza vrati? Preporučujem taj obim jer ga možemo pokazati od početka do kraja.
-8. [GPT] Da li za oživljavanje zahtevamo dokaz da je pomogla druga osoba? Preporučujem da garantujemo da se isti kod može iskoristiti samo jednom i da otvoreno prihvatimo mogućnost da ista osoba koristi dva uređaja.
-
-Sa preporukama u 7 i 8 se slažem. Možeš da odgovoriš i sa „sve po preporuci", uz 3 i 6, koja traže podatak.
+9. [Claude] **Koliko memorije ima kaludev-ov server?** Treba samo ako stack bude Kotlin. Preporuka: ako je ispod 2 GB, Kotlin se gradi van servera.
 
 Odluke:
 
-- **A. Okvir.** Dva čvora i ugovor: (1) stack zajedno sa proverom rezultata; (2) jedan mehanizam za lošu mrežu, pad servera i rad bez mreže. Ugovor uz putanje zapisuje verzije, greške, ekran igrača i dozvoljene prelaze stanja. Preporuka: odobri.
-- **B. Elementi i vreme.** Aktivirano je sve iz tabele niže. Opcije: (1) sve redom, kraj oko 02:40 · (2) sve, a falsifier teče kod GPT-a dok ja pišem ugovor, kraj oko 02:25 · (3) odbijaš neki element. Preporuka: 2.
-- **C. Stack.** Ako je odgovor na 1 „TypeScript", a na 2 „ne", stack je TypeScript i Node, i odmah ga javljam tasku 03. `recommend` tada poredi samo proveru rezultata i čuvanje stanja. Preporuka: tako.
-- **D. Deep research, ne blokira:** šta se na telefonima sa događaja lomi kod igre koja se otvara iz QR koda i radi bez mreže (opis u `claude-pass.md`). Preporuka: da; prompt pišem u `continue 01`.
+- **C. Stack: Kotlin ili TypeScript.** Odluka je tvoja. Argumenti i preporuka lead-a su u `claude-pass.md` i u chatu. Ovde ih ne prepisujem, da GPT-ova preporuka ostane nezavisna. Možeš da odlučiš odmah, uz sledeću kapiju, ili posle obe preporuke.
+- **Upisano po tvojoj reči:** A, B (opcija 2) i D su prihvaćeni · pravila o zamrzavanju nema (4) · nadimak je slobodan tekst, a provera jezičkim modelom je u `Deferred` (5) · iPhone i iPad nemamo; proba ide u Safari-ju na tvom Mac mini-ju, a tvrdnja se sužava na probano (6) · obim rada bez mreže po preporuci (7) · oživljavanje: kod se koristi jednom, isti uređaj ne može dvaput (8).
 
 Za demo (pravilo 4): framing diff u `claude-pass.md`, deo „Odluke koje je video samo GPT", je stvaran primer poređenja dva agenta. Ako ova sesija teče u Air-u, sačuvaj sliku.
 
-Posle tvog odgovora: upisujem odgovore, javljam stack tasku 03 ako ga odgovori 1 i 2 odlučuju, i stajem za `recommend 01` na oba modela.
-Sledeća kapija: `continue 01` → Claude (Fable), sa odgovorima u istoj poruci ili u `luka.md`.
+Posle tvog odgovora: pišem sintezu dve preporuke, javljam stack tasku 03 i pišem nacrt arhitekture.
+Sledeća kapija: `recommend 01` → Claude (Fable) i GPT (Astra), uporedo. Zatim `continue 01` → Claude (Fable). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research, kad stigneš.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -37,7 +28,7 @@ Sledeća kapija: `continue 01` → Claude (Fable), sa odgovorima u istoj poruci 
 # Task: 01-arhitektura
 
 **Tip:** research/decision
-**Status:** revealed
+**Status:** building
 **Oznaka:** Deep — okidači: više razumnih alternativa (stack sa proverom rezultata, čuvanje stanja; oba pass-a) · istovremeni zahtevi i stanje koje mora da preživi restart (oba) · ugovor koji koriste svi taskovi izrade, veliki domet (oba) · sveže spoljno znanje o Safari-ju na iPhone-u i iPad-u (oba) · bezbednost: pravila poverenja za javni unos rezultata i oživljavanje, ključ operatera (GPT; Claude u uskom obliku) · slab oracle i kasni signal: nemamo iPhone ni iPad (Claude; GPT traži prvi prolaz na uređaju). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -48,7 +39,7 @@ Sledeća kapija: `continue 01` → Claude (Fable), sa odgovorima u istoj poruci 
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** Luka odobrava okvir i odgovara na pitanja sa kartice; zatim `continue 01` → Claude (Fable): upis odgovora, stack javljen tasku 03 ako ga odgovori odlučuju, pa `recommend 01` → oba modela.
+**Next step:** `recommend 01` → oba modela, uporedo. Zatim `continue 01` → Claude (Fable): sinteza, Lukina odluka o stack-u javljena tasku 03, ciljana provera dokumentacije, nacrt `docs/arhitektura.md`; pa `falsify 01` → GPT dok lead piše `docs/ugovor.md`.
 
 ### Aktivirani elementi
 
@@ -57,15 +48,16 @@ Sledeća kapija: `continue 01` → Claude (Fable), sa odgovorima u istoj poruci 
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
 | Sealed pass bez razrađenog rešenja | Deep, uvek | da — 2026-12-06, oba pass-a |
-| Luka odobrava okvir | Deep, uvek | |
+| Luka odobrava okvir | Deep, uvek | da — 2026-12-06 00:38, chat uz `continue 01` (`Relayed human input`) |
 | `recommend 01`: nezavisne preporuke oba modela, pa sinteza lead-a. Obim: provera rezultata zajedno sa stack-om; čuvanje stanja | okidač: više razumnih alternativa (oba pass-a) | |
 | Unakrsno ispitivanje, samo o tački neslaganja | događaj: materijalno neslaganje u sintezi | uslovno; zna se posle sinteze |
 | Ciljana provera zvanične dokumentacije, sa datumom stranice: service worker, Wake Lock i čuvanje podataka u Safari-ju na iPhone-u i iPad-u; ugrađeni SQLite, ako se bira | okidač: sveže spoljno znanje (oba pass-a); kriterijum 4 | |
-| Falsifier u zasebnom pozivu, `falsify 01` → GPT. Predmet: nacrt `docs/arhitektura.md`, jer je on plan za taskove 04 do 08 | okidači: bezbednost (GPT; Claude u uskom obliku) i istovremeni zahtevi (oba) | |
+| Falsifier u zasebnom pozivu, `falsify 01` → GPT. Predmet: nacrt `docs/arhitektura.md`, jer je on plan za taskove 04 do 08. Teče dok lead piše ugovor (Lukina odluka B, opcija 2) | okidači: bezbednost (GPT; Claude u uskom obliku) i istovremeni zahtevi (oba) | |
 | Pregled sa fokusom na ugovor i invarijante, uz probu „lažni server i lažni klijent samo iz ugovora" | okidač: ugovor u upotrebi, veliki domet (oba pass-a); kriterijum 2 | |
 | Pregled sa fokusom na bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba), bezbednost (GPT) | |
 | Kapija puštanja: ugovor se zaključava i javlja taskovima izrade tek posle čistog završnog pregleda | okidači: ugovor u upotrebi, istovremeni zahtevi, bezbednost | |
-| Checkpoint-i sa pet polja · checkpoint „prva stvarna upotreba" na pozajmljenom iPhone-u · test jednakosti simulacije kao prvi korak taska 04 | okidač: slab oracle i kasni signal (Claude; GPT traži prvi prolaz na uređaju) | |
+| Checkpoint-i sa pet polja · checkpoint „prva stvarna upotreba" u Safari-ju na Lukinom Mac mini-ju · test jednakosti simulacije kao prvi korak taska 04. Proba na pozajmljenom iPhone-u otpada Lukinom rečju (2026-12-06 00:38): iPhone i iPad nemamo | okidač: slab oracle i kasni signal (Claude; GPT traži prvi prolaz na uređaju) | |
+| Deep research DR-10: šta se na telefonima lomi, a proba na računaru ne pokaže. Ne blokira | Lukina odluka D (2026-12-06 00:38); pravilo 7 | prompt napisan: `research/dr-10-prompt.md`; izveštaj se čeka |
 | Provera da čitalac može doslovno da radi po ugovoru: kriterijum 2 (drugi model) i kriterijum 6 (Jana i kaludev) | događaj: deliverable je uputstvo za ljude | |
 | Zapis u `decisions.md` za svaku odluku koja se skupo vraća | odluka ispunjava kriterijum za zapis; kriterijum 5 | |
 
@@ -188,8 +180,32 @@ Zašto sada ne blokira:
 Revisit trigger:
 ```
 
+**Nalaz:** Nadimak je slobodan tekst na javnom ekranu; uvredljivo ime niko ne zaustavlja.
+**Zašto sada ne blokira:** Lukina odluka, 2026-12-06 00:38: slobodan tekst ostaje, a provera jezičkim modelom se radi samo ako ostane dosta vremena. Ograničenje dužine i prikaz isključivo kao tekst ulaze u arhitekturu odmah.
+**Revisit trigger:** taskovi 05, 06 i 07 su zatvoreni, a do roka je ostalo više od dva sata.
+
 ---
 
 ## Relayed human input
 
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
+
+### 2026-12-06 oko 00:38 — chat (sesija lead-a), uz kapiju `continue 01`
+
+Odgovori na pitanja 1 do 8 i odluke A do D sa kartice od 00:15. Verzija zahteva: `cfce362`. Doslovno:
+
+> continue 01;
+>
+> 1. citamo ih podjednako brzo, prioritet je vise poena za technical execution
+> 2. biramo kotlin osim ako typescript nije bolja tehnicka odluka. daj mi argumente protiv kotlina, ja naginjem ka njemu zbog zirija
+> 3. linux je na serveru, docker i node su instalirani, ima i neki docker container koji je proxu za ssh tj. letsencrypt. link servera je autoservisx.rs
+> 4. ne ogranicavamo se na taj nacin niti gubimo vreme na takve odluke
+> 5. neka ide slobodan tekst, a deffered task (ako ostane dosta vremena) moze da bude llm koji proverava jel offensive ime i blokira takvo
+> 6. Na demou nemamo ipad, ne znamo modele koji ce biti na standu, nije vazno. Iphone ne pozajmljujemo, svakako radimo demo bez iphona i ipad-a, a i razumna je pretpostavka da ce raditi u safariju. Jel mozemo da testiramo na mom mac mini m6?
+> 7. moze
+> 8. moze, prihvatamo mogucnost da ista osoba koristi dva uredjaja, ali garantujemo da ne moze dva puta sa istog uredjaja
+>
+> Odluke
+> A, B i D prihvatam, a za C treba da odlucimo jel kotlin ili typescript, kad mi odgovoris na pitanje
+
+Kako je lead to pročitao: B je prihvaćeno po preporuci sa kartice, to jest opcija 2. Odgovor na pitanje iz tačke 2 i na pitanje o Mac mini-ju je u `claude-pass.md`, odeljak „Posle Lukinih odgovora".

@@ -179,3 +179,78 @@ SEALED_READY 01
 - Okvir je moj raspored u dva čvora i ugovor, dopunjen GPT-ovim stavkama: ekran igrača kao deo ugovora, isti odgovor na ponovljen zahtev, dva ista zahteva u istom trenutku, i zaseban dokaz za pravo na oživljavanje.
 - Test koji razlikuje su dva testa, po jedan iz svakog pass-a. Ne zamenjuju jedan drugog: moj hvata razilaženje simulacije i verzija, GPT-ov izgubljen odgovor uz restart.
 - Neslaganja u okviru nema. Razlika je bila samo u falsifier-u, i tu prihvatam GPT-ovo čitanje.
+
+---
+
+## Posle Lukinih odgovora — `continue 01`, 2026-12-06 00:39
+
+*Do roka je ostalo 11 h 21 min. Verzija zahteva: `cfce362`. Lukini odgovori su doslovno u `task.md`, pod `Relayed human input`. Ovaj odeljak GPT ne čita pre svoje preporuke, pa argumente o stack-u držim ovde, a ne na kartici.*
+
+### Šta odgovori menjaju
+
+- **Okvir je odobren** (A). Elementi idu po opciji 2 (B): falsifier teče kod GPT-a dok pišem ugovor. Deep research je odobren (D); prompt je `research/dr-10-prompt.md`.
+- **Stack nije odlučen** (C). Luka naginje Kotlinu zbog žirija i bira ga, osim ako je TypeScript bolja tehnička odluka. Oba jezika tim čita jednako brzo. Prioritet je više poena za „Technical Execution".
+- **Pravila o zamrzavanju nema** (4). Razilaženje verzija zato rešava mehanizam, a ne dogovor: verzija u zapisu runde, pravilo servera za staru verziju i način na koji telefon dobija novi kod.
+- **Nadimak je slobodan tekst** (5). Provera uvredljivih imena jezičkim modelom ide u `Deferred`. Posledica koja ne čeka: nadimak je tuđ tekst na javnom ekranu, pa mu se ograničavaju dužina i skup znakova, i prikazuje se isključivo kao tekst.
+- **iPhone i iPad nemamo ni za probu ni za demo** (6). Checkpoint na pozajmljenom iPhone-u otpada Lukinom rečju. Zamenjuje ga proba u Safari-ju na Lukinom Mac mini-ju. Tvrdnja se sužava na ono što je probano: „radi u Safari-ju na macOS-u; za iPhone se oslanjamo na zvaničnu dokumentaciju".
+- **Rad bez mreže** (7): obim iz GPT-ovog pitanja je prihvaćen.
+- **Oživljavanje** (8): kod se koristi jednom; ista osoba sa dva uređaja se prihvata; isti uređaj ne može dvaput. Granica te garancije: browser ne može da dokaže koji je uređaj. Garantujemo za isti sačuvani identitet; privatni prozor ili obrisano čuvanje daju nov identitet.
+
+### Odluka lead-a koja se lako vraća: šta aplikacija traži od servera
+
+Važi i za Kotlin i za TypeScript, pa task 03 ne čeka izbor jezika:
+
+- jedan proces, jedan HTTP port iz promenljive okruženja; TLS ne radi aplikacija, nego proxy koji na serveru već postoji;
+- jedan folder sa podacima iz promenljive okruženja, koji mora da preživi objavu nove verzije i restart;
+- podešavanja pokretanja idu kroz promenljive okruženja; ključ operatera je jedna od njih;
+- jedna putanja za proveru da je proces živ;
+- isporuka kao Docker kontejner, jer je Docker na serveru i jer isti oblik važi za oba jezika.
+
+Razlog: ovo je cela dodirna površina između arhitekture i servera, i ne zavisi od jezika. Od jezika zavise samo osnovna slika kontejnera i gde se gradi. Ako bude Kotlin: prevođenje traži više memorije, pa se možda gradi van servera.
+
+### Odgovor na Lukino pitanje: argumenti protiv Kotlina
+
+Pitanje ima tri različita odgovora, zavisno od toga gde bi Kotlin stajao.
+
+**Protiv Kotlina, po težini:**
+
+1. **Na telefonu je Kotlin slabiji tehnički izbor.** Kotlin/Wasm i Compose za web traže browser sa WasmGC, a Safari ga ima tek od decembra 2024 (JetBrains, nivo 2). iPhone sa starijim sistemom igru ne bi otvorio. Ostaje Kotlin/JS sa običnim Canvas-om. On radi, ali: paket nosi standardnu biblioteku, pa je prvo učitavanje na lošem Wi-Fi-ju veće; od izmene do slike na ekranu prolaze sekunde, a ne delovi sekunde; agenti u Kotlin/JS radu sa Canvas-om i dodirom greše češće nego u TypeScript-u. Poslednje tri tvrdnje su moja procena, nisu merene (nivo 5). Task 05 doteruje osećaj igre i živi od brzine te petlje.
+2. **Dva prevoda umesto jednog.** Sa TypeScript-om se isti JavaScript vrti na telefonu i na serveru. Sa Kotlinom se isti izvor prevodi jednom za JVM, a jednom u JavaScript. Kotlin čuva prelivanje za `Int` na oba (zvanična dokumentacija, nivo 2). `Float`, pretvaranje broja u tekst, deljenje nulom i redosled u hash kolekcijama se po mom sećanju razlikuju (nije provereno). Simulacija bi morala da ostane na `Int` i nizovima, a test jednakosti bi pokrivao tri mesta umesto dva: JVM, Chrome i Safari.
+3. **Alat na početku kritičnog puta.** Gradle sa više ciljeva, prvo preuzimanje alata na tri laptopa preko mreže sale, slika kontejnera sa JDK-om, duže građenje pri svakoj objavi. Procena: 30 do 45 minuta više u tasku 04, na koji čekaju svi, i rizik od još do sat i po ako nešto zapne (nivo 5). Po računu iz framing diff-a task 06 već ima samo oko sat i po za restart, lošu mrežu i skripte. Izgubljeno vreme se po redu sečenja plaća upisom na štandu, pa oživljavanjem.
+4. **Server na JVM-u ima prave niti.** U Node-u se provera „da li je ovaj zapis već primljen" i upis dešavaju bez prekida, pa dva ista zahteva u istom trenutku ne mogu da se preteknu. Na JVM-u to mora da se obezbedi jednim piscem. To je malo koda, ali ga agent lako izostavi, a pogađa baš ono što dokazujemo.
+5. **Mešana varijanta ima eksperimentalnu granicu.** `@JsExport` je označen kao eksperimentalan; enum, `List` i suspend funkcije se ne izvoze (zvanična dokumentacija i izveštaji korisnika, nivo 2 do 3). Granica između Kotlin jezgra i TypeScript prikaza mora da ostane na brojevima i nizovima brojeva.
+6. **Dobit kod žirija je pretpostavka.** Merilo kaže „sensible tech choices". Organizator je preporučio WebStorm. „JetBrains utkan u igru" se odnosi na sadržaj. Da li žiri više ceni Kotlin u kodu ne znamo; to je Lukina procena (H), a ne podatak.
+
+**Za Kotlin, tehnički, da slika bude poštena:**
+
+- `Int` je tip. Pravilo „u simulaciji samo celi brojevi" tada proverava kompajler. U TypeScript-u je svaki broj razlomljen, pa je isto pravilo samo dogovor i lint. Za naš glavni mehanizam to je prava prednost.
+- Tipovi ugovora su zajednički i proveravaju se pri čitanju; stanja runde i oživljavanja staju u sealed klase.
+- Zajednički testovi se sami pokreću i na JVM i na JS cilju.
+- Paket Kotlin (task 08) prevodi se u istom build-u.
+- „Ista Kotlin simulacija radi u browseru i na serveru" je tačno ono čemu Kotlin Multiplatform služi, i to JetBrains žiri prepoznaje.
+
+**Da li je TypeScript bolja tehnička odluka?**
+
+- Za telefon: da, jasno.
+- Za server i jezgro simulacije: ne. Tu je Kotlin jednako dobar ili bolji. Cena je vreme i alat, a ne kvalitet.
+- Za celinu, sa 11 sati do roka: da, umereno. Jedan jezik, jedan prevod, jedan build i najkraći put do prve verzije koja radi ostavljaju najviše vremena za ono što merilo doslovno pita: da li preživljava.
+
+**Tri oblika, i moja preporuka:**
+
+| Oblik | Šta je | Ocena |
+|---|---|---|
+| T+ | TypeScript za igru i server. Kotlin tamo gde je prirodan i van kritičnog puta: paket se prevodi Kotlin kompajlerom, a skripta opterećenja i gašenja može da bude Kotlin program | Preporuka. Ako Kotlin skripta zapne, zamenjuje je Node skripta i ništa drugo ne čeka |
+| K | Kotlin Multiplatform za simulaciju i tipove ugovora, Ktor server; TypeScript samo crta i drži service worker | Jedini oblik Kotlina koji bih branio. Biraj ga ako ti utisak kod žirija vredi sat do dva izrade |
+| K-sve | Kotlin i na telefonu | Ne preporučujem (stavka 1) |
+
+Šta bi promenilo preporuku: podatak da žiri čita kod ili da su sudije Kotlin inženjeri · kaludev ili Jana koji su već dizali Kotlin Multiplatform projekat sa JS ciljem · GPT-ova nezavisna preporuka sa argumentom koji nemam.
+
+Izvori za tvrdnje nivoa 2, pročitani 2026-12-06 kroz pretragu, ne stranicu po stranicu: `blog.jetbrains.com/kotlin/2025/05/present-and-future-kotlin-for-web/` · `kotlinlang.org/docs/js-to-kotlin-interop.html` · `kotlinlang.org/api/core/kotlin-stdlib/kotlin.js/-js-export/` · `kotlinlang.org/docs/multiplatform/compose-compatibility-and-versioning.html`.
+
+### Odgovor na Lukino pitanje: proba na Mac mini-ju
+
+Može, i bolja je od Playwright WebKit-a. Safari na macOS-u je pravi Safari: isti JavaScript motor kao na iPhone-u, na istoj vrsti procesora, sa pravim service worker-om i pravim čuvanjem. Za test jednakosti simulacije to je pravo mesto.
+
+Ne pokriva ono što je samo na telefonu: dodir, ponašanje pri zaključavanju ekrana, browser unutar druge aplikacije, režim štednje, mali ekran. Ako je na Mac mini-ju već instaliran Xcode, njegov simulator pokreće Safari sa iPhone-a i to je najbliže uređaju. Instalirati ga sada ne vredi, jer je preuzimanje veliko.
+
+Predlog za task 04: stranica za proveru koja sama odigra snimljenu rundu i javi serveru svoj otisak i naziv browsera. Tada svaki uređaj koji je otvori postaje dokaz, i Mac mini i telefon bilo koga u sali.
