@@ -1,33 +1,20 @@
-## Za Luku — 2026-12-05 13:11
+## Za Luku — 2026-12-05 14:17
 
-**Do roka:** 22 h 48 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 21 h 42 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** U okvir sam dodao „igru za stolom" kao prvi dokaz, jer je prvi krug kapija za finale. · Pretpostavka za prezentaciju je sada 5 minuta, na srpskom. · Deep research promptovi ostaju isti. Detalji su u odeljku „Odgovori organizatora i šta menjaju".
+**Odlučio sam (lako se vraća):** Ideje sva tri člana i četiri deep research izveštaja su ulaz za oba modela na `recommend 00`; spisak je u odeljku „Okvir je odobren". · Izveštaje DR-3 i DR-4 sam commit-ovao, da stignu na ostale laptopove. · U svom pass fajlu sam vratio prvi red: kaludev-ov commit `f6921d2` je slučajno dodao znak „=" ispred naslova.
 
-Stanje: `revealed` — odgovori organizatora su uneti. Okvir još nije izričito odobren; otvorena su pitanja 5 i 7–15.
+Stanje: `revealed` — okvir je odobren (`luka.md`, verzija zahteva `0e12d8a`). Sve je spremno za `recommend 00`.
 
-Od poslednjeg puta: Organizatori kažu da postoje dva kruga. U prvom žiri dolazi za sto i bira 10 timova; drugi je prezentacija pred svima, najverovatnije na srpskom, bez tvrdog limita (pretpostavka 5 minuta). Publika su studenti iz tech oblasti. · Time pada pretpostavka da žiri samo gleda kratak demo: za stolom može i da igra. · Izveštaja deep research-a još nema u `research/`.
+Od poslednjeg puta: Tvoji komentari su uneti u okvir: runda u demou može do 90–120 s, proba sa ljudima van tima je poželjna a ne uslov, nema roka za izbor ideje, uloge se dele kasnije. · Ideje: tvoje (u `luka.md`), Janin „Patchfall", i kaludev-ovo poređenje tri igre sa preporukom „Kodee Says". · Stigla su sva četiri deep research izveštaja.
 
-Pitanja (doslovno): *samo otvorena; brojevi su isti kao pre.*
-5. [Lead] Ima li još ideja članova osim kaludev-ovog fajla (Jana, ti)? Po jedna rečenica; ulaze u `recommend 00`. *(Rekao si da ih pišeš pre kapije.)*
-7. [GPT] Ko vodi demo, a ko će prvi odgledati tri minuta kao član žirija? → GPT predlaže dve osobe, i da prezenter već pri prvom stvarnom zadatku sačuva trag rada u Air-u.
-8. [Claude] Ko gleda kao žiri i prezentuje, i spavate li u smenama? → Preporuka: dve osobe; san 3–4 h po osobi između 02:00 i 08:00.
-9. [Gemini] Na kom jeziku pravimo UI igre i prezentaciju (engleski ili srpski), i ko od vas troje preuzima ulogu prezentera i „očiju žirija"? → Jezik prezentacije je odgovoren: najverovatnije srpski. Ostaje jezik UI-a; preporuka: engleski, jer su nazivi akcija u IDE-u na engleskom.
-10. [Gemini] Da li je za vas prihvatljiv koncept koji potpuno radi offline na jednom računaru (bez telefona publike) ako procenimo da Wi-Fi/hotspot nosi prevelik rizik, ili vam je „telefoni kao kontroleri" prioritet? → Ranija preporuka je povučena; tekst sa prezentacije govori u prilog telefonima.
-11. [Claude] Važi li da se ideja zaključava najkasnije u 15:00, a ako odgovori i istraživanje do tada ne stignu, bira se po pravilima dana? → Preporuka: da.
-12. [Claude] Isključujemo li prikupljanje ličnih podataka igrača, to jest ostaje samo nadimak? → Preporuka: da; u suprotnom se aktivira okidač „lični podaci".
-13. [Claude] Prihvataš li Deep za 00 sa tri elementa navedena gore? → Oznaka je Deep po pravilu. Preporuka: da. Odbijanje se upisuje u `decisions.md`.
-14. [Lead] Odobravaš li okvir (odeljak „Okvir — predlog za odobrenje", sa izmenama u dva odeljka ispod njega)? → Dovoljno je „okvir odobren, 7–13 po preporuci", ili šta menjaš.
-15. [Lead] Ostaju li provere 2 i 3: ljudi van tima igraju verziju koja radi, i na pola puta operater i štoperica? → Preporuka: da. To je sada i proba prvog kruga, jer je žiri za stolom upravo stranac koji igra bez objašnjenja.
+Pitanja (doslovno): nema otvorenih.
 
-Odluke:
-- **Uloge za dva nastupa** (uz pitanja 7–9): prikaz za stolom u prvom krugu i prezentacija u finalu. Preporuka: prezenter vodi oba, drugi član gleda oba kao žiri, a treći za stolom vodi igru kao operater.
-- **Deep research:** promptovi su spremni (DR-1 i DR-2 na GPT, DR-4 na Gemini, DR-3 na bilo koji). Ako nisu poslati, pošalji ih sada; DR-1 i DR-4 treba da stignu pre 15:00.
-- **Air:** dok ne znamo u kom krugu se traži walkthrough, sačuvane sesije treba da budu pri ruci već za stolom.
+Odluke: odloženo po tvojoj reči, ne blokira: ko vodi prikaz za stolom i prezentaciju, i ko gleda kao žiri (pitanja 7 i 8).
 
-Posle tvog odgovora: `recommend 00` (oba modela, paralelno) → `continue 00` (lead): sinteza, izveštaji deep research-a, najviše tri ideje, izbor do 15:00, pa graf.
+Posle tvog odgovora: `recommend 00` (oba modela, paralelno) → `continue 00` (lead): sinteza obe preporuke i izveštaja, najviše tri ideje sa problemom, tokom i dokazom; izbor je vaš; zatim graf.
 
-Sledeća kapija: (1) pošalji deep research promptove, ako nisu poslati; (2) u `luka.md` dopiši ideje članova, odobrenje okvira i pitanja 7–15; (3) `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno.
+Sledeća kapija: `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno, svaki u svojoj sesiji. Kad oba pass fajla imaju `RECOMMEND_READY 00`: `continue 00` → Claude (Fable).
 
 *(Piše samo lead.)*
 
@@ -45,7 +32,7 @@ Sledeća kapija: (1) pošalji deep research promptove, ako nisu poslati; (2) u `
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Luka odobrava okvir i odgovara na pitanja sa kartice. Zatim `recommend 00` → Claude (Fable) i GPT (Astra), paralelno. Kad oba pass-a imaju `RECOMMEND_READY 00`: `continue 00` → Claude (Fable).
+**Next step:** `recommend 00` → Claude (Fable) i GPT (Astra), paralelno. Kad oba pass-a imaju `RECOMMEND_READY 00`: `continue 00` → Claude (Fable).
 
 ### Aktivirani elementi
 
@@ -54,7 +41,7 @@ Sledeća kapija: (1) pošalji deep research promptove, ako nisu poslati; (2) u `
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
 | Sealed pass bez razrađenog rešenja | Deep, uvek | da — 2026-12-05 |
-| Luka odobrava okvir | Deep, uvek | |
+| Luka odobrava okvir | Deep, uvek | da, 2026-12-05, `luka.md` |
 | `recommend 00`: nezavisne preporuke oba modela, pa sinteza lead-a | okidač: više razumnih alternativa (sva tri pass-a) | |
 | Ciljana provera zvanične dokumentacije za Air | okidač: sveže spoljno znanje (Claude; Gemini u blažem obliku) | |
 | Checkpoint-i sa pet polja · rani prototip ili provera sa Lukom · checkpoint „prva stvarna upotreba" | okidač: slab oracle, kasni signal, zavisnost od korisnika (sva tri pass-a) | |
@@ -312,7 +299,10 @@ prikaz igre na štandu i demo koji radi uživo.
 *(Po Lukinoj odluci od 2026-12-05 ideje članova ulaze tek posle sealed pass-a. Prolaze isti izbor kao i predlozi modela. Oba modela ih čitaju na `recommend 00`.)*
 
 - **kaludev:** fajl `<state>/research/ideje-clanova-kaludev.md`, 175 redova. Vraćen je doslovno iz istorije stanja (`1017c12^`, tamo se zvao `Ideje za JetBrains booth igru.md`). Sastavio ga je web Claude iz beleški istraživanja: 26 ideja ocenjenih po šest kriterijuma, i preporuka „Shortcut Hero: Kodee's Throne", ritmička igra od 45 s u kojoj igrač na tastaturi hvata IntelliJ prečice, pobednik drži „tron", a publika se telefonom kladi na ishod. Status: nivo 3, neprovereno. Ocene su procena autora, a fajl sam navodi šta nije potvrdio: prečice u browseru, telefone na hotspot-u bez interneta, kvote za Air.
-- **Jana, Luka:** `unknown`; pitanje 5 na kartici.
+- **kaludev, isti fajl u korenu stanja:** `Ideje za JetBrains booth igru - kaludev.md` ima isti sadržaj kao `research/ideje-clanova-kaludev.md`; dovoljno je pročitati jedan.
+- **kaludev, drugi fajl:** `Tri igre za BoothBait poređenje i preporuka - kaludev.md` u korenu stanja, 288 redova. Poredi tri igre na istoj osnovi (server na laptopu, telefoni publike, tron, klađenje, admin panel) i preporučuje „Kodee Says sa tronom i klađenjem". „Spot the AI Suggestion" ulazi kao kategorija tvrdnji, a „Shortcut Hero" ostaje rezerva ako bude velikog ekrana. Status: neprovereno; fajl sam kaže da ništa nije mereno.
+- **Jana:** fajl `<state>/research/ideje-clanova-jana.md`, 126 redova. Predlog „Patchfall": arkada nalik Tetrisu u kojoj igrač usmerava padajuće kartice koda u odgovarajuće tipove, odbacuje loš predlog i drži bug-meter na nuli. Status: neprovereno; ocena 84,5 je procena autora.
+- **Luka:** u `luka.md`, odeljak „Nase ideje"; čita se tamo, doslovno. Ukratko: „Junie Says" (kao Simon Says, odgovara se pozom, publika se kladi na pobednika) · „Spot the AI suggestion" · padajući predmeti od kojih se loši biraju, a dobri puštaju · Tetris sa Kotlin tipovima · Rust kao stack. Uz komentar da treba dobar hook: prvih par reči i ono što se vidi na prvi pogled.
 
 ### Cilj
 
@@ -402,6 +392,34 @@ prikaz igre na štandu i demo koji radi uživo.
 - **Air walkthrough treba da bude spreman za oba kruga,** dok se ne sazna u kom se traži: sačuvane sesije moraju da budu pri ruci već za stolom.
 - **Proba sa ljudima van tima** (pitanje 15 na kartici) postaje proba prvog kruga: žiri za stolom je upravo stranac koji igra bez objašnjenja.
 - Deep research promptovi DR-1–DR-4 ostaju isti.
+
+---
+
+## Okvir je odobren
+
+*(Luka, `luka.md`, 2026-12-05 oko 14:10: „Odobravam, uz komentare". Verzija zahteva: `0e12d8a`. Lead, 14:17.)*
+
+**Izmene okvira po Lukinim komentarima:**
+
+- Runda u demou nije vezana za 60 s; može do 90 ili 120 s. (Dokaz 1.)
+- „Bar 5 ljudi van tima je odigralo" je poželjno, a ne uslov, jer je tada verovatno kasno za velike prepravke. Provere 2 i 3 ostaju kao poželjne. (Dokaz 3.)
+- Sve Air sesije se čuvaju; sve se radi preko terminala. (Dokaz 5.)
+- Štoperica za prezentaciju je okvirna, a ne tvrd limit. (Dokaz 6.)
+
+**Ostali odgovori:**
+
+- 7 i 8: uloge se dele kasnije i to ne blokira. Plana sna nema, i precizan raspored po satima se ne pravi.
+- 9, 12, 13 i 15: po preporuci. UI je na engleskom · ostaje samo nadimak · oznaka je Deep · provere na verziji koja radi ostaju, kao poželjne.
+- 10: telefoni nisu prioritet; ideja bez telefona je ravnopravna.
+- 11: nema roka za izbor ideje. Luka: ideja je najbitniji deo, a implementacija posle ide brzo. „Vremenski okvir" iz predloga zato ne važi; ostaje pravilo 5, provera vremena na svakoj kapiji.
+- Ideje su u `luka.md`, uz komentar da treba dobar hook.
+
+**Ulazi za `recommend 00`** (oba modela čitaju sve):
+
+1. `task.md`, ceo, i `luka.md`. Novi ulazi posle sealed pass-a su „Dopuna braindumpa 2" i „Odgovori organizatora i šta menjaju".
+2. Ideje članova: odeljak „Ideje članova" u intake-u, četiri izvora.
+3. Deep research izveštaji u `<state>/research/`: `dr-1-izvestaj.md` (mehanike grupnih igara sa telefonima) · `dr-2-izvestaj.md` (telefoni, mreža i restart) · `dr-3-izvestaj.md` (JetBrains sadržaj) · `dr-4-izvestaj.md` (obaranje favorita „Shortcut Hero"). Nivo 3; niko ih još nije proveravao.
+4. Po `recommend.md`, tuđu preporuku ne čitaš pre svog `RECOMMEND_READY 00`.
 
 ---
 
@@ -514,3 +532,4 @@ Revisit trigger:
   > Organizatori su nam dali sledece dodatne informacije (izvuci odgovore na postojeca pitanja iz toga, pa mi reci sta je ostalo jos na sta treba da odgovorim)
   > 1. ciljna grupa (publika) su studenti (tech oblast)
   > 2. postoje dva kruga, u prvom krugu ziri dolazi kod nas i gleda nasa resenja i odlucuje ko ide u finale (prolazi 10 timova), a drugi krug je onda prezentacija pred svima. prezentovanje je najverovatnije na srpskom (to su rekli organizatori), vreme prezentacije nije poznato, ali nema hard limit (sa tajmerom), idemo sa pretpostavkom da ce da nam dozvole da produzimo malo ako zatreba. razumna pretpostavka je 5 minuta.
+- **2026-12-05 oko 14:14, chat (ista sesija), bez kapije:** „Napisao sam odgovore i ideje u moj fajl, a pored toga su ostali clanovi dodali njihove u research folder (dva fajla) i u root folder hakaton-stanje. Jel mogu sad da pokrenem recommend?"
