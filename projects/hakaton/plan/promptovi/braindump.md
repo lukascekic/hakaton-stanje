@@ -12,19 +12,69 @@ init
 
 ## Postavka
 
-[Zadatak, doslovno kako ga je dao organizator.]
+BoothBait: Build the Booth Game Nobody Can Walk Past
+You are a JetBrains employee. In 24 hours by morning you have to set up a booth at a 500-person student hackathon. You have a table, some kodee plushies, a box of stickers and a few hours to make students walk over, play, laugh, and leave knowing something new about JetBrains. Your problem: the booth game you brought last time is broken. For this challenge, we want you to build a booth game that fixes that.
+
+Build with JetBrains Air:
+
+Build your game using JetBrains Air in your JetBrains IDE. Air lets you run AI coding agents side by side, track and review their work in one place, and steer them with the IDE’s own intelligence behind them:
+
+Bring the agent you already use: Codex, Gemini, GitHub Copilot, Claude and Junie work out of the box, and others connect via ACP.
+No agent or subscription? Try Junie Lite for free.
+Agents work with the IDE’s deterministic tools, so they take fewer wrong turns and use fewer tokens.
+Know the brand you're representing. Pick at least one JetBrains product your game will weave in naturally:
+
+IntelliJ IDEA, PyCharm, WebStorm and the other IDEs: refactorings, inspections, shortcuts, the things that make people say "wait, it can do that?"
+
+Study crowd games, not just quizzes: party games where phones are controllers and a shared screen is the stage, arcade cabinets, conference booth classics. Notice what makes strangers stop, watch and want a turn.
+
+The final project can be a web or mobile application, desktop app, plugin or AI agent. It’s your choice.
+
+
+
+Description
+
+Picture a conference hall: hundreds of people, thousands of tote bags, and roughly five seconds to catch someone's eye. The trick is a game that makes sense from ten meters away, takes anywhere from 5 minutes to play up to a full 24-hour event runtime, and gets people saying "wait, did you try the JetBrains thing?". Unlike a traditional game jam project, this game must be built for live audience engagement, high throughput, and effortless operator setup rather than extended standalone play.
+
+Some ideas to start with (even though we encourage you to build your idea):
+
+Track 1 — Out of the Screen: a hybrid or physical game. A QR scavenger   hunt across the venue, a camera or gesture game…
+Track 2 — Dev Tools in 5 Years: a game about the future. Players invent, vote on or bet on the developer tools of 2031, and the booth collects the wildest ideas.
+Track 3 — Your idea: any booth experience that solves a real problem for the people running it: attracting players, starting conversations, or remembering who they met.
+Judging Criteria
+Requirement: projects must be built with JetBrains Air. Projects without an Air walkthrough in the demo will not be scored. The criteria below are in order of priority.
+
+1-Technical Execution (25%): Clean architecture, sensible tech choices... Does it survive many players in a row, bad Wi-Fi, crashes and restarts without losing state? Bonus for offline mode.
+
+2- Gameplay & Replayability (25%): Are the rules clear at a glance, and do players want a second round or bring a friend? Fun to watch counts too, a game that draws a small crowd does half the booth's job.
+
+3- Use of JetBrains Air (15%): Using Air is required. This score reflects how well you used it. Did agents do real work on the game, and did you review and steer them rather than accept everything they produced? Extra credit for multi-agent workflows, such as different agents on different parts or a comparison of their results.
+
+4- Operator Experience (15%): Could a non-technical booth team set it up and run it all day? Think one-click start, easy reset, simple configuration (event name, difficulty, prizes), and a basic view of stats like players and scores.
+
+5- Booth Fit & JetBrains Integration (10%): Short rounds, steady throughput, and a natural way to start conversations. JetBrains (tools, languages, developer life) is woven into the game itself.
+
+6- Presentation & Live Demo (10%): A clear concept, a convincing "this is how it works at a booth" story, and a live demo that actually runs.
 
 ## Šta su rekli organizator i mentori
 
 Samo ono što su stvarno rekli. Što nije rečeno, ostaje `unknown`.
 
 - Već rečeno, u mejlu od 4. decembra: JetBrains Air je obavezan, i u završnom demou se pokazuje kako je korišćen. Preporučen je WebStorm; može bilo koji JetBrains IDE koji podržava Air.
-- Po čemu se ocenjuje, sa kojim težinama, i ko sudi: [… · unknown]
-- Mera (skripta, test skup ili metrika) i njen udeo u oceni: [ima, i nosi … · nema · unknown]
-- Koliko je važan Air, šta se računa kao dokaz, i sme li planiranje van njega: [… · unknown]
-- Prezentacija, to jest trajanje, jezik, čiji laptop, sme li snimak: [… · unknown]
-- Rok predaje, način predaje i kako se potvrđuje prijem: [… · unknown]
-- Zadata tehnologija, licence, serveri organizatora: [… · unknown]
+- Po čemu se ocenjuje, sa kojim težinama, i ko sudi: šest kriterijuma, po postavci poređanih po prioritetu. Ko sudi: `unknown`.
+  1. Technical Execution, 25%: čista arhitektura, razuman izbor tehnologije; da li izdrži mnogo igrača zaredom, loš Wi-Fi, padove i restarte bez gubitka stanja. Bonus za offline režim.
+  2. Gameplay & Replayability, 25%: pravila jasna na prvi pogled; igrači hoće drugu rundu ili dovode prijatelja. Računa se i da je zabavno za gledanje: igra koja okupi malu gužvu obavlja pola posla štanda.
+  3. Use of JetBrains Air, 15%: vidi stavku o Air-u, niže.
+  4. Operator Experience, 15%: da li netehnički tim na štandu može da je podigne i vodi ceo dan. Start jednim klikom, lak reset, jednostavna konfiguracija (ime događaja, težina, nagrade), osnovni pregled statistike, na primer igrači i rezultati.
+  5. Booth Fit & JetBrains Integration, 10%: kratke runde, stalan protok, prirodan povod za razgovor. JetBrains (alati, jezici, život developera) je utkan u samu igru.
+  6. Presentation & Live Demo, 10%: jasan koncept, ubedljiva priča „ovako ovo radi na štandu" i demo uživo koji stvarno radi.
+- Mera (skripta, test skup ili metrika) i njen udeo u oceni: nema. Postavka ne navodi skriptu, test skup ni metriku; ocenjuje se po kriterijumima iznad.
+- Koliko je važan Air, šta se računa kao dokaz, i sme li planiranje van njega: Air je uslov za ocenu: projekat bez Air walkthrough-a u demou se uopšte ne boduje. Pored toga, upotreba Air-a nosi 15%: da li su agenti radili stvaran posao na igri, i da li smo ih pregledali i usmeravali umesto da prihvatimo sve što naprave. Dodatni bodovi za rad sa više agenata, na primer različiti agenti na različitim delovima, ili poređenje njihovih rezultata. Dokaz je walkthrough u demou; šta tačno mora da se vidi u njemu: `unknown`. Sme li planiranje van Air-a: `unknown`.
+- Prezentacija, to jest trajanje, jezik, čiji laptop, sme li snimak: nosi 10%, i traži demo uživo koji stvarno radi, sa Air walkthrough-om u njemu. Trajanje, jezik, čiji laptop: `unknown`. Sme li snimak: `unknown`; postavka izričito traži demo uživo.
+- Rok predaje, način predaje i kako se potvrđuje prijem: `unknown`. „In 24 hours by morning" u postavci je deo zamišljene priče o štandu, a ne rok predaje.
+- Zadata tehnologija, licence, serveri organizatora: obavezan je JetBrains Air u JetBrains IDE-u. Oblik je slobodan: web ili mobilna aplikacija, desktop aplikacija, plugin ili AI agent. Igra mora prirodno da uključi bar jedan JetBrains proizvod, na primer IntelliJ IDEA, PyCharm, WebStorm ili drugi IDE, kroz refaktorisanja, inspekcije, prečice, „čekaj, to ume?" stvari. U Air-u odmah rade Codex, Gemini, GitHub Copilot, Claude i Junie, ostali agenti preko ACP-a; Junie Lite je besplatan. Licence i serveri organizatora: `unknown`.
+- Šta igra treba da bude, po postavci: razumljiva sa deset metara, jer ima oko pet sekundi da privuče pogled; partija traje od 5 minuta pa do celog 24-časovnog trajanja događaja; pravljena za publiku uživo, veliki protok i lako podizanje za operatera, a ne za dugu samostalnu igru. Postavka savetuje da se prouče igre za gužvu, a ne samo kvizovi: party igre gde su telefoni kontroleri a zajednički ekran pozornica, arkadne mašine, klasike sa konferencijskih štandova.
+- Trackovi: tri tracka su data kao ideje za početak, a postavka podstiče sopstvenu ideju. Track 1, Out of the Screen: hibridna ili fizička igra. Track 2, Dev Tools in 5 Years: igra o developerskim alatima 2031. Track 3, Your idea: iskustvo na štandu koje rešava stvaran problem onih koji ga vode. Da li se trackovi boduju odvojeno ili imaju posebne nagrade: `unknown`.
 
 ## Tim
 
