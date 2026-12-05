@@ -202,3 +202,154 @@ Sve četiri ozbiljne opcije procenjene su prema novim činjenicama koje menjaju 
 4. **Ako tim u prvih 30 min potvrdi da preferira Kotlin + Ktor umesto TypeScript-a** (zbog dodatnog poena kod JetBrains žirija) i bez muke podigne walking skeleton sa jednim klikom za pokretanje: arhitektura i igra ostaju iste (Alt 1), menja se samo serverski stack.
 
 RECOMMEND_READY 00
+---
+
+## Preporuka 2 — 00
+
+**Do roka:** ~17 h 34 min (nedelja, 2026-12-06 12:00).
+
+### 1. Nove ideje
+
+#### `N-Gemini-1` — Air Swarm: Production Meltdown *(odgovor na „overkill"; spoj B1 + B3 + B4/DR-7 Async Boss + Ghost Replay + Anti-Cheat)*
+- **Jedna rečenica:** Jednoprstna 60-sekundna arkada sortiranja/zaustavljanja dolazećih izmena na zajedničkom satnom seed-u gde prave IntelliJ/WebStorm moći (`Alt+Enter`, `Extract Method`) i „Air Swarm" (3 paralelna AI agenta) čiste haos, dok svi telefoni asinhrono ruše zajedničkog „Legacy Monolith" Boss-a na iPad-u uz živi *ghost replay* najboljeg igrača, serversku anti-cheat re-simulaciju i offline PWA režim.
+- **Prvih deset sekundi:**
+  - *Na iPad-u:* Auto-play živi *ghost replay* trenutnog #1 igrača u 60 FPS, ogroman animirani HP bar „Legacy Monolith Boss-a" koji varniči na svaki pristigli udarac igrača, satni Top 5 i krupan natpis „STOP THE BUGS IN 60s" sa jednim QR kodom.
+  - *Na telefonu:* Za <2 s bez prijave otvara se vertikalna traka koda sa prvom sporom, kolor-kodiranom karticom (`🚨 Null Bug` ili `✅ Clean Refactor`), velikim oznakama `⬅ REJECT` / `SHIP ➡` i dugmetom `⚡ IDE / AIR` u zoni palca.
+  - *Prvi dodir:* Jedan svajp palcem ulevo odbacuje crveni bug, telefon zavibrira/blesne „SAVED PROD! +100", HP traka Boss-a padne i odmah kreće sledeća kartica.
+
+#### `N-Gemini-2` — Air Clash: Async Agent Arena *(alternativni „overkill" za Lukinu Clash/Ballthing viziju; spoj C1 + C3 + asinhroni snapshot PvP iz DR-7)*
+- **Jedna rečenica:** Asinhrona 60 FPS „auto-arena" sa dve trake gde igrač za 10 sekundi izabere 3 JetBrains Air agenta/IDE moći (`Claude`, `Codex`, `Junie` + `Alt+Enter Shield`) i jednim dodirom okida ultimativni **Air Sync** protiv snimljenog tima prethodnog posetioca ili Kodee Boss-a, bez real-time mrežnog laga i bez čekanja protivnika.
+- **Prvih deset sekundi:**
+  - *Na iPad-u:* Šarena 60 FPS bitka dve ekipe agenata/kula (Air Squad vs. Bug Swarm) sa efektima sudara, satnim šampionom i jednim QR kodom „BUILD YOUR AI SQUAD IN 10s".
+  - *Na telefonu:* Tri velika vizuelna slota za izbor tima (ikonice agenata i IDE moći, bez zidova teksta) plus veliko dugme `⚡ QUICK FIGHT` za trenutni ulazak jednim dodirom.
+  - *Prvi dodir:* Igrač tapne 3 ikone (ili `QUICK FIGHT`), bitka odmah kreće na dve trake, a u toku 45 s jednim palcem u pravom trenutku aktivira `⚡ AIR OVERDRIVE` talas.
+
+#### `N-Gemini-3` — Merge or Revert! *(maksimalan povod za razgovor + najveća sigurnost izrade; spoj B1 + A3 + DR-6 pravilo #1)*
+- **Jedna rečenica:** Brza 45-sekundna „Tinder za Pull Request-ove" igra gde palcem svajpuješ vizuelno jasne kod/AI kartice (`⬅ REVERT` / `MERGE ➡`), koristiš ograničeni `⚡ ALT+ENTER` X-Ray koji kao IntelliJ inspekcija pali crveno podvlačenje, i na kraju dobijaš duhovit „Dev profil" plus jedan konkretan kod koji te je prevario kao direktan povod za razgovor na štandu.
+- **Prvih deset sekundi:**
+  - *Na iPad-u:* Veliki „PROD STABILITY" merač koji skače uživo kako svi posetioci svajpuju, poslednjih 5 duhovitih profila (*„Friday Deployer"*, *„10x Inspector"*) i QR „MERGE OR REVERT? 45s".
+  - *Na telefonu:* Odmah stoji prva krupna kartica (3–4 linije koda sa jasnom vizuelnom greškom ili čistim refaktorom) i dole dugme `⚡ ALT+ENTER X-RAY`.
+  - *Prvi dodir:* Jedan svajp levo ili desno odmah daje „BUG CAUGHT!" ili „MERGED!", menja globalni merač i izvlači sledeću karticu.
+
+---
+
+### 2. Tabela bodova
+
+*Formula: `Zbir = Σ (ocena × težina) / 5 = 4·M1 + 3·M2 + 3·M3 + 3·M4 + 2·M5 + 2·M6 + 2·M7 + 1·M8` (maks. 100).*
+
+| ID | Ideja | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | Zbir | Obrazloženje |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| A1 | Bug Dash | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 66 | Čitanje koda na telefonu je sporo; live trka traži čekanje, ali greška u kodu lepo otvara razgovor. |
+| A2 | Kodee Says / IDE Myth Beat | 2 | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 53 | Bez poza (pale na S1) liči na 50/50 kviz sa ranim ispadanjem i skupom bankom tvrdnji. |
+| A3 | Dva isečka, jedan izbor | 2 | 4 | 3 | 4 | 4 | 3 | 4 | 4 | 67 | Jak povod za razgovor („zašto je AI pogrešio?"), ali čitanje dva isečka koči prvih pet sekundi. |
+| A4 | Nađi liniju | 2 | 4 | 3 | 4 | 4 | 3 | 3 | 4 | 65 | Autentičan osećaj debuggera i tema za štand, ali sitne linije koda ne rade za palac ni daljinu. |
+| A5 | Pogodi reč iz Kotlina | 2 | 4 | 3 | 3 | 2 | 2 | 5 | 4 | 60 | Kucanje na telefonu u stajanju je nezgodno; tiho razmišljanje ne privlači prolaznike i tehnički je skromno. |
+| B1 | Don't Ship That! | 4 | 4 | 4 | 4 | 5 | 4 | 4 | 5 | 83 | Jedan palac, instant akcija, conditional breakpoint je suština mehanike; traži vizuelan bag bez čitanja koda. |
+| B2 | Padajući objekti | 4 | 5 | 3 | 2 | 2 | 3 | 5 | 4 | 70 | Trenutno jasno jednim prstom i sigurno za izradu, ali previše generički refleks bez pravog povoda za razgovor. |
+| B3 | Patchfall / Typefall | 4 | 5 | 5 | 3 | 3 | 4 | 4 | 4 | 81 | Najjači arkadni žanr za revanš jednim palcem (DR-7); JetBrains mehanika i razgovor traže bolju zamenu kolona. |
+| B4 | Refactor Raid / Refactor Crew | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 80 | Zajednički Bug Boss na iPad-u stvara gužvu i saradnju; paziti da talasi ne zaliče na kviz. |
+| B5 | Kodee Runner | 4 | 5 | 4 | 1 | 1 | 3 | 4 | 4 | 66 | Brz ulaz i zabavan revanš uz duhove, ali čist kozmetički skin bez IDE mehanike i teme za razgovor. |
+| B6 | KodeeClicker | 3 | 4 | 2 | 2 | 2 | 2 | 5 | 3 | 57 | Plitka kriva u 90 s, nevidljivo tapkanje sa strane (DR-6) i slabo koristi tehničku snagu tima. |
+| C1 | Loptice sa moćima | 4 | 3 | 4 | 3 | 3 | 4 | 3 | 4 | 70 | Fizika sudara privlači pogled na iPad-u, ali pasivno gledanje ili pitanja pre borbe kvare prvih 10 s. |
+| C2 | Choose your fighter | 3 | 2 | 3 | 2 | 2 | 3 | 2 | 3 | 50 | Suprotno ulozi Air-a (agenti su tvoj tim, ne protivnici); 1v1 borba pravi red i rizičan balans. |
+| C3 | Borba u realnom vremenu | 3 | 1 | 4 | 2 | 2 | 3 | 1 | 2 | 47 | Real-time 1v1 puca na lošem Wi-Fi-ju i sa jednim igračem (DR-7/DR-8); ekstreman rizik izrade i učenja. |
+| C4 | Business Card Battle | 2 | 3 | 3 | 3 | 2 | 3 | 3 | 3 | 54 | Kviz pre borbe ubija prvih 15 sekundi, a borba kartama je nejasna prolazniku kod iPad-a. |
+| D1 | Dan u JetBrains-u | 1 | 5 | 2 | 4 | 3 | 2 | 3 | 3 | 56 | Dobar uvod u priču o firmi, ali previše čitanja na telefonu bez spektakla i želje za revanšom. |
+| D2 | Planete | 3 | 4 | 2 | 4 | 3 | 3 | 3 | 3 | 63 | Simpatična mapa JetBrains alata kao povod za razgovor, ali slaba motivacija za drugu rundu. |
+| D3 | Klađenje i berza 2031 | 2 | 4 | 3 | 4 | 2 | 3 | 3 | 3 | 60 | Zanimljiva tema za razgovor, ali pravila berze nisu jasna za 5 s i klađenje zamire bez mase. |
+| D4 | QR lov „Lost Kodees" | 1 | 5 | 2 | 2 | 1 | 2 | 2 | 1 | 42 | Odvodi ljude od štanda umesto ka razgovoru, traži nalepnice po sali i loše se pokazuje za stolom. |
+| N-Gemini-1 | Air Swarm: Production Meltdown | 5 | 5 | 5 | 4 | 5 | 5 | 3 | 5 | 93 | Pametni overkill: 1 palac svajp, IDE/Air moći, ghost replay, async Boss, anti-cheat i offline PWA. |
+| N-Gemini-2 | Air Clash: Async Agent Arena | 4 | 5 | 4 | 4 | 4 | 5 | 2 | 4 | 81 | Asinhrona 2-trake bitka Air agenata protiv snimljenih timova; čuva Clash magiju bez real-time mrežnog rizika. |
+| N-Gemini-3 | Merge or Revert! | 4 | 5 | 4 | 5 | 4 | 3 | 5 | 5 | 87 | Tinder-svajp za PR/AI kartice sa Alt+Enter X-Ray otkrivanjem i Dev profilom; najjači razgovor i najmanji rizik. |
+
+---
+
+### 3. Pet najboljih
+
+1. **`N-Gemini-1` — Air Swarm: Production Meltdown (`93`)**
+   - **Najveći rizik:** Širenje obima — pokušaj da se istovremeno ispeglaju ghost replay, Boss, anti-cheat i offline PWA pa da osnovni „game feel" svajpa/trake ostane krut ili da kartice ne budu vizuelno čitljive za <2 s bez čitanja koda.
+   - **Najjeftinija proba koja bi je oborila:** U prvoj iteraciji (samo lokalna traka + 8 kartica na telefonu, bez servera) dati telefon 3 osobe van tima bez ijedne reči i meriti vreme do prvog ispravnog svajpa; ako >1 osoba zastane da čita tekst ili ne razume šta je bug za <5 s, vizuelni dizajn kartica pada i mora se svesti na čistije simbole/boje.
+   - **Slojevi X koje bih dodao:** **X1** (satna tabela + „gap to next rank" na iPad-u, ne celodnevna nedostižna), **X6** (asinhroni Community Boss talasi koji se resetuju kad Boss padne), **X7** (Air Swarm kao najjača moć koja na 5 s pozove 3 paralelna agenta da počiste traku).
+
+2. **`N-Gemini-3` — Merge or Revert! (`87`)**
+   - **Najveći rizik:** Zamor od čitanja i „utisak kviza" — ako kartice imaju previše koda (čitanje na telefonu je ~2× sporije po DR-7), igra gubi arkadni ritam i izgleda kao tihi kviz gde svako gleda u svoj telefon bez socijalne vidljivosti (DR-6).
+   - **Najjeftinija proba koja bi je oborila:** Napraviti 10 statičnih kartica u browseru na telefonu, pokrenuti 45 s tajmer sa 3 kolege i posmatrati sa 3 m: ako niko ne reaguje naglas niti pita „čekaj, zašto je ovo bio bug?", povod za razgovor (M4) i vidljivost (M1) nisu dovoljni.
+   - **Slojevi X koje bih dodao:** **X1** (satna tabela + „poslednjih 5 Dev profila" na iPad-u kao mamac za razgovor), **X7** (`Air Review` pojačanje koje za jednu karticu upoređuje 2 agenta i pokazuje zašto je jedan halucinirao).
+
+3. **`B1` — Don't Ship That! (`83`)**
+   - **Najveći rizik:** Mehanika „zadaj pravilo (conditional breakpoint)" u drugoj fazi runde može biti nejasna za <5 s na malom ekranu telefona ako izbor pravila zahteva čitanje složenih uslova umesto 2–3 krupne ikone.
+   - **Najjeftinija proba koja bi je oborila:** Nacrtati ekran prelaza iz ručnog `STOP` tastera u „postavi uslov" i testirati na 3 osobe bez objašnjenja: ako ne znaju šta da dodirnu za <5 s, uslov mora biti jednostavan vizuelni filter (npr. „Auto-stop: sve crveno / `null`").
+   - **Slojevi X koje bih dodao:** **X1** (satna tabela sa najbližim rivalom), **X6** (zajednički brojač „Spasenih produkcija danas" na iPad-u), **X7** (Air režim koji automatski dodaje drugu inspekciju paralelno).
+
+4. **`B3` — Patchfall / Typefall (`81`)**
+   - **Najveći rizik:** Da kolone ostanu generički tipovi (`String/Number/Method`) bez prave JetBrains veze („čokoladirani brokoli", DR-7), i da na telefonu sa 1 palcem usmeravanje/svajp pod uglom pravi greške pri unosu (DR-7 navodi problem kosih svajpova na mobilnom 2048).
+   - **Najjeftinija proba koja bi je oborila:** Testirati jednoručni unos na 2 telefona (tap na kolonu vs svajp) u 30-sekundnoj brzini: ako >10% poteza ode u pogrešnu kolonu zbog dodira ili ako igrač posle runde ne ume da navede nijednu JetBrains stvar koju je video, koncept pada.
+   - **Slojevi X koje bih dodao:** **X1** (satna tabela na zajedničkom seed-u za poređenje sa drugom), **X4** (povremena `Alt+Enter` auto-sort pločica), **X7** (Air Swarm čisti celu kolonu odjednom).
+
+5. **`N-Gemini-2` — Air Clash: Async Agent Arena (`81`)** *(napomena: `B4` Refactor Raid je odmah iza sa `80`)*
+   - **Najveći rizik:** Balans, čitljivost 60 FPS animacija na dve trake na 6" telefonu i previše objašnjavanja šta radi koja jedinica u prvih 10 sekundi (M7=2).
+   - **Najjeftinija proba koja bi je oborila:** Napraviti 1 minimalnu arenu sa samo 4 jedinice (bez zvuka i polisha) i pokazati je 3 osobe na telefonu: ako im treba >15 s da shvate ko pobeđuje i zašto, ili ako jedan izbor uvek dobija 100% mečeva, balans i čitljivost padaju.
+   - **Slojevi X koje bih dodao:** **X1** (satna tabela + top pobednički buildovi koje možeš odmah da izazoveš), **X2** (asinhroni „Kodee/Champion Squad" na tronu koji svako može da napadne), **X7** (Air kao orkestrator koji sinhronizuje moći tvojih agenata).
+
+---
+
+### 4. Lukino pitanje: najveći „overkill" koji ostaje prost za igrača
+
+**Najveći „pametni overkill" je `N-Gemini-1` („Air Swarm: Production Meltdown")**, jer koristi našu glavnu prednost (paralelni rad 3 člana u Air-u + jaki modeli + mnogo tokena) tamo gde se to **stvarno boduje** (Technical Execution 25% + offline bonus + Gameplay 25% + Operator 15% + gledanje koda), umesto na real-time 20 Hz PvP netcode (`C3`) koji DR-7 i DR-8 označavaju kao mrežnu zamku na mobilnim browserima.
+
+- **Prosto za igrača (<5 s, 1 palac):** Skeniraj QR → odmah svajpuj kartice levo (`REJECT`) ili desno (`SHIP`) → tapni `⚡ IDE/AIR` kad se napuni → vidi svoj udarac na Boss-u i duh svog rivala.
+- **„Nerealno da se stigne u 24 h" ispod haube:**
+  1. Deterministički shared-seed 60 FPS motor (isti niz kartica po satu za sve prijatelje na štandu).
+  2. **Živi 10 Hz *Ghost Replay*** najboljeg igrača na iPad-u (umesto statične tabele!) i trka protiv duha rivala na telefonu bez ijednog real-time mrežnog laga.
+  3. **Serverski deterministički anti-cheat** (server re-simulira log poteza iz seed-a i odbacuje DevTools/curl lažirane skorove — direktan odgovor na Manychat/Aiven napade iz DR-6).
+  4. **Asinhroni Community Boss** sa dinamičkim skaliranjem HP-a prema broju aktivnih igrača + SSE prenos udaraca uživo na iPad.
+  5. **Puni Offline PWA režim** (Service Worker keširanje shell-a + IndexedDB outbox koji čuva odigrane runde u airplane mode-u i sinhronizuje ih čim se veza vrati) + **identičan kod za cloud HTTPS i lokalni laptop server** za `kill -9` demo + `"Add 50 Bots"` simulator opterećenja u `/admin` panelu.
+  6. **Konverzaciona kartica ishoda** (DR-6 #1: tačan bag koji je prošao + „Pitaj štand kako ga IntelliJ hvata pre pokretanja").
+- *(Ako tim baš želi vizuelni „Clash Royale" žanr kao čisto gejmerski overkill, druga opcija je `N-Gemini-2` — asinhroni 2-lane auto-battler bez real-time matchmakinga, ali sa znatno višim rizikom balansa i grafike.)*
+
+**Šta se u `N-Gemini-1` seče prvo ako ponestane vremena (strogi redosled po Pravilu 8):**
+1. **Reže se 1.:** *Ghost replay* na telefonu igrača (ostaje samo na iPad-u, ili tekstualni „X poena iza @Ana").
+2. **Reže se 2.:** Napredna *Air Swarm* animacija preko celog ekrana (zamenjuje se jednostavnim bljeskom „IDE Auto-Fix" koji čisti 3 kartice).
+3. **Reže se 3.:** Asinhroni Community Boss sa dinamičkim HP-om (iPad ostaje na satnoj tabeli + poslednjih 5 skorova + konverzacionom pozivu).
+4. **Reže se 4.:** Pun Service Worker offline cache za prvi load (ostaje `localStorage`/IndexedDB outbox za preživljavanje prekida usred runde + lokalno pokretanje za `kill -9`).
+5. **Nikad se ne seče (minimalno jezgro = suštinski spoj B1 + B3 + N-Gemini-3):** 60s jednoprstna traka sa 12–15 proverenih IDE/AI kartica, deljeni satni seed, serverska validacija skora, SQLite perzistencija, konverzaciona završna kartica i 1-klik `/admin` panel.
+
+---
+
+### 5. Sporno
+
+- **Ideja koju je sito odbacilo, a prolazi u izmenjenom obliku:** **„Kodee Says" sa pokretom telefona (`DeviceOrientation` / `DeviceMotion`)** — sada kad radna pretpostavka koristi **HTTPS na javnom serveru** (za razliku od plain LAN HTTP-a iz DR-2!), senzori nagiba/podizanja telefona ponovo rade na modernim telefonima (uz jedan tap za dozvolu na iOS Safariju). Podizanje telefona uvis („PRAVI") ili spuštanje nadole („IZMIŠLJEN") prolazi **S1** (samo telefon + iPad, bez kamere i velikog ekrana), **S2** i **S3**, i direktno rešava problem iz DR-6 da ljudi koji gledaju u telefone deluju socijalno nevidljivo. *Ipak, ne bih je stavio u Top 5* jer Safari permission popup dodaje trenje u prvih 15 s i ostaje visok rizik utiska kviza.
+- **Merila/težine koje bih korigovao pri finalnom izboru:**
+  1. **Podići M6 (Tehnički utisak) sa 10 na 15, a spustiti M1 sa 20 na 15:** Žiri ocenjuje *Technical Execution* sa 25% (+ offline bonus) i izričito je potvrđeno da **sigurno gleda kod** (`luka.md`), dok sa jednim iPad-om sama igra ne može sa 10 m da zameni ljudski mamac na štandu (DR-6).
+  2. **Podići M8 (Operater i demo) sa 5 na 10 (skinuti 5 sa M2 ili M3):** Kod žirija *Operator Experience (15%) + Live Demo (10%)* nose 25%, a u demou od 5–10 min na telefonima žirija izbor ideje drastično menja koliko se demo čisto i ubedljivo odvija.
+
+---
+
+### 6. Dokazi, pretpostavke, sigurnost i šta bi promenilo preporuku
+
+#### Dokazi sa nivoima
+- **Nivo A (kontrakt i reč organizatora):** Sito S1–S3 (samo 1 iPad, igra dodirom na telefonu, bez reda, bez voditelja); cilj igre = pažnja + povod za razgovor; dozvoljena adaptacija poznate igre; kod se gleda; offline bonus = bez interneta; demo 5–10 min bez slajdova; Air je obavezan (`task.md`, `luka.md`).
+- **Nivo H (vrednosni sud i strategija tima):** Prioritet je jaka ideja i iskorišćenje našeg Air workflow-a i jakih modela („pametni overkill" koji ostaje prost za igrača); implementacija ide paralelno bez spavanja (`luka.md`, `Relayed human input`).
+- **Nivo 3 (nezavisno dubinsko istraživanje — neprovereno lokalno):**
+  - `DR-6`: Goli QR kod bez ljudskog signala ima 0,30% skenova; privatno tapkanje ubija *honeypot* efekat; najbolji povod za razgovor je nedovršen ishod („pitaj nas zašto"); CS studenti varaju klijentske skorove (Manychat/Aiven), pa je serverska validacija obavezna.
+  - `DR-7`: 49% ljudi drži telefon jednom rukom, čitanje je ~2× sporije; Top 3 formata za 60–120 s i loš Wi-Fi su *timed falling/sorting*, *one-finger hyper-casual* i *async Community Boss*; real-time multiplayer (`.io`, Clash Royale) puca na TCP head-of-line blokiranju i prelazu Wi-Fi→4G; sub-1s retry + rast veštine + satni reset pobeđuju statične celodnevne tabele (Pickal 2026, N=427); intrinzična integracija (Habgood & Ainsworth) pobeđuje „čokoladirani brokoli".
+  - `DR-8`: iPad Safari gasi neaktivne WS konekcije i zahteva heartbeat + snapshot sync; asinhroni model je daleko otporniji od 20–30 Hz real-time sinhronizacije; PWA `Wake Lock` radi od iPadOS 18.4, a Service Worker daje offline app shell.
+  - `DR-3` i `DR-4`: 34 vizuelne IntelliJ/WebStorm AST promene za <5 s; obaranje `Shortcut Hero`-a i apsolutnih tabela.
+- **Nivo 1 (merenje na našim uređajima):** Još uvek **nema** — iPad/iPhone Safari ponašanje, čitljivost kartica za <5 s i stabilnost javnog servera tek treba izmeriti u prvom tasku izrade.
+
+#### Pretpostavke
+1. Imamo način da za <30 min podignemo javni HTTPS server (npr. Render/Fly/Railway/Cloudflare Tunnel) koji pokreće **isti kod** kao lokalni laptop server (za `kill -9` demo).
+2. Bar jedan član tima ili pozajmljen uređaj omogućava proveru na iOS Safariju (iPad/iPhone) pre demoa, jer Safari ima stroža pravila za PWA, zvuk i WS drop (`DR-8`).
+3. 12–18 pažljivo biranih vizuelnih kartica iz `DR-3` (sa jasnim bojama/ikonama, ne sitnim blokovima teksta) dovoljno je za 60-sekundne runde bez čitanja.
+4. Svi delovi `N-Gemini-1` mogu da se razdvoje u nezavisne module/worktree-ove za paralelne Air agente (jezgro igre + seed · backend + SQLite + anti-cheat · iPad Arena/Boss/Ghost prikaz · `/admin` + 50 botova + PWA offline).
+
+#### Sigurnost (Confidence)
+- **Za odbacivanje real-time PvP (`C3`), kvizova sa ranim ispadanjem (`A2`), čitalačkih/kucačkih formata (`A5`, `D1`) i `D4`:** **High** (konvergentni dokazi nivoa A i 3 iz `DR-4`, `DR-6`, `DR-7`, `DR-8`).
+- **Za preporuku `N-Gemini-1` (i `N-Gemini-3` kao sigurnije alternative) na vrhu:** **Medium-High** — arhitektonski i psihološki najčistije pokriva sva nova saznanja, ali „game feel" kartica i čitljivost bez teksta ostaju neprovereni dok 3 čoveka ne probaju prvi prototip (nivo 1).
+
+#### Šta bi promenilo moju preporuku
+1. **Ako tim oceni da do jutra želi apsolutnu sigurnost izrade (M7=5) i najjači direktan razgovor bez ikakve Canvas animacije:** prebaciti prvi izbor sa `N-Gemini-1` na **`N-Gemini-3` („Merge or Revert!")** — zadržava se isti otporan backend, anti-cheat, offline outbox i satna tabela na iPad-u.
+2. **Ako tim izričito želi najjači vizuelni „gejmerski wow" u stilu Clash Royale / Ballthing i spreman je na viši rizik balansa:** prebaciti na **`N-Gemini-2` („Air Clash: Async Agent Arena")**, uz strogo pravilo da ostane **asinhroni snapshot PvP** (nikad real-time 1v1 matchmaking).
+3. **Ako u prvih 2 sata test na telefonima pokaže da javni HTTPS hosting ima nestabilnu mrežu ili kašnjenje u sali:** prioritet postaje **offline-first arhitektura** (100% lokalni gameplay na telefonu + sinhronizacija kad ima mreže + lokalni laptop failover za demo), što dodatno učvršćuje **`N-Gemini-1`** i **`B3`** u odnosu na bilo koju sinhronizovanu igru.
+
+RECOMMEND_READY 00
