@@ -116,7 +116,3 @@ Sealed pass ostaje bez razrađenog rešenja, kako traži workflow. Uz ono što o
 - **Najtanji put od početka do kraja** za izabrani predlog. To je prvi task izrade u grafu.
 - **Task za demo i prezentaciju** u grafu od početka. U njega ulazi skupljanje slika Air sesija iz ostalih taskova. Slajdovi, sadržaj i slike su u folderu `prezentacija/` u stanju; u `Dira:` tog taska upiši taj folder. Agent tog taska na kraju svake kapije šalje i fajlove iz `prezentacija/` koje je menjao ili dodao, svaki po imenu, da stignu na ostale laptopove.
 - **Pravila dana** u intake-u svakog taska i u `decisions.md`.
-
-## Ideje koje članovi donose
-
-[Ideje članova, po jedna rečenica. Prolaze isti izbor kao i predlozi agenata.]
