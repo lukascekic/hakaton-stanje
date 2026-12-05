@@ -1,25 +1,26 @@
-## Za Luku — 2026-12-05 21:26
+## Za Luku — 2026-12-05 21:47
 
-**Do roka:** 14 h 33 min (nedelja, 2026-12-06 12:00). **Rok za izbor ideje: 23:00** (tvoja odluka).
+**Do roka:** 14 h 12 min (nedelja, 2026-12-06 12:00). **Rok za izbor ideje: 23:00** (tvoja odluka).
 
-**Odlučio sam (lako se vraća):** Tvoju ideju o Kotlinu vodim kao sloj X8, jer može da uđe u više igara. · Nacrt deset parova neprijatelj–oružje napisao sam iz svog znanja; nijedan nije proveren u IDE-u. · Kod poređenja tri agenta šalje se sesija koja čita rezultate i bira, a ne tri sesije agenata.
+**Odlučio sam (lako se vraća):** Povlačim svoj predlog od 21:26 (bug silazi, dodirneš čip) kao prvu preporuku; DR-9 kaže da samo padanje liči na reklamnu igricu. · Pitanje 21 je povučeno: ako se gradi A, lice je vizuelni pregled bez rečenica. · Princip „neprijatelj i oružje" vodim kao pakete sadržaja: Kotlin, IDE, agenti i Air.
 
-Stanje: `building` — čekaju se izveštaj DR-9 i vaše dve ideje; izbor do 23:00.
+Stanje: `building` — DR-9 je pročitan; čekaju se vaše dve ideje i izbor do 23:00.
 
-Od poslednjeg puta: Upisani su tvoji odgovori: pet sesija birate vi, pet je ukupno, svaki agent je zasebna sesija; vaše ideje bodujem samo ja. · Ideja o Kotlinu je dobra kao sadržaj; fale joj Air i pomoć za igrača koji ne zna Kotlin. Predlog prikaza je u odeljku „Odgovori na 22–24 i Lukina ideja o Kotlinu". · Rani početak štedi oko 1,5 do 2 sata (procena, nije mereno).
+Od poslednjeg puta: DR-9 stavlja na prvo mesto loptice koje se odbijaju, sa biranjem moći. To je vaša ideja C1, kad joj se doda nišanjenje. · „Air Swarm" kao kartice sa tekstom je po DR-9 slab; okvir mu je dobar. · Tri tvoja pravca su obrađena u odeljku „DR-9, tri Lukina pravca i izbor mehanike".
 
 Pitanja (doslovno):
-20. [Lead] Koju ideju gradimo: A („Pregled pre produkcije"; u nju spada i „Air Swarm"), B („Bring Back the Bridge"), C („Patchfall" sa zajedničkim boss-om), D (asinhrona arena), ili jednu od vaše dve nove? I da li u nju ulazi sloj X8 (Kotlin)? → Preporuka: sačekati DR-9 i vaše ideje. Od onoga što sada postoji: okvir „Air Swarm" (60 s, moći, zajednički boss) sa slojem X8; potez je dodir na čip oružja, a ne prevlačenje.
-21. [Lead] Ako je A bez sloja X8: kako biramo lice igre, to jest da li je pogrešna izmena sličica bez koda (GPT), kartica sa kodom (Gemini) ili reči koje se dodiruju (Claude)? → Preporuka: ako ostanete pri „Air Swarm", lice je kartica koja se prevlači, i proba tri lica otpada.
+20. [Lead] Koju igru gradimo: (1) loptice koje se odbijaju i izbor jednog od tri oružja, sa paketima sadržaja; (2) bug silazi, dodirneš čip oružja; (3) „Air Swarm" prerađen u vizuelni pregled bez rečenica; ili (4) jednu od vaše dve ideje, koje još nisu upisane? → Preporuka: (1).
 24. [Lead] Hoćeš li sada probu javne adrese, kao `DIRECT` u zasebnoj sesiji koja se ne šalje (oko 40 minuta rada agenta)? → Preporuka: da. Štedi oko 1,5 do 2 sata i rešava pitanje gde je server.
 25. [Lead] Gde hostujemo server: imate li već nalog ili mašinu sa javnom adresom? → Preporuka: ono što neko od vas već ima i zna. Ako nemate ništa, reci, pa predlažem jedno.
+26. [Lead] Koji paket sadržaja ide prvi: agenti i Air, ili Kotlin? → Preporuka: agenti i Air prvi, jer je svrha hakatona Air i jer te greške svi prepoznaju. Kotlin je drugi paket.
+27. [Lead] Koje obrte iz „drugačijeg smera" uzimamo: upis rezultata samo na štandu, strane, tresenje telefona, Kodee koji gleda prolaznike? → Preporuka: prva dva sigurno, treći probati, četvrti ako ostane vremena.
 
 Odluke:
 - **iPhone** (ostaje od 18:30): pozajmi jedan na deset minuta čim prva verzija proradi.
 
-Posle tvog odgovora: `continue 00` (lead): čitam DR-9 i vaše ideje, bodujem ih, i dajem konačnu listu za izbor do 23:00. Posle izbora: zapis odluke, pravila dana i graf.
+Posle tvog odgovora: `continue 00` (lead): zapis odluke u `decisions.md`, pravila dana, i graf sa folderima taskova. Ako vaše dve ideje stignu pre 23:00, prvo ih bodujem.
 
-Sledeća kapija: sačuvaj izveštaj DR-9 kao `research/dr-9-izvestaj.md` i upišite dve ideje u `luka.md`, pa `continue 00` → Claude (Fable). Za probu javne adrese: odgovori na 25, pa ti pišem tekst za `DIRECT`.
+Sledeća kapija: odgovori na 20 i 24–27 u `luka.md` ili u chatu, pa `continue 00` → Claude (Fable).
 
 *(Piše samo lead.)*
 
@@ -37,7 +38,7 @@ Sledeća kapija: sačuvaj izveštaj DR-9 kao `research/dr-9-izvestaj.md` i upiš
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Luka čuva izveštaj DR-9; tim upisuje dve nove ideje u `luka.md`. Zatim `continue 00` → Claude (Fable): čitanje DR-9 i ideja, bodovanje, konačna lista. Izbor ideje do 23:00. Proba javne adrese ide zasebno, kao `DIRECT`, ako Luka odgovori na pitanja 24 i 25.
+**Next step:** Tim bira igru do 23:00 (pitanje 20) i odgovara na 24–27. Zatim `continue 00` → Claude (Fable): zapis odluke, pravila dana i graf. Posle grafa `review 00` → GPT.
 
 ### Aktivirani elementi
 
@@ -771,6 +772,102 @@ Jedna runda koristi tri do četiri para. Skup parova se menja po satu, pa ima ra
 
 ---
 
+## DR-9, tri Lukina pravca i izbor mehanike (chat bez kapije, 2026-12-05 21:47)
+
+**DR-9 (nivo 3, `research/dr-9-izvestaj.md`).** Pročitao sam odeljke 1 do 6 i početak sedmog. Listu proba na kraju i spisak izvora nisam. Nagrade dodeljene posle juna 2026. ne mogu sam da proverim; izbor ne zavisi od njih, nego od toga koja mehanika staje u naša ograničenja.
+
+- **Tri najjače mehanike:** (1) razbijanje blokova lopticama koje se odbijaju, uz brzo biranje moći; (2) vizuelni pregled po pravilima koja se pooštravaju; (3) usmeravanje redova na mapi. Slede: (4) roj neprijatelja i automatsko pucanje, (5) raspoređivanje sa ograničenjima, (6) borba u tri trake protiv sačuvanog protivnika, (7) izmicanje u krug, (8) igra u tri faze.
+- **Naše porodice:** kartice levo ili desno — promeniti: bez rečenica, vizuelni pregled sa novim pravilom na 15 s. · Padanje i hvatanje — promeniti: samo padanje liči na reklamnu igricu. · Loptice koje se same bore — promeniti: palac mora stalno da radi, inače je to čuvar ekrana. · Clicker i priča sa grananjem — izbaciti. · Reč — promeniti. · Borba u trakama — zadržati, strogo uprošćeno.
+- **iPad:** vuče jače kad svaka runda vidljivo menja zajedničku stvar (monolit koji puca) nego kad je samo tabela.
+- **Osećaj:** kopije bez osećaja propadaju. Oko 20 do 25% vremena izrade treba da ode na odziv na dodir, usporenja i povratnu sliku.
+- **Kopiranje:** mehanika je slobodna; ime, izgled, likovi i kod nisu.
+
+**Šta DR-9 menja:**
+
+- „Air Swarm" kao kartice sa tekstom je najslabiji deo sopstvenog predloga. Njegov okvir (60 s, moći, zajednički boss) ostaje dobar.
+- Predlog lead-a od 21:26 (bug silazi, dodirneš čip) spada u porodicu „padanje" i nosi isti rizik. Povlačim ga kao prvu preporuku.
+- Ideja tima C1 (loptice sa moćima) je, kad joj se doda nišanjenje, prva na listi DR-9. Tu se slažu ukus tima (H) i istraživanje (3).
+- Pitanje 21 je povučeno: ako se gradi A, lice je vizuelni pregled bez rečenica.
+
+### 1. Isti princip za druge proizvode: paketi sadržaja
+
+Jedna igra, više paketa. Paket je tabela: neprijatelj, sličica, oružje, čip, ispravljen primer, pitanje za čoveka sa štanda. Operater bira paket u podešavanjima.
+
+| Paket | Neprijatelji | Oružja |
+|---|---|---|
+| Kotlin | bugovi i muke iz koda | funkcionalnosti jezika (nacrt deset parova je u prethodnom odeljku) |
+| IDE | dupliran kod, dugačka metoda, „radilo je juče" | refaktorisanje, inspekcije sa brzom ispravkom, Local History, debugger |
+| Agenti i Air | greške agenata (tabela ispod) | ono što Air daje da ih pregledaš i usmeriš |
+
+*Koje probleme Air rešava (nivo 2: zvanična dokumentacija, provera lead-a od danas; i postavka):*
+
+| Problem | Šta Air daje |
+|---|---|
+| Jedan agent radi, a ti čekaš | Više sesija agenata uporedo |
+| Agent tvrdi da je gotovo, a nije | Pregled izmena: diff, beleške uz linije, agent ispravlja |
+| Ne znaš šta koji agent radi i koliko košta | Lista sesija sa stanjem, statistikom izmena i cenom |
+| Agenti menjaju iste fajlove | Sesije po projektu i worktree-u |
+| Jedan model, jedna slepa tačka | Više različitih agenata; po postavci Codex, Gemini, GitHub Copilot, Claude i Junie |
+
+Nije potvrđeno iz dokumentacije: spisak agenata, i da li Air sam poredi rezultate dva agenta (ugrađenog poređenja nema; poredi se ručno).
+
+„Igra je teška, a Air pomaže" je luk od tri čina: ručno, sa IDE-om, sa Air-om. Kraj runde pokazuje brojeve za svaki čin.
+
+### 2. Air kao osnova, a sadržaj iz workflow-a v0.4
+
+*Ocena lead-a (zaključak, nije dokaz):*
+
+- **Jako:** greške agenata su neprijatelj koji ova publika najlakše prepoznaje, i najbliži su svrsi hakatona. Pretpostavka: studenti koriste agente za kod. U demou ista priča ide dvaput: neprijatelji u igri su greške koje smo večeras sami imali, a oružja su ono čime smo ih rešili. To vezuje igru i Air walkthrough.
+- **Granica:** štand je JetBrains-ov. Oružje nosi ime prakse ili funkcije Air-a, a ne naš žargon. „Sealed pass" i „kapija" ostaju za demo.
+- **Ton:** agenti greše, a Air ti daje da ih pregledaš i usmeriš. Ne smejemo se Air-u.
+
+| Greška agenta | Oružje (praksa) | U Air-u |
+|---|---|---|
+| Kaže „gotovo" i „testovi prolaze", a ništa nije pokrenuo | Provera koja se stvarno pokrene | Pregled izmena |
+| Dva modela se slože, a oba greše | Nezavisno drugo mišljenje | Isti zadatak dva agenta |
+| Radi više nego što je traženo, ili krene bez pitanja | Čeka odobrenje pre sledećeg koraka | Usmeravanje u sesiji |
+| Zaboravi šta je dogovoreno | Zapisan zadatak i plan | Plan u pregledu sesije |
+| Dva agenta menjaju isti fajl | Podela po fajlovima | Worktree po sesiji |
+
+### 3. Potpuno drugačiji smer: pretpostavke koje smo podrazumevali
+
+| Pretpostavka | Obrt | Ocena |
+|---|---|---|
+| Igra počinje na štandu, preko QR koda | Igra se svuda u sali, a rezultat se upisuje samo na štandu. Na iPad-u je kod od tri sličice koji se menja svakog minuta | Uzeti. Jeftino. Po DR-6 QR skenira oko 0,30% ljudi; ovo dovodi ljude sa razlogom i pravi trenutak sa čovekom sa štanda |
+| Svako igra za sebe | Biraš stranu jednim dodirom (tabovi ili razmaci, svetla ili tamna tema), a iPad pokazuje nadvlačenje | Uzeti. Jeftino. Strana je povod za razgovor |
+| Igra se tiho, palcem | Najjača moć se puni tresenjem telefona | Probati. Po DR-6 privlači ponašanje koje se vidi. Rizik: iOS traži dozvolu za senzor |
+| iPad je tabla | iPad gleda prolaznike: Kodee ih prati očima (kamera, obrada na uređaju, ništa se ne snima) | Ako ostane vremena. Radi i kad niko ne igra |
+| iPad niko ne dira | Jedan igra na iPad-u pred svima, a ostali mu sa telefona pomažu ili smetaju | Ne sada. Dva interfejsa, protivno uputstvu organizatora, slabo kad je igrač sam |
+| Igra čovek | Igra tvoj agent: zadaš mu jedno pravilo i on se bori ceo dan | Ne. Prvih pet sekundi je čitanje; najveći rizik izrade |
+
+Nijedan obrt nije druga igra. Svi pogađaju prva tri metra pred štandom, a tu je naš plan najslabiji: ko igra na telefonu, izgleda kao svi ostali u sali.
+
+### Mehanika za princip „neprijatelj i oružje"
+
+Dva domaćina, bodovana merilima drugog kruga. Boduje samo lead, po Lukinoj odluci. Ocene nisu slepe, a lead je oba oblikovao.
+
+| | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | Zbir |
+|---|---|---|---|---|---|---|---|---|---|
+| **H1** bug silazi, dodirneš čip oružja | 3 | 5 | 3 | 5 | 5 | 3 | 4 | 4 | 79 |
+| **H2** loptice koje se odbijaju, i izbor jednog od tri oružja | 4 | 5 | 4 | 3 | 4 | 4 | 3 | 4 | 78 |
+
+Zbirovi su isti; razlika je u tome gde je koja jaka. H1 je jača kao povod za razgovor i u temi. H2 je jača u „još jednu" i u utisku. **Preporuka lead-a: H2,** jer je Luka rekao da je prvo zarazna igra, a zatim JetBrains elementi, i jer „Gameplay & Replayability" nosi 25%.
+
+*H2 u jednoj rundi od 60 do 90 s:*
+
+- Blokovi-bugovi silaze niz „editor". Palcem nišaniš mlaz loptica, koje se odbijaju.
+- Na oko 15 s biraš jedno od tri oružja, jednim dodirom. Igra tada stoji najviše tri sekunde. Iznad izbora se vidi koja vrsta bugova stiže. Pravo oružje protiv prave vrste pravi trostruku štetu.
+- IDE kao moć: sijalica označi najbolji izbor. Prvi put je besplatna.
+- Air kao moć: mlaz se deli na tri agenta koji gađaju uporedo. Ponekad ostave žuti blok, „izmišljeno", i njega čistiš ti.
+- Kraj: brojevi po činovima, bug koji te je najviše mučio, i pitanje za čoveka sa štanda.
+- iPad: zajednički monolit koji puca kad u njega stigne šteta iz svake runde.
+- Znanje ne zaključava igru: ko izabere pogrešno oružje, slabiji je, ali igra dalje.
+- Granica: uzimamo mehaniku žanra. Ime, likovi, izgled i kombinacije moći su naši (DR-9, odeljak 6).
+
+**Šta nije poznato:** da li runda od 60 do 90 s stigne da pokaže rast moći, i da li se nišani lako palcem na malom ekranu. Oba rešava proba prvog prototipa na telefonu.
+
+---
+
 ## Pitanja za organizatora i mentore (spojeno iz tri pass-a)
 
 *Poređana po tome koliko menjaju šta gradimo. Prva tri pitaj odmah.*
@@ -901,3 +998,6 @@ Revisit trigger:
 - **2026-12-05 oko 21:22, chat (ista sesija), bez kapije:**
   > 1. biramo mi, pet je ukupno, svaki rad agenta je posebna sesija (i kad rade paralelno/zajedno na tasku); za pitanje 24, koliko nam to realno vremena uzima kad izaberemo ideju, tj. koliko vremena stedimo? nase ideje bodujes samo ti; rok neka bude do 23:00;
   > Pored ovoga, imam ideju koja moze da se koristi u vecem broju aplikacija, a to je da neprijatelji (koje napadamo) budu tipovi gresaka koje kotlin resava (u odnosu na javu), a oruzje koje korisnik bira da budu funkcionalnosti kojima ih resava. Tako bismo lepo upakovali jetbrains temu, a otvorilo bi i diskusiju i pitanja vezana za kotlin. Samo mi treba nacin da prikazemo te stvari na ekranu da bude jednostavno i da lepo izgleda. Sta mislis o pristupu i jel moze da se ubaci u neku od postojecih ideja?
+- **2026-12-05 oko 21:40, chat (ista sesija), bez kapije:**
+  > Na pitanja 24 i 25 odgovaram u sledecem promptu; Pre toga, tri stvari: 1. ovaj pristup sa problemima koje alat/proizvod resava i nacinima kako to radi mozemo da iskoristimo i za druge proizvode, tipa jetbrains air (koje probleme on resava uopste?), tipa korisnik igra igricu koja je teska a air funckionalnosti onda pomazu; 2. nastavak na 1, sta ako je air baseline, problemi ono sto moj workflow v0.4 resava, a resenja nacini na koje to resava? Pa npr. moze da bude da je korisnik air, tako nesto. 3. out of the box thinking resenje, gadjamo glavne implicitne pretpostavke, cak i smernice (krajnji cilj je privlacenje paznje i conversation starter a od uredjaja imaju ipad, sta ako razmisljamo u potpuno drugacijem smeru nego do sada?); Btw report je dodat, dr-9-izvestaj.md
+  > I jos jedna stvar, jel moze samo da se uzme oprobana mehanika i doda se ovaj prinicp sa kotlinom, i kakva igrica (tj. mehanika kakve igrice) nam najbolje odgovara tu, da zadovoljava kriterijume i ogranicenja koje imamo? Da idemo na to da igra bude zarazna, a pritom da ima elemente jetbrainsa?
