@@ -1,24 +1,27 @@
-## Za Luku — 2026-12-05 18:43
+## Za Luku — 2026-12-05 21:13
 
-**Do roka:** 17 h 16 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 14 h 46 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Tuđe nove ideje bodovao sam i sam, da ne ostanu samo sa ocenom autora; ocene nisu slepe. · Unakrsno ispitivanje ne predlažem: razlike među modelima rešava proba, ne nova rasprava. · U sintezi odstupam od svoje „Preporuke 2": jezgro je jedan potez, a mikro-zadaci su širina koja se dodaje posle.
+**Odlučio sam (lako se vraća):** Napisao sam DR-9, jer nijedan od sedam ranijih izveštaja ne pominje nagrađene igre. · DR-9 ide Gemini-ju, koji je o tipovima igara dao najbogatiji izveštaj; isti prompt može uporedo i u GPT. · „Air Swarm" beležim kao vašeg favorita među predlozima agenata, ne kao izbor.
 
-Stanje: `building` — tri tabele su spojene; čeka se izbor tima. Graf pravim čim izaberete.
+Stanje: `building` — čekaju se izveštaj DR-9 i vaše dve ideje, pa izbor.
 
-Od poslednjeg puta: Prva tri mesta sa liste su ista kod sva tri modela: B1 „Don't Ship That!" (prosek 83,0), pa B3 i B4. · Tri glavna predloga su ista igra sa tri lica: jedan prst, 45 do 60 s, pregledaš ono što ide ka produkciji. · Niko ne predlaže igru u realnom vremenu. · Autor svoju novu ideju ocenjuje za 7 do 17 bodova više nego ja.
+Od poslednjeg puta: Tim kaže da mu se predlozi ne sviđaju mnogo; najbolji je „Air Swarm". · Organizatori primaju logove samo pet Air sesija, pa graf dobija kolonu „sesija za slanje". · DR-9 je spreman: nagrađene igre čija mehanika staje u 60 s i jedan prst.
 
 Pitanja (doslovno):
-20. [Lead] Koju opciju gradimo: A („Pregled pre produkcije": B1 i sve oko njega), B („Bring Back the Bridge"), C („Patchfall" sa zajedničkim boss-om) ili D (asinhrona arena)? → Preporuka: A. Opcije su u odeljku „Spojena tabela i lista za izbor".
-21. [Lead] Ako je A: kako biramo lice igre, to jest da li je pogrešna izmena sličica bez koda (GPT), kartica sa kodom (Gemini) ili reči koje se dodiruju (Claude)? → Preporuka: ne birati sada. Prvi task grafa pravi sva tri kao gole prototipe, uporedo, a tim bira posle deset minuta igranja na svojim telefonima.
-22. [Lead] Hoćeš li još jedan krug ocena, u kom GPT i Gemini boduju tuđe nove ideje? → Preporuka: ne. Proba prototipa je jači dokaz od još jednog kruga ocena.
+20. [Lead] Koju ideju gradimo: A („Pregled pre produkcije"; u nju spada i „Air Swarm"), B („Bring Back the Bridge"), C („Patchfall" sa zajedničkim boss-om), D (asinhrona arena), ili jednu od vaše dve nove? → Preporuka: sačekati DR-9 i vaše ideje. Od onoga što sada postoji i dalje A, sa licem „Air Swarm".
+21. [Lead] Ako je A: kako biramo lice igre, to jest da li je pogrešna izmena sličica bez koda (GPT), kartica sa kodom (Gemini) ili reči koje se dodiruju (Claude)? → Preporuka: ako ostanete pri „Air Swarm", lice je kartica koja se prevlači, i proba tri lica otpada.
+22. [Lead] Kad stignu vaše dve ideje: da li ih boduju sva tri modela (oko 30 minuta) ili samo ja, istim merilima (oko 10 minuta)? → Preporuka: sva tri, ali samo nove ideje. Stare se ne boduju ponovo.
+23. [Lead] Pet sesija: (a) birate li vi kojih pet, ili se šalje poslednjih pet; (b) pet ukupno za tim, ili po pet sa svakog računara; (c) kad tri agenta uporedo rade isti zadatak, da li je to jedna sesija ili tri? → Ne znam. Do odgovora planiram najstrože: pet ukupno, svaki agent je zasebna sesija.
+24. [Lead] Hoćeš li da odmah napravim deo grafa koji ne zavisi od ideje (server sa rezultatima i restartom, ekran za iPad, panel operatera, javna adresa pod HTTPS), da Jana i kaludev ne čekaju izbor? → Preporuka: da. Tada pošalji `continue 00` odmah.
 
 Odluke:
+- **Rok za izbor ideje:** predlažem 23:00. Posle toga svaki sat izbora skida sat sa izrade ili sa probe na telefonima.
 - **iPhone** (ostaje od 18:30): pozajmi jedan na deset minuta čim prva verzija proradi.
 
-Posle tvog odgovora: `continue 00` (lead): zapis odluke u `decisions.md`, pravila dana, i graf sa folderima taskova. Prvi task su tri prototipa prvog poteza; uporedo idu server, ekran za iPad i panel operatera. Zatim `review 00` → GPT.
+Posle tvog odgovora: `continue 00` (lead): čitam DR-9 i vaše ideje, i postavljam bodovanje novih ideja. Ako je 24 „da", prvo pravim taskove koji ne zavise od ideje.
 
-Sledeća kapija: upiši odgovore na 20–22 u `luka.md` (ili mi odgovori u chatu), pa `continue 00` → Claude (Fable).
+Sledeća kapija: pokreni DR-9 (ceo fajl `research/dr-9-prompt.md` u Gemini Deep Research) i sačuvaj izveštaj kao `research/dr-9-izvestaj.md`; upišite dve ideje u `luka.md`; zatim `continue 00` → Claude (Fable).
 
 *(Piše samo lead.)*
 
@@ -36,7 +39,7 @@ Sledeća kapija: upiši odgovore na 20–22 u `luka.md` (ili mi odgovori u chatu
 **Graf:** n/a *(ovo je task grafa)*
 **Otvoren:** 2026-12-05 11:56
 **Dira:** `<state>/tasks/`, `<state>/TASKS.md`, `<state>/decisions.md`, `<state>/research/`
-**Next step:** Tim bira opciju (pitanja 20–22 na kartici). Zatim `continue 00` → Claude (Fable): zapis odluke, pravila dana i graf. Posle grafa `review 00` → GPT.
+**Next step:** Luka pokreće DR-9 (Gemini) i čuva izveštaj; tim upisuje dve nove ideje u `luka.md`. Zatim `continue 00` → Claude (Fable): čitanje DR-9 i ideja, bodovanje novih ideja. Ako je odgovor na pitanje 24 „da", prvo taskovi koji ne zavise od ideje.
 
 ### Aktivirani elementi
 
@@ -663,6 +666,43 @@ Fajl se završava sa `RECOMMEND_READY 00`.
 
 ---
 
+## Reč tima posle liste, pet Air sesija i DR-9 (chat bez kapije, 2026-12-05 21:13)
+
+**Šta je tim rekao (H, Lukina reč iz chata, doslovno u `Relayed human input`):**
+
+- Izbor još nije pao. Predlozi sa liste se timu ne sviđaju mnogo.
+- Od dosad pomenutih najbolje deluje „Air Swarm" (N-Gemini-1). To je jedno od tri lica opcije A: kartice koje prevlačiš levo ili desno, moći IDE-a i Air-a, zajednički boss na iPad-u.
+- Tim je smislio još dve svoje ideje. Upisaće ih kad ih razradi.
+- Traži se deep research o igrama koje su osvojile nagradu za igru godine, a uklapaju se u naša ograničenja.
+
+**Šta lead iz toga čita (zaključak lead-a, nije dokaz):** „Ne sviđaju nam se mnogo" je vrednosni sud tima i ima prednost nad bodovima modela. Tri glavna predloga su iz iste porodice: pregledaš i odlučuješ. Zato DR-9 polazi od mehanika koje su žiri i igrači već ocenili kao izuzetne, pa tek onda traži temu. Pitanja 20 do 22 ostaju otvorena dok ne stignu DR-9 i dve nove ideje.
+
+**DR-9.** Nijedan od sedam dosadašnjih izveštaja ne pominje nagrade ni nagrađene igre (pretraga po „Game of the Year", „BAFTA", „Apple Design Award", „IGF", „Ludum Dare", „js13k": nula pogodaka). DR-7 je pokrio tipove igara, ne konkretne nagrađene igre. Zato je DR-9 nov, a ne ponavljanje. Pita i za pobednike game jam-ova, jer su te igre napravljene za 48 do 72 sata. Pita i gde je granica između pozajmljene mehanike i kopije igre: mi uzimamo mehaniku, a ime, likove i izgled ne.
+
+**Novo od organizatora (A, prenosi Luka):** šalju se logovi Air sesija. Tim je slanje probao i radi. Šalje se samo pet logova, to jest pet sesija.
+
+**Šta to menja u grafu:**
+
+1. Merilo „Use of JetBrains Air" (15%) žiri ocenjuje na najviše pet sesija. Sve što hoćemo da vide mora da stane u tih pet: pregled i usmeravanje agenta, više agenata na istom zadatku i poređenje rezultata.
+2. Graf dobija kolonu „sesija za slanje". Pet sesija se bira unapred, a ne na kraju.
+3. Sesija za slanje je jedna duga sesija po toku posla, a ne mnogo kratkih. Počinje čitanjem kartice taska, ima bar jedan krug pregleda, i završava se proverom koja prolazi.
+4. Sitne ispravke i sporedni poslovi idu u sesije koje se ne šalju.
+5. Ne zna se: da li tim bira kojih pet ili se šalje poslednjih pet; da li je pet ukupno ili po računaru; da li su tri agenta na istom zadatku jedna sesija ili tri. To je pitanje 23. Do odgovora važi najstroža pretpostavka: pet ukupno, svaki agent je zasebna sesija.
+
+**Radni predlog pet sesija** (menja se kad stignu izbor ideje i odgovor na 23):
+
+| # | Sesija | Šta žiri u njoj vidi |
+|---|---|---|
+| 1 | Lead-ova sesija taska 00 (ova) | Tri modela nezavisno boduju iste ideje, lead spaja tabele, Luka usmerava kroz kapije |
+| 2 | Poređenje: isti zadatak rade tri agenta, a jedna sesija čita sva tri rezultata i bira | Više agenata uporedo i poređenje rezultata |
+| 3 | Jezgro igre | Pregled i ispravke po nalazima reviewer-a |
+| 4 | Server: rezultati i restart bez gubitka stanja | Proba gašenja servera usred runde |
+| 5 | Ekran za iPad i panel operatera | Start jednim dodirom i reset |
+
+**Šta može da krene pre izbora ideje (predlog, pitanje 24):** sve ideje koje prolaze sito S1–S3 traže isto oko igre. Igrač uđe preko QR koda i upiše nadimak. Runda se šalje serveru kao seme i niz poteza. Server čuva stanje i preživljava restart. iPad prikazuje zajednički ekran, a operater ima start, reset, podešavanja i statistiku. Sve je na javnoj adresi pod HTTPS i isti kod radi lokalno. Ti taskovi ne zavise od toga koja igra se bira.
+
+---
+
 ## Pitanja za organizatora i mentore (spojeno iz tri pass-a)
 
 *Poređana po tome koliko menjaju šta gradimo. Prva tri pitaj odmah.*
@@ -708,7 +748,9 @@ Mentorima: **(a)** Šta se u praksi kvari kod igara na štandu? **(b)** Na koju 
 | DR-6 | Šta zaustavlja prolaznika kod štanda sa jednim tabletom, i šta igru čini povodom za razgovor | SYNTHESIS | GPT | `research/dr-6-prompt.md` | `research/dr-6-izvestaj.md` |
 | DR-7 | Tipovi kratkih igara na telefonu za mnogo igrača odjednom, i šta tera na „još jednu" | SYNTHESIS | Gemini | `research/dr-7-prompt.md` | `research/dr-7-izvestaj.md` |
 | DR-8 | iPad kao jedini uređaj štanda: server, mreža, restart i rad bez interneta | SYNTHESIS | GPT | `research/dr-8-prompt.md` | `research/dr-8-izvestaj.md` |
+| DR-9 | Nagrađene igre čija mehanika staje u 60 s, jedan prst i browser telefona; šta je u njima nagrađeno i šta se od toga može pozajmiti | SYNTHESIS | Gemini (može uporedo i GPT) | `research/dr-9-prompt.md` | `research/dr-9-izvestaj.md` |
 
+- DR-9 je dodat 2026-12-05 oko 21:15, po Lukinoj reči iz chata. Ne ponavlja DR-7: DR-7 je pitao o tipovima igara, a DR-9 pita o konkretnim nagrađenim igrama i o pobednicima game jam-ova. Hrani izbor ideje.
 - DR-6, DR-7 i DR-8 su dodati 2026-12-05 posle novih odgovora organizatora. DR-6 i DR-7 hrane drugi krug preporuka; DR-8 hrani ocenu rizika i izradu. Ne ponavljaju DR-1 i DR-2: DR-1 je pitao o grupnim igrama sa velikim zajedničkim ekranom, a DR-2 o serveru na laptopu, i obe pretpostavke su pale.
 - DR-1 i DR-4 hrane izbor ideje i treba da stignu pre 15:00. DR-2 i DR-3 hrane izradu i ne blokiraju izbor.
 - Nijedna tema nema dva prompta u istom modu. Kaludev-ov fajl je raniji SYNTHESIS o izboru koncepta, pa njegov favorit dobija DISCONFIRM. DR-1 pita uže: obrasce unutar jednog formata.
@@ -786,3 +828,5 @@ Revisit trigger:
   > pitanje 19 - nemamo ipad, koristicemo laptop (da bude isti ekran kao sto bi bio na ipadu), iphone nemamo.
   > recommend 00
 - **2026-12-05 oko 18:37, chat (ista sesija), uz kapiju `continue 00`:** „continue 00"
+- **2026-12-05 oko 21:05, chat (ista sesija), bez kapije:**
+  > Nismo jos odlucili, ali nam se ne svidjaju toliko predlozi. Od dosad pomenutih nam najbolje deluje air swarm. Pored toga smo smislili jos dve nase ideje, ali dok ih razradimo napisi deep research na temu igrica koje su osvojile game of the year award a da se uklapaju u ove constrainte koje mi imamo, ako neki od deep researcha ne pokriva vec to pitanje. Nakon toga cemo da napisemo ove nase dodatne ideje. Druga stvar, organizatori su rekli da se salju air session logovi, i to smo uspeli da uradimo, ali se salje samo 5 logova (tj. za 5 sesija). Treba imati to u vidu kada budemo delili posao na taskove.
