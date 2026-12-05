@@ -1,24 +1,24 @@
-## Za Luku — 2026-12-05 21:47
+## Za Luku — 2026-12-05 22:33
 
-**Do roka:** 14 h 12 min (nedelja, 2026-12-06 12:00). **Rok za izbor ideje: 23:00** (tvoja odluka).
+**Do roka:** 13 h 26 min (nedelja, 2026-12-06 12:00). **Rok za izbor ideje: 23:00** (tvoja odluka).
 
-**Odlučio sam (lako se vraća):** Povlačim svoj predlog od 21:26 (bug silazi, dodirneš čip) kao prvu preporuku; DR-9 kaže da samo padanje liči na reklamnu igricu. · Pitanje 21 je povučeno: ako se gradi A, lice je vizuelni pregled bez rečenica. · Princip „neprijatelj i oružje" vodim kao pakete sadržaja: Kotlin, IDE, agenti i Air.
+**Odlučio sam (lako se vraća):** U skakaču je odgovor mesto na koje skočiš (kapija), a ne pitanje koje iskoči. · Runda traje do pada, sa najviše jednim oživljavanjem. · Pogrešna kapija nije kraj: roj bugova priđe bliže.
 
-Stanje: `building` — DR-9 je pročitan; čekaju se vaše dve ideje i izbor do 23:00.
+Stanje: `building` — skakač sa kapijama i sloj za salu su razrađeni; čeka se izbor do 23:00.
 
-Od poslednjeg puta: DR-9 stavlja na prvo mesto loptice koje se odbijaju, sa biranjem moći. To je vaša ideja C1, kad joj se doda nišanjenje. · „Air Swarm" kao kartice sa tekstom je po DR-9 slab; okvir mu je dobar. · Tri tvoja pravca su obrađena u odeljku „DR-9, tri Lukina pravca i izbor mehanike".
+Od poslednjeg puta: Slažem se da je skakač bolji od loptica: viši plafon veštine, prostija fizika, jači razlog za „još jednu". Moja ocena je 83 (loptice 78). · Razrađen je sloj za salu: oživljavanje regrutom, upis rezultata na štandu, izazov. Sve je u odeljku „Skakač sa kapijama i sloj „igra se u sali"".
 
 Pitanja (doslovno):
-20. [Lead] Koju igru gradimo: (1) loptice koje se odbijaju i izbor jednog od tri oružja, sa paketima sadržaja; (2) bug silazi, dodirneš čip oružja; (3) „Air Swarm" prerađen u vizuelni pregled bez rečenica; ili (4) jednu od vaše dve ideje, koje još nisu upisane? → Preporuka: (1).
+20. [Lead] Koju igru gradimo: (1) skakač naviše sa kapijama; (2) loptice koje se odbijaju i izbor jednog od tri oružja; (3) „Air Swarm" prerađen u vizuelni pregled bez rečenica; ili (4) jednu od vaše dve ideje, koje još nisu upisane? → Preporuka: (1).
 24. [Lead] Hoćeš li sada probu javne adrese, kao `DIRECT` u zasebnoj sesiji koja se ne šalje (oko 40 minuta rada agenta)? → Preporuka: da. Štedi oko 1,5 do 2 sata i rešava pitanje gde je server.
 25. [Lead] Gde hostujemo server: imate li već nalog ili mašinu sa javnom adresom? → Preporuka: ono što neko od vas već ima i zna. Ako nemate ništa, reci, pa predlažem jedno.
-26. [Lead] Koji paket sadržaja ide prvi: agenti i Air, ili Kotlin? → Preporuka: agenti i Air prvi, jer je svrha hakatona Air i jer te greške svi prepoznaju. Kotlin je drugi paket.
-27. [Lead] Koje obrte iz „drugačijeg smera" uzimamo: upis rezultata samo na štandu, strane, tresenje telefona, Kodee koji gleda prolaznike? → Preporuka: prva dva sigurno, treći probati, četvrti ako ostane vremena.
+26. [Lead] Koji paket sadržaja ide prvi: Kotlin, ili agenti i Air? → Preporuka: Kotlin prvi, jer se njegovi čipovi (`?.`, `!!`) čitaju u trenutku, a to je u brzoj igri presudno. Air ulazi kao moć od prvog dana, a kao paket čim mu nacrtamo sličice.
+27. [Lead] Sloj za salu: gradimo li i oživljavanje regrutom i upis na štandu? → Preporuka: oba, i to oživljavanje prvo, jer se u demou vidi za trideset sekundi.
 
 Odluke:
 - **iPhone** (ostaje od 18:30): pozajmi jedan na deset minuta čim prva verzija proradi.
 
-Posle tvog odgovora: `continue 00` (lead): zapis odluke u `decisions.md`, pravila dana, i graf sa folderima taskova. Ako vaše dve ideje stignu pre 23:00, prvo ih bodujem.
+Posle tvog odgovora: `continue 00` (lead): zapis odluke u `decisions.md`, pravila dana, i graf sa folderima taskova. Zatim `review 00` → GPT.
 
 Sledeća kapija: odgovori na 20 i 24–27 u `luka.md` ili u chatu, pa `continue 00` → Claude (Fable).
 
@@ -868,6 +868,74 @@ Zbirovi su isti; razlika je u tome gde je koja jaka. H1 je jača kao povod za ra
 
 ---
 
+## Skakač sa kapijama i sloj „igra se u sali" (chat bez kapije, 2026-12-05 22:33)
+
+**Šta je Luka rekao (H, doslovno u `Relayed human input`):** ideja mu se sviđa. Igra u kojoj skačeš naviše, sa istim slojem preko, čini mu se boljom od loptica, jer traži i veštinu: brzina raste, pa znanje nije dovoljno. Predlaže posebne blokove sa pitanjem, ili protivnika koji te juri. Ključno pitanje: kako prikazati probleme i rešenja kad je sve u brzini. Traži razradu sloja za igru u sali, na primer: za dodatni život nađeš nekoga da skenira QR kod sa tvog ekrana i sam krene da igra.
+
+**Ocena lead-a (zaključak, nije dokaz):** slažem se. Skakač ima viši plafon veštine, prostiju fiziku od loptica i najjači razlog za „još jednu": padneš, i odmah kreneš ponovo. DR-9 istu porodicu (beskrajna arkada u kojoj brzina raste) ocenjuje kao jasnu za pet sekundi i bez čitanja. Uzimamo mehaniku žanra; ime, lik, izgled i nivoi su naši.
+
+**H3, skakač sa kapijama, istim merilima** (boduje samo lead; nije slepo; lead ga je oblikovao):
+
+| | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | Zbir |
+|---|---|---|---|---|---|---|---|---|---|
+| **H3** skakač naviše sa kapijama | 4 | 5 | 5 | 3 | 4 | 4 | 4 | 4 | 83 |
+
+M3 je najoptimističnija ocena: oslanja se na DR-7 i DR-9, a ne na probu. Sloj za salu nije uračunat; on diže M1 i M4.
+
+### Kako se problem i rešenje vide u brzini
+
+**Odgovor je mesto na koje skočiš, a ne dugme i ne pitanje.** Pitanje koje iskoči zaustavlja igru i traži čitanje. Kapija ne traži ni jedno ni drugo: igrač radi isto što i inače, pomera palac levo ili desno.
+
+1. **Jedan problem odjednom, najavljen unapred.** Dve do tri sekunde pre kapija, pri vrhu ekrana stoji neprijatelj: sličica i najviše dve reči, na primer duh i `null`.
+2. **Rešenja su kapije:** dve široke platforme jedna pored druge, kasnije tri. Na svakoj je jedan čip, krupno, u fontu JetBrains Mono: `?.` ili `!!`.
+3. **Prava kapija** te izbaci visoko, kroz neprijatelja. On se na pola sekunde pretvori u ispravljen kod (`user?.name`).
+4. **Pogrešna kapija** nije kraj: nema skoka uvis, a roj bugova koji se penje odozdo priđe bliže. Na neprijatelju na pola sekunde zasvetli pravo rešenje.
+5. **Isti parovi se ponavljaju.** Jedna runda koristi tri do četiri para. Prvi put je iznad prave kapije sijalica; posle je nema. Kako brzina raste, vreme za čitanje pada sa oko 3 s na oko 1 s, pa pobeđuje onaj ko par prepozna, a ne onaj ko ga čita.
+6. **Zamke su prava šala.** Protiv `null` stoje `?.` i `!!`. Ko izabere `!!`, dobije NullPointerException. To je tačno, i dobar je povod za razgovor.
+
+Lukina dva predloga ulaze ovako: „poseban blok sa pitanjem" postaje kapija, a „neko te juri" postaje roj koji se penje i prilazi posle svake greške. Rezultat je visina, pa traži i veštinu i znanje. Ko samo dobro skače, ide sporije; ko samo zna, pada između kapija.
+
+*Moći:* IDE — sijalica se vraća za sledeće tri kapije. Air — tri agenta uporedo zidaju stepenice iznad tebe pet sekundi; jedna stepenica je žuta, „izmišljena", i propada.
+
+*iPad:* jedna visoka kula. Na njoj je mali Kodee za svakog ko trenutno igra, na njegovoj visini, i linija rekorda sata. Čita se sa tri metra.
+
+*Rizik prikaza:* čipovi Kotlina su kratki simboli i čitaju se brzo. Paket „agenti i Air" traži sličice, jer su mu pojmovi reči. Koji paket se brže čita pokazuje proba na telefonu.
+
+### Sloj „igra se u sali"
+
+**1. Oživljavanje regrutom.**
+
+- Padneš. Ekran: „Pao si na liniji 842. Nastavljaš odavde ako neko skenira ovaj kod i odigra svoju prvu rundu." Ispod je veliki QR.
+- Runda je zamrznuta, ne izgubljena. Kod važi deset minuta, pa imaš vremena da nekoga nađeš.
+- Novi igrač skenira kod, i igra mu se otvara odmah, bez forme. Nadimak dobija sam (na primer „Kodee-4821") i menja ga kasnije.
+- Kad novi igrač odigra bar 15 sekundi, na tvom ekranu piše „Kodee-4821 te je oživeo", ide odbrojavanje 3-2-1, i nastavljaš sa iste visine.
+- Ograničenja: jedno oživljavanje po rundi. Svaki novi uređaj može da oživi samo jednog igrača, jednom.
+- Regrut na kraju svoje runde dobija isti ekran, pa i on traži nekoga. Tako se igra širi po sali.
+- Na iPad-u je i druga tabela: ko je doveo najviše novih igrača.
+
+**2. Upis rezultata na štandu.**
+
+- Rezultat je „neupisan" dok igrač ne unese kod sa iPad-a: tri sličice koje se menjaju svakog minuta. Unosi ih dodirom, na svom telefonu. Skeniranje nije potrebno, pa radi u svakom browseru.
+- Kad upiše, rezultat doleti na tabelu na iPad-u, sa nadimkom. Čovek sa štanda tada vidi ko je došao i šta ga je mučilo. To je trenutak za razgovor.
+- Upis donosi još jedan život za sledeću rundu. To je razlog da se dođe ponovo.
+- Tabela se zatvara na pun sat, pa neupisan rezultat propada.
+
+**3. Izazov.** Posle runde: „Izazovi nekoga". Drugi igrač skenira kod i igra isto seme protiv tvog „duha".
+
+**Kako radi, tehnički.** Sve ide običnim HTTP zahtevima. Ekran za oživljavanje pita server na dve sekunde, i to samo dok je otvoren. Zamrznuta runda se čuva i na telefonu i na serveru, pa preživljava restart. Bez mreže osnovna igra radi; oživljavanje i upis čekaju mrežu.
+
+**Zloupotreba.** Igrač može sam sebe da oživi iz drugog browsera. Ublažava se ovako: regrut mora stvarno da igra 15 sekundi, uređaj se broji jednom, a ime regruta se vidi javno. Ostatak se prihvata; to je igra za štand.
+
+**Operater:** uključuje i isključuje oživljavanje i obavezan upis. Vidi koliko je igrača, koliko je regruta i koliko je upisa po satu.
+
+**Zašto to služi cilju.** Po DR-6 ljudi prilaze ljudima, a QR na plakatu skenira oko 0,30% prolaznika. Ovde ti kod pokazuje čovek koji sedi pored tebe. Upis vodi igrača do štanda sa razlogom. U demou se sve vidi za trideset sekundi: jedan član žirija padne, drugi skenira, prvi nastavi.
+
+**Cena (procena, nije mereno):** oživljavanje oko dva sata rada agenta, upis oko jedan sat. Oba idu posle jezgra igre, kao zasebni taskovi.
+
+**Šta nije poznato:** da li će ljudi stvarno tražiti nekoga da ih oživi, i koliko prosečno traje runda. Prvo rešava proba u sali čim sloj proradi, a drugo prvi prototip.
+
+---
+
 ## Pitanja za organizatora i mentore (spojeno iz tri pass-a)
 
 *Poređana po tome koliko menjaju šta gradimo. Prva tri pitaj odmah.*
@@ -1001,3 +1069,5 @@ Revisit trigger:
 - **2026-12-05 oko 21:40, chat (ista sesija), bez kapije:**
   > Na pitanja 24 i 25 odgovaram u sledecem promptu; Pre toga, tri stvari: 1. ovaj pristup sa problemima koje alat/proizvod resava i nacinima kako to radi mozemo da iskoristimo i za druge proizvode, tipa jetbrains air (koje probleme on resava uopste?), tipa korisnik igra igricu koja je teska a air funckionalnosti onda pomazu; 2. nastavak na 1, sta ako je air baseline, problemi ono sto moj workflow v0.4 resava, a resenja nacini na koje to resava? Pa npr. moze da bude da je korisnik air, tako nesto. 3. out of the box thinking resenje, gadjamo glavne implicitne pretpostavke, cak i smernice (krajnji cilj je privlacenje paznje i conversation starter a od uredjaja imaju ipad, sta ako razmisljamo u potpuno drugacijem smeru nego do sada?); Btw report je dodat, dr-9-izvestaj.md
   > I jos jedna stvar, jel moze samo da se uzme oprobana mehanika i doda se ovaj prinicp sa kotlinom, i kakva igrica (tj. mehanika kakve igrice) nam najbolje odgovara tu, da zadovoljava kriterijume i ogranicenja koje imamo? Da idemo na to da igra bude zarazna, a pritom da ima elemente jetbrainsa?
+- **2026-12-05 oko 22:20, chat (ista sesija), bez kapije:**
+  > Svidja mi se ideja, i ovaj tvoj predlog je neka varijacija na onu igricu koja cesto izlazi kao reklama, gde korisnik puca neke minione/zombije i onda dobije jace oruzije i puca ih vise. Drugi primer slicne ideje je nesto kao doodle jump, sa istim slojem preko. Mislim da je doodle jump cak i bolji jer ima veci skill ceiling, ova prva igrica mi deluje kao nesto gde bi vecina uzela max poena ako znaju odgovore, a za doodle jump pored znanja zahteva malo i skill jer se brzina povecava vremenom. Mogu npr. neki blokovi za skakanje da budu posebni, pa kad korisnik skoci na njih dobije pitanje vezano za one probleme i resenja i ako odgovori tacno baci ga visoko gore, ili mozemo na drugi nacin da ubacimo te probleme i resenja, npr, neko ga juri i gadja necim, a on bira resenje protiv njega kao moc. Kljucno pitanje ovde je kako da problemi i resenja budu dobro predstavljeni, jer je fokus na brzini. Pored svega ovoga, razradi mi ovaj sloj za igru koja se igra u sali (kako bi islo u konkrentnom slucaju, npr. za dodatni zivot/nastavak igre moras da nadjes nekog da skenira qr kod na tvom ekranu i krene sam da igra, i to ti daje dodatni zivot).
