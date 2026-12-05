@@ -4,7 +4,7 @@ Sealed pass, framing diff (ako je Claude lead), argumentacija i review krugovi.
 
 ## Sealed pass — 03
 
-*Napisao Claude (Fable 5.2), 2026-12-06 00:15. Na kartici je kao lead upisan Opus; član je za ovu kapiju izabrao Fable. Do roka (nedelja 12:00) ostaje oko 11 h 45 min. `gpt-pass.md` nisam otvarao. `git pull` stanja pre kapije nije izvršen (alat ga je odbio), pa je kartica čitana iz lokalne kopije, commit `e9fb34d`.*
+*Napisao Claude (Fable 5.2), 2026-12-06 oko 00:11. Na kartici je kao lead upisan Opus; član je za ovu kapiju izabrao Fable. Do roka (nedelja 12:00) ostaje oko 11 h 45 min. `gpt-pass.md` nisam otvarao. `git pull` stanja pre kapije nije izvršen (alat ga je odbio), pa je kartica čitana iz lokalne kopije, commit `e9fb34d`.*
 
 *Pass je solution-light, jer okidači važe (red „Deep" niže).*
 
@@ -48,3 +48,57 @@ Pitanja za Luku: *(task vodi kaludev; pitanja su za njega)*
 4. Ko kuca komande koje traže sudo: agent preko tvoje ssh veze, ili ti ručno po spisku koji agent pripremi? Preporuka: agent radi sve kao naš novi korisnik, a komande sa sudo pravima kucaš ti, da lozinka i tuđa podešavanja ne uđu u zapis sesije.
 
 SEALED_READY 03
+
+## Framing diff — 03
+
+*Napisao lead, Claude (Fable 5.2), 2026-12-06 oko 00:17, posle oba `SEALED_READY 03`. Do roka ostaje oko 11 h 40 min. Stanje je čitano lokalno (`68ad001`); sa GitHub-a su u međuvremenu stigle samo izmene taska 01 (provereno sa `git fetch`), kartica 03 nije menjana. Workflow i bootstrap su na verziji 0.4.0.*
+
+Odluke koje smo videli obojica:
+
+1. **Adresa i sertifikat su prvi korak i ne znamo ih.** Domen, sertifikat i granice onoga što sme da se menja zna samo kaludev.
+2. **Isti najverovatniji kvar:** izmena zajedničkog HTTPS podešavanja obori nešto što kaludev već hostuje, a provera zdravlja igre to ne vidi.
+3. **Ista provera:** polazno stanje postojećih servisa upisano pre prve izmene, pa isto ponovljeno posle. Svako odstupanje zaustavlja rad dok se ne vrati. Razlika je u mestu merenja: ja sam predložio čitanje sa samog servera (portovi, servisi, sertifikati), GPT proveru spolja, putanjom kojom korisnici dolaze. Uzimam oba; spoljna je merodavna za kriterijum 4, unutrašnja kaže šta je puklo.
+4. **Faza 1 ne čeka stack,** faza 2 kreće čim task 01 javi odluku.
+5. **Podaci van foldera verzije, i kopije.** Razmak nije zadat ni u jednom pass-u.
+6. **Kašnjenje se meri istim zahtevom na obe mreže,** i sala se proverava rano, a ne na kraju.
+7. **Deep,** sa istim okidačima za tajne i za domet greške.
+
+Odluke koje sam video samo ja:
+
+- Poseban korisnik bez sudo prava, port samo na `localhost`, i šta sme da se instalira na nivou sistema.
+- Ko drži proces živim, i da kriterijum 2 zavisi i od toga koliko se stack dugo diže.
+- Oblik verzije: folder po verziji i pokazivač, da je vraćanje ista radnja kao slanje.
+- Gde žive tajne, kako sesija prilazi serveru (ssh naziv, ključ u ssh-agentu), i ko kuca komande sa sudo pravima.
+- Ulaz mora da propusti WebSocket ili SSE i duge veze, ako ih task 01 izabere; proverava se već u fazi 1.
+- Drugi put istog kvara: naš proces zauzme port ili memoriju postojećeg servisa.
+- Kopija svakog fajla podešavanja pre izmene, i provera ispravnosti pre ponovnog učitavanja.
+- Okidač „jaka zavisnost od korisnika".
+
+Odluke koje je video samo drugi model:
+
+- **Ko može da vrati prethodno stanje hosta,** ako nešto pukne. Ja sam pisao kako se vraća, a ne ko to sme i ume.
+- **Ugovor sa taskom 04:** šta potvrđuje da je na javnoj adresi baš poslata verzija. Bez toga 04 ne zna da li gleda novu izradu. Prihvatam: adresa provere zdravlja vraća oznaku verzije.
+- **Ugovor sa taskom 06:** predaje se lokacija trajnih podataka, razmak kopija i provera vraćanja kopije na odvojenoj lokaciji. Vraćanje verzije i vraćanje podataka su dve različite provere. Prihvatam; u mom pass-u je vraćanje podataka nedostajalo.
+- **Stroža mera za kriterijum 2:** od gašenja procesa do prvog uspešnog čitanja upisanog broja **preko HTTPS-a** iz novog procesa, ispod 5 s. To je strože od „proces se podigao" i to je prava mera.
+- **Provera postojećih servisa i posle slanja probne verzije i posle njenog vraćanja,** ne samo posle izmene ulaza.
+- **Dokaz pretrage tajni** beleži obuhvat i rezultat, bez ispisa vrednosti.
+- **Prag kašnjenja nije zadat.** Brojevi se beleže, ali niko nije rekao koji broj je loš.
+- **Termin za proveru iz sale,** i pitanje da li task 04 sme da krene dok je kriterijum za salu otvoren.
+- Okidač „kasni signal iz sale" kao zaseban okidač. Ja sam ga imao kao drugi način pucanja.
+
+Neslaganja: nema materijalnog. Razlike su u obuhvatu, i dopunjuju se.
+
+Zajedničke pretpostavke koje nijedan nije dokazao:
+
+1. **Task staje u svoju granicu iz grafa (02:00).** Izračunato, kao procena, ne merenje: `reveal` gotov 00:20 · odgovori i odobrenje okvira 00:35 · čitanje servera i plan 00:55 · `challenge` i `falsify` 01:05 ako teku u isto vreme, 01:15 jedan za drugim · izmene plana 01:15 do 01:25 · faza 1 (35 min) **01:50 do 02:00** · faza 2 (35 min) 02:25 do 02:35 · review u dva zasebna poziva 02:40 do 03:00 · `apply` i `confirm` **02:55 do 03:15**. Granica se probija za 55 do 75 minuta. Javna adresa za task 04 ipak postoji oko 01:50. U 02:00 (C0) task 03 je na kraju faze 1, a ne u završnom review-u. Task 01 po svojoj kartici završava između 02:25 i 02:40, pa 03 zadržava početak taska 04 za 15 do 50 minuta, osim ako 04 krene čim faza 1 bude prihvaćena.
+2. **Sertifikat se dobija iz prvog pokušaja.** Ako je izdavalac Let's Encrypt, posle 5 neuspelih provera za isto ime čeka se sat vremena (po sećanju; proveriti u zvaničnoj dokumentaciji pre prvog pokušaja). Sat čekanja je cela preostala granica taska. Zato: prvo probno okruženje izdavaoca, pa pravo. Novo ime u DNS-u ne treba otvarati pre nego što zapis postoji, jer se i odgovor „ne postoji" pamti, tipično do sat vremena.
+3. **Spisak postojećih servisa može da bude potpun.** Provera pre i posle hvata samo ono što je na spisku. Posao koji se pokreće noću, ili obnova tuđeg sertifikata za nedelju dana, ne vidi se u roku od 12 sati. Ne može da se izračuna; smanjuje se time što se tuđe podešavanje ne menja, nego se samo dodaje naš fajl.
+4. **Proces se diže za manje od 5 s, mereno kroz HTTPS.** Budžet: čekanje nadzora pre ponovnog pokretanja (kod systemd-a podrazumevano 0,1 s) + hladan start runtime-a + prvi zahtev kroz ulaz. Mali Node proces se diže za delove sekunde; JVM na slabom serveru može da uzme 1 do 3 s (po sećanju, nivo 5). Rezerva je velika za Node, a tanka za JVM. Meri se u fazi 1 na probnoj aplikaciji i ponovo u fazi 2 na pravom stack-u.
+5. **Kašnjenje je prihvatljivo, bez praga.** Nijedan pass nema broj. Prag zavisi od arhitekture: ako se runda šalje serveru tek na kraju, kašnjenje ne ulazi u igru. To zna task 01, pa prag tražim od njega, a ovde se samo meri.
+6. **Kopije „u pravilnim razmacima".** Najveći gubitak pri kvaru diska jednak je razmaku. Razmak nije zadat; predlog za plan je 5 minuta, a konačan broj se dogovara sa taskom 06.
+7. **Wi-Fi sale pušta HTTPS ka našoj adresi.** Ne znamo ni da li je tim sada u sali. Rešava ga jedan zahtev sa telefona čim adresa odgovori.
+8. **Faza 1 može da se uradi onim što je već na serveru.** Ne znamo sistem ni šta je instalirano; prvo čitanje servera to rešava i ujedno odgovara na pitanje 3 sa kartice taska 01.
+
+Efektivna oznaka: **Deep.** Okidači: tajne i bezbednost (oba) · veliki domet greške (oba) · kasni signal iz sale (GPT; kod mene kao drugi način pucanja) · jaka zavisnost od korisnika (Claude). `decisions.md` nema odbijanje za ovaj task.
+
+Odluke koje se lako vraćaju, donete u ovoj kapiji (pravilo 6): `gpt-pass.md` sam commit-ovao ja, jer GPT iz svog sandboxa ne može da piše u `.git`; sadržaj nisam menjao.

@@ -1,11 +1,32 @@
-## Za Luku — 2026-12-05 23:38 (task vodi kaludev)
+## Za Luku — 2026-12-06 00:20 (task vodi kaludev)
 
-Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
-Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
-Pitanja (doslovno): nema.
-Odluke: nema.
-Posle tvog odgovora: —
-Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `sealed 03` → Claude (Opus) i GPT (Sol).
+**Do roka: 11 h 40 min.** Granica ovog taska je 02:00. Po računu se probija za oko sat (odluka B); javna adresa za task 04 ipak stiže oko 01:50.
+
+Stanje: `revealed` — oba sealed pass-a su gotova i slažu se. Oznaka je Deep. Čekam tvoje odobrenje okvira i odgovore.
+Od poslednjeg puta: Napisan je framing diff (`claude-pass.md`). · Upisani su okidači i aktivirani elementi. · Sealed pass i `reveal` radio je Claude (Fable), po tvom izboru; u grafu je bio Opus.
+
+Pitanja (doslovno):
+
+1. [Claude] Imaš li domen čiji DNS možeš odmah da promeniš, i koji poddomen da uzmemo? Preporuka: novi poddomen na postojećem domenu, samo za ovaj vikend.
+2. [Claude] Šta na serveru sada prima saobraćaj na portovima 80 i 443 (nginx, Caddy, Traefik, Docker, nešto drugo), i kako se tamo izdaju sertifikati? Preporuka: dodajemo jedan blok u postojeći ulaz i ne instaliramo drugi.
+3. [Claude] Smemo li da napravimo posebnog korisnika bez sudo prava i da sve naše držimo kod njega; i šta na serveru ne sme da se dira ni restartuje? Preporuka: da, poseban korisnik; ti nabroj šta je nedodirljivo.
+4. [Claude] Ko kuca komande koje traže sudo: agent preko tvoje ssh veze, ili ti ručno po spisku koji agent pripremi? Preporuka: agent radi sve kao naš novi korisnik, a komande sa sudo pravima kucaš ti, da lozinka i tuđa podešavanja ne uđu u zapis sesije.
+5. [GPT] Koju javnu adresu možemo da koristimo i koje zajedničke postavke kaludev sme da menja? Predlažem adresu pod njegovom kontrolom i proveru postojećih servisa pre prve izmene.
+6. [GPT] Ko može da proveri obe mreže iz sale i kada najranije? Ako sala još nije dostupna do prelaska na 04, predlažem da se rana proba evidentira odmah, a da Luka odluči da li 04 kreće dok je kriterijum za salu još otvoren.
+
+Pitanje 5 pokrivaju tvoji odgovori na 1 i 3. Ako odgovor na 2 ne znaš napamet, dovoljno je da dozvoliš da agent pročita server, bez ijedne izmene. Na 3 i 4 možeš reći „po preporuci".
+
+Odluke:
+
+- **A. Okvir.** Naš proces staje iza ulaza za HTTPS koji na serveru već postoji, pod posebnim korisnikom. Tuđe podešavanje se ne menja; dodaje se samo naš fajl. Postojeći servisi se proveravaju spolja i iznutra, pre i posle svake izmene. Kriterijum 2 se meri kroz HTTPS. Adresa provere zdravlja vraća oznaku verzije (za task 04). Tasku 06 se predaju lokacija podataka, razmak kopija i proba vraćanja kopije. Preporuka: odobri.
+- **B. Elementi i vreme** (procena, nije mereno). Opcije: (1) svi elementi, a pozivi GPT-u teku u isto vreme gde su zasebni: kraj oko 02:55 · (2) svi, jedan za drugim: kraj oko 03:15 · (3) odbijaš neki element; to se upisuje u `decisions.md`. Preporuka: 1. Elementi čuvaju baš ono što je ovde rizik: tuđe servise i tajne. U 02:00 (C0) task je na kraju faze 1, a ne u završnom review-u.
+- **C. Kapija pre puštanja.** Nijedna komanda koja menja server ne ide dok (1) polazno stanje nije upisano, (2) ti nisi potvrdio spisak onoga što se ne dira, i (3) ne postoji kopija svakog fajla podešavanja koji se menja. Preporuka: prihvati.
+- **D. Početak taska 04** (odlučuje Luka; prenesi mu, uz pitanje 6). Preporuka: 04 kreće kad je faza 1 prihvaćena i adresa odgovara sa mobilnih podataka; provera sa Wi-Fi mreže sale ostaje otvorena na ovoj kartici dok je neko ne uradi.
+
+Prvo čitanje servera odgovara i na pitanje 3 sa kartice taska 01 (koji sistem, šta sme da se instalira).
+
+Posle tvog odgovora: upisujem odgovore, čitam server bez izmena (polazno stanje), pišem plan sa fazama, kapijom i checkpoint-ima, i stajem za `challenge 03` i `falsify 03` → GPT (Sol).
+Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa odgovorima u istoj poruci ili u `luka.md`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -14,9 +35,10 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 # Task: 03-server
 
 **Tip:** software
-**Status:** intake
-**Oznaka:** *(upisuje `reveal 03`)* — očekivani okidači: tajne i bezbednost (pristup serveru, ključevi) · veliki domet greške (na istom serveru već rade druge stvari)
-**Lead:** Claude (Opus) · **Reviewer:** GPT (Sol)
+**Status:** revealed
+**Oznaka:** Deep — okidači: tajne i bezbednost: ssh pristup serveru, ključ operatera, kriterijum 5 (oba pass-a) · veliki domet greške: na istom serveru rade tuđi servisi (oba) · kasni signal: Wi-Fi sale može da proveri samo neko u sali (GPT; kod Claude-a kao drugi način pucanja) · jaka zavisnost od korisnika: šta je na serveru zna samo kaludev (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
+**Lead:** Claude (Fable) · **Reviewer:** GPT (Sol)
+**Autor okvira:** Claude (Fable) — u grafu je lead bio Claude (Opus); član je 2026-12-06 za `sealed 03` i `reveal 03` izabrao Fable. Autor plana i autor isporuke upisuju se kad nastanu.
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** sam
@@ -25,17 +47,30 @@ Sledeća kapija: kad je graf odobren (`Odobrenje grafa:` u `00-init/task.md`): `
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** graf je odobren; `sealed 03` → oba modela, kad su ispunjene zavisnosti.
+**Next step:** kaludev odobrava okvir i odgovara na pitanja sa kartice; zatim `continue 03` → Claude (Fable): upis odgovora, čitanje servera bez izmena, plan; pa `challenge 03` i `falsify 03` → GPT (Sol).
 
 ### Aktivirani elementi
 
-*Popunjava `reveal 03`, iz okidača koje imenuju sealed pass-ovi.*
+*Upisao `reveal 03`, 2026-12-06 00:20, iz okidača koje imenuju sealed pass-ovi. Element koji nije ovde nije aktiviran.*
 
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
-| | | |
+| Sealed pass bez razrađenog rešenja | Deep, uvek | da — 2026-12-06, oba pass-a |
+| kaludev odobrava okvir | Deep, uvek | |
+| Plan sa fazama, pa `challenge 03` → GPT | događaj: deliverable je softver i ima faze | |
+| Falsifier u zasebnom pozivu: `falsify 03` → GPT | okidač: tajne i bezbednost (oba) | |
+| Review, fokus bezbednost i tajne, u zasebnom pozivu | okidač: tajne i bezbednost (oba) | |
+| Review, fokus ugovori (sa 04 i 06) i invarijanta „ništa postojeće nije promenjeno" | okidač: veliki domet greške (oba) | |
+| Kapija pre puštanja (odluka C na kartici) | okidači: tajne i bezbednost; veliki domet greške | |
+| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | |
+| Checkpoint sa kaludev-om pre prve izmene na serveru | okidač: zavisnost od korisnika (Claude) | |
+| Checkpoint „prva stvarna upotreba": telefon u sali, obe mreže | okidač: kasni signal iz sale (GPT) | |
+| Provera da član može doslovno da izvrši `deploy/README.md` | događaj: deliverable sadrži uputstvo za osobu (kriterijum 8) | |
+| Provere otkaza piše model koji nije pisao skripte, u `review 03`, bez posebne kapije | događaj: izrada sa čvrstom proverom (kriterijumi 2 i 3) | |
 
-*Falsifier, ako je aktiviran: `isti poziv` (sa challenge-om) ili `zaseban poziv` (okidač novac, bezbednost ili nepovratnost).*
+*Falsifier: `zaseban poziv` (okidač bezbednost).*
+
+*Nije aktivirano:* `recommend` (nijedan pass ne imenuje više razumnih alternativa) · deep research i ciljana provera izvora kao element (nijedan pass ne imenuje sveže ili sporno spoljno znanje; ograničenja izdavaoca sertifikata proveravaju se u zvaničnoj dokumentaciji u okviru plana) · teach-back · provera migracije i zastarevanja.
 
 ---
 
