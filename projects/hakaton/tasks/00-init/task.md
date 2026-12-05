@@ -1,32 +1,33 @@
-## Za Luku — 2026-12-05 12:50
+## Za Luku — 2026-12-05 13:11
 
-**Do roka:** 23 h 9 min (nedelja, 2026-12-06 12:00).
+**Do roka:** 22 h 48 min (nedelja, 2026-12-06 12:00).
 
-**Odlučio sam (lako se vraća):** Četiri deep research prompta napisao sam odmah, da ne čekamo još jedan krug; šalješ one koje hoćeš. · Tekst sa prezentacije je unet doslovno u intake („Dopuna braindumpa 2"). · Povlačim svoju preporuku uz pitanje 10; izbor između jedne stanice i telefona ostaje za `recommend 00`. · Proba na hodniku pre izrade je izbrisana iz okvira, po tvom odgovoru 4.
+**Odlučio sam (lako se vraća):** U okvir sam dodao „igru za stolom" kao prvi dokaz, jer je prvi krug kapija za finale. · Pretpostavka za prezentaciju je sada 5 minuta, na srpskom. · Deep research promptovi ostaju isti. Detalji su u odeljku „Odgovori organizatora i šta menjaju".
 
-Stanje: `revealed` — odgovori 1–6 i pretpostavke umesto odgovora organizatora su primljeni (`luka.md`). Okvir još nije izričito odobren, a pitanja 7–13 nemaju odgovor.
+Stanje: `revealed` — odgovori organizatora su uneti. Okvir još nije izričito odobren; otvorena su pitanja 5 i 7–15.
 
-Od poslednjeg puta: Deep research ide paralelno sa `recommend 00`, kako si predložio; četiri prompta su u `research/`. · Tekst sa prezentacije pomera težinu ka grupnoj igri sa telefonima kao kontrolerima: to je prvi cilj na slajdu organizatora. · Bez probe na hodniku, deep research je jedini spoljni izvor za izbor ideje.
+Od poslednjeg puta: Organizatori kažu da postoje dva kruga. U prvom žiri dolazi za sto i bira 10 timova; drugi je prezentacija pred svima, najverovatnije na srpskom, bez tvrdog limita (pretpostavka 5 minuta). Publika su studenti iz tech oblasti. · Time pada pretpostavka da žiri samo gleda kratak demo: za stolom može i da igra. · Izveštaja deep research-a još nema u `research/`.
 
 Pitanja (doslovno): *samo otvorena; brojevi su isti kao pre.*
 5. [Lead] Ima li još ideja članova osim kaludev-ovog fajla (Jana, ti)? Po jedna rečenica; ulaze u `recommend 00`. *(Rekao si da ih pišeš pre kapije.)*
 7. [GPT] Ko vodi demo, a ko će prvi odgledati tri minuta kao član žirija? → GPT predlaže dve osobe, i da prezenter već pri prvom stvarnom zadatku sačuva trag rada u Air-u.
 8. [Claude] Ko gleda kao žiri i prezentuje, i spavate li u smenama? → Preporuka: dve osobe; san 3–4 h po osobi između 02:00 i 08:00.
-9. [Gemini] Na kom jeziku pravimo UI igre i prezentaciju (engleski ili srpski), i ko od vas troje preuzima ulogu prezentera i „očiju žirija"? → Preporuka: UI na engleskom.
+9. [Gemini] Na kom jeziku pravimo UI igre i prezentaciju (engleski ili srpski), i ko od vas troje preuzima ulogu prezentera i „očiju žirija"? → Jezik prezentacije je odgovoren: najverovatnije srpski. Ostaje jezik UI-a; preporuka: engleski, jer su nazivi akcija u IDE-u na engleskom.
 10. [Gemini] Da li je za vas prihvatljiv koncept koji potpuno radi offline na jednom računaru (bez telefona publike) ako procenimo da Wi-Fi/hotspot nosi prevelik rizik, ili vam je „telefoni kao kontroleri" prioritet? → Ranija preporuka je povučena; tekst sa prezentacije govori u prilog telefonima.
 11. [Claude] Važi li da se ideja zaključava najkasnije u 15:00, a ako odgovori i istraživanje do tada ne stignu, bira se po pravilima dana? → Preporuka: da.
 12. [Claude] Isključujemo li prikupljanje ličnih podataka igrača, to jest ostaje samo nadimak? → Preporuka: da; u suprotnom se aktivira okidač „lični podaci".
 13. [Claude] Prihvataš li Deep za 00 sa tri elementa navedena gore? → Oznaka je Deep po pravilu. Preporuka: da. Odbijanje se upisuje u `decisions.md`.
-14. [Lead] Odobravaš li okvir (odeljak „Okvir — predlog za odobrenje", sa izmenama odmah ispod njega)? → Dovoljno je „okvir odobren, 7–13 po preporuci", ili šta menjaš.
-15. [Lead] Ostaju li provere 2 i 3: ljudi van tima igraju verziju koja radi, i na pola puta operater i štoperica? → Preporuka: da. Bez njih nema nijednog dokaza za „igrači žele još jednu rundu".
+14. [Lead] Odobravaš li okvir (odeljak „Okvir — predlog za odobrenje", sa izmenama u dva odeljka ispod njega)? → Dovoljno je „okvir odobren, 7–13 po preporuci", ili šta menjaš.
+15. [Lead] Ostaju li provere 2 i 3: ljudi van tima igraju verziju koja radi, i na pola puta operater i štoperica? → Preporuka: da. To je sada i proba prvog kruga, jer je žiri za stolom upravo stranac koji igra bez objašnjenja.
 
 Odluke:
-- **Deep research, šta poslati** (tabela u odeljku „Deep research — pripremljeni promptovi"): DR-1 i DR-2 na GPT, DR-4 na Gemini, DR-3 na bilo koji. Preporuka: sva četiri odmah. DR-1 i DR-4 hrane izbor ideje i treba da stignu pre 15:00. Svaki fajl se kopira ceo; izveštaje sačuvaj u `research/` pod imenom iz tabele.
-- **Air u demou:** po postavci se projekat bez Air walkthrough-a u demou ne boduje. Sačuvane sesije su u redu, ali moraju da budu u samom demou, a sa Janinog i kaludev-ovog laptopa na tvoj stižu samo kao slike. Preporuka: svako sačuva sliku kad nastane dobar trenutak (pravilo 4).
+- **Uloge za dva nastupa** (uz pitanja 7–9): prikaz za stolom u prvom krugu i prezentacija u finalu. Preporuka: prezenter vodi oba, drugi član gleda oba kao žiri, a treći za stolom vodi igru kao operater.
+- **Deep research:** promptovi su spremni (DR-1 i DR-2 na GPT, DR-4 na Gemini, DR-3 na bilo koji). Ako nisu poslati, pošalji ih sada; DR-1 i DR-4 treba da stignu pre 15:00.
+- **Air:** dok ne znamo u kom krugu se traži walkthrough, sačuvane sesije treba da budu pri ruci već za stolom.
 
 Posle tvog odgovora: `recommend 00` (oba modela, paralelno) → `continue 00` (lead): sinteza, izveštaji deep research-a, najviše tri ideje, izbor do 15:00, pa graf.
 
-Sledeća kapija: (1) pošalji deep research promptove; (2) u `luka.md` dopiši ideje članova, odobrenje okvira i 7–13; (3) `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno.
+Sledeća kapija: (1) pošalji deep research promptove, ako nisu poslati; (2) u `luka.md` dopiši ideje članova, odobrenje okvira i pitanja 7–15; (3) `recommend 00` → Claude (Fable) **i** GPT (Astra), paralelno.
 
 *(Piše samo lead.)*
 
@@ -381,6 +382,29 @@ prikaz igre na štandu i demo koji radi uživo.
 
 ---
 
+## Odgovori organizatora i šta menjaju
+
+*(Preneo Luka, 2026-12-05 oko 13:08; doslovna poruka je pod `Relayed human input`. Status: `user assertion`. Brojevi se odnose na listu „Pitanja za organizatora i mentore" ispod.)*
+
+**Šta je odgovoreno:**
+
+- **Pitanje 1, kako se sudi: delimično.** Postoje dva kruga. U prvom žiri dolazi za sto, gleda rešenje i bira 10 timova za finale. Drugi krug je prezentacija pred svima. Ovo zamenjuje Lukinu raniju pretpostavku „bina". Ostaje `unknown`: da li članovi žirija sami igraju, koliko se zadržavaju za stolom, ko je u žiriju i koliko timova učestvuje.
+- **Pitanje 2, trajanje: delimično.** Vreme nije poznato i nema tvrdog limita sa tajmerom. Radna pretpostavka je 5 minuta, umesto ranijih 3. Šta mora da se vidi u Air walkthrough-u, i u kom krugu, i dalje je `unknown`.
+- **Pitanje 9, jezik prezentacije:** najverovatnije srpski.
+- **Publika:** studenti iz tech oblasti.
+
+**Šta nije odgovoreno:** 3 (oprema za demo) · 4 (šta znači „offline") · 5 („5 minutes to play"; tekst sa prezentacije kaže „runde od 5 minuta") · 6 (gleda li žiri kod) · 7 (kontakt podaci) · 8 (logotipi, Kodee, broj plišanaca) · iz 9 način predaje i potvrda prijema.
+
+**Šta se menja u okviru:**
+
+- **Prvi krug je kapija.** Ako ne uđemo među 10, prezentacije nema. Zato je prvi dokaz „igra za stolom": član žirija priđe, razume šta se radi i odigra bez objašnjenja, na našoj opremi (laptop i telefoni; na projektor se ne računa). Zajednička pretpostavka 1 iz framing diff-a, „žiri sudi po kratkom demou i ne igra sam", za prvi krug pada.
+- **Dva nastupa umesto jednog:** kratak prikaz za stolom, u razgovoru sa žirijem, i prezentacija od oko 5 minuta na srpskom. Račun za 5 minuta: 300 s = problem do 20 s + igra koja radi do 90. sekunde + otpornost (gašenje procesa, rad bez mreže) 60 s + operater 30 s + Air 60 s + kraj 30 s, uz 30 s rezerve.
+- **Air walkthrough treba da bude spreman za oba kruga,** dok se ne sazna u kom se traži: sačuvane sesije moraju da budu pri ruci već za stolom.
+- **Proba sa ljudima van tima** (pitanje 15 na kartici) postaje proba prvog kruga: žiri za stolom je upravo stranac koji igra bez objašnjenja.
+- Deep research promptovi DR-1–DR-4 ostaju isti.
+
+---
+
 ## Pitanja za organizatora i mentore (spojeno iz tri pass-a)
 
 *Poređana po tome koliko menjaju šta gradimo. Prva tri pitaj odmah.*
@@ -486,3 +510,7 @@ Revisit trigger:
 - **2026-12-05 12:15, chat (Claude Code sesija lead-a), uz kapiju `reveal 00`:** „reveal 00; btw dao sa i geminiju da uradi sealed, cisto zbog ideje"
 - **2026-12-05 oko 12:43, chat (ista sesija), bez kapije:** „upisao sam odgovore, ali moj predlog je da pokrenemo neke deep research-e za koje smo sigurni, dok agenti rade recommend, kako bi to sve radili paralelno. nisam jos pustio recommend gate"
 - **2026-12-05 oko 12:50, chat (ista sesija), bez kapije:** „btw, dodat je kopiran tekst sa prezentacije koju su drzali, nalazi se u golderu hakaton-stanje, deo-iz-prezentacije.txt, mozda da malo vise kontkesta o zadatku"
+- **2026-12-05 oko 13:08, chat (ista sesija), bez kapije:**
+  > Organizatori su nam dali sledece dodatne informacije (izvuci odgovore na postojeca pitanja iz toga, pa mi reci sta je ostalo jos na sta treba da odgovorim)
+  > 1. ciljna grupa (publika) su studenti (tech oblast)
+  > 2. postoje dva kruga, u prvom krugu ziri dolazi kod nas i gleda nasa resenja i odlucuje ko ide u finale (prolazi 10 timova), a drugi krug je onda prezentacija pred svima. prezentovanje je najverovatnije na srpskom (to su rekli organizatori), vreme prezentacije nije poznato, ali nema hard limit (sa tajmerom), idemo sa pretpostavkom da ce da nam dozvole da produzimo malo ako zatreba. razumna pretpostavka je 5 minuta.
