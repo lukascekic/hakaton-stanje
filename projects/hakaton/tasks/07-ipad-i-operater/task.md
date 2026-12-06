@@ -1,26 +1,22 @@
-## Za Luku — 2026-12-06 07:55 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 09:35 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 3 h 20 min.** Posle 08:15 nema nove izrade (odgovor F); ovo su popravke posle pregleda.
+**Do roka: 1 h 40 min.** Posle 08:15 nema nove izrade (odgovor F). Rotacija 7 s / 3 s je izuzetak, po tvom izričitom zahtevu.
 
-**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Apply — 07, krug 1"):**
-- svih sedam nalaza pregleda je obrađeno: šest primenjeno, jedan deo osporen, jedan sitan u „Deferred";
-- 401 na pravom serveru, iz spiska pre spajanja, proveren je testovima servera taska 06 na spoju sa granom 07.
+**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Apply — 07, krug 1, dodatak"):**
+- tabela koju produžava isticanje novog reda traje najduže 6 s: svoje 3 s i još jedno isticanje od 3 s. Do sada je granica bila 8 s.
 
-Stanje: `review` krug 1 je obrađen; čeka `confirm 07`. Kod je na grani `task/07-ipad-i-operater`, commit `442debe`.
+Stanje: `review` krug 1 je obrađen, a dodata je i nova rotacija; čeka `confirm 07`. Kod je na grani `task/07-ipad-i-operater`, commit `60648b4`.
 Od poslednjeg puta:
-- Gemini je našao 4 srednje i 3 sitne greške. Srednje su popravljene, svaka sa testom:
-  · nov red na granici od 8 s se gubio;
-  · panel je mogao da stane kad čitanje igrača ne dobije odgovor;
-  · posle Lock je link sa ključem prikaza ostajao u stranici;
-  · posle izgubljenog odgovora reseta, sledeći START NEW EVENT ne bi pokrenuo novi događaj;
-- prolazi 68 testova `tablet/` i `operator/`, i testovi u tri browsera;
-- checkpoint 2 nad pravim serverom ide kad se spoje 06 i 05 (tvoja odluka);
-- kod sa štanda se vidi samo kad je na panelu uključeno „Booth code required". Inače veći QR zauzima njegovo mesto, po dizajnu §5.
+- na ekranu štanda kula stoji 7 s, a tabela 3 s (tvoj izbor, Jana se slaže);
+- posle tabele koju je otvorio nov red, kula ostaje punih 7 s. Zato u gužvi upis stiže za najviše 8 s, a ne za 6 s. Kriterijum 3 i odluka su ispravljeni;
+- testovi rotacije su prepravljeni na 7 s i 3 s. Padaju ako se zaštita kule vrati na 5 s ili granica tabele na 8 s;
+- prolaze `npm test`, `npm run check` i e2e ekrana štanda u WebKit-u, Chromium-u i Firefox-u;
+- task 06 je u `main` već uneo kod taska 07 do `442debe` (odluka u `decisions.md`). Pri zatvaranju 07 u `main` ulazi samo ono što je posle toga.
 
 Pitanja: nema.
 Odluke: nema novih.
 Posle tvog odgovora: —
-Sledeća kapija: `confirm 07` → Gemini (Neon); kapiju šalje Jana. Zatim `apply 07` → Claude (Opus): zatvaranje i spajanje u `main`.
+Sledeća kapija: `confirm 07` → Gemini (Neon); kapiju šalje Jana. Gemini proverava popravke iz kruga 1 (`442debe`) i novu rotaciju (`60648b4`). Zatim `apply 07` → Claude (Opus): zatvaranje i spajanje u `main`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -29,7 +25,7 @@ Sledeća kapija: `confirm 07` → Gemini (Neon); kapiju šalje Jana. Zatim `appl
 # Task: 07-ipad-i-operater
 
 **Tip:** software
-**Status:** review, krug 2 — nalazi kruga 1 obrađeni; čeka `confirm 07` (Gemini)
+**Status:** review, krug 2 — nalazi kruga 1 obrađeni, rotacija 7 s / 3 s dodata; čeka `confirm 07` (Gemini)
 **Oznaka:** Deep. Okidači:
 1. slab oracle i jaka zavisnost od korisnika: kriterijume 2 i 6 meri čovek koji ekran nije pravio (oba pass-a). Jana je odbila te provere (odluke A i D). Kriterijumi 2 i 6 zato ostaju nepotvrđeni;
 2. tajne i bezbednost: panel drži `OPERATOR_KEY` u browseru i prikazuje nadimke koje piše bilo ko (oba). Sužen odlukom E;
@@ -48,7 +44,7 @@ Sledeća kapija: `confirm 07` → Gemini (Neon); kapiju šalje Jana. Zatim `appl
 **Dira:** `tablet/`, `operator/`
 **Zavisi od:** 01 (ugovor) i 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · podatke daje server iz 06; do tada primeri iz `docs/ugovor.md`
 **Sesija za slanje:** kandidat — operater koji igru nije pravio izvodi start, promenu paketa i reset
-**Next step:** `confirm 07` → Gemini (Neon), kod `442debe` na grani `task/07-ipad-i-operater`. Zatim `apply 07` → Claude (Opus): zatvaranje i spajanje u `main` po `CLAUDE.md`. Checkpoint 2 nad pravim serverom ide posle spajanja taskova 06 i 05 (Luka, 07:44).
+**Next step:** `confirm 07` → Gemini (Neon), kod `60648b4` na grani `task/07-ipad-i-operater` (krug 1 `442debe`, rotacija `60648b4`). Zatim `apply 07` → Claude (Opus): zatvaranje i spajanje u `main` po `CLAUDE.md`. Checkpoint 2 nad pravim serverom ide posle spajanja taskova 06 i 05 (Luka, 07:44).
 
 ### Aktivirani elementi
 
@@ -140,14 +136,14 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 
 1. **Ekran štanda**, ležeći, od 1024×768 naviše; u demou na MacBook-u, u punom ekranu. Pravi se po skicama `design/ekrani/tablet*.png`.
    - Stalno su na ekranu: naziv, QR sa „Scan to play" i kod od tačno tri cifre sa odbrojavanjem.
-   - Na 5 s se smenjuju dva pogleda. Tower: kula sa Kodee-jem za svakog ko igra, na njegovoj visini, i linija rekorda. Leaderboard: tabela sata, gde su samo upisani kad je upis obavezan, i tabela regruta.
+   - Smenjuju se dva pogleda: kula stoji 7 s, a tabela 3 s (Luka i Jana, 2026-12-06 09:23; bilo je 5 s i 5 s). Tower: kula sa Kodee-jem za svakog ko igra, na njegovoj visini, i linija rekorda. Leaderboard: tabela sata, gde su samo upisani kad je upis obavezan, i tabela regruta.
 2. **Veličine su kao na skici i ne povećavaju se** (`design/ekrani-stand.html`):
    - ime rekorda je `3cqmin`, a visina rekorda `8cqmin`;
    - cifra koda je `8.4cqmin`;
    - QR je `28cqmin`, sa mirnom zonom od 4 modula.
 
    **Nepotvrđeno**: da se sa 3 m čita, i da telefon skenira QR sa 0,5 m. Fizička provera se ne radi (Jana, odluka A), a njen izostanak ne blokira rad. Po računu, ime rekorda (23 px na 1024×768) sa 3 m verovatno nije čitljivo. Ni kartica ni demo ne tvrde čitljivost ni skeniranje.
-3. **Upis.** Novi upis se pojavi na tabeli za najviše 3 s i zasvetli, da se vidi da je stigao. Ako kula na ekranu još nije navršila 5 s, upis čeka da ih navrši, pa u gužvi stiže za najviše 6 s (odluka B, odobrena).
+3. **Upis.** Novi upis se pojavi na tabeli za najviše 3 s i zasvetli, da se vidi da je stigao. Ako se kula vratila sa tabele koju je otvorio nov red, a još nije navršila 7 s, upis čeka da ih navrši, pa u gužvi stiže za najviše 8 s (odluka B, odobrena; 7 s i 8 s umesto 5 s i 6 s: Luka i Jana, 2026-12-06 09:23).
 4. **Oporavak.** Ekran se sam oporavlja: kad server nestane pa se vrati, nastavlja bez dodira. Ekran se ne gasi; gde browser to ne ume, na panelu piše šta operater treba da podesi. *(Isto kao u intake-u.)*
 5. **Panel operatera**, na jednoj adresi i uz ključ:
    - podešavanja: naziv, nagrade, težina, paket, oživljavanje, obavezan upis;
@@ -252,20 +248,20 @@ Koraci idu obrnutim redom seče: prvo ono što se seče poslednje.
    - Kodee za svakog iz `tower` (do 50), na njegovoj visini;
    - linija rekorda, sa imenom i visinom;
    - sekcije kao na skici.
-4. **Smena pogleda na 5 s, po pravilu B,** i tabela regruta.
+4. **Smena pogleda, kula 7 s i tabela 3 s, po pravilu B,** i tabela regruta. *(Do 09:23 je bilo 5 s i 5 s.)*
 5. **Budan ekran:**
    - prvi klik na ekran u istom potezu traži `requestFullscreen()` i `navigator.wakeLock.request('screen')`;
    - na `visibilitychange` stranica pokušava ponovo, bez ikakve poruke;
    - natpis „Click for full screen" stoji samo do prvog klika;
    - stranica radi i bez fullscreen-a i bez Wake Lock-a.
 
-**Pravilo B, tačno** (ispravljeno posle nalaza C1). `rotation.ts` je čista funkcija od vremena i dve uzastopne slike, bez DOM-a.
+**Pravilo B, tačno** (ispravljeno posle nalaza C1; trajanja promenjena posle kruga 1 review-a, Luka i Jana, 09:23. Testovi faze 1 ispod još navode stara trajanja, a važe nova). `rotation.ts` je čista funkcija od vremena i dve uzastopne slike, bez DOM-a.
 - Nov red je par (nadimak, visina) kog u prethodnoj slici nije bilo, brojano kao multiskup. Promena samog mesta nije nov red.
 - Prvo čitanje ne ističe ništa.
-- Nov red dok je kula na ekranu prebaci ekran na tabelu **odmah**. Izuzetak: ako se kula vratila sa prethodne prinudne tabele pre manje od 5 s, prelazi tek kad tih 5 s istekne.
-- Isticanje traje 3 s i kreće kad tabela postane vidljiva. Tabela ostaje na ekranu dok isticanje traje, pa smena ide dalje.
-- Bez novih redova pogledi se smenjuju strogo na 5 s.
-- U mirnoj sali upis stiže za najviše oko 1 s. U gužvi stiže za najviše 6 s: 1 s do čitanja, plus najviše 5 s kule.
+- Nov red dok je kula na ekranu prebaci ekran na tabelu **odmah**. Izuzetak: ako se kula vratila sa prethodne prinudne tabele pre manje od 7 s, prelazi tek kad tih 7 s istekne.
+- Isticanje traje 3 s i kreće kad tabela postane vidljiva. Tabela ostaje na ekranu dok isticanje traje, ali najduže 6 s (svoje 3 s i jedno isticanje), pa smena ide dalje. Red koji stigne kad je tabela na toj granici čeka sledeću tabelu (nalaz R1).
+- Bez novih redova kula stoji tačno 7 s, a tabela tačno 3 s.
+- U mirnoj sali upis stiže za najviše oko 1 s. U gužvi stiže za najviše 8 s: 1 s do čitanja, plus najviše 7 s kule.
 
 **Moduli.** Logika ostaje odvojena od DOM-a, kao u kosturu:
 - `logic.ts` (postoji);
@@ -495,6 +491,7 @@ Fokus:
    - Hide.
 3. Adversarial testovi (Gemini): oporavak posle pada servera, I8, kriterijum 3.
 Krug 1: Gemini, `REVIEW_READY 07 krug 1`. Obrada je u `claude-pass.md`, „Apply — 07, krug 1": 4 medium primenjena, R5 delom osporen, R6 u „Deferred".
+Posle kruga 1, pre `confirm 07`: rotacija kula 7 s / tabela 3 s (Luka i Jana, 09:23), commit `60648b4`. Obrada je u `claude-pass.md`, „Apply — 07, krug 1, dodatak". `confirm 07` proverava `8e0002e..60648b4`.
 Prepravka materijalna: ne
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
@@ -540,3 +537,4 @@ Revisit trigger:
 - **Luka, 2026-12-06 oko 07:50, chat (Claude sesija), pitanje:** „I jos jedna stvar, gde su booth codes na ipad ekranu? Ne vidim ih". Odgovoreno u chatu: kod je na ekranu samo kad server šalje `bank.code`. Server iz `main` uvek šalje `null`, a server taska 06 kod šalje tek kad je na panelu uključeno „Booth code required".
 
 - **Beleška iz taska 05-igra (lead taska 05, Claude), 2026-12-06 09:13, na Lukin zahtev.** Luka, u chatu sesije taska 05: „I jos jedna stvar, umesto 5 sekundi kula 5 sekundi leaderboard, neka bude 7 sekundi kula a 3 sekunde leaderboard". Za task 07 to znači: na ekranu štanda kula stoji **7 s**, a tabela **3 s**, umesto 5 s i 5 s. Na grani taska 07 to je `tablet/src/rotation.ts`, `VIEW_MS = 5000` (red 12), koji danas važi za oba pogleda. Treba ga razdvojiti na dve vrednosti (kula 7000, tabela 3000), uz isto ponašanje za isticanje novog upisa (`HIGHLIGHT_MS`, `MAX_TABLE_MS`), i tanku liniju ispod kartica koja se puni za vreme tekućeg pogleda. Task 05 ovaj folder ne dira.
+- **Luka, 2026-12-06 oko 09:23, chat (Claude sesija), uz kapiju; odgovor na pitanje o zaštiti kule posle prinudne tabele (5 s ili 7 s), postavljeno u chatu u 09:20:** „apply 07; biram drugu opciju (7s), Jana se slaze;"

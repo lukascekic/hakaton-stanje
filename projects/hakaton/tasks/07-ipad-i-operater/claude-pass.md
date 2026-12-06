@@ -219,3 +219,26 @@ Zaključak: igrač prilazi na oko pola metra. Za štand je to prihvatljivo, ali 
 Prepravka materijalna: ne. Izmene su ciljane, oko 60 redova koda i testovi.
 
 **Sledeće:** `confirm 07` → Gemini. Nalazi srednje težine diraju kriterijum 3 i bezbednost, a autor ne zatvara svoju proveru. Spisak pre spajanja: provera 401 na pravom serveru je urađena testovima servera taska 06, na spoju sa granom 07 (`07-proba-06`, 26 testova).
+
+## Apply — 07, krug 1, dodatak
+
+*Claude (Opus), 2026-12-06 09:35. Izmena posle kruga 1, pre `confirm 07`: beleška iz taska 05 (09:13) i Lukin izbor uz `apply 07` (09:23), oba u `task.md`, `Relayed human input`.*
+
+**Izmena (commit `60648b4`):**
+- `tablet/src/rotation.ts`: jedno trajanje `VIEW_MS = 5000` je zamenjeno sa dva, `TOWER_MS = 7000` i `TABLE_MS = 3000`;
+- kula koja se vrati sa prinudne tabele ne prekida se 7 s (Lukin izbor, druga opcija). U gužvi upis zato čeka najviše 7 s kule i 1 s do čitanja, ukupno 8 s;
+- `tablet/src/view.ts`: natpis pored jezičaka je „7 s · 3 s" umesto „every 5 s", iz istih konstanti. Linija napretka je već postojala i sad prati trajanje tekućeg pogleda.
+
+**Odluka lead-a:** granica tabele je `TABLE_MS + HIGHLIGHT_MS` = 6 s. Ranije je bila `VIEW_MS + HIGHLIGHT_MS` = 8 s. Formula je ista, pa red koji stigne pred sam kraj tabele i dalje svetli punih 3 s. Lako se vraća.
+
+**Provera:**
+- testovi rotacije su prepravljeni na nova trajanja, a dodat je test linije napretka. Test za gužvu sad proverava i da nijedan red ne čeka duže od 7 s;
+- kod je namerno pokvaren na dva načina, i testovi to hvataju:
+  · zaštita kule od 5 s umesto 7 s: padaju 3 testa;
+  · granica tabele od 8 s umesto 6 s: padaju 4 testa;
+- prolaze `npm test` (52 testa u `tablet/`, 17 u `operator/`, svi ostali paketi) i `npm run check`;
+- e2e ekrana štanda prolazi u WebKit-u, Chromium-u i Firefox-u. Čekanja su produžena za kulu od 7 s.
+
+Prepravka materijalna: ne. Izmena je oko 15 redova koda, a ostalo su testovi.
+
+**Za `confirm 07`:** opseg je `8e0002e..60648b4`: popravke R1–R7 i nova rotacija. Kriterijum 3 sad traži upis za najviše 3 s u mirnoj sali, a za najviše 8 s u gužvi.
