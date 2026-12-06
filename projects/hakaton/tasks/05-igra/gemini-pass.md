@@ -203,3 +203,72 @@ CHALLENGE_READY 05
 *(Nema pitanja za Luku — svi nalazi su tehnički i provereni reprodukcijom ili čitanjem stvarnog ugovora.)*
 
 REVIEW_READY 05 krug 1
+
+---
+
+## Confirm 05 — krug 2
+
+- **Task:** `05-igra` (`Opseg: faza 1` — Fokus 1: `sim/` ugovor, invarijante i ugovor v4; Fokus 2: granica `client/src/ui` – `client/src/hall`)
+- **Verzija zahteva (stanje):** `1c9b728`
+- **Commit koda:** `693c024` (promene u odnosu na krug 1: `e0a5d4c..693c024`)
+- **Vreme do roka (Pravilo dana 5):** `10:42` → rok predaje **`11:15`** (~**33 min** preostalo — **< 2 sata**).
+  > **Podsetnik (< 2 sata do predaje):** obezbediti rezervu demoa (slike/video), uraditi jedan prolaz prezentacije naglas, predati i proveriti prijem.
+
+### Verifikacija na `693c024`
+- `npm run check` (`tsc --noEmit`): **PASS**
+- `npm test --workspace sim`: **PASS** (16 fajlova, 85/85 testova — uključujući sve adversarial testove iz `27f6ff9`, `review.test.ts`, `overlap.test.ts`, `rules.test.ts`)
+- `npm test --workspace client`: **PASS** (15 fajlova, 101/101 test)
+- `npm test --workspace server`: **PASS** (10 fajlova, 111/111 testova)
+- `node design/check-tuning.mjs`: **PASS** (`all rules hold`)
+
+---
+
+### Status nalaza iz kruga 1
+
+| Nalaz (krug 1) | Težina | Status | Dokaz na `693c024` |
+|---|---|---|---|
+| **Nalaz 1** (`graceReturn` soft-lock ispod iskorišćenog reda kapija) | `high` | **zatvoren** | `f75501f`, `d114814`, `845e899`: `trigger()` podiže `touchY`/`touchX` na `exitY`, `graceReturn()` bira najvišu živu ne-`fake` platformu `<= touchY` (ili `addSafe`), `takeOff()` daje `contBoost` (`1260 px/s`, 441 px) kad nema realne platforme iznad u dometu `jumpUp`, a emituje se `'return'` pa `Recorder` poravnava cilj. Pokriveno u `sim/test/review.test.ts` i `sim/test/adversarial/grace-swarm.test.ts`. |
+| **Nalaz 2** (`CONTINUE` mrtva zona ispod iskorišćenog reda kapija) | `high` | **zatvoren** | `f75501f`, `d114814`: `applyContinue()` podiže `s.y` na `exitY` za svaki `r.triggered` red gde je `s.y < exitY`, prolazi `underBands`, postavlja `addSafe`, daje `takeOff(s)` i 7 s zaštite (`contGraceUntil`, `inGrace = k < c.graceSteps || k < s.contGraceUntil`); `maxHeight()` sada uključuje `c.contBoost`. Empirijska proba (`fellAt=985` → `y = maxExit = 3277`, `graceLeft = 420`) i `sim/test/review.test.ts` + `adversarial/max-height.test.ts` prolaze. |
+| **Nalaz 3** (`sim/tools/report.ts` sečenje `--team` na 3 runde) | `medium` | **zatvoren** | `48ace2f`: za igrače u `teamSet` uzimaju se sve runde, za ostale prve 3. Tutorial redovi (`pairIndex < 0`) uvek imaju sijalicu pa ne utiču na meru redova bez sijalice (C2). |
+| **Nalaz 4** (`nextStepIn` off-by-one i `fake` vs `stair` na istoj visini) | `low` | **zatvoren** | `f75501f`: `landRank()` daje prednost `stair (2) > ostale realne (1) > fake (0)`; `nextStepIn` koristi `since === 0 ? 1 : c.swarmEvery - since + 1` (provereno aritmetički i u `sim/test/review.test.ts`: `1` tačno korak pre ubrzanja, opada za 1 svakog koraka). |
+| **Nalaz 5** (`hall-port.ts` stub i `resumeFrozen` bez sopstvenog `pack`-a) | `medium` | **zatvoren** | `1d894e4`, `5f9d2d3`, `7a310fd`: `client/src/ui/hall-port.ts` je tanak `export * from '../hall'`; `frozenRun()` čita `game.pack.{packHash}` iz `store`; `resumeFrozen()` u `client/src/main.ts` koristi `frozen.pack ?? (isti packHash ? current.pack : null)` i prosleđuje `{ ...current, pack }`. |
+| **Nalaz 6** (kašnjenje izveštaja regruta kad padne posle koraka 900 uz `onFall`) | `low` | **zatvoren** | `5f9d2d3`: `client/src/ui/round.ts` poziva `reportIfLived(end)` na samom početku `onEnd()` pre `onFall()`. |
+| **Adversarial A1/A2** (preklapanja platformi / Air stepenice i spajanje adversarial testova) | — | **zatvoren** | `efadbfc` (`clearFor`/`underBands` + `overlap.test.ts`) i `27f6ff9` spojen u `c49be2a`; svih 6 fajlova u `sim/test/adversarial/` prolazi. |
+
+---
+
+### Novi nalazi iz izmena `e0a5d4c..693c024` i ivica regresije
+
+#### Nalaz C1 — `ReadyBody` odbija validnu rundu regruta sa 901+ potezom pod ugovorom v4
+- **Težina:** `high`
+- **nastalo prepravkom:** `da` (commit `63dd201` — ugovor v4)
+- **Gde:** `server/src/routes/revive.ts` (linija 34, `ReadyBody`)
+- **Dokaz:**
+  - Ugovor v4 (`63dd201`, `contract/src/index.ts`, `docs/ugovor.md`) promenio je `MOVE_EVERY_STEPS` sa `6` na `1` i podigao `READY_BODY_LIMIT` na `32 * 1024` uz eksplicitan komentar na liniji 20 fajla `server/src/routes/revive.ts`:
+    `900 steps with at most one MOVE and one POWER per step (contract v4), 16 bytes each, plus the round: under 32 KB.`
+  - Međutim, TypeBox šema `ReadyBody` na liniji 34 je ostala na:
+    `inputs: Type.Array(InputTuple, { maxItems: RECRUIT_STEPS })` (`maxItems: 900`).
+  - **Empirijska reprodukcija na `693c024`:** `Recorder` (sa `MOVE_EVERY_STEPS = 1`) na Easy (`diff=1`, `seed=42`) za 900 koraka gde regrut neprekidno pomera palac i jednom aktivira Air (koji se puni već posle 2 tutorial reda na Easy, ili 4 reda na Normal) proizvodi:
+    `RECRUIT diff=1: steps=900, alive=true, gates=2, inputs=901, powers=1`.
+  - `client/src/ui/round.ts:81` šalje sve poteze sa `x[0] < 900` (`901` potez) na `POST /api/revive/:reviveId/ready`. Fastify odbija zahtev sa **HTTP 400** zbog `maxItems: 900`, a `claimMission.report()` u `client/src/hall/flow.ts` na status 400 ne ponavlja zahtev i odmah vraća `'failed'` — ispravno oživljavanje propada.
+- **Predložena akcija:** U `server/src/routes/revive.ts:34` promeniti `maxItems: RECRUIT_STEPS` u `maxItems: RECRUIT_STEPS * 2` (usklađeno sa komentarom na liniji 20 i limitom tela `32 * 1024`) i dodati test u `server/test/revive.api.test.ts` za `POST /api/revive/:reviveId/ready` sa 900 `MOVE` + 1 `POWER` (`901` potez).
+
+#### Nalaz C2 — Zastarelo tvrdo upisano `simVersion: 2` u `tools/match.mjs` (ne blokira, za Deferred)
+- **Težina:** `low`
+- **nastalo prepravkom:** `ne`
+- **Gde:** `tools/match.mjs` (linija 97)
+- **Dokaz:** Browser strana `match.mjs` koristi `simVersion: S.SIM_VERSION` (`6`), dok Node strana na liniji 97 prosleđuje `replay({ seed: job.seed, simVersion: 2 }, ...)`. Trenutno ne izaziva neslaganje jer `sim` ne grana na `round.simVersion`, ali odstupa od sim v6.
+- **Predložena akcija:** Zameniti `2` sa `SIM_VERSION` iz `@hakaton/sim` (može u ovom prolazu ili u `Deferred`).
+
+---
+
+### Ostale proverene izmene bez nalaza (`e0a5d4c..693c024`)
+- **Sim v5/v6 (`sim/src/index.ts`, `client/src/game/layout.ts`, `client/src/ui/lesson.ts`):** `seenPairs` bitmaska (bezbedna za `maxItems: 20` parova u ugovoru), `r.first` u `dropPending` i `hashOf`, `TUTORIAL_ROWS = 2` (`pairIndex = -1, -2`) uredno preskočeni u `lesson.ts`, mapirani u `layout.ts` (`pairOf`) i zaštićeni od gubitka u `dropPending`. Sva promenljiva polja `RunState` ulaze u `hashOf`.
+- **Granica `hall/flow.ts` – `hall/index.ts`:** `fallFlow` direktno otvara oživljavanje i prikazuje QR bez ekrana izbora, čuva offline granu (`await deps.giveUp`) i ne menja `onFall` / `frozenRun` / `dropFrozen` ugovor.
+- **Ugovor v4 za `/api/run` (`contract/src/index.ts`, `docs/ugovor.md`, `client/src/game/recorder.ts`):** `MAX_INPUTS = 36000` × 16 B = 576 KB < `RUN_BODY_LIMIT = 640 KB`, a `Recorder` seče na `MAX_INPUTS - reserveInputs`, pa `/api/run` ne može da pređe granicu (za razliku od `ReadyBody` u Nalazu C1).
+
+### Zaključak kruga 2
+- Svi nalazi iz kruga 1 (Nalazi 1–6 i A1–A2) su **zatvoreni**.
+- Ostaje **1 novi nalaz težine `high`** nastao prepravkom (`C1`, jednolinijska ispravka u `server/src/routes/revive.ts:34` + test) i 1 `low` (`C2`, može u `Deferred`).
+
+CONFIRM_READY 05 krug 2
