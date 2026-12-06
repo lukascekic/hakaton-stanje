@@ -139,3 +139,56 @@ Po pravilu iz plana (`task.md`, odeljak „Zadatak za `challenge 08`"), svaki pa
 - **Proposed action:** (1) U paru 6 koristiti svojstvo klase u svih pet fajlova (`val limit = 3` i dalje doslovno stoji u `after.kt`). (2) U paru 3 koristiti `when` izraz u `trap-2.kt` i po želji precizirati `why` na `"Open classes allow new subclasses; when expression needs else."` (62 znaka). (3) U `check-pack.mjs` proveriti da svaki par ima sva 4 obavezna fajla u `expect.json`/`REZULTAT.md` (plus `nocompile.kt` gde postoji) i zabraniti `/\bjava\b/i` u celom JSON-u.
 
 CHALLENGE_READY 08
+
+---
+
+## Review 08 — krug 1
+
+*Gemini (Neon), 2026-12-06 06:41, na Janinom računaru. Task: `08-sadrzaj` · Opseg: `faza 1` · Verzija zahteva (stanje): `fec7017` · Commit koda: `1c4f6fc` (grana `origin/task/08-sadrzaj`). Do radnog roka (11:15) ostalo je **4 h 34 min**.*
+
+Fokus:
+1. Tačnost i protivprimeri za svih 8 parova u `content/kotlin.json` (posebno novi par 4 `twins-differ` i otvoreni rizik 6 za `else` kod `sealed`).
+2. Nezavisno ponovno pokretanje `run.mjs --out` i `check-pack.mjs` na Janinom računaru (drugi kompajler).
+3. Vernost fajlova u `content/kotlin/proof/` tvrdnjama sa ekrana (`why`, `fixed`, razlika od `before.kt` samo za čip).
+4. Granice iz `docs/ugovor.md` (odeljak 9), `docs/dizajn.md` (odeljci 3 i 9) i otpornost `check-pack.mjs`.
+
+### Nezavisno pokretanje na Janinom računaru (nivo 1 dokaz)
+
+Commit `1c4f6fc` (`content/`) je izdvojen preko `git archive` u privremeni folder van repoa, pa su pokrenute obe skripte bez ikakvog podešavanja `PATH`/`JAVA_HOME` i bez izmene `REZULTAT.md` u repou:
+
+- **Kompajler i Java:** `kotlinc 2.4.0-release-281` (IntelliJ IDEA 2026.2.3) · `openjdk version "25.0.4" 2026-07-21` (`win32 x64`, `Node v26.13.0`).
+- **`node content/kotlin/proof/run.mjs --out <temp>`:** exit `0` · **35/35 fajlova PASS, 8/8 parova PASS** · otisak fajlova za proveru `99df2471912e0f54`.
+- **Poređenje sa `REZULTAT.md` lead-a (`kotlinc 2.4.10-release-377`, Temurin 25.0.4 LTS):** `Compare-Object` daje **0 razlika** na svih 35 redova (`Expected`, `Got`, `Result`) i identičan otisak `99df2471912e0f54`. Jedine razlike u celom fajlu su vreme pokretanja i verzije kompajlera/Jave.
+- **`node content/check-pack.mjs content/kotlin.json`:** exit `0` (`OK content/kotlin.json`, `8 pairs, 8 with two traps, last-character traps: reassigned`, `proof: hash 99df2471912e0f54 matches REZULTAT.md`).
+- **Opseg izmena (`git diff --stat origin/main..1c4f6fc`):** 42 fajla, svi isključivo u `content/`; `content/kotlin.json` ima čiste LF krajeve redova (`content/.gitattributes` drži `eol=lf`).
+- **Adversarial provera `check-pack.mjs`:** skripta je odbila (exit `1`) svih 10 ubačenih kvarova: reč `"Java"`, 3 reči u `label`, 13 znakova u `label`, 7 znakova u čipu, 5 znakova u čipu sa sličicom, nepoznata sličica, 3 para sa zamkom na poslednjem znaku, nepoznato JSON polje, CRLF krajevi redova, i izmenjen `.kt` fajl (neslaganje otiska sa `REZULTAT.md`).
+
+### Provera protivprimera i vernosti fajlova (svih 8 parova)
+
+- **Par 4 (`twins-differ` — nov posle C1):** `enemy.label = "twins differ"`, pravi čip `data`, zamke `==` i `===`, `fixed = "data class P(val x: Int)"`. Nema važećeg protivprimera pod pravilom iz plana: nad običnom klasom `class P(val x: Int)`, `==` poziva `Any.equals` (identitet, `trap-1.kt` vraća `false`), a `===` uvek poredi reference dva odvojena objekta (`trap-2.kt` vraća `false`); samo `data` generiše strukturnu jednakost (`after.kt` vraća `true`). Granice (`IntArray`, svojstva van primarnog konstruktora) su zabeležene u teach-back-u.
+- **Par 3 (`missed-case`, otvoreni rizik 6):** `why` za `else` glasi `"else swallows new subtypes; the compiler can't warn."` — tačno i ne tvrdi lažno grešku prevođenja; `trap-1.kt` dokazuje tih pad u `"unknown"`, `nocompile.kt` dokazuje grešku prevođenja za izostavljeni `Triangle` uz `sealed`, a `trap-2.kt` dokazuje da `open class` u `when` izrazu traži `else` čak i kad su svi podtipovi pokriveni.
+- **Parovi 1, 2, 5, 6, 7, 8:** za svih 35 fajlova provereno je da se `before.kt` i `trap-*.kt` razlikuju samo za čip u prirodnoj sintaksi, da svaki `trap-*.kt` dokazuje baš ono što piše u `why`, i da se svako `fixed`, `right.chip` i `trap.chip` doslovno nalazi u **izvršnom Kotlin kodu** (ne samo u komentaru). Nije nađen nijedan važeći protivprimer.
+
+### Nalazi
+
+**Nema blokirajućih, high ni medium nalaza (0 blocker · 0 high · 0 medium).** Faza 1 ispunjava sve kriterijume opsega (`1`, `2`, `3`, `4`, `7`) i spremna je za prihvatanje i Checkpoint 1.
+
+Dva neblokirajuća zapažanja (`low`):
+
+- **Nalaz L1:** `checkProof` u `content/check-pack.mjs` proverava prisustvo `fixed`, `right.chip` i `trap.chip` pomoću `.includes(...)` nad celim tekstom fajla bez uklanjanja `//` komentara. · **Težina:** `low` · **Dokaz:** Svaki `.kt` fajl počinje komentarom tipa `// Trap "sleep": ...`, pa bi u budućim izmenama komentar mogao da zadovolji proveru čak i ako izvršni kod promaši čip. Za svih 35 trenutnih fajlova u `1c4f6fc` ručno je potvrđeno da su svi čipovi i `fixed` u stvarnom izvršnom kodu. · **Predložena akcija:** Ne blokira Fazu 1; opciono u kasnijem koraku ukloniti `//.*` pre `.includes(...)`.
+- **Nalaz L2:** `check-pack.mjs` tiho preskače `checkProof` ako folder `content/<packId>/proof` ne postoji (`if (!fs.existsSync(proofDir)) return;`) i ne zabranjuje dupliran čip unutar istog para (npr. zamka jednaka pravom čipu). · **Težina:** `low` · **Dokaz:** U `content/kotlin.json` svi čipovi unutar svakog para su različiti i folder `content/kotlin/proof/` postoji, pa trenutno nema uticaja. · **Predložena akcija:** Ne blokira Fazu 1; ako se skripta bude menjala za Fazu 2, zahtevati `proof` folder kad je `packId === 'kotlin'` i proveriti jedinstvenost čipova unutar para.
+
+### Objašnjenje za Janu iz stvarnog koda (§8.2, za Checkpoint 1)
+
+1. `content/kotlin.json` nosi 8 Kotlin parova (svaki sa 2 zamke i jedinstvenom sličicom), a svaki ispravljen primer (`fixed`), pravi čip i obe zamke su fizički vezani za 35 Kotlin fajlova u `content/kotlin/proof/`.
+2. Skripta `run.mjs` prevodi i pokreće svih 35 fajlova preko ugrađenog IntelliJ kompajlera bez oslanjanja na `PATH`, i na oba računara (`kotlinc 2.4.10` kod Luke i `2.4.0` kod tebe) daje identičan ishod 35/35 — uključujući stvaran `NullPointerException` za `!!` protiv `null`, greške prevođenja za `sealed`/`val`/`null`, i deterministički redosled korutina (`second-ran,first-done`) bez merenja vremena.
+3. Ako neko izmeni ijedan `.kt` fajl ili `expect.json` bez ponovnog pokretanja `run.mjs`, `check-pack.mjs` odmah pada jer se SHA-256 otisak fajlova (`99df2471912e0f54`) više ne poklapa sa `REZULTAT.md`.
+4. **Šta puca ako pretpostavka padne:** (a) da neki inženjer iz JetBrains-a pomisli da je tvrdnja preširoka (npr. `val` nad `MutableList`, `data` nad `IntArray`, `for` po indeksu unazad ili `delay` nad blokirajućim I/O) — granice za sva takva pitanja su unapred date u `ask` i u teach-back-u plana; (b) da se neki par loše čita u brzini na telefonu (to kompajler ne meri).
+5. **Koji signal to pokazuje:** loš procenat tačnih odgovora bez sijalice na prvoj igrivoj verziji u tasku 05 (Checkpoint 2 / C2) ili neuspeh pri učitavanju paketa u igri.
+6. **Kako se oporavlja:** izmena teksta ili zamena para rezervom (`swapped args` ili `shared edit`) menja samo `content/`, a zatim `node content/kotlin/proof/run.mjs` i `node content/check-pack.mjs content/kotlin.json` za ~1 minut ponovo dokazuju ceo paket bez diranja koda igre.
+
+### Pitanja za Luku
+
+Nema (nema pitanja za Janu ni Luku).
+
+REVIEW_READY 08 krug 1
