@@ -144,3 +144,58 @@ Revisit trigger: Početak izrade `operator/` u tasku 07.
 1. **[Gemini] Tabele na ekranu štanda (`tablet`):** Da li na ekranu štanda ostavljamo obe tabele stalno jednu pored druge (top 5 sata + top 5 regruta, kao na `tablet@2x.png`), ili jednu punu tabelu koja se smenjuje na svakih 10 s (do 10 redova, kako piše tekst u `docs/dizajn.md` §5)? *Preporuka:* obe stalno jednu pored druge sa po 5 redova kao na `tablet@2x.png` — krupno, bez skakanja pred očima i bez tajmera, a kad regruta nema tabela sata se raširi na celu širinu (do 10 redova).
 
 REVIEW_READY 02 krug 1
+
+---
+
+## Confirm 02 — krug 2
+
+**Do roka:** 7 h 51 min (nedelja, 2026-12-06 12:00). *(Zabeleženo: 2026-12-06 04:09)*
+**Task:** `02-dizajn` · **Opseg:** završni · **Verzija zahteva (stanje):** `746f37a` · **Commit koda:** `5d9e59b` (`origin/task/02-dizajn`, opseg promena `096c80b..5d9e59b`), provereno uz `docs/ugovor.md` na `0b82a61` (`origin/task/01-arhitektura`)
+**Provera brojeva:** `node design/check-tuning.mjs` → izlazni kod 0, svih 26 pravila prolazi; `node design/check-tuning.mjs --config 2` → 63 ključa celih brojeva bez duplikata.
+
+### Status nalaza iz kruga 1
+
+1. **N1 (`high` — tok pada, oživljavanja, `+1 life` i tekstovi stanja):** **zatvoreno.**
+   - Dodat je zaseban ekran `tel-pad@2x.png` (`design/ekrani-telefon.html`) strogo **pre** `POST /api/run` (prikazuje se samo na prvom padu ako igrač ima `life` ili je `reviveEnabled`, sa `USE +1 LIFE`, `Get revived by a friend` i `Finish round`).
+   - `tel-kraj@2x.png` je strogo **posle** `POST /api/run` (`Saved: 842 · not on the table yet`, `Enter booth code` samo za `why: "needs_bank"`, `PLAY AGAIN`, bez `Get revived`).
+   - Na `tel-ozivljavanje@2x.png` uklonjen je `9 s to go` (`Kodee-9077 joined — playing their first 15 s…`), usklađeno sa `GET /api/revive/{reviveId}`.
+   - U `docs/dizajn.md` §4 dopunjeni su svi engleski tekstovi uključujući `old_event`, `old_version` (sa ponovnim učitavanjem) i `permit_invalid`.
+
+2. **N2 (`high` — mapiranje `tuning.json` → `SimConfig`, Air stepenice, kolizija i stanje kapija, granice zida, `POWER !== 1`):** **zatvoreno.**
+   - Pravilo ravnanja za `SimConfig` je zadato u `docs/dizajn.md` §1 i `design/tuning.json` i potvrđeno skriptom (`--config 2` daje 63 jedinstvena cela broja, bez `formatVersion`, `about`, `units`, `display`, `label`).
+   - Air stepenice su u potpunosti određene: `stairsPerRow: 3`, `stairWidthPx: 96`, `columnGapPx: 12`, `marginPx: 24` (`24×2 + 3×96 + 2×12 = 360`), `fakeEveryRows: 2`, nikad u prvom redu i nikad dva reda zaredom (uvek ≥ 2 prave stepenice i prava na 168 px ispod, manje od 240 px).
+   - Kapije su prerađene po Lukinoj odluci (03:10) u prozirnu traku kroz koju se proleće (`bandHeightPx: 92`, `triggerAtPx: 46`, `approachPx: 60`, `approachWidthPx: 96`, `exitAbovePx: 40`), sa jasnim granicama po centru Kodee-ja (`180 px`; `121` i `239 px`; tačna granica → leva ploča), običnim odskokom (`720 px/s`) na pogrešnoj ploči koji doseže izlaznu platformu (`86 px` iznad linije okidanja ≤ 80% od `144 px`), i razoružavanjem trake posle prvog prolaza.
+   - Granice zida (`minCenterPx: 20`, `maxCenterPx: 340`) simetrične su na telefonu i u `sim/`, a `POWER !== 1` se preskače bez greške.
+
+3. **N3 (`high` — panel operatera: moderacija po `playerId`, `hours`/`winner`, `verifyMode` i `notReplayed`):** **zatvoreno.**
+   - `docs/dizajn.md` §6 i `operater@2x.png` (`design/ekrani-stand.html`) imaju listu/pretragu iz `GET /api/op/players` sa `Hide` / `Unhide` po `playerId` (važi i posle promene nadimka).
+   - Dodat je odeljak `Hours and winners` iz `hours` (`final`/`open`, `Winner:` vs `Top: ... · received only`) i proširen red zdravlja (`Verify mode`, `not replayed`, `mismatches`, `rejected`, `late`, `restarts`).
+
+4. **N4 (`high` — ekran štanda: `verifyMode: "lenient"`, `verify !== "replay"`, `Connecting…`, raspored tabela, skaliranje kule):** **zatvoreno.**
+   - Usklađen je jedan raspored tabela (`tablet@2x.png`, `tablet-1440x900@2x.png`, `docs/dizajn.md` §5): obe stalno jedna pored druge po 5 redova, a kad regruta nema tabela sata zauzima celu širinu do 10 redova.
+   - Dodate su oznake oblika + reči za `verify !== "replay"` (prazan krug + `received` i legenda), status pilula za `verifyMode: "lenient"` (`receiving only — scores are not replayed`) i za gubitak veze (`offline — showing last data`), početni ekran `tablet-povezivanje@2x.png` (`Connecting…`), dinamički plafon kule (`max(1600, ceil(maxVisina / 200) * 200)`) i bedž `+38 more`.
+
+5. **N5 (`medium` — odeljak 9 za task 08: broj parova, budžet `čip + sličica`, vlasništvo crtanja sličica):** **zatvoreno.**
+   - `docs/dizajn.md` §9 eksplicitno navodi minimum 4 para (preporuka 8–12, bar 4 sa po 2 zamke; ponavljanje za test-pakete sa < 4 para) i budžet čipa sa sličicom (sličica 18 px + najviše 4 znaka, ili tekst do 6 znakova bez sličice, ili sama sličica).
+   - §3 jasno dodeljuje crtanje sličica uz čip tasku 05 (`client/src/game/`), dok task 08 u JSON-u navodi samo ime sličice.
+
+### Novi nalazi (na izmenjenim delovima `096c80b..5d9e59b` i rubovima regresije)
+
+Nema novih blokirajućih nalaza. Novi izgled JetBrains IDE-a na svim ekranima (`design/ekrani/*.png`), licencna napomena za Kodee (`CC BY 4.0` na ulazu i ekranu štanda), zvanični JetBrains logo na beloj pločici, mehanika prolazne trake kapija i usklađenost sa `docs/ugovor.md` (`0b82a61`, nacrt 5) prošli su bez regresije.
+
+### Predlozi za `Deferred` (ne blokiraju zatvaranje taska 02)
+
+```
+Nalaz: U pravilima za prolaznu traku kapija (`docs/dizajn.md` §1) nisu eksplicitno navedena tri interna detalja generatora: da se `firstAtPx`/`everyPx` meri do donje ivice trake, da se obične platforme ne postavljaju unutar pojasa između prilazne (`approachPx`) i izlaznih platformi (`exitAbovePx`), i da izlazne platforme imaju trenutnu širinu obične platforme (68 px na `ekrani-igra.html`). (nastalo prepravkom: da)
+Zašto sada ne blokira: `sim/` je jedan deljeni modul u vlasništvu taska 05 koji izvršavaju i telefon i server, pa ovi detalji ne menjaju ugovor ni druge taskove i rešavaju se usput pri pisanju generatora.
+Revisit trigger: Implementacija generatora reda kapija u `sim/` (task 05).
+```
+
+```
+Nalaz: U `docs/ugovor.md` na `0b82a61` (nacrt 5), kod konačnog sata (`final`) polja `winner` i `top` u `hours` mogu se razlikovati i zato što je operater naknadno sakrio igrača, ne samo zato što `top` nije `replay` — dok `docs/dizajn.md` §6 pominje samo razliku zbog `received only`. (nastalo prepravkom: ne — došlo iz novijeg nacrta taska 01)
+Zašto sada ne blokira: Panel operatera u tasku 07 već čita i `winner` i `top`; dovoljno je da prikaže oba reda kad se razlikuju (sa `received only` samo kad `top.verify !== "replay"`).
+Revisit trigger: Izrada bloka `Hours and winners` u `operator/` (task 07).
+```
+
+CONFIRM_READY 02 krug 2
+
