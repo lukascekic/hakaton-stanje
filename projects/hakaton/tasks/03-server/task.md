@@ -1,11 +1,11 @@
-## Za Luku — 2026-12-06 00:59 (task vodi kaludev)
+## Za Luku — 2026-12-06 01:06 (task vodi kaludev)
 
-**Do roka: 11 h.** Granica taska je 02:00. Nova procena: K1 (javna adresa radi) oko 02:15, kraj oko 03:55. Preporuka za Luku: task 04 kreće na K1, ne na zatvaranje.
+**Do roka: 10 h 55 min.** Granica taska je 02:00. Nova procena: K1 (javna adresa radi) oko 02:15, kraj oko 03:55. Preporuka za Luku: task 04 kreće na K1, ne na zatvaranje.
 
-Odlučio lead (lako se vraća; razlozi u Planu): igra ide na svoju Docker mrežu `hakaton-edge`, samo sa Caddy-jem · objava upisuje verziju kao ispravnu tek kad prođu i provere tvog sajta, inače se sama vraća · kopija podataka se povlači pre svake objave.
+Odlučio lead (lako se vraća; razlozi u Planu): igra ide na svoju Docker mrežu `hakaton-edge`, samo sa Caddy-jem · objava upisuje verziju kao ispravnu tek kad prođu i provere tvog sajta, inače se sama vraća · kopija podataka se povlači pre svake objave · alati su Node skripte (`node deploy/ime.mjs`), ne `.sh`: jedan runtime, rade i na Windows-u, i mogu da se probaju lokalno.
 
-Stanje: `izrada, faza 1` — nalazi GPT-a su obrađeni (7 i 5, svi primenjeni osim probe gašenja), plan je u reviziji 2. Kod za fazu 1 piše se u repou; server čeka K0.
-Od poslednjeg puta: `challenge 03` i `falsify 03` gotovi. · K0 je promenjen: **podešavanje Caddy-ja ne lepiš**, nego odgovaraš na pet činjenica. · Na pitanja 2 do 4 odgovor još nije stigao.
+Stanje: `izrada, faza 1` — nalazi GPT-a su obrađeni (7 i 5, svi primenjeni osim probe gašenja), plan je u reviziji 2. Kod faze 1 je u repou, grana `task/03-server`, commit `9d1c77b`. Na serveru još ništa nije menjano; čeka K0.
+Od poslednjeg puta: `challenge 03` i `falsify 03` gotovi. · K0 je promenjen: **podešavanje Caddy-ja ne lepiš**, nego odgovaraš na pet činjenica. · Na pitanja 2 do 4 odgovor još nije stigao. · Kod faze 1 je proban lokalno, bez Docker-a i bez servera: upis traži žeton, broj preživljava `kill -9`, oporavak 216 ms. · Pretraga tajni je prošla proveru na podmetnutim vrednostima; repo, istorija i zapis ove sesije su čisti. · `www.autoservisx.rs` vraća 301 na glavni sajt.
 
 Pitanja (doslovno):
 
@@ -37,7 +37,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazom K0 i o
 **Status:** izrada, faza 1
 **Oznaka:** Deep — okidači: tajne i bezbednost: ssh pristup serveru, ključ operatera, kriterijum 5 (oba pass-a) · veliki domet greške: na istom serveru rade tuđi servisi (oba) · kasni signal: Wi-Fi sale može da proveri samo neko u sali (GPT; kod Claude-a kao drugi način pucanja) · jaka zavisnost od korisnika: šta je na serveru zna samo kaludev (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Sol)
-**Autor okvira:** Claude (Fable) — u grafu je lead bio Claude (Opus); član je 2026-12-06 za `sealed 03` i `reveal 03` izabrao Fable. **Autor plana:** Claude (Fable), 2026-12-06. Autor isporuke upisuje se kad nastane.
+**Autor okvira:** Claude (Fable) — u grafu je lead bio Claude (Opus); član je 2026-12-06 za `sealed 03` i `reveal 03` izabrao Fable. **Autor plana:** Claude (Fable), 2026-12-06. **Autor isporuke:** Claude (Fable); `review 03` zato radi GPT.
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** sam
@@ -46,7 +46,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazom K0 i o
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** kaludev kuca komande K0 na serveru i odgovara na pitanja sa kartice; zatim `continue 03` → Claude (Fable): K0, K0b, pa koraci faze 1 na serveru. Za to vreme lead piše kod faze 1 u repou, grana `task/03-server`.
+**Next step:** kaludev kuca komande K0 na serveru i odgovara na pitanja sa kartice; zatim `continue 03` → Claude (Fable): K0, K0b, pa koraci faze 1 na serveru. Kod faze 1 je u repou, commit `9d1c77b`.
 
 ### Aktivirani elementi
 
@@ -136,6 +136,8 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 ## Plan
 
 *Revizija 2, 2026-12-06 00:59. Autor plana: Claude (Fable). Verzija zahteva `22f961e`; commit koda `23822cb`. Reviziju 1 je pregledao GPT (`challenge 03`, `falsify 03`); odgovor na svaki nalaz je u `claude-pass.md`. Revizija 1 je u istoriji stanja, commit `4a2d38d`.*
+
+*Imena alata: gde plan kaže `deploy/ime.sh`, u repou je `deploy/ime.mjs` i pokreće se sa `node deploy/ime.mjs`. Odluka lead-a, 01:02; razlog je na kartici.*
 
 ### Šta je utvrđeno
 
@@ -255,6 +257,18 @@ Piše ih GPT u `review 03`. Predlog obuhvata: ubijanje procesa usred upisa · ve
 - **Format podataka.** Vraćanje verzije ne vraća podatke. Izmena formata koja nije kompatibilna unazad traži svoj korak; to ide i tasku 06.
 - **`/health`** vraća SHA verzije. Task 04 tako zna šta je na javnoj adresi.
 - **Task 04** može da krene kad prođe K1; ne mora da čeka zatvaranje taska 03. Odlučuje Luka.
+
+### Izrada — dnevnik
+
+*Piše lead. Šta je urađeno, čime je provereno, i šta nije.*
+
+**2026-12-06 01:06 · faza 1, deo u repou · commit koda `9d1c77b`, grana `task/03-server`**
+
+- Urađeno: `deploy/probe/` (probna aplikacija) · `deploy/Dockerfile.probe` · `deploy/compose.yml` · `deploy/check-existing.mjs` · `deploy/kill-test.mjs` · `deploy/scan-secrets.mjs` · `deploy/.env.example`, `deploy/local.env.example`, `deploy/existing.txt.example`.
+- Provereno lokalno, Node 22.23.2, bez Docker-a (nivo 1 samo za logiku koda, ne za server): upis bez žetona 401, pogrešan žeton 401, bez podešenog žetona 503, pogrešna vrednost 400, prevelik zahtev 413 · svi odgovori nose `no-store` · broj preživljava `kill -9` · `kill-test.mjs` u dva prolaza meri 216 i 215 ms, uz zamenu za Docker-ovo ponovno pokretanje · `check-existing.mjs` na živom sajtu: prolazi, pada kad reč nedostaje, pada kad red nestane iz spiska, ne snima polazno stanje ako neka provera već pada · `scan-secrets.mjs --self-test`: sedam podmetnutih obrazaca nađeno, i u JSON zapisu sesije; čist fajl bez nalaza.
+- Samoprovera pretrage je uhvatila dve greške pre upotrebe: vrednost posle `\n` u JSON zapisu nije bila nađena, i sopstveni komentar je davao lažan nalaz. Obe su ispravljene.
+- Pretraga tajni, stvarni prolaz: repo (27 fajlova), istorija (10 commit-a, sve grane) i zapis ove sesije na laptopu (6 fajlova): bez nalaza. Zapisi Air-a van foldera `~/.claude/projects/` nisu pretraženi: neprovereno.
+- Nije urađeno: gradnja image-a nije probana (Docker Desktop nije pokrenut) · ništa na serveru · `deploy.mjs`, `rollback.mjs`, `status.mjs`, kopije i README su faza 2.
 
 ---
 
