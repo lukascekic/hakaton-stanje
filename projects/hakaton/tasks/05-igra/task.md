@@ -6,7 +6,8 @@ Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`3c508e7`** (simu
 
 **Najnovije (10:18), po prvim korisnicima:**
 - **urađeno, `d38ace8`:** najviše 2 odgovora (tri ploče isključene u `tuning.json`); uputstvo na ulaznom ekranu (sijalica, AIR, ime); kod sa štanda je krupan i istaknut kad ga server traži, a PLAY AGAIN se tada povlači;
-- **u toku (pod-agenti Opus, do 10:30):** prva dva reda su probni (`select true`: true/false, `select red`: red/blue), simulacija verzije 6; posle pada odmah ekran sa QR kodom („Bring a friend to revive you"), u JetBrains temi, bez međuekrana.
+- **urađeno, `9485395`:** posle pada odmah ekran sa QR kodom („Bring a friend to revive you", „They scan this code and play 15 s…"), u izgledu IDE-a, bez međuekrana; „Finish round" je malo dugme na dnu;
+- **u toku (pod-agent Opus, do 10:30):** prva dva reda su probni (`select true`: true/false, `select red`: red/blue), simulacija verzije 6.
 - Znak mesta pada se ne radi (tvoja reč).
 
 **Ranije (09:58):**
