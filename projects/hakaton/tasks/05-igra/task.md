@@ -1,22 +1,65 @@
-## Za Luku — 2026-12-05 23:38 (task vodi Luka)
+## Za Luku — 2026-12-06 05:00 (task vodi Luka)
 
-Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
-Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
-Pitanja (doslovno): nema.
-Odluke: nema.
-Posle tvog odgovora: —
-Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass i `reveal` idu dok traje task 04; izrada čeka da se 04 zatvori): `sealed 05` → Claude (Fable) i GPT (Astra).
+**Do roka: 7 h.** Okvir čeka tvoje odobrenje. Izrada i dalje čeka da se zatvori task 04, procena je oko 06:05.
+
+Stanje: `reveal` — oba sealed pass-a su gotova (Claude i Gemini). Oznaka je **Deep**.
+Od poslednjeg puta: Oba pass-a kažu isto: igra stoji ili pada na tome da li igrač u brzini zaista čita čip. Nalazi koji to menjaju:
+- **C2 kakav je sada ne meri ništa.** Igrač koji bira nasumično prolazi ga u 57% slučajeva.
+- **Mesto prave kapije se pamti,** jer svi u istom satu igraju isto seme.
+- **Vremena za čitanje ima više nego što smo mislili.** U varijanti C igrač ima bar oko 3 s, a ne 1 do 1,5 s.
+- **Kostur taska 04 nastavak posle pada (CONTINUE) daje tasku 06,** a folder `sim/` je tvoj. To sam proverio u kodu.
+
+Pitanja (doslovno): devet pitanja; ceo tekst je odmah ispod kartice, u odeljku „Pitanja iz sealed pass-ova". Uz svako je preporuka:
+1. [Claude] Kriterijume 1, 2, 5 i 9 prepisujem po dizajnu? — da
+2. [Claude] Da li mesto prave kapije da zavisi i od toka runde, da se ne pamti? — da, ako bot-test pokaže da se pamti
+3. [Claude] Prag C2 na bar 70% od bar 30 susreta, a rok na kraj faze 1, oko 07:30? — da
+4. [Claude] Za koga je runda od 40 do 90 s? — za čoveka koji igra prvi put; tim daje samo gornju granicu
+5. [Claude] Sme li deo u `sim/` da krene pre nego što se ceo 04 zatvori? — da
+6. [Gemini] Da li umesto starijih kriterijuma važi `docs/dizajn.md`, a C2 meri sve redove bez sijalice? — da
+7. [Gemini] Da li nastavak posle pada u `sim/` (CONTINUE) radi task 05, a ne 06? — da
+8. [Gemini] Prvo tanak deo koji se igra (kapije i roj, sa nacrtom paketa), pa tek onda moći i osećaj? — da
+9. [Gemini] Redosled sečenja: prvo osećaj 5–7, pa kod na platformama, a kapije, sijalica i Air poslednji? — da
+
+Odluke: (A) **Okvir i oznaka Deep**, sa elementima iz tabele „Aktivirani elementi". Preporuka: odobri. (B) **Pitanja 1–9.** Ako se slažeš sa svim preporukama, dovoljan je odgovor „okvir odobren, 1–9 po preporuci".
+Posle tvog odgovora: lead u `continue 05` piše plan sa fazama, checkpoint-ima i testovima, pa `challenge 05` ide Gemini-ju. Ako je odgovor na 7 „da", na tvoj zahtev ostavljam belešku tasku 06: CONTINUE u `sim/` piše 05. Pitanje 7 menja i plan taska 06, pa je dobro da kaludev to vidi pre odgovora.
+Sledeća kapija: tvoj odgovor u `luka.md` ili u chatu, pa `continue 05` → Claude (Fable).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
+
+---
+
+## Pitanja iz sealed pass-ova (doslovno)
+
+*Prepisano iz `claude-pass.md` i `gemini-pass.md`, bez izmena.*
+
+1. [Claude] Da li kriterijume 1, 2, 5 i 9 prepisujem po dizajnu? To znači:
+   - na kraju runde nema brojeva po činovima;
+   - kad je oživljavanje uključeno, posle prvog pada do nove runde idu dva dodira, a „manje od 1 s" se meri od dodira na PLAY AGAIN;
+   - pomoć je sijalica na prvom redu runde i moć IDE;
+   - obavezne su četiri stavke osećaja.
+
+   Preporuka: da.
+2. [Claude] Svi u istom satu imaju isto seme, pa se mesto prave kapije pamti posle jedne runde. Da li da mesto prave kapije zavisi i od toga kako se runda igra? Platforme ostaju iste za sve u satu, a server i dalje tačno ponavlja rundu. Preporuka: da, ako bot-test (a) pokaže da se mesto pamti.
+3. [Claude] C2 sa pragom „bar polovina" prolazi i kad igrači biraju nasumice. Da li prag menjamo na „bar 70% pravih, na bar 30 susreta bez pomoći sa dve kapije", a rok C2 pomeramo sa 06:30 na kraj faze 1 (procena oko 07:30, posle paketa Kotlin)? Preporuka: da.
+4. [Claude] Za koga podešavamo rundu od 40 do 90 s: za tim, koji će igrati najbolje, ili za čoveka koji igra prvi put? Preporuka: za prvi put. Meri se na prve tri runde ljudi koji igru nisu igrali, a tim daje samo gornju granicu: medijana tima do oko 120 s je u redu.
+5. [Claude] Sme li 05 da počne deo u `sim/` (kapije, roj, moći i bot-testovi) čim je spojen deo taska 04 koji pravi `sim/` i P5 prolazi, pre nego što se ceo 04 zatvori? Preporuka: da. Dobija se oko sat vremena, a telefon i ekrani i dalje čekaju zatvaranje taska 04.
+6. [Gemini] Da li za ekran kraja runde, razdvajanje dugmadi posle pada (`tel-pad` vs `tel-kraj`), pravilo za sijalicu i 5. stavku osećaja važi zatvoreni `docs/dizajn.md` (`e9f4f8b`) umesto starijih tačaka u intake-u (AC 2, AC 5, AC 9)? **Preporuka:** da — važi `docs/dizajn.md`, a C2 meri udeo tačnih na svim redovima bez sijalice (`bulb === false`).
+7. [Gemini] Da li `CONTINUE` (potez vrste 3, platforma 200 px, 2 s zaštite i `canContinue` u `replay`) ulazi u task 05 u `sim/`, ili ostaje tasku 06? **Preporuka:** ulazi u task 05 odmah po `docs/dizajn.md` §1, da task 06 uopšte ne dira `sim/` i ne diže `SIM_VERSION` naknadno.
+8. [Gemini] Pošto izrada taska 05 čeka zatvaranje taska 04, a C2 cilja 06:30, da li fazu 1 (kapije + roj + C2) probamo na telefonu odmah sa minimalnim vizuelnim slojem i nacrtom Kotlin paketa, pre izrade moći i osećaja? **Preporuka:** da — najtanji igrivi presek za C2 prvo, pa tek onda faze 2 i 3.
+9. [Gemini] Ako vreme postane tesno posle C2, da li potvrđuješ redosled sečenja: prvo stavke osećaja 5–7 i eventualne oznake IDE sekcija na telefonu, zatim kod na platformama (`platformCode: 0`), a poslednje kapije, IDE sijalica i Air? **Preporuka:** da — jezgro koje se pokazuje u demou seče se poslednje (Pravilo dana 8).
+
+*Pitanja 1 i 6 se preklapaju, ali ih ne spajam: pitanje 1 uključuje i kriterijum 1 (dva dodira), a pitanje 6 uključuje C2 na svim redovima bez sijalice. Pitanja 5 i 8 se takođe ne isključuju: 5 je o tome kada se počinje, a 8 o redosledu.*
 
 ---
 
 # Task: 05-igra
 
 **Tip:** software
-**Status:** intake
-**Oznaka:** *(upisuje `reveal 05`)* — očekivani okidači: slab oracle i zavisnost od korisnika (zabavno je ili nije)
-**Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
+**Status:** reveal — čeka Lukino odobrenje okvira i odgovore 1–9 (od 2026-12-06 05:00)
+**Oznaka:** Deep. Okidači: (1) slab oracle, kasni signal i zavisnost od korisnika: čitanje kapija u brzini, zabava i trajanje runde vide se tek kad ljudi igraju (oba pass-a); (2) ugovor u upotrebi i veliki domet: `sim/` (`SIM_VERSION`, `configFor`, `maxHeight`, CONTINUE) koriste server taska 06 i telefoni u sali, a `client/src/ui/` deli ekrane pada i kraja runde sa `client/src/hall/` (oba). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
+**Lead:** Claude (Fable) · **Reviewer:** Gemini (Neon)
+**Zamena:** Gemini za GPT — sealed i sve dalje kapije drugog modela, zbog limita; Lukina reč uz `reveal 05` (doslovno u `Relayed human input`), 2026-12-06
+**Model lead sesije:** Claude Fable od `reveal 05`, po Lukinoj reči. Claude-ov sealed pass pisao je Claude Opus 5.5. Gemini nije autor ni jednog od njih.
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** svi
@@ -25,17 +68,30 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass i `reveal` idu do
 **Dira:** `sim/`, `client/src/game/`, `client/src/ui/`
 **Zavisi od:** 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · sadržaj stiže iz 08
 **Sesija za slanje:** kandidat — pregled i usmeravanje agenta na osećaju igre
-**Next step:** graf je odobren; `sealed 05` → oba modela, kad su ispunjene zavisnosti.
+**Next step:** Luka odobrava okvir i odgovara na pitanja 1–9; zatim `continue 05` → Claude (Fable).
 
 ### Aktivirani elementi
 
-*Popunjava `reveal 05`, iz okidača koje imenuju sealed pass-ovi.*
+*Upisao `reveal 05`, iz okidača i događaja koje imenuju sealed pass-ovi. Framing diff je u `claude-pass.md`.*
 
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
-| | | |
+| Solution-light sealed pass | Deep | da — Claude i Gemini, 2026-12-06 |
+| Luka odobrava okvir | Deep | ne — čeka |
+| Checkpoint-i u pet polja: C2 preformulisan; jedan sa Lukom posle faze 1 | slab oracle, kasni signal, zavisnost od korisnika (oba) | ne |
+| Rana igriva verzija ili checkpoint sa Lukom | isto (oba) | ne |
+| Checkpoint „prva stvarna upotreba" (C3 iz `00-init`, za igru u sali) | isto (oba) | ne |
+| Review fokus na ugovor i invarijante: isti ishod u Node-u, Chromium-u i WebKit-u (P5 ponovljen sa kapijama, rojem, Air-om i CONTINUE); `SIM_VERSION`; `configFor`; `height ≤ maxHeight(steps)`; zastoj samo u crtanju; granica `ui` i `hall` | ugovor u upotrebi, veliki domet (oba) | ne |
+| Rollout gate: nova verzija simulacije se objavljuje dok sala igra samo uz Lukino odobrenje | ugovor u upotrebi (oba) | ne |
+| Plan, pa `challenge` drugog modela (Gemini) | događaj: softver u tri faze (oba) | ne |
+| Autor koda ≠ autor adversarial testova za `sim/` | događaj: jak izvršni oracle za determinizam i invarijante (Gemini) | ne |
+| Falsifier | — | n/a — uslov nije aktiviran (nema okidača novac, nepovratnost, tajne, lični podaci, migracija ni konkurentnost) |
+| `recommend` i sinteza | — | n/a — uslov nije aktiviran (nijedan pass ne navodi više razumnih alternativa) |
+| Unakrsno ispitivanje | — | n/a — uslov nije aktiviran (nema materijalnog neslaganja) |
+| Provera izvora ili deep research | — | n/a — uslov nije aktiviran |
+| Provera da korisnik može doslovno da izvrši | — | n/a — uslov nije aktiviran |
 
-*Falsifier, ako je aktiviran: `isti poziv` (sa challenge-om) ili `zaseban poziv` (okidač novac, bezbednost ili nepovratnost).*
+*Falsifier nije aktiviran.*
 
 ---
 
@@ -151,3 +207,5 @@ Revisit trigger:
 ## Relayed human input
 
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
+
+- **2026-12-06 oko 04:58, chat sa Claude sesijom lead-a, uz kapiju `reveal 05`:** „Koristimo fable umesto opusa i gemini neon umesto gpt astre zbog limita; reveal 05"

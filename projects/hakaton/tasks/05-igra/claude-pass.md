@@ -76,3 +76,86 @@ Pitanja za Luku:
 - **Dimenzija koju svi testovi drže istom:** seme, jer se u istom satu igra jedno seme. Odmah iza njega su visina ekrana, gde je iPhone SE najteži slučaj za čitanje, i ritam crtanja. Najmanji test koji menja najrizičniju dimenziju je bot (a) koji pamti.
 
 SEALED_READY 05
+
+---
+
+## Framing diff — 05
+
+*Piše lead, Claude, u `reveal 05`, 2026-12-06 u 05:00. Drugi pass je Gemini-jev (`gemini-pass.md`), jer GPT pass nema `SEALED_READY` (zamena po `config.md`). Tvrdnje iz Gemini-jevog pass-a o kosturu taska 04 proverio sam na `origin/task/04-najtanji-put` (`97512ad`), u fajlu `sim/src/index.ts`, nivo 1. Račun ispod je u `q05.mjs` u scratchpad-u ove sesije. Fajl nije u repou, a brojevi su prepisani ovde.*
+
+**Odluke koje smo videli obojica:**
+
+- **Intake se razilazi sa dizajnom.** Oba pass-a navode kriterijum 5 (brojevi po činovima, dugmad), kriterijum 2 (sijalica na prvom redu runde i kroz moć IDE, a ne „pri prvom susretu sa parom") i kriterijum 9 (peta stavka osećaja je „ako ima vremena"). Oba predlažu da važi dizajn.
+- **C2 se meri na redovima bez sijalice.** Gemini to piše u preporuci uz svoje pitanje 1, a ja u svom pitanju 3.
+- **Glavna pretpostavka je čitanje kapija u brzini,** i oba pass-a predlažu proveru zapisom svakog reda kapija.
+- **`sim/` je ugovor u upotrebi:**
+  - `SIM_VERSION`;
+  - `maxHeight` mora da pokrije lansiranje kroz kapiju (1260 px/s) i stepenice Air-a (900 px/s), ako postoji rezervni režim;
+  - isti ishod u WebKit-u i Node-u: ponoviti P5 nad rundama koje imaju kapije, roj, Air i nastavak.
+- **Granica između `client/src/ui/` i `client/src/hall/`** na ekranima `tel-pad` i `tel-kraj` mora da bude jasan poziv, a ne dogovor u hodu.
+- **Korak simulacije ne zavisi od ritma crtanja** (60, 90, 120 Hz). Prekidač `platformCode` je rezerva.
+- **Prvo tanak deo koji se igra.** Gemini: kapije i roj na telefonu pre moći i osećaja. Ja: deo u `sim/` pre zatvaranja taska 04, a stavke osećaja 1 do 4 već u fazi 1. Ova dva predloga se ne isključuju.
+- **Deep, sa ista dva okidača:** slab oracle i zavisnost od korisnika; ugovor u upotrebi.
+
+**Odluke koje sam video samo ja:**
+
+- U jednom satu svi igraju isto seme, pa se mesto prave kapije može zapamtiti (moje pitanje 2).
+- Prag C2 je jednak slučaju, a rok C2 (06:30) ne može da se ispuni (moje pitanje 3).
+- Za koga važi runda od 40 do 90 s: za tim ili za čoveka koji igra prvi put (moje pitanje 4).
+- Izmena u `sim/` dok sala igra šalje runde na `old_version`. Zato predlažem da se posle 08:00 `sim/` menja samo uz Lukino odobrenje.
+- `design/tuning.json` nije u redu „Dira".
+- Kriterijum 1: kad je oživljavanje uključeno, do nove runde idu dva dodira.
+- Kriterijum 4: izmišljena stepenica se zaobilazi, ne ispravlja.
+- Zastoj od 40 do 80 ms na pravoj kapiji sme da bude samo u crtanju.
+
+**Odluke koje je video samo drugi model:**
+
+- **CONTINUE u `sim/`.** Kostur kaže „POWER (task 05) and CONTINUE (task 06) do nothing yet" (red 173) i „CONTINUE is task 06" (red 252); provereno. Po ugovoru je `sim/` Lukin folder, a „Dira" taska 06 ga nema. Faza 2a taska 06 ipak računa da igrač nastavlja „sa iste visine", pa zavisi od toga ko piše nastavak u `sim/` (Gemini-jevo pitanje 2).
+- **Jedinica visine.** Kostur vraća px (`height: s.bestY >> 8`, redovi 218 i 232), a dizajn traži linije od 12 px. Provereno.
+- **`configFor` u kosturu ne gleda težinu** (`configFor(_difficulty)`, red 120); provereno. Treba da pređe na ravnu mapu od 63 ključa iz `tuning.json`. `maxHeight` je samo `jumpVel × steps` (red 127); provereno.
+- **Ivični slučajevi pravila:**
+  - red kapija na 840 px iznad sletanja, uz platforme koje su već napravljene unapred;
+  - Air dok je red već najavljen;
+  - zaštita prvih 15 s posle kapije ili za vreme Air-a;
+  - broj u `tuning.json` koji ne pada na korak jedinica.
+- **Redosled sečenja unutar taska 05** (Gemini-jevo pitanje 4).
+- **Testovi za `sim/`:** adversarial testove ne piše autor koda (događaj „jak oracle").
+- **A/B poređenje `platformCode` 1 i 0** u probi C2.
+
+**Zajedničke pretpostavke koje nijedan nije dokazao (izračunato gde može):**
+
+1. **„Pri kraju runde igrač ima 1 do 1,5 s za čitanje"** napisali smo obojica, po dizajnu. Račun pokazuje da je to vreme dok je *red na ekranu*: na ekranu od 528 px iznad Kodee-ja ostaje 244 px, a 244 px pri 170 px/s traje 1,4 s. U izabranoj varijanti C čipovi su u prozorčiću već od 600 px ispod reda, a do prilazne platforme ima oko 540 px:
+
+   | Penjanje | Od najave do prilazne platforme | Red na ekranu, 640 px | Red na ekranu, 528 px |
+   |---|---|---|---|
+   | 55 px/s (početnik) | 9,8 s | 6,5 s | 4,4 s |
+   | 95 px/s (prosečan) | 5,7 s | 3,7 s | 2,6 s |
+   | 130 px/s (dobar) | 4,2 s | 2,7 s | 1,9 s |
+   | 170 px/s (najbrže običnim skokovima) | 3,2 s | 2,1 s | 1,4 s |
+
+   Penjanje ne raste sa rojem: običnim skokovima ide najviše 170 px/s, pa ni najbrži igrač nema manje od oko 3 s. Zato je rizik „ne stigne da pročita" manji nego što smo oba napisali. Ostaju rizici „bira bez čitanja, jer mu je važnije da preživi" i „pamti mesto". Račun pretpostavlja da se 600 px meri od nogu do donje ivice trake; dizajn to ne kaže izričito. Proverava se zapisom vremena od najave do okidanja u prvoj igrivoj verziji.
+
+2. **Prag C2 „bar polovina", na 30 susreta sa dve kapije.** Igrač koji bira nasumično prolazi ga u 57% slučajeva. Sa pragom od bar 21 od 30:
+   - nasumičan igrač prolazi u 2% slučajeva;
+   - igrač koji stvarno pogađa 75% prolazi u 80% slučajeva;
+   - igrač koji pogađa 70% prolazi u samo 59% slučajeva.
+
+   Zato je 30 susreta donja granica, a 40 je bolje.
+
+3. **Koliko susreta bez pomoći daje jedna runda.** Računao sam simulacijom po pravilu za sijalicu na Normal, uz dve pretpostavke: red sa sijalicom se uvek pogodi, a dva od četiri para imaju dve zamke.
+
+   | Igrač | Bez pomoći | Od toga sa dve kapije | Drugi i treći susret sa istim parom |
+   |---|---|---|---|
+   | početnik (3 reda) | 1,5 | 1,5 | 0 |
+   | prosečan (8 redova) | 3,6 | 2,9 | 2,1 |
+   | dobar (16 redova) | 10,7 | 6,4 | 9,5 |
+
+   Za 30 susreta sa dve kapije treba oko 10 rundi prosečnih igrača, ili oko 20 rundi početnika. Stara definicija C2, „drugi i treći susret sa istim parom", početnike potpuno isključuje.
+
+4. **Runda od 40 do 90 s.** Model iz dizajna daje medijane: početnik 42 s, prosečan 72 s, dobar 106 s, vrlo dobar 142 s. To je model, a ne merenje. Tim posle sati probanja verovatno igra kao „dobar" igrač.
+
+5. **Vreme za izradu.** Sada je 05:00, a do roka ima 7 h. Task 04 se zatvara oko 06:05 (procena sa kartice 04). Po grafu, 05 je gotov najkasnije u 08:30. To ostavlja 2 h 25 min za tri faze, C2 i merenje 15 rundi. Paket Kotlin stiže oko 07:10 (procena za task 08). Ako deo u `sim/` krene ranije, dobija se oko sat vremena.
+
+6. **Da li se mesto kapije ponavlja.** Kostur ima jedan generator slučajnih brojeva za sve (`s.rng`, red 152). Da li se mesto prave kapije ponavlja zavisi od toga kako izrada uzima brojeve iz njega. Proverava se bot-testom (a) iz mog pass-a.
+
+**Materijalno neslaganje:** nema. Unakrsno ispitivanje nije potrebno.
