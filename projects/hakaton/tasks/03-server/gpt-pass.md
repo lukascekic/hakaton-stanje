@@ -159,3 +159,27 @@ REVIEW_READY 03 krug 1
 **Ishod potvrde.** C1 i C2 blokiraju završni `apply 03` dok oporavak ne sačuva usklađenost image-a, potvrđenog zapisa i brave, ili dok se neusaglašenost ne evidentira uz zadržanu bravu.
 
 CONFIRM_READY 03 krug 2
+
+## Confirm 03 — krug 3
+
+**Opseg** — završni. **Fokus** — C1–C5 i neposredne posledice izmena. Verzija zahteva `1c91add`, lokalno stanje `746f37a`, commit koda `92b6cfd`. Na početku kapije, oko 04.05 po beogradskom vremenu, do predaje je ostalo oko 7 h 55 min. Sandbox je blokirao `git pull`. Pokrenuo sam lokalne probe sa zamenama za Docker i HTTPS i stvarnim kodom objave. Kartica još navodi `1157aae` na serveru.
+
+| Nalaz | Ishod i dokaz |
+|---|---|
+| C1 — izgubljena potvrda upisa | **Zatvoren za reprodukovani slučaj.** U lokalnoj probi zapis je zamenjen, a potvrda namerno izostavljena. Ponovno čitanje našlo je novu verziju, alat je završio sa 0, image i `current` su se slagali, a brava je oslobođena. Rollback koristi isti `accept()`. |
+| C2 — izuzetak i ponovna objava istog taga | **Delom zatvoren, i dalje blokira.** Izuzetak posle zamene sada vraća i proverava prethodnu verziju. Ponovna objava prihvaćenog taga popravlja neusaglašenost kad provera vrati negativan ishod. Kad provera baci izuzetak, neusaglašenost ostaje sa slobodnom bravom, D1. |
+| C3 — slanje i otključavanje | **Delom zatvoren.** Podmetnuti nepotpun prijem ostavlja aktivne fajlove netaknute. `unlock` sada uvek traži potvrdu. Delimičan upis pri aktiviranju pojedinačno montiranog `backup.js` i dalje može da ošteti aktivni fajl, D2. |
+| C4 — prazan folder zapisa | **Zatvoren.** Samoprovera sada za prazan folder daje 5. Izmena obrasca za zaglavlja donela je zasebnu regresiju, D3. |
+| C5 — validacija pre aktiviranja Caddy konfiguracije | **Zatvoren u uputstvu.** Kandidat se validira pre kopiranja na aktivnu putanju. Uputstvo čuva neposredno prethodni fajl i kaže kako se vraća. Izvršivost `caddy validate --config /dev/stdin` u stvarnom kontejneru još čeka izlaz tražen na kartici. |
+
+### Nalazi potvrde
+
+1. **High · nastalo prepravkom: da — provera istog taga može osloboditi bravu dok i dalje radi drugi image.** U `deploy.mjs` grana `current === tag` poziva `verify()` pre nego što označi stanje kao neusaglašeno. U izolovanoj probi `current` je bio `aaa1111`, pokrenuti image `zzz9999`, a provera postojećih servisa je bacila izuzetak kakav može dati neuspešan upis snimka. Alat je izašao sa 1, ostavio `zzz9999` i oslobodio bravu. Dok se u toj grani ne potvrdi da zapisani image zaista radi i prolazi provere, voditi je kao stanje koje pri grešci traži povratak ili zadržavanje brave. U dry-run dodati kombinaciju neusaglašenog image-a i izuzetka iz verifikacije.
+
+2. **Medium · nastalo prepravkom: ne — ispravan prijem ne garantuje ceo aktivni `backup.js`.** `ship()` sada verifikuje privremene fajlove, ali za montiranu skriptu radi kopiranje preko aktivnog fajla. U lokalnoj probi svi primljeni zbirovi su prošli. Prekinuo sam samo kopiranje aktivne skripte. Od prethodnog fajla od 31 bajta ostao je novi fragment od 12 bajtova i brava je bila slobodna. To može pokvariti buduće pokretanje servisa kopija. Aktivirati skriptu atomskom zamenom uz kontrolisano ponovno montiranje, ili sačuvati prethodni sadržaj pod bravom i dokazati da je vraćen ako aktiviranje padne. Probu prekinutog prijema dopuniti prekidom tokom aktiviranja.
+
+3. **Medium · nastalo prepravkom: da — popravka lažnog nalaza za putanje propušta žetone sa standardnim Base64 znakom.** U čistom privremenom repou `1157aae` je našao izmišljenu vrednost u zaglavlju probe, dok je `92b6cfd` nad istim zapisom vratio 0. Uzrok je uklanjanje znaka `/` iz celog obrasca za zaglavlja. Odbacivati putanju prema kontekstu generičkog polja, a zadržati prepoznavanje dozvoljenih znakova u poznatim zaglavljima. Samoprovera treba da pokrije i lažni nalaz za putanju i prepoznavanje sintetičkog žetona u zaglavlju.
+
+**Ishod potvrde.** D1 i dalje blokira zatvaranje po invarijanti objave. Popravke upisa i oporavka rade u pokrivenim slučajevima, a naredni krug ima smisla ograničiti na zajednički uslov za puštanje brave, aktiviranje fajlova i regresiju skenera. Po pravilu iz kartice, lead prosleđuje nalaze uz odluku za krug 3. Kompletan dry-run, Caddy proveru i produkcione korake nisam izvršavao.
+
+CONFIRM_READY 03 krug 3
