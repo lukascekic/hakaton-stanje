@@ -5,7 +5,7 @@
 | Nalog | Stanje |
 |---|---|
 | 05-2, igra na ekranu | **gotov i spojen**, `e998a84`: 47/47 testova klijenta; Playwright: spremno za potez za 851 ms uz usporenu mrežu, a WebKit 375×550 se crta bez preklapanja sa zonom za palac. Urađene su i stavke osećaja 5–7 |
-| 05-3, ekrani i sala | pri kraju, 4 commit-a |
+| 05-3, ekrani i sala | **gotov i spojen**, `d4a069c`. Lead je posle spajanja počistio privremene tipove, a `onFrame` sada predaje i poteze, pa regrut javlja tačno u koraku 900. Grana `task/05-igra` je na `600b65e`: `tsc`, lint, 67/67 testova klijenta i build prolaze. Playwright 05-3: od PLAY AGAIN do prvog poteza 1–2 ms, bez učitavanja. Pad i nastavak nisu probani rukom u pravom browseru |
 | 05-1, simulacija | radi, prvi commit (`cab42cf`, testovi još nisu ažurirani) |
 
 Nalog 05-4 za Gemini je spreman (`nalozi/05-4.md`, `951b66a`). Šalje se kad se 05-1 spoji.
