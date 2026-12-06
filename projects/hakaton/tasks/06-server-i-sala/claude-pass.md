@@ -352,3 +352,26 @@ Po kaludev-ovoj reči „kreni 06 bez 04" grana `task/06-server-i-sala` polazi o
 Uz to: stari test mrežnog dela je lažnim serverom slao ugovor 3; sada šalje tekući, jer se odgovor starijeg ugovora posle B2 namerno ne briše.
 
 **Posle obrade:** testovi: server 116, telefon 92, simulacija 40, iPad 51, panel 17, `tsc`. **Prepravka materijalna: da.** Krug 1 je gotov, sa oba poziva. Sledi `confirm 06` (krug 2), kod Sol-a, za ispravke iz oba poziva.
+
+---
+
+## Apply — 06, krug 2 (confirm)
+
+*`apply 06`, 2026-12-06 08:38. **Do roka je ostalo 2 h 37 min.** Verzija zahteva: `c02a93a`. `gpt-pass.md` ima „Confirm 06 — krug 2" i `CONFIRM_READY 06 krug 2`. Kod posle obrade: `bda9d47`, sa najnovijim taskom 05 (`63b7e06`, simulacija verzije 3) i taskom 07 (`442debe`). Lead: Claude (Opus 5.5).*
+
+| Nalaz | Ishod |
+|---|---|
+| A1, A3, A4, A6, B1, B4 | zatvoreni u potvrdi |
+| A2 | **zatvoren spajanjem**: ispravka je u kodu taska 05 (`845e899`, `client/src/main.ts` koristi `frozen.pack`), sada na grani taska 06. U browseru nije proveravano |
+| A5, stari zapisi bez `requested` | **Deferred**: na javnoj adresi takvi zapisi postoje samo od pre `6b7cfd8`; ponovljen zahtev se za njih poredi posle istog koraka gašenja, kao ranije |
+| A7, ime iz prvog položaja | **primenjeno; ranije osporavanje povlačim.** Ugovor, odeljak 2, doslovno kaže da server igrača upoznaje „iz prve runde ili prvog položaja koji stigne". Prvi položaj sada upisuje `player_named`, jednom po igraču, bez ključa; sam položaj se i dalje ne čuva. Test pada bez ispravke |
+| A7, spisak igrača na panelu | **Deferred**: `GET /api/op/players` nabraja igrače sa rundom; igrač samo sa kule se tu pojavi posle prve runde, a do tada se sakriva po ID-ju |
+| B2, B3 | zatvoreni delom u potvrdi; ostatak su C1 i C2 |
+| C1 medium | **Deferred, uz pravilo vraćanja**: verzija na koju se vraća posle sledeće objave je `5c1612a`, koja prima regrutov izveštaj do 1800 poteza. Dok je prethodna `6b7cfd8`, vraćanje bi odbilo gust izveštaj regruta; poziv tada istekne, runda se šalje bez nastavka. Ne dira kriterijume 1 do 9 |
+| C2 medium | **primenjeno**: `record` obuhvata i sam upis; svaka greška od upisa do izmene stanja zaustavlja proces. Test sa greškom posle COMMIT-a (Sol-ova proba) pada bez ispravke |
+
+**Prepravka materijalna: ne** — dve male ispravke sa testovima i spajanje. Ništa nije osporeno, ništa blokirajuće ne ostaje; srednji nalazi koji ne diraju kriterijume su u `Deferred` (pravilo tima za review taskova izrade, `.workflow/config.md`).
+
+**Posle obrade, sve provere nad `bda9d47`:** testovi: server 119, telefon 105, simulacija 80, iPad 51, panel 17, lint, `tsc`, gradnja. Oživljavanje od kraja do kraja preko pravog servera (`tools/revive.mjs`, simulacija 3): pad, regrut, nastavak do 1622, server ponovio istu visinu, dozvola potrošena. Rad bez mreže: 10 od 10.
+
+**Zatvaranje čeka odluku G** (kartica): spajanje u `main` sa sobom nosi i kod taskova 05 i 07, čiji pregledi još traju.
