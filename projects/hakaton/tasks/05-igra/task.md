@@ -1,28 +1,25 @@
-## Za Luku — 2026-12-06 08:23 (task vodi Luka)
+## Za Luku — 2026-12-06 08:31 (task vodi Luka)
 
-**Do roka (11:15): 2 h 52 min — manje od tri sata.** Po pravilu 5 nova izrada više ne počinje: ostaju popravke na putu koji se pokazuje i dovršavanje provere. Sve što je rađeno posle 08:15 bile su popravke onoga što si video u igri.
+**Do roka (11:15): 2 h 44 min.** **Luka je u 08:25 svesno zaobišao pravilo 5** (nova izrada ispod tri sata): rad staje u **10:15**, sat pre predaje. U ovom tasku se to više ne pita.
 
-Stanje: `apply, krug 1 primenjen` — sve je spojeno na `task/05-igra`, commit **`845e899`**. Svi testovi (sim 80, od toga 33 adversarial; server 111; klijent 94), lint, tipovi, build i poklapanje telefona i servera (12/12) prolaze.
-- **Simulacija, verzija 3:**
-  - oba high nalaza su popravljena;
-  - svih 33 adversarial testa prolazi;
-  - platforme se više ne preklapaju. Na 200 semena bilo je 4864 preklapanja, a sada nema nijednog. Najčešće je stepenica Air-a stajala u traci kapija, ili je obična platforma bila odmah ispod prilazne.
-- **Tvoje primedbe posle igranja**, sve urađene:
-  - engleski: paketi taska 08, tekstovi;
-  - Kodee crtan po okviru lika;
-  - dugme AIR tačkicama;
-  - oživljavanje podrazumevano uključeno. Ako je panel na serveru već sačuvan sa isključenim oživljavanjem, uključi ga u panelu.
-- **Ugovor v4:** MOVE u svakom koraku, pa nema kašnjenja palca.
+Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`63b7e06`**. Prolaze svi testovi (sim 80, od toga 33 adversarial; server 111; klijent 98), lint, tipovi, build i poklapanje telefona i servera 12/12.
 
-**Tvoje pitanje (08:19), „Kodee padne, a ne umre":** to je namerno, i važi samo prvih 15 s runde (dizajn §1, „Zaštita prvih 15 sekundi"). U tom vremenu nema roja, a pad vraća Kodee-ja na najvišu platformu koju je dotakao. Tako početnik sigurno preživi 15 s, a regrut sigurno odigra 900 koraka koje traži oživljavanje. Posle 15 s prvi pad završava rundu, ili otvara ekran za oživljavanje. Na verziji koja je sada na serveru povratak je ponekad vodio u prazan prostor, pa je Kodee bio vraćan ukrug; to je bio high nalaz, i popravljen je u verziji 3.
+**Najnovije (08:30), provereno u pravom Chromium-u preko lokalnog servera:**
+- **Nadimak se menja u kodu:** dodirneš ime u redu `val player = "…"`, upišeš novo, pa Enter; ispod piše `// saved`. Server ga čuva (`POST /api/player`), a telefon ga zadržava tek kad server potvrdi. Ime koje pravila odbijaju se ne šalje.
+- **Zaštita prvih 15 s se vidi:** linija panela Problems je zelena, a pored broja piše `// protected 13 s` i odbrojava. Isto važi i 2 s posle oživljavanja.
+
+**Ranije u krugu:**
+- simulacija verzije 3: oba high nalaza popravljena, platforme se više ne preklapaju (pre popravke 4864 preklapanja na 200 semena);
+- engleski tekstovi, Kodee bez skakanja pri promeni slike, AIR tačkicama;
+- oživljavanje podrazumevano uključeno;
+- ugovor v4, bez kašnjenja palca.
 
 Pitanja (doslovno):
-1. [Claude] Da li kaludev sada objavljuje `845e899` (verzija 3 i sve izmene iznad), a `confirm 05` ide uporedo? Preporuka: da. Popravlja dve high greške pre nego što sala stvarno igra. Runde sa telefona na kojima je još verzija 2 dobiju `old_version`, a stranica se sama ponovo učita.
-2. [Claude] Zaštita prvih 15 s se na ekranu ne vidi, pa izgleda kao greška. Da li da dodam mali znak: „protected 12 s" u gornjoj traci, koji odbrojava? Preporuka: da, ali to je nova izrada posle granice od tri sata, oko 15 minuta, samo u crtanju. Ako ne, ostaje kako jeste.
+1. [Claude] Da li kaludev sada objavljuje `63b7e06` (verzija 3 i sve izmene iznad), a `confirm 05` ide uporedo? Preporuka: da. Popravlja dve high greške pre nego što sala stvarno igra. Runde sa telefona na kojima je još verzija 2 dobiju `old_version`, a stranica se sama ponovo učita.
 
-Odluke: pitanja 1 i 2.
-Posle tvog odgovora: na „da" za 1 javljaš kaludev-u (ili meni, pa upisujem belešku tasku 06) da objavi `845e899`. Na „da" za 2 dodajem znak i on ide u istu objavu, ako stigne pre nje.
-Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit `845e899`. Šalješ ti ili Jana; ne čeka tvoje odgovore.
+Odluke: pitanje 1. Pitanje 2 („protected" znak) je odgovoreno „da" i urađeno.
+Posle tvog odgovora: na „da" javljaš kaludev-u da objavi `63b7e06`, ili kažeš meni, pa upisujem belešku tasku 06.
+Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`63b7e06`**. Šalješ ti ili Jana; ne čeka tvoje odgovore. Ako je Gemini već krenuo na `845e899`, razlika (nadimak i znak zaštite) ulazi u završni review.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -420,7 +417,7 @@ Prepravka materijalna: da — krug 1: 2 high, 2 medium, 2 low i 4 pala adversari
 - `maxHeight` je gruba granica, najveća brzina naviše × broj koraka.
 
 **Review krug: 2** (opseg: faza 1) · `confirm 05` → Gemini (Neon) · 2026-12-06 08:22
-Šta se pregleda: grana `task/05-igra`, commit `845e899`, u odnosu na `e0a5d4c` (krug 1). Ulazi:
+Šta se pregleda: grana `task/05-igra`, commit `63b7e06` (ranije `845e899`; dodati su promena nadimka u redu `val player` i znak zaštite prvih 15 s), u odnosu na `e0a5d4c` (krug 1). Ulazi:
 - **Primena nalaza kruga 1:**
   - simulacija verzije 3 (`efadbfc`, spojeno u `5f5871c`): R1, R2, R3, R4 i A1–A2; uz to nema preklapanja platformi (`CLEAR_PX`), testovi `sim/test/review.test.ts` i `sim/test/overlap.test.ts`;
   - klijent, R5 i R6 (`5f9d2d3`);
@@ -490,3 +487,4 @@ Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `run
 - **2026-12-06 oko 08:18, isti chat:** „Jos jedna stvar, dugme air za aktiviranje moci neka ima font od Air-a (onaj font sa tackicama)" — lead: slova „AIR" na dugmetu crta igra od tačkica (5×7), bez fajla fonta; Airov font ni znak nisu u repou ni na stranici JetBrains brenda.
 - **2026-12-06 oko 08:22, isti chat:** „Neka ozivljavanje podrazumevano bude ukljuceno" — lead: `DEFAULT_SETTINGS.reviveEnabled = true` u `server/src/state.ts`, `6e05242`.
 - **2026-12-06 oko 08:19, isti chat:** „Jos jedna stvar, na trenutnoj verziji koja je na serveru, kada kodi padne sa platforme (udari u crvenu liniju), prezivi par puta, ne umire odmah. Jel ovo namerno?" — lead: namerno u prvih 15 s (dizajn §1); ponovljeni povratak u prazninu je bio high nalaz, popravljen u verziji 3; pitanje 2 na kartici (vidljiv znak zaštite).
+- **2026-12-06 oko 08:25, isti chat:** „Jos jedna stvar, omoguci korisniku da menja nickname, i to u kodu (izmena val player); Radim bypass pravila, stajemo sat vremena pre predaje; 2. da;" — lead: pravilo 5 (nova izrada ispod tri sata) Luka svesno zaobilazi; rad staje u 10:15, sat pre predaje; u ovom tasku se više ne pita. Pitanje 2 („protected" znak) i promena nadimka: `63b7e06`.
