@@ -199,3 +199,23 @@ Zaključak: igrač prilazi na oko pola metra. Za štand je to prihvatljivo, ali 
 | F4 QR i degradacija | medium | **Primenjen delimično.** Primenjeno: bela pozadina, crni moduli, `shape-rendering="crispEdges"`, mirna zona 4 modula, ista referenca na QR čvor posle 10 čitanja, jedno osvežavanje stranice kad je `X-Contract-Version` veći od našeg (zaštita u `sessionStorage`). **Osporeno:** poređenje sa „poznatim referentnim vektorom". Nezavisnog enkodera ni dekodera bez mreže i bez nove zavisnosti nemamo, a vektor iz iste biblioteke ništa ne dokazuje. Umesto toga: biblioteka se prepisuje bez izmena, a otisak fajla se poredi sa izvorom. Skeniranje ostaje nepotvrđeno (A). |
 
 **Obim posle odgovora F („ne"):** izrada staje u 08:15. Pravilo 8 određuje šta ulazi: ekran štanda celim putem, pa na panelu podešavanja, START NEW EVENT, brojevi i link; sati, Hide i pretraga se seku prvi. Ostatak nalaza za panel važi za ono što se stigne.
+
+---
+
+## Apply — 07, krug 1
+
+*Claude (Opus), 2026-12-06 08:00. Nalazi su u `gemini-pass.md`, „Review 07 — krug 1" (kod `8e0002e`).*
+
+| Nalaz | Težina | Ishod |
+|---|---|---|
+| R1 red na granici od 8 s se gubi | medium | **Primenjen.** Red koji stigne kad je tabela već na svojoj granici, ili posle nje, ostaje na čekanju za sledeću tabelu i tamo zasvetli punih 3 s. Tabela koja je osvetlila red računa se kao prinudna, pa kula posle nje traje punih 5 s. Tri nova testa padaju na starom kodu i prolaze na novom. |
+| R2 `GET /api/op/players` bez vremenskog ograničenja | medium | **Primenjen.** Jedno ograničenje od 8 s pokriva oba čitanja, a skida se u `finally`. Test u tri browsera: čitanje igrača koje nikad ne dobije odgovor ne zaustavlja panel. |
+| R3 `Lock` i 401 ostavljaju link sa ključem prikaza | medium | **Primenjen.** Bez podataka panel briše `href` linka, sate, igrače i poruke, i zatvara potvrdu reseta; lista igrača se briše i iz memorije. Test u tri browsera: posle 401 nema linka sa `#k=` ni liste igrača. |
+| R4 stari `changeId` reseta posle izgubljenog odgovora | medium | **Primenjen.** Kad čitanje stanja pokaže veći `epoch`, reset na čekanju je gotov: `changeId` se briše, a ako je odgovor bio izgubljen, potvrda se zatvara uz poruku „New event started". Test u tri browsera: izgubljen odgovor, pa sledeći START NEW EVENT pokreće novi događaj sa novim `changeId`. |
+| R5 širok filter i regex | low | **Primenjen** deo 1: tokom snimka ekrana se ne broje samo poruke o stilu. **Osporen** deo 2: `eval\(` bez `\b` je stroži, ne slabiji; hvata i `(eval(x))` i `;eval(x)`, jer traži niz bilo gde. |
+| R6 rekord tačno na vrhu ose | low | **Deferred** (u `task.md`). |
+| R7 forma posle SAVE, `recordView`, predug `joinUrl` | low | **Primenjen** (1): forma se puni iz odgovora 200. (2) `recordView` ostaje: pokrivaju ga testovi iz taska 04, a ne smeta. **Primenjen** (3): predug `joinUrl` ostavlja prazan okvir za QR i ne zaustavlja ekran. |
+
+Prepravka materijalna: ne. Izmene su ciljane, oko 60 redova koda i testovi.
+
+**Sledeće:** `confirm 07` → Gemini. Nalazi srednje težine diraju kriterijum 3 i bezbednost, a autor ne zatvara svoju proveru. Spisak pre spajanja: provera 401 na pravom serveru je urađena testovima servera taska 06, na spoju sa granom 07 (`07-proba-06`, 26 testova).

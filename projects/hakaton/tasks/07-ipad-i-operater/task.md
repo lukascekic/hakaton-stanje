@@ -1,29 +1,26 @@
-## Za Luku — 2026-12-06 07:30 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 07:55 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 3 h 45 min.** Izrada je gotova u 07:25, pre granice 08:15 (odgovor F).
+**Do roka: 3 h 20 min.** Posle 08:15 nema nove izrade (odgovor F); ovo su popravke posle pregleda.
 
-**Odlučio lead (lako se vraća; razlozi u „Odluke lead-a" i „Primopredaja"):**
-- vremena je bilo, pa je urađena i lista igrača sa Hide; ona je jedini način da operater skloni ružan nadimak sa ekrana štanda;
-- QR je gotova biblioteka (Project Nayuki, MIT); test proverava da je ista kao izvorna, uz jednu reč razlike po prostoru imena;
-- da li se spisak za operatera može izvesti doslovno, proverava test u tri browsera, jer štoperice nema (D).
+**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Apply — 07, krug 1"):**
+- svih sedam nalaza pregleda je obrađeno: šest primenjeno, jedan deo osporen, jedan sitan u „Deferred";
+- 401 na pravom serveru, iz spiska pre spajanja, proveren je testovima servera taska 06 na spoju sa granom 07.
 
-Stanje: izrada je gotova; čeka `review 07`. Kod je na grani `task/07-ipad-i-operater`, commit `8e0002e`.
+Stanje: `review` krug 1 je obrađen; čeka `confirm 07`. Kod je na grani `task/07-ipad-i-operater`, commit `442debe`.
 Od poslednjeg puta:
-- ekran štanda i panel su napravljeni po skicama. Ime je svuda Kodee Jump, a tekst na engleskom;
-- prolazi 65 testova `tablet/` i `operator/`, i ceo `npm test` i `npm run check`;
-- u WebKit-u, Chromium-u i Firefox-u prolazi 60 provera ekrana štanda i 39 provera panela. Novi upis je na tabeli za 0,3 do 0,8 s, a ekran se posle pada servera vraća bez dodira;
-- čitljivost sa 3 m, skeniranje QR-a i vreme panela nisu provereni (A, D).
-
-**Uporedo sa pregledom, Luka (oko 5 min, checkpoint 2 nad pravim serverom):** kod 07 i servera iz taska 06 je spojen u `C:\Users\Luka\hakaton-wt\07-proba-06`. Spoj je izgrađen i ne šalje se na GitHub.
-1. Otvori nov PowerShell i ukucaj `cd C:\Users\Luka\hakaton-wt\07-proba-06`, pa `npm run serve`. Ne kroz `!` u Claude sesiji: tamo bash gubi `\` iz putanje.
-2. U Safari-ju otvori `http://localhost:8080/operator/`, ključ je `dev-operator-key`, pa Connect i Open booth screen.
-3. Ugasi server (Ctrl+C), sačekaj 5 s, pa ga ponovo pokreni.
-4. Reci mi jednu rečenicu: šta je pisalo na ekranu štanda dok server nije radio, i da li se ekran vratio sam.
+- Gemini je našao 4 srednje i 3 sitne greške. Srednje su popravljene, svaka sa testom:
+  · nov red na granici od 8 s se gubio;
+  · panel je mogao da stane kad čitanje igrača ne dobije odgovor;
+  · posle Lock je link sa ključem prikaza ostajao u stranici;
+  · posle izgubljenog odgovora reseta, sledeći START NEW EVENT ne bi pokrenuo novi događaj;
+- prolazi 68 testova `tablet/` i `operator/`, i testovi u tri browsera;
+- checkpoint 2 nad pravim serverom ide kad se spoje 06 i 05 (tvoja odluka);
+- kod sa štanda se vidi samo kad je na panelu uključeno „Booth code required". Inače veći QR zauzima njegovo mesto, po dizajnu §5.
 
 Pitanja: nema.
 Odluke: nema novih.
 Posle tvog odgovora: —
-Sledeća kapija: `review 07` → Gemini (Neon), `Opseg: završni`, sa odeljkom za bezbednost (odluka E); kapiju šalje Jana. Uporedo Luka radi checkpoint 2. Zatim `apply 07` → Claude (Opus).
+Sledeća kapija: `confirm 07` → Gemini (Neon); kapiju šalje Jana. Zatim `apply 07` → Claude (Opus): zatvaranje i spajanje u `main`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -32,7 +29,7 @@ Sledeća kapija: `review 07` → Gemini (Neon), `Opseg: završni`, sa odeljkom z
 # Task: 07-ipad-i-operater
 
 **Tip:** software
-**Status:** review, krug 1 — izrada gotova 07:25 (`8e0002e`); čeka `review 07` (Gemini)
+**Status:** review, krug 2 — nalazi kruga 1 obrađeni; čeka `confirm 07` (Gemini)
 **Oznaka:** Deep. Okidači:
 1. slab oracle i jaka zavisnost od korisnika: kriterijume 2 i 6 meri čovek koji ekran nije pravio (oba pass-a). Jana je odbila te provere (odluke A i D). Kriterijumi 2 i 6 zato ostaju nepotvrđeni;
 2. tajne i bezbednost: panel drži `OPERATOR_KEY` u browseru i prikazuje nadimke koje piše bilo ko (oba). Sužen odlukom E;
@@ -51,7 +48,7 @@ Sledeća kapija: `review 07` → Gemini (Neon), `Opseg: završni`, sa odeljkom z
 **Dira:** `tablet/`, `operator/`
 **Zavisi od:** 01 (ugovor) i 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · podatke daje server iz 06; do tada primeri iz `docs/ugovor.md`
 **Sesija za slanje:** kandidat — operater koji igru nije pravio izvodi start, promenu paketa i reset
-**Next step:** `review 07` → Gemini (Neon), `Opseg: završni`, kod `8e0002e` na grani `task/07-ipad-i-operater`; uporedo checkpoint 2 kod Luke (uputstvo na kartici). Zatim `apply 07` → Claude (Opus): nalazi, ishod checkpoint-a 2, spisak pre spajanja, spajanje u `main`.
+**Next step:** `confirm 07` → Gemini (Neon), kod `442debe` na grani `task/07-ipad-i-operater`. Zatim `apply 07` → Claude (Opus): zatvaranje i spajanje u `main` po `CLAUDE.md`. Checkpoint 2 nad pravim serverom ide posle spajanja taskova 06 i 05 (Luka, 07:44).
 
 ### Aktivirani elementi
 
@@ -330,12 +327,12 @@ Koraci idu obrnutim redom seče.
 
 ### Rollout gate — spisak pre spajanja u `main` (odluka E)
 
-- [ ] `/api/op/*` bez ključa daje 401, nad pravim serverom iz checkpoint-a 2.
-- [ ] Ključ operatera nije u adresi, u konzoli ni u tekstu stranice.
-- [ ] `#k=` nestaje iz adrese posle učitavanja.
-- [ ] Statički test za `innerHTML` i srodne prolazi.
-- [ ] CSP je u oba `index.html`, a u konzoli nema CSP grešaka, u tri engine-a.
-- [ ] `npm test`, `npm run check` i Playwright prolaze.
+- [x] `/api/op/*` bez ključa daje 401: testovi servera taska 06 (`server/test/op.api.test.ts`, `api.test.ts`, 26 testova) na spoju sa granom 07, `07-proba-06`, 08:00.
+- [x] Ključ operatera nije u adresi, u konzoli ni u tekstu stranice (`operator/test/e2e.mjs`, tri engine-a).
+- [x] `#k=` nestaje iz adrese posle učitavanja (`tablet/test/e2e.mjs`).
+- [x] Statički test za `innerHTML` i srodne prolazi.
+- [x] CSP je u oba `index.html`, a u konzoli nema CSP grešaka, u tri engine-a.
+- [ ] `npm test`, `npm run check` i Playwright prolaze — ponavlja se na commit-u koji se spaja.
 - [ ] Spajanje ide po `CLAUDE.md`, „Ulazak u `main`".
 
 ### Review
@@ -456,7 +453,7 @@ Oracle / provera:
   - server na localhost pokreće Luka; komandu daje lead kad stigne do ovog koraka;
   - Playwright protiv localhost-a, i Luka jednom pogleda ekran u Safari-ju
 Uslov za stop ili rollback: oblik odgovora se razlikuje od ugovora → stop. To je nalaz za task 06; ugovor važi
-Ishod: čeka Luku. Spoj 07 i 06 (`7a310fd`) je u `C:\Users\Luka\hakaton-wt\07-proba-06`: izgrađen, 63 testa `tablet/` i `operator/` prolaze. Uputstvo je na kartici.
+Ishod: pomeren. Luka, 07:44: test se radi kad se spoje 06 i 05, da se vidi i igra. Spoj 07 i 06 (`7a310fd`) je u `C:\Users\Luka\hakaton-wt\07-proba-06`: izgrađen, a 63 testa `tablet/` i `operator/` prolaze. Provera 401 je urađena testovima servera; vidi spisak pre spajanja.
 ```
 
 **Checkpoint 3 — kraj faze 2**
@@ -484,7 +481,7 @@ Ishod: prošao nad lažnim API-jem, 2026-12-06 07:25 (`node operator/test/e2e.mj
 ## Review
 
 Opseg: završni
-Review krug: 1
+Review krug: 2
 Kod: grana `task/07-ipad-i-operater`, commit `8e0002e` (od `origin/main` `97ea51e`). Stanje: verzija zahteva iz commit-a kartice.
 Fokus:
 1. Usklađeni kriterijumi 1–8 i ugovor §7 i §8. Pravilo B je u `tablet/src/rotation.ts`.
@@ -497,7 +494,8 @@ Fokus:
    - komande: `changeId` po telu, zaključano dugme, potvrda reseta;
    - Hide.
 3. Adversarial testovi (Gemini): oporavak posle pada servera, I8, kriterijum 3.
-Prepravka materijalna: —
+Krug 1: Gemini, `REVIEW_READY 07 krug 1`. Obrada je u `claude-pass.md`, „Apply — 07, krug 1": 4 medium primenjena, R5 delom osporen, R6 u „Deferred".
+Prepravka materijalna: ne
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -508,6 +506,12 @@ Odluka za krug N (opseg): *(nastavi · promeni pristup · stani — prihvata riz
 ## Deferred
 
 *(Samo research/decision. Svaka stavka mora imati revisit trigger.)*
+
+```
+Nalaz: R6 (review 07, krug 1, low). Kad je visina rekorda tačno na vrhu ose (1600, 1800, 2000…), natpis rekorda i Kodee vire iznad kule, preko traka kartica.
+Zašto sada ne blokira: retko je, jer visina mora biti tačno okrugla; tekst se i dalje čita, a izgled se seče poslednji (pravilo 8).
+Revisit trigger: neko u demou ili na štandu stigne tačno do 1600, 1800 ili 2000 linija, ili posle predaje.
+```
 
 ```
 Nalaz:
@@ -532,3 +536,5 @@ Revisit trigger:
 
 - **Beleška iz taska 05-igra (lead taska 05, Claude), 2026-12-06 06:42, na Lukin zahtev.** Luka, u chatu sesije taska 05, na pitanje „Da li da upišem beleške drugim taskovima?": „da, posalji beleske". Šta to znači za task 07: ime igre je **Kodee Jump** (`docs/dizajn.md` §7), a u `main` u fajlovima taska 07 još piše staro ime: `tablet/index.html`, red 6 (`<title>Kodee skače — štand</title>`), i `operator/index.html`, red 7 (`<title>Kodee skače — panel</title>`). Na to je ukazao lead taska 04. Task 05 menja ime samo u svojim fajlovima (`client/index.html`, `client/src/ui/`).
 - **Luka, 2026-12-06 oko 07:00, chat (Claude sesija), uz kapiju `continue 07`; odgovor na pitanje F sa kartice od 06:35:** „Odgovor: ne, jer postoji sansa da ostanemo bez tokena i budemo morali da cekamo do 8:30 za reset; ime treba da bude Kodee Jump (ispravi ako nije); continue 07"
+- **Luka, 2026-12-06 oko 07:44, chat (Claude sesija), uz kapiju:** „apply 07; a ovaj test radimo kada se merguju 06 i 05, da se vidi i game deo"
+- **Luka, 2026-12-06 oko 07:50, chat (Claude sesija), pitanje:** „I jos jedna stvar, gde su booth codes na ipad ekranu? Ne vidim ih". Odgovoreno u chatu: kod je na ekranu samo kad server šalje `bank.code`. Server iz `main` uvek šalje `null`, a server taska 06 kod šalje tek kad je na panelu uključeno „Booth code required".
