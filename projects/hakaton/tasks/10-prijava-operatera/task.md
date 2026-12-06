@@ -1,17 +1,19 @@
-## Za Luku — 2026-12-06 10:41 (task vodi kaludev)
+## Za Luku — 2026-12-06 11:11 (task vodi kaludev)
 
-**Odlučio lead (lako se vraća):** oba nalaza iz GPT-ovog poziva A su primenjena (`5e064f3`):
-- čitanje ključem alata sada stvarno ništa ne upisuje;
-- dva mesta u ugovoru koja su još opisivala stari ključ su ispravljena.
+Stanje: `closed`. Kod je u `main`, `06cf389`, potvrđeno u `origin/main`. Server se nije menjao: na javnoj adresi i dalje radi stara verzija, sa ključem operatera, dok se ne objavi.
+Od poslednjeg puta:
+- K3 je prošao: kaludev se prijavio pravim Google nalogom, lokalno, posle ispravke vlasnika u probnoj bazi;
+- B1 i B2 su prihvaćen rizik („samo blockere"), u `decisions.md`.
 
-Stanje: review, krug 1. Poziv A je obrađen; poziv B (podaci, lični podaci, bezbednost) još nije urađen.
-Od poslednjeg puta: `npm test` 433/433, `tsc` prolazi, sken tajni bez nalaza za Google.
+**Za objavu, posle predaje** (`deploy/README.md`, „Prijava u panel"):
+1. u `/srv/hakaton/.env` proveri `OWNER_EMAIL` i upiši svež `DISPLAY_KEY`;
+2. `node deploy/deploy.mjs`;
+3. prijava i nov link za iPad;
+4. K1, drugi deo: kontrolna vrednost u dnevniku Caddy-ja.
 
-Pitanja (doslovno): nema.
-**Za tebe:** K3 (prava Google prijava lokalno) još nije javljen. Komanda i četiri koraka su u prethodnoj poruci i pod `## Checkpoints`; sada je na grani `5e064f3`. Pre K3 povuci granu: `git pull`.
-Odluke: —
-Posle tvog odgovora: lead upisuje ishod K3.
-Sledeća kapija: `review 10` → GPT (Sol), poziv B istog kruga. Isti poziv potvrđuje A1 i A2 nad `5e064f3`. Zatim `apply 10` → Claude (Opus).
+Nema akcije za Luku.
+
+Sledeća kapija: za task 10 nema.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -20,7 +22,7 @@ Sledeća kapija: `review 10` → GPT (Sol), poziv B istog kruga. Isti poziv potv
 # Task: 10-prijava-operatera
 
 **Tip:** software
-**Status:** review, krug 1 — poziv A obrađen (`5e064f3`), poziv B čeka; K3 kod kaludev-a
+**Status:** closed — 2026-12-06 11:10, kod u `main`, `06cf389`; B1 i B2 prihvaćeni kao rizik (kaludev)
 **Oznaka:** Deep (`reveal 10`, 09:17; dopunjeno u 09:32). Okidači:
 - tajne i bezbednost: prijava, admini, ključevi prikaza, pristup panelu na javnoj adresi (oba pass-a);
 - ugovor u upotrebi: odeljak 8 koriste panel, alati i testovi, a pravilo „pristup pre sačuvanog ishoda" već postoji (oba);
@@ -39,7 +41,7 @@ Sledeća kapija: `review 10` → GPT (Sol), poziv B istog kruga. Isti poziv potv
 **Otvoren:** 2026-12-06 08:55
 **Dira:** `server/src/` (prijava, admini, putanje `/api/op/*`, ključ prikaza, `env.ts`, događaji) · `operator/src/` (admin panel) · `tablet/`, samo ako opoziv linka traži izmenu ekrana · `contract/` i `docs/ugovor.md`, odeljak 8 · `docs/arhitektura.md`, odeljak 9 · `deploy/README.md`, `deploy/.env.example` · `README.md` · alati u `tools/` koji koriste `OPERATOR_KEY` · testovi u `server/test/`, `operator/test/` i `tablet/test/`
 **Zavisi od:** task 07 je otvoren, ali je spojen u `origin/main` (`442debe`) i izrada polazi odatle; kaludev je rekao da se pitanje o Jani zanemari · ugovor v4 · Google OAuth klijent, koji pravi kaludev
-**Next step:** `review 10` → GPT (Sol), poziv B (ispravnost podataka i lični podaci, sa odeljkom bezbednosti) nad `5e064f3`, uz potvrdu A1 i A2. Zatim `apply 10`: ako ništa ne blokira, zatvaranje i spajanje u `main` po `CLAUDE.md`. K3 kod kaludev-a.
+**Next step:** nema — task je zatvoren. Van taska: objava v5 na server (K5) i drugi deo K1, po `deploy/README.md`; popravka B1 i B2 ako se igra koristi posle hakatona.
 
 ### Aktivirani elementi
 
@@ -314,7 +316,7 @@ Granica rizika: K3 — prava prijava, lokalno, posle koraka 1–3 izrade
 Šta mora da važi: kaludev se prijavi na http://localhost:8080/operator/ svojim Google nalogom; doda drugog člana; drugi član uđe; imejl van spiska je odbijen; obrisan admin posle osvežavanja dobija poziv na prijavu; PKCE i nonce prolaze kod Google-a
 Oracle / provera: ruka i oči člana, uz `GET /api/op/admins`
 Uslov za stop ili rollback: Google odbije PKCE → PKCE se izbacuje (ostaju state i tajna klijenta) i to se beleži; svaki drugi pad → popravka pre objave
-Ishod:
+Ishod: prošao za vlasnika, oko 11:08 (kaludev: „ma ovo sve radi pushuj odma"). Prvi pokušaj je odbijen, jer server nije dobio `OWNER_EMAIL` (vlasnik u probnoj bazi je bio `dev@localhost`); lead je u probnoj bazi upisao kaludev-ovu adresu kao vlasnika, pa je prijava prošla, sa razmenom koda i PKCE-om. Drugi član, odbijen nalog i Remove nisu javljeni kao posebno probani.
 ```
 
 ```
@@ -343,7 +345,7 @@ Fokus: poziv A — ugovor v5 (odeljci 7, 8 i 8a) prema kodu, i invarijante: pris
 Šta se pregleda: grana `task/10-prijava-operatera`, od `bda9d47` do `a788f34` (spajanje `origin/main` u `33f9c8f` nije deo izmene).
 Prepravka materijalna: ne (poziv A: dve putanje, jedan uslov, tekst ugovora; `5e064f3`)
 
-Odluka za krug N (opseg):
+Odluka za krug 1 (završni): kaludev, chat, 2026-12-06 oko 10:45: „apply 10, ali samo blockere, jer nemamo mnogo vremena do predaje". Blocker-a nema; B1 (high) i B2 (medium) se ne primenjuju i prihvaćeni su kao rizik (`decisions.md`). A1 i A2 su primenjeni i potvrđeni u pozivu B.
 
 ---
 
@@ -385,3 +387,10 @@ Revisit trigger:
   - „Task 10 (GPT, high nalaz 3): Google garantuje ko je vlasnik adrese samo za Gmail i Google Workspace (gde spadaju i fakultetske Google adrese). Da li admini smeju samo sa takvim adresama?" → „Samo Gmail i Workspace (Recommended)"
   - „Task 10, checkpoint K1: …" → „Ispisalo je 400"
   - „Task 10, checkpoint K2: …" → „K2 gotovo"
+- **2026-12-06, chat, oko 10:45–11:08** (doslovno, osim imejla, koji je izostavljen jer je repo javan):
+  - „apply 10, ali samo blockere, jer nemamo mnogo vremena do predaje"
+  - „jel funkcionise google prijava za normalno koriscenje"
+  - „Pa probaj odma istestiraj to"
+  - „daj mi komande da dodam stvari u terminal"
+  - „Implementiraj zapravo kaze mi da nisam admin jel admin [imejl člana] ako nije postavi da jeste"
+  - „ma ovo sve radi pushuj odma"
