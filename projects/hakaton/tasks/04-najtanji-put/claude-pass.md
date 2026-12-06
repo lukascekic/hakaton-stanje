@@ -70,3 +70,74 @@ Nije okidač: više razumnih alternativa. Arhitektura je odlučena u tasku 01.
 5. Da li kaludev sme da objavljuje granu taska 04 na javnu adresu pre spajanja u `main`? Preporuka: da. Bez toga kriterijumi 1, 2, 3 i 6 ne mogu da se provere pre zatvaranja.
 
 SEALED_READY 04
+
+---
+
+## Framing diff — 04
+
+*Lead: Claude (Fable). Drugi pass je Gemini-jev, na mestu GPT-a (`gemini-pass.md`); `gpt-pass.md` je prazan. Pisano 2026-12-06 02:44.*
+
+**Šta se promenilo otkad su pass-ovi pisani** (provereno, nije iz pass-ova):
+
+- Task 01 je zatvoren u 02:40. Ugovor, nacrt 5, je u `main`, commit `0b82a61`. Razliku između nacrta 4 i 5 sam pročitao: 32 reda dodata, 20 uklonjeno, i nijedan ne dira putanje najtanjeg puta. Vlasnik ugovora je od sada task 04 (arhitektura, odeljak 6).
+- Nacrt 5 kaže da se rezervni režim provere ne pravi: `VERIFY_MODE` je uvek `replay`.
+- Task 03 je predao adresu; faza 2 se piše u repou.
+
+**Odluke koje smo videli obojica:**
+
+1. Rez: koje putanje ulaze, uz `bankRequired: false` i `reviveEnabled: false`. Gemini dodaje zamku: ako podrazumevano ostane `bankRequired: true`, runda je prihvaćena sa `why: "needs_bank"` i tiho je nema na iPad-u.
+2. Odakle iPad dobija ključ prikaza dok panela operatera nema.
+3. `contract/` i `tools/` nisu u redu „Dira"; koren repoa mora da postoji pre uporednih naloga.
+4. Opis runde traži paket, a `content/` pripada tasku 08.
+5. Obim provera P5 i P3 prema kriterijumima 2 i 3, i šta ostaje tasku 06.
+6. `/health` u tasku 03 prema `/healthz` u ugovoru; `node:sqlite` u ograničenom kontejneru još nije proban.
+7. Razilaženje pri ponavljanju runde dolazi iz snimanja (korak pomeren za jedan, kvantizacija poteza), a ne iz računa. Proba traži dva engine-a i dva ritma crtanja.
+8. Deep, sa ista četiri okidača.
+
+**Odluke koje sam video samo ja:**
+
+1. Kostur ide na javnu adresu pre naloga, sa rokom od 45 minuta; taskovi 03 i 04 čekaju jedan drugog.
+2. Granica od 6000 poteza prema vođenju palcem (račun niže, tačka 2).
+3. C1 se meri ranije, samo sa klijentom.
+4. Na javnoj adresi je grana taska pre spajanja; svaka objava čeka kaludev-a.
+5. Šta blokira taskove 05, 06 i 07.
+6. Zaglavlja za keš statičkih fajlova.
+7. Test poklapanja traži dve kontrole koje moraju da padnu; Chrome na telefonu i Node su isti engine.
+8. Tri stanja po odeljku ugovora: „još nije urađeno" nije odstupanje.
+9. Nalog sam nosi commit ugovora, foldere, komandu i proveru.
+
+**Odluke koje je video samo drugi model:**
+
+1. **`client/src/net/` po ugovoru pripada kaludev-u (task 06), a faza 2 ovog taska daje ceo `client/` Luki.** Tačno, i meni je promaklo. Posledica: mrežni kod klijenta se i u tasku 04 piše u svom folderu, sa uskim interfejsom, da ga task 06 preuzme bez sudara sa taskom 05.
+2. **Task 02 je već odlučio značenje poteza MOVE.** Proverio sam `decisions.md` (zapis od 2026-12-06, „Upravljanje i potez MOVE"): relativno prevlačenje palca u donjoj polovini ekrana; MOVE nosi cilj 0 do 1023; u simulaciji je to `vrednost × 90` jedinica od 1/256 px, u svetu širokom 360 px; na ivicama je zid. Moja tvrdnja u sealed pass-u da task 04 bira privremeno značenje poteza bila je u tom delu pogrešna. Skala je odlučena i task 04 je usvaja; privremeni ostaju samo brojevi fizike.
+3. **`POST /api/pos` van taska 04,** pa je `tower` prazan. Ja sam položaj uvrstio u rez. Nijedan kriterijum ga ne traži, pa prihvatam Gemini-jev rez.
+4. **Provera u lokalnom kontejneru** sa istim ograničenjima kao `deploy/compose.yml`, uključujući `FAULT_EXIT_AFTER_COMMIT=1`. Jeftinija je od moje i ne čeka kaludev-a. Ne zamenjuje objavu, jer ne vidi Cloudflare, Caddy ni skriptu taska 03. Idu obe, tim redom.
+5. **Imena promenljivih u `.env`** (`EVENT_SECRET`, ključ prikaza) moraju da se slože između taska 03 i servera.
+6. **Početak lokalno, bez čekanja taska 03.** U međuvremenu je uslov ispunjen: task 01 je zatvoren.
+
+**Gde se pass-ovi razilaze.** Najverovatniji lom: ja kažem spoj tri dela i objave, i vreme; Gemini kaže razilaženje simulacije ili pad u kontejneru. Gemini-jev drugi slučaj sadrži moj spoj, a moj drugi po redu je Gemini-jev prvi. Ne isključuju se, i sve ih hvata ista rana provera kostura. Sigurnost: Gemini `high`, ja `med`. To nije materijalno neslaganje, pa unakrsno ispitivanje nije aktivirano.
+
+**Zajedničke pretpostavke koje nijedan nije dokazao** (izračunato gde može):
+
+1. **Task 04 neće zadržati taskove 05, 06 i 07.** Oba pass-a to pretpostavljaju; nijedan nije računao. Račun od 02:50, sa procenjenim trajanjima (nisu merena):
+
+   | Korak | Trajanje | Kraj |
+   |---|---|---|
+   | Lukini odgovori, pa `continue 04`: plan | 25 min | 03:15 |
+   | `challenge` i `falsify`, i primena nalaza | 25 min | 03:40 |
+   | Kostur: koren, `contract/`, ceo put sa primerima, kontejner | 45 min | 04:25 |
+   | Tri naloga uporedo | 60 min | 05:25 |
+   | Spajanje, objava, provere 2 i 3 | 30 min | 05:55 |
+   | Pregled sa dva fokusa, jedan krug, i primena | 35 min | 06:30 |
+
+   Kraj je oko 06:30, a granica u grafu je 04:00. Ako `challenge` i falsifier teku dok lead pravi kostur, svaki red posle toga stiže 25 minuta ranije: provere 2 i 3 oko 05:30, kraj oko 06:05. Taskovima 05, 06 i 07 tada ostaje oko 3 h do 09:00 ako čekaju zatvaranje, a oko 3 h 30 min ako krenu kad provere 2 i 3 prođu. Graf im je davao 4 h 30 min. Svaki dodatni krug pregleda skida još oko 30 minuta.
+
+2. **Vođenje palcem staje u granicu poteza.** Sa skalom taska 02 jedan korak vrednosti MOVE je 90/256 px, oko 0,35 px. Pomeraj palca od jednog piksela menja vrednost za oko 3, pa se vrednost menja u svakom koraku dok se palac kreće: 60 poteza u sekundi. 6000 / 60 = 100 s neprekidnog vođenja do granice. Cela dozvoljena runda od 36.000 koraka staje u 6000 poteza tek uz najviše 10 poteza u sekundi. Zapis od 6000 poteza zauzima do 96 KB, ispod granice od 128 KB, pa je usko grlo broj poteza, a ne veličina. Srednja runda po C2 traje 40 do 90 s i prolazi. Ne prolaze duge runde, a one drže rekord sata.
+
+3. **Drugi engine.** Oba pass-a računaju na WebKit kroz Playwright i na Safari na Mac mini-ju. Nijedan nije proverio da je Mac mini noćas dostupan (pitanje 10 na kartici). Da WebKit iz Playwright-a računa isto što i Safari na iPhone-u ne možemo da dokažemo bez uređaja. To ostaje nivo 5; u radu ga hvata brojač neslaganja na serveru.
+
+4. **Docker tamo gde se proverava.** Gemini-jeva provera traži lokalni Docker. Na ovom računaru je instaliran, ali ne radi: provereno u 02:42, Docker Desktop nije pokrenut. Isto stoji u dnevniku taska 03 za kaludev-ov laptop. Ako ga niko ne pokrene, kontejner se prvi put proba tek na serveru.
+
+5. **Ljudi su slobodni kad nalozi stignu.** Oba pass-a računaju da Jana i kaludev primaju nalog čim je spreman. Jana vodi taskove 02, 07 i 08, a kaludev 03 i 06. Task 03 po svojoj proceni traje do 04:15, a `sealed 06` može da krene odmah. Nijedan pass nije proverio da li su oko 04:00 slobodni.
+
+6. **Ponavljanje runde na pola jezgra.** Kontejner ima 0,5 jezgra i 256 MB. Koliko traje ponavljanje runde niko nije merio, jer simulacije još nema. Meri se čim kostur proradi: vreme odgovora na `POST /api/run` za najdužu dozvoljenu rundu.
