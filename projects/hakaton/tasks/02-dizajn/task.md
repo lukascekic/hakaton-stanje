@@ -1,28 +1,27 @@
-## Za Luku — 2026-12-06 02:36 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 03:06 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 9 h 24 min.** Pregled je obrađen; prepravka je materijalna, pa sledi još jedan krug.
-**Odgovor na tvoje pitanje: opšti feedback za dizajn daj sada,** pre drugog kruga pregleda. Posle zatvaranja taska izmena ide kroz task 05 ili 07 i košta više.
-**Odlučio lead u ovom krugu (lako se vraća; razlozi u `claude-pass.md`, „Apply — 02, krug 1"):** tabele na ekranu štanda stoje stalno jedna pored druge · zid je na 20 i 340 px, da cela slika Kodee-ja ostane na ekranu · Air zida red od tri stepenice, najviše jedna izmišljena · stranicu za probu više ne popravljam.
-**Upisane tvoje odluke:** varijanta **C** za prikaz kapija (02:25) · proba čitanja traje dosta duže od jedne sekunde (02:00) · prevlačenje palcem u donjoj polovini · zvanične slike Kodee-ja, do tada zamena · ime Kodee Jump · ekran štanda ide na MacBook.
+**Do roka: 8 h 54 min.** Stajemo na izgledu, kako si tražio: predlog je spreman za gledanje, a ostatak ne diram dok ne izabereš.
+**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Continue — 02, izgled"):** predlog su četiri makete u `design/pravci.html`; stare skice i pravila nisu menjani · Kodee i logo su zvanični fajlovi sa JetBrains adresa, izvori su u `design/brand/IZVORI.md` · makete nisam objavljivao van repoa, jer nose JetBrains logo.
+**Upisane tvoje odluke:** ime ostaje Kodee Jump (03:00) · Jana i kaludev su videli varijantu C i ime i slažu se (03:00) · varijanta C za prikaz kapija · Kodee je zvanična slika · JetBrains boje i logo na ekranu.
 
-Stanje: `review`, krug 2 — prepravka posle prvog kruga je na grani `task/02-dizajn`, commit `acfaa7e`. Čeka tvoje primedbe na dizajn, pa drugi krug pregleda.
-Od poslednjeg puta: Gemini je u prvom krugu našao 4 nalaza visoke težine i 1 srednje; svih pet je primenjeno. · Nov ekran za trenutak pada (`tel-pad`), a kraj runde je sada ekran posle slanja. · Panel operatera ima listu igrača i dobitnike sati; ekran štanda oznake za rezultate koje server nije ponovio. · Pravila za simulaciju su dopunjena; 22 provere brojeva prolaze. · Upisan je izbor C i ishod probe kao reč tima, bez brojeva. · **Nije izmereno:** čitanje kapija pri tempu sa kraja runde; to meri igriva verzija u tasku 05.
+Stanje: `review`, krug 2 — čeka tvoj izbor izgleda. Grana `task/02-dizajn`, commit `830c69a`.
+Od poslednjeg puta: Makete u izgledu JetBrains IDE-a: ekran igre sa platformama kao komadima koda, isti ekran sa običnim trakama, pogodak kroz prozirnu kapiju, i ulazni ekran. · Na svima su pravi Kodee i JetBrains logo. · `docs/dizajn.md`, odeljak 7a: šta je šta u tom izgledu, i šta se menja u pravilima ako se kroz kapije prolazi.
+
+Kako da pogledaš: na telefonu `http://192.168.15.140:8123/design/pravci.html` (server kod Luke već radi), ili slike u `design/pravci/`.
 
 Pitanja (doslovno):
 
-1. [Claude] Ime „Kodee Jump" zvuči kao „Doodle Jump", najpoznatija igra ovog žanra, a kriterijum 7 traži da ime bude naše. Ostaje li ime? Preporuka: zadrži „Kodee", a drugu reč promeni, na primer „Kodee Climb". Ako ostaje, napiši da tim to zna.
-2. [Claude] Jesu li Jana i kaludev videli varijantu C i ime, i protivi li se neko? Kriterijum 8 traži da to piše. Preporuka: jedna rečenica u odgovoru.
-3. [Claude] Šta bi menjao u dizajnu? Skice su u `design/ekrani/` i `design/kapije/`, pravila u `docs/dizajn.md`, odeljak 1. Preporuka: pošalji sve odjednom, pre drugog kruga pregleda.
-4. **[Gemini] Tabele na ekranu štanda (`tablet`):** Da li na ekranu štanda ostavljamo obe tabele stalno jednu pored druge (top 5 sata + top 5 regruta, kao na `tablet@2x.png`), ili jednu punu tabelu koja se smenjuje na svakih 10 s (do 10 redova, kako piše tekst u `docs/dizajn.md` §5)? *Preporuka:* obe stalno jednu pored druge sa po 5 redova kao na `tablet@2x.png` — krupno, bez skakanja pred očima i bez tajmera, a kad regruta nema tabela sata se raširi na celu širinu (do 10 redova).
-
-Pitanje 4 sam odlučio po preporuci; odgovori samo ako hoćeš drugačije.
+1. [Claude] Idemo li u izgled JetBrains IDE-a, kao na maketama? Preporuka: da.
+2. [Claude] Platforme: komadi koda (`ide-igra-kod`) ili obične trake (`ide-igra-mirno`)? Preporuka: komadi koda, uz prekidač za obične trake ako u igri bude previše šareno.
+3. [Claude] Kapije kroz koje Kodee proleti, umesto da na njih sleti, kao na `ide-pogodak`? To menja pravilo u odeljku 1. Preporuka: da.
+4. [Claude] Šta još menjaš na maketama? Preporuka: napiši sve odjednom.
 
 Odluke: nema drugih.
 
-Za demo (pravilo 4): pregled drugog modela je našao četiri neslaganja sa ugovorom taska 01 koja ja nisam video (`gemini-pass.md`, „Nalazi"), a ti si našao da proba meri pamćenje. Ako ova sesija teče u Air-u, sačuvaj sliku.
+Za demo (pravilo 4): tvoja primedba da dizajn izgleda generisano, i odgovor na nju. Pre: `design/ekrani/tel-igra@2x.png`. Posle: `design/pravci/ide-igra-kod@2x.png`. To je stvaran primer usmeravanja agenta; ako ova sesija teče u Air-u, sačuvaj sliku.
 
-Posle tvog odgovora: unosim primedbe i odgovore, pa task ide na drugi krug pregleda.
-Sledeća kapija: `continue 02` → Claude (Fable), sa primedbama na dizajn i odgovorima na 1 i 2 u poruci; ako primedbi nema, napiši „nema primedbi". Zatim `confirm 02` → Gemini (Neon), šalje Jana.
+Posle tvog odgovora: prenosim izabrani izgled na sve ekrane (kraj runde, pad, oživljavanje, upis, ekran štanda, panel operatera), na pravila i na `tuning.json`. Zatim drugi krug pregleda.
+Sledeća kapija: `continue 02` → Claude (Fable), sa odgovorima na 1 do 4 u poruci. Zatim `confirm 02` → Gemini (Neon), šalje Jana.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -31,12 +30,12 @@ Sledeća kapija: `continue 02` → Claude (Fable), sa primedbama na dizajn i odg
 # Task: 02-dizajn
 
 **Tip:** research/decision
-**Status:** review, krug 2 — čeka Lukine primedbe
+**Status:** review, krug 2 — čeka Lukin izbor izgleda
 **Oznaka:** Deep — okidači: slab oracle, kasni signal i zavisnost od korisnika: čitljivost za jednu sekundu, brojevi koji se mere tek igranjem, utisak tima (oba pass-a) · više razumnih alternativa: prikaz kapija, upravljanje palcem, raspored iPad-a, ime (oba) · veliki domet: po dokumentu grade 05, 06, 07 i 08, a fajl sa podešavanjima i ograničenja sadržaja su ugovori (Claude; Gemini isto traži kao proveru za tri potrošača) · spoljno znanje: pravila za Kodee-ja i logo, zauzetost imena (Claude). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini (Neon)
 **Zamena:** Gemini za GPT — sealed i sve dalje kapije drugog modela, Lukina reč uz `reveal 02` (doslovno u `Relayed human input`), 2026-12-06
 **Sesije:** Claude sesiju drži Luka i on šalje kapije lead-u. Jana šalje kapije Gemini-ju sa svog računara.
-**Grana:** `task/02-dizajn`, commit `acfaa7e`; worktree `C:\Users\Luka\hakaton-wt\02-dizajn` na Lukinom laptopu
+**Grana:** `task/02-dizajn`, commit `830c69a`; worktree `C:\Users\Luka\hakaton-wt\02-dizajn` na Lukinom laptopu
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** svi
@@ -45,7 +44,7 @@ Sledeća kapija: `continue 02` → Claude (Fable), sa primedbama na dizajn i odg
 **Dira:** `docs/dizajn.md` i `design/` u repou `hakaton`
 **Zavisi od:** odobrenog grafa · **Blokira:** 05 i 07; ograničenja prikaza za 08
 **Sesija za slanje:** kandidat — varijante prikaza kapija, poređenje i izbor
-**Next step:** `continue 02` → Claude (Fable), sa Lukinim primedbama na dizajn i odgovorima o imenu i kriterijumu 8. Zatim `confirm 02` → Gemini (Neon), krug 2, opseg završni; pa `apply 02` → Claude (Fable).
+**Next step:** `continue 02` → Claude (Fable), sa Lukinim izborom izgleda (pitanja 1 do 4 na kartici); lead zatim prenosi izgled na sve ekrane, pravila i `tuning.json`. Zatim `confirm 02` → Gemini (Neon), krug 2, opseg završni; pa `apply 02` → Claude (Fable).
 
 ### Aktivirani elementi
 
@@ -180,7 +179,7 @@ Review krug: 2
 Reviewer: Gemini (Neon) · Autor isporuke: Claude (Fable)
 Fokus: (1) Ugovori: može li task 05 da napravi igru samo iz `docs/dizajn.md` i `design/tuning.json`, task 07 ekran štanda i panel operatera iz skica, a task 08 sadržaj iz odeljka 9. Radi doslovno po dokumentu i zapiši prvo pitanje koje si morao da postaviš. (2) Usklađenost sa ugovorom taska 01 (`docs/ugovor.md` na grani `task/01-arhitektura`): MOVE, POWER, visina, `bankSymbols`, polja ekrana štanda i panela, format paketa.
 Šta se čita u krugu 2: repo `hakaton`, grana `task/02-dizajn`, commit `acfaa7e` ili noviji ako Lukine primedbe donesu izmene; razlika prema `096c80b`, koji je čitan u krugu 1, je `git diff 096c80b..acfaa7e`. Fajlovi: `docs/dizajn.md`, `design/tuning.json`, `design/check-tuning.mjs`, `design/proba.html`, `design/ekrani.html`, slike u `design/kapije/` i `design/ekrani/`. Provera brojeva: `node design/check-tuning.mjs`.
-Poznato otvoreno, nije nalaz: ime čeka Lukin odgovor, a potvrda da su Jana i kaludev videli varijantu C i ime nije zapisana (kriterijumi 7 i 8). To zatvara tim; `apply 02` ne zatvara task dok to nije upisano. Varijanta je izabrana (C), a ishod probe je upisan kao reč tima, bez brojeva.
+Poznato otvoreno, nije nalaz: izgled čeka Lukin izbor (`docs/dizajn.md`, odeljak 7a; makete u `design/pravci/`). Dok ne izabere, skice u `design/ekrani/` i odeljci 2 do 6 opisuju stari izgled, a pravilo o kapijama kroz koje se prolazi nije uneto. Ime i kriterijum 8 su zatvoreni 2026-12-06 oko 03:00. Varijanta je izabrana (C), a ishod probe je upisan kao reč tima, bez brojeva.
 Krug 1 (Gemini, 02:24): 4 high i 1 medium. Svi su primenjeni, nijedan nije osporen; obrada je u `claude-pass.md`, „Apply — 02, krug 1".
 Prepravka materijalna: da — pravila simulacije, tok ekrana posle pada, panel operatera i ekran štanda. Sledi `confirm 02`, krug 2.
 
@@ -247,3 +246,15 @@ Revisit trigger: prva igriva verzija u tasku 05 (checkpoint C2). Ako se C tada n
 **Luka, chat uz kapiju `apply 02`, 2026-12-06 oko 02:25:**
 
 > Najvise nam se svidja C, nismo popunjavali onu tabelu jer ovo vise testira pamcenje (bukvalno zaboravim gde je bila koja opcija), a ne vidljivost (vidi se uvek dovoljno jasno). Jel u ovom trenutku dajem feedback za dizajn generalno, ili to ide kasnije? apply 02
+
+**Luka, chat uz kapiju `continue 02`, 2026-12-06 oko 02:55.** Brojevi su brojevi pitanja sa kartice od 02:36.
+
+> 1. Ima primedbi i ovde bih se zaustavio jer je jako vazan korak, ne smemo da ga zbrzamo:
+> - kodi treba da izgleda kao jetbrains kodi (mogu ja da nabavim sliku ako ne mozes ti)
+> - color theme neka budu jetbrains boje i neka negde na ekranu ima jetbrians logo
+> - gate-ovi mogu da ne budu plaftorme na koje se skace, vec kao prozirne kapije kroz koje samo prolazi
+> - kodi uopste nije skakao po platformama vec u vazduhu, ne znam jel ovo bilo namerno
+> - potencijalno sve moze da izgleda kao neki jetbrains ide (generisi sliku ili html stranicu da vidimo kako bi to izgledalo), a razmisljamo i da platforme po kojima skace budu linije koda ili kotlin keywords, samo nisam siguran da li bi izgledalo previse komplikovano
+> - ceo dizajn nam daje vajb da ga je generisao claude, potrazi neki skill za dizajn igrica/mobilnih aplikacija da izgleda bolje
+> 2. Ime ostaje Kodee Jump
+> 3. jesu, slazu se

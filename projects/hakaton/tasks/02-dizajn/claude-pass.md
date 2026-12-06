@@ -247,3 +247,41 @@ Svih pet je primenjeno; nijedan nije osporen.
 Materijalna: da. Menjani su pravila simulacije, tok ekrana i dva ekrana po ugovoru. Sledi `confirm 02`, krug 2.
 
 Provera posle prepravke: `node design/check-tuning.mjs`, 22 provere, sve prolaze.
+
+---
+
+## Continue — 02, izgled posle primedbi tima (2026-12-06, 02:56 do 03:06)
+
+*Lukina reč je doslovno u `task.md`, „Relayed human input". Tražio je da se ovde stane i da se korak ne zbrza.*
+
+### Šta je tražio, i šta sam uradio
+
+| Primedba | Odgovor |
+|---|---|
+| Kodee treba da bude JetBrains-ov Kodee | Preuzeo sam zvanični paket sa adrese na koju vodi `kotlinlang.org/docs/kotlin-brand-assets.html`. Ima poze u SVG-u (skok, pozdrav, stajanje) i emocije. Izabrane su u `design/brand/kodee/` |
+| JetBrains boje i logo na ekranu | Zvanični logo je u `design/brand/jetbrains.svg`. Njegov preliv (narandžasta, crvena, ljubičasto-roze) nosi naslov i dugme AIR; boje okvira su boje tamne teme IDE-a; Kodee nosi Kotlin ljubičastu |
+| Kapije kroz koje se prolazi | Na maketama su prozirne ploče. Pravilo još nije menjano; šta bi se promenilo piše u `docs/dizajn.md`, odeljak 7a |
+| Kodee je bio u vazduhu | Nije bilo namerno. U igri uvek skače sa platforme; stare slike su ga zamrzle usred skoka, a stranica za probu ga je ljuljala u mestu. Na novim maketama stoji na platformi |
+| Izgled IDE-a; platforme kao linije koda | Četiri makete u `design/pravci.html`: igra sa platformama kao komadima koda, igra sa običnim trakama, pogodak, ulaz |
+| Dizajn izgleda generisano; potraži skill | U ovom okruženju nema skill-a baš za igre ili mobilne aplikacije. Učitao sam skill za dizajn stranica (`artifact-design`) i po njemu radio: izgled izlazi iz sveta teme, a ne iz podrazumevane tamne pozadine sa ljubičastim karticama |
+
+### Ideja
+
+Igra je Kotlin fajl otvoren u JetBrains IDE-u. Visina je broj linije. Najava problema je prozorčić inspekcije sa ponuđenim ispravkama. Kapije su te ispravke. Sijalica je sijalica za brzu ispravku. Roj je panel Problems koji se diže sa dna. PLAY je dugme Run. Publika na štandu te stvari gleda svaki dan.
+
+### Odluke lead-a, lako se vraćaju
+
+- Predlog je odvojen fajl. Stare skice, `tokens.css`, pravila i `tuning.json` nisu menjani dok tim ne izabere.
+- U gornjoj traci igre vidi se samo znak iz logoa; ceo logo stoji na beloj pločici, jer mu se crna slova na tamnoj pozadini ne vide.
+- Makete nisam objavljivao kao stranicu van repoa, jer nose logo druge firme. Gledaju se preko Lukinog lokalnog servera ili kao slike.
+
+### Šta nije provereno
+
+- Pravila za upotrebu JetBrains logoa nisam pročitao. Koristimo ga po reči organizatora, koju prenosi Luka.
+- Boje tamne teme IDE-a su iz znanja, nisu prepisane iz zvaničnog izvora.
+- Da li se kod na platformama u pokretu čita kao šum, pokazaće tek igriva verzija.
+- Makete su gledane kao slike na laptopu, ne na telefonu.
+
+### Šta sledi posle izbora
+
+Izabrani izgled se prenosi na šest preostalih ekrana, `tokens.css`, pravilo o kapijama i `tuning.json`. To je druga materijalna prepravka, pa `confirm 02` čita sve odjednom.
