@@ -13,7 +13,9 @@ Luka, 2026-12-06 oko 07:09: „sve sesije su u air-u (kroz terminale, sto je doz
 | GitHub | **link na repo** (jedan): `hakaton-jetbrains-2026`; repo stanja je u njegovom README-u |
 | Logovi sesija | **do 5 fajlova**, bez ograničenja oblika |
 
-Ostaje da se proveri na formi: **najveća dozvoljena veličina fajla** (log taska 02 ima 25 MB, a log taska 00 11,7 MB) · da li forma šalje potvrdu · da li dozvoljava izmenu posle slanja.
+**Najviše 100 MB po fajlu** (Luka, 07:19), pa svi kandidati staju; najveći je 02, sa 25 MB. Ostaje da se vidi pri slanju: da li forma šalje potvrdu i da li dozvoljava izmenu.
+
+**Jedna sesija je jedan agent** (Luka, 07:19). Sesija taska 04 je zato 3 fajla, pa troši 3 od 5 mesta.
 
 ## Pravilo izbora (iz framing diff-a i challenge-a)
 
@@ -43,7 +45,14 @@ Svih pet zajedno pokazuju: pregled · usmeravanje · više agenata · poređenje
 | 07 | lead, Claude Opus, za Janu (`85dcaca6`) | Luka | od 12-06 03:48 | 8,2 MB | 5 · 4 | Operater koji igru nije pravio radi start, promenu paketa i reset | ne | rezerva |
 | 08 | lead, Claude Opus, za Janu (`46dd0267`) | Luka | od 12-06 02:12 | 5,5 MB | 7 · 4 | Agent proverava svaki Kotlin par prevođenjem; Gemini traži protivprimer | ne | rezerva (prva ako 05 kasni) |
 
-**Privremeni izbor lead-a:** 00 · 01 · 04 · 05 · 06. Zajedno pokrivaju usmeravanje (00), poređenje dva agenta (01), više agenata na različitim delovima (04), rad na igri sa pregledom (05) i otpornost servera (06). Rezerve su 08, pa 02. Konačan izbor je na K4, posle skena; tada se upisuju i citati.
+**Dva načina da se popuni pet mesta** (posle Lukine reči da je 04 tri fajla):
+
+| | Fajlovi | Šta dobijamo | Šta gubimo |
+|---|---|---|---|
+| **A (preporuka)** | 04 (3) · 05 · 00 | Bonus za „different agents on different parts" stoji u tri fajla koja se vide; 05 je rad na samoj igri sa pregledom; 00 ima najviše usmeravanja (23 poruke) i poređenje tri modela | 01 (poređenje dva agenta) i 06 (server). Otpornost servera se ionako vidi uživo, u segmentu 5 |
+| B | 00 · 01 · 05 · 06 · 08 | Pet različitih taskova; pregled i usmeravanje u svakom | Bonus za više agenata se vidi samo kao poređenje unutar sesije lead-a, a ne kao zasebni agenti |
+
+Zašto A: osnovica merila je „agenti su radili stvaran posao na igri, a mi smo ih pregledali i usmeravali", i to pokrivaju 05, 00 i lead 04. Dodatak su „multi-agent workflows", i njega A pokazuje sa tri fajla, a B ne pokazuje nijednim. Konačan izbor je na K4, posle skena; tada se upisuju i citati.
 
 **Ne šalju se:** 03 (radi sa pristupom serveru; zamenjen žeton je ostao u zapisu) · sesije po nalozima u tasku 04 · 09 (ovaj task).
 
@@ -56,6 +65,16 @@ Svih pet zajedno pokazuju: pregled · usmeravanje · više agenata · poređenje
 | Drugi model (GPT) i `DIRECT nalog 06-1` | Codex, u terminalu u Air-u | da (Luka, 07:09) |
 | Deep research DR-1 do DR-9 | veb · | · (potvrditi) |
 | Stanje workflow-a: kartice, odluke | git repo `hakaton-stanje` | ne (to su fajlovi, a ne agent) |
+
+## Komande za K4 (sken onoga što se šalje)
+
+1. **Pet fajlova u jedan folder** na Lukinom laptopu, na primer `predaja-logovi/`, van oba repoa.
+2. **Sken** (iz repoa koda, na `main`): `node deploy/scan-secrets.mjs --repo <putanja do hakaton-stanje> <putanja do predaja-logovi>`. Prolaz je izlazni kod 0. Skripta ne ispisuje vrednosti.
+3. **Dopunska pretraga** (ispisuje samo imena fajlova): `grep -rlE "HAKATON_SSH=|X-Display-Key|#k=" predaja-logovi/`. Prolaz je kad ništa ne ispiše.
+4. **Stvarne vrednosti, kod kaludev-a** (on je vlasnik servera; vrednosti ostaju u cevi, a ispisuju se samo imena fajlova):
+   `grep -rlF -f <( { ssh <server> "sed -n 's/^[A-Z_]*=//p' /srv/hakaton/.env"; sed -n 's/^HAKATON_SSH=//p' deploy/local.env; } | grep -v '^$' ) <folder sa pet fajlova>`
+   Prolaz je kad ništa ne ispiše. Isto se pušta i nad oba repoa (`git log --all -p | grep -cF -f …` treba da da 0).
+5. Ishod svakog koraka ide u tabelu ispod i na K4 u `task.md`.
 
 ## Izabranih pet
 

@@ -68,7 +68,7 @@ Ako uslov nije ispunjen, igra samo član žirija, kao gore.
 ssh <server> "docker exec hakaton-game sh -c 'kill -9 \$(pidof node)'"
 ```
 
-- Izvor: `deploy/kill-test.mjs:65` (task 03). Ako `tools/crash` iz taska 06 prođe K2a, ide on, i ovde se upisuje njegova komanda.
+- Izvor: `deploy/kill-test.mjs:65` (task 03). Isti učinak ima `ssh <server> docker exec hakaton-game pkill -KILL -x node`, komanda koju je task 04 predao tasku 06 za proveru na serveru. U demou ide ona koju task 06 izmeri na serveru, i ovde se upisuje. Ako `tools/crash` iz taska 06 prođe K2a, ide on.
 - **Nikad `docker stop` ni `docker kill`**: Docker tada ne podiže kontejner sam.
 - Između dva gašenja mora da prođe bar 12 s. Docker udvostručuje pauzu pre podizanja ako je kontejner živeo kraće od 10 s.
 - Telefon žirija mora da ima učitanu igru pre gašenja.

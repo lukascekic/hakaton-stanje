@@ -1,18 +1,17 @@
-## Za Luku — 2026-12-06 07:18 (task vodi Luka)
+## Za Luku — 2026-12-06 07:25 (task vodi Luka)
 
-**Do roka (11:15): 3 h 57 min.**
+**Do roka (11:15): 3 h 50 min.**
 
 **Odlučio lead (lako se vraća):**
-- Privremeni izbor pet sesija: **00 · 01 · 04 · 05 · 06**; rezerve su 08, pa 02. Zajedno pokazuju usmeravanje (00: 23 tvoje poruke koje menjaju smer), poređenje dva agenta (01), više agenata na različitim delovima (04; merilo za to izričito daje bonus), rad na igri (05) i otpornost servera (06). Brojke su u `prezentacija/sesije.md`.
-- README u repou koda je dobio odeljak „Kako smo radili", sa linkom na `hakaton-stanje`. Grana je `task/09-demo`, commit `7bea328`.
+- U `prezentacija/sesije.md` su gotove komande za K4: sken pet fajlova i oba repoa, dopunska pretraga i kaludev-ova provera stvarnih vrednosti. Sve ispisuju samo imena fajlova.
+- Server se u demou gasi komandom koju task 06 izmeri na serveru. Dve komande su ekvivalentne i obe su u `demo-tok.md`.
 
-Stanje: faza 1 je gotova, a faza 2 kreće u 08:00.
-Od poslednjeg puta: K1 je prošao po tvojoj reči. Jana i kaludev su pristali. Beleška o ključu je dopisana na kraj kartice taska 06. Kriterijum 4 (slike) je ukinut, a `prezentacija/air/` je obrisan. Za verziju sa publikom uslov je samo `tools/load`.
+Stanje: faza 1 je gotova. Na javnoj adresi je `97ea51e` (task 04), sa `/healthz` u 07:18. Task 06 sledi.
+Od poslednjeg puta: README ulazi u `main` na K4 (tvoja odluka). Forma prima do 100 MB po fajlu, pa svi kandidati staju. Jedna sesija je jedan agent, pa je 04 tri fajla.
 Pitanja (doslovno):
-1. **README sa linkom mora da bude u `main` pre forme**, a task 09 se zatvara tek posle probe naglas, posle 11:15. Pravila repoa kažu da prihvaćena faza ne ulazi u `main` sama. **Da li README spajam u `main` na K4 (oko 10:45), uz tvoje odobrenje rollout-a?** *Preporuka: da;* izmena dira samo README.
-2. **Koliko je najveća veličina fajla koju forma prima?** Obično piše ispod polja za fajl. Log taska 00 ima 11,7 MB, a log taska 02 25 MB. *Preporuka:* ako je granica 10 MB, umesto 00 ide 08.
-Odluke: README u `main` na K4 (1).
-Posle tvog odgovora: u 08:00 tvoja odluka o sečenju; K2a čim se objavi 06; K2b najkasnije u 08:45.
+1. **Kojih pet sesija?** *Preporuka A:* **04 (3 fajla) · 05 · 00**. Osnovicu merila („agenti rade na igri, a mi pregledamo i usmeravamo") pokrivaju 05, 00 i lead 04, a bonus za „different agents on different parts" stoji u tri fajla koja se vide. Otpornost servera (06) se ionako vidi uživo. *B:* **00 · 01 · 05 · 06 · 08**, pet taskova, ali bez zasebnih agenata. Detalji su u `sesije.md`.
+Odluke: izbor sesija (1).
+Posle tvog odgovora: u 08:00 tvoja odluka o sečenju; K2a čim task 06 objavi i izmeri gašenje na serveru; K2b najkasnije u 08:45.
 Sledeća kapija: `continue 09` → Claude (Opus), u 08:00 ili ranije, kad se objavi 06 (K2a).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
@@ -71,7 +70,7 @@ Sledeća kapija: `continue 09` → Claude (Opus), u 08:00 ili ranije, kad se obj
 **Dira:** `<state>/prezentacija/` · pri predaji još: odeljak u `README.md` repoa koda (posle zatvaranja taska 04, na grani `task/09-demo`) i vidljivost oba repoa
 **Zavisi od:** ničega za skupljanje; proba demoa traži 05, 06 i 07
 **Sesija za slanje:** ne — ovaj task bira pet sesija iz ostalih
-**Next step:** Luka odgovara na pitanja 1 i 2 sa kartice. kaludev potvrđuje ključ iz `nalozi/06-1.md` (beleška na kraju kartice taska 06). U 08:00 Luka odlučuje o sečenju. Zatim `continue 09` → Claude (Opus): faza 2, K2a čim se objavi 06, a K2b najkasnije u 08:45. README je na grani `task/09-demo` (`7bea328`, worktree `hakaton-wt/09-demo`).
+**Next step:** Luka bira pet sesija (A: 04 sa tri fajla · 05 · 00, ili B: 00 · 01 · 05 · 06 · 08). kaludev potvrđuje ključ iz `nalozi/06-1.md` (beleška na kraju kartice taska 06). U 08:00 Luka odlučuje o sečenju. Zatim `continue 09` → Claude (Opus): faza 2, K2a čim task 06 objavi i izmeri gašenje na serveru, a K2b najkasnije u 08:45. README je na grani `task/09-demo` (`7bea328`, worktree `hakaton-wt/09-demo`) i ulazi u `main` na K4 (Luka, 07:19).
 
 ### Aktivirani elementi
 
@@ -193,7 +192,7 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 - **Kriterijum 2 (Luka, oko 06:20, pitanja 6 i 7 po preporuci):** gasi se samo kontejner `hakaton-game`, kao poslednji deo igre pre Air-a. Ako paket „agenti i Air" bude isečen, stavku „operater menja paket" zamenjuje promena težine i imena događaja.
 - **Kriterijum 2, finale (Luka, oko 06:20):** u nastupu pred svima igra i publika, da se vide tabela i kula. Uslov (Luka, 07:09): samo izmeren `tools/load`.
 - **Kriterijum 4 otpada (Luka, 07:09):** „ovo nam ne treba, ne trazi se (traze se samo sesije)". Slike iz Air sesija se ne skupljaju, a `prezentacija/air/` je obrisan.
-- **Kriterijumi 3 i 7, forma (Luka, 07:09):** forma traži link na jedan repo i prima do 5 fajlova sa logovima sesija, bilo kog oblika. Sve sesije su u Air-u, kroz terminale. Najveća veličina fajla još nije poznata.
+- **Kriterijumi 3 i 7, forma (Luka, 07:09):** forma traži link na jedan repo i prima do 5 fajlova sa logovima sesija, bilo kog oblika. Sve sesije su u Air-u, kroz terminale. Forma prima najviše 100 MB po fajlu (Luka, 07:19). Jedna sesija je jedan agent, pa je sesija taska 04 tri fajla.
 
 ### Postavka uređaja
 
@@ -232,8 +231,8 @@ Usvojena je Gemini-jeva preporuka iz sealed pass-a (pitanje 3). Uloge ljudi su o
 
 1. U 08:00 Luka odlučuje o sečenju.
 2. **K2a:** proba kad su 04 i 06 objavljeni. **K2b:** ceo put, posle spajanja 05, 07 i 08, najkasnije u 08:45.
-3. Čim se 04 zatvori: odeljak u `README.md` repoa koda, sa linkom na repo stanja, na grani `task/09-demo`, a u `main` ulazi po pravilima repoa (koren pripada tasku 04). *(Urađeno 07:14: grana `task/09-demo`, commit `7bea328`, worktree `hakaton-wt/09-demo`. U `main` ulazi na K4, tvojom odlukom; vidi karticu.)*
-4. Izbor pet sesija i izvoz onih koje su zatvorene. *(Privremeni izbor je u `sesije.md`: 00 · 01 · 04 · 05 · 06.)*
+3. Čim se 04 zatvori: odeljak u `README.md` repoa koda, sa linkom na repo stanja, na grani `task/09-demo`, a u `main` ulazi po pravilima repoa (koren pripada tasku 04). *(Urađeno 07:14: grana `task/09-demo`, commit `7bea328`, worktree `hakaton-wt/09-demo`. U `main` ulazi na K4; Luka, 07:19: „da, spajas".)*
+4. Izbor pet sesija i izvoz onih koje su zatvorene. *(Dva načina su u `sesije.md`. Preporuka A: 04 (3 fajla) · 05 · 00. Bira Luka.)*
 5. **K3, u 09:00:** suva proba na zamrznutom commit-u, uz snimke rezerve.
 6. `review 09`, `Opseg: faza 2` → Gemini: da li za svako merilo u `demo-tok.md` stoji dokaz, a ne tvrdnja; `sesije.md`. Oko 09:15 do 09:40.
 
@@ -253,7 +252,6 @@ Usvojena je Gemini-jeva preporuka iz sealed pass-a (pitanje 3). Uloge ljudi su o
 - **Drugi paket je četvrti na listi za sečenje.** Ako ga isečemo, operater menja težinu i ime događaja (Luka, 06:20).
 - **iPhone člana žirija nije proveren.** Rizik je prihvaćen (kriterijum 8).
 - **Oporavak iza Cloudflare-a nije izmeren.** Meri se na K2a.
-- **Najveća veličina fajla u formi nije poznata.** Log taska 02 ima 25 MB, a log taska 00 11,7 MB.
 - **Kada žiri dolazi posle 11:15, ne znamo.** Ako dođe brzo, K3 je jedina proba celog toka.
 - **Verzija sa publikom** zavisi od izmerenog opterećenja (`tools/load`).
 
@@ -287,7 +285,7 @@ Granica rizika: Air sesije postoje i mogu da se predaju; forma prima to što ima
 Šta mora da važi: svako od troje je izvezao bar jednu sesiju; u `sesije.md` je spisak sesija po laptopu; za formu je zapisano: tip svakog polja, dozvoljeni oblik i veličina fajla, da li traži link na profil ili na repo, i da li šalje potvrdu i dozvoljava izmenu.
 Oracle / provera: izvezen fajl postoji i otvara se; Luka je otvorio formu i prepisao polja u `sesije.md`.
 Uslov za stop ili rollback: neko ne može da izveze → odmah Luki; sesije sa tog laptopa ne ulaze u pet dok se to ne reši.
-Ishod: prošao, 07:09, po Lukinoj reči (H). Sve sesije su u Air-u, kroz terminale, a žiri je rekao kako se čuva log. Forma traži link na repo i prima do 5 fajlova bilo kog oblika. Otvoreno: najveća veličina fajla, da li forma šalje potvrdu i da li dozvoljava izmenu.
+Ishod: prošao, 07:09, po Lukinoj reči (H). Sve sesije su u Air-u, kroz terminale, a žiri je rekao kako se čuva log. Forma traži link na repo i prima do 5 fajlova bilo kog oblika. Najviše 100 MB po fajlu (07:19). Otvoreno: da li forma šalje potvrdu i da li dozvoljava izmenu.
 ```
 
 ```
@@ -365,6 +363,10 @@ Revisit trigger: posle K4 (predaja), pre K5.
 ## Relayed human input
 
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
+
+**2026-12-06 oko 07:19, chat (Claude Code, uz kapiju `continue 09`), odgovori na pitanja 1 i 2 sa kartice od 07:18:**
+
+> 1. da, spajas; 2. 100mb po fajlu; sto se tice sesija, jedna sesija je samo za jednog agenta, pa zato sesija 04 zapravo ima 3 fajla, tj. trosimo 3 od 5 mogucih sesija; continue 09
 
 **2026-12-06 oko 07:09, chat (Claude Code, uz kapiju `continue 09`), odgovori na stavke 1–5 sa kartice od 06:30:**
 
