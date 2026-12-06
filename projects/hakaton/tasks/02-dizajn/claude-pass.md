@@ -320,3 +320,34 @@ Izabrani izgled se prenosi na šest preostalih ekrana, `tokens.css`, pravilo o k
 ### Za drugi krug pregleda
 
 Ovo je druga materijalna prepravka posle kruga 1. Krug 2 čita sve odjednom: nalaze kruga 1 i novi izgled sa pravilom o kapijama.
+
+---
+
+## Izmene dok radi `confirm 02` (2026-12-06, 04:05 do 04:20)
+
+*Luka je primedbe poslao bez kapije, dok Gemini radi `confirm 02` nad `5d9e59b`. Nalog je jasan, pa ga lead izvršava; reči su doslovno u `task.md`, „Relayed human input". Od 04:05 lead sesija radi na modelu Claude Opus 5.5 (Luka je promenio model komandom `/model`); isporuku do `5d9e59b` je pravio Claude Fable 5.2.*
+
+### Odakle je bio „+1 life"
+
+Nije uveden u tasku 02. Stigao je iz razrade taska 00, `00-init/task.md`, red 909: „Upis donosi još jedan život za sledeću rundu. To je razlog da se dođe ponovo." To je bio predlog lead-a taska 00, nivo 5. Task 01 ga je ugradio u ugovor (`lives`, `life`, dozvola vrste `life`), koji je u `main`. Spisak „Šta gradimo" uz graf ga ne pominje. Luka ga je izbacio.
+
+### Šta je urađeno
+
+| Primedba | Izmena |
+|---|---|
+| Ekran štanda je pretrpan | QR i kod stalno, desno; kula i tabele se smenjuju na 5 s, uz kartice „Tower" i „Leaderboard". Nova slika `tablet-tabele@2x.png` |
+| Kula je dosadna, svi su isti | Kodee-ji u različitim zvaničnim pozama, izabranim iz nadimka; sekcije po 200 linija, svaka je jedan JetBrains IDE sa bojom, ikonom i imenom; na vrhu Air |
+| „+1 life" | Izbačen: ekran pada ima samo GET REVIVED i Finish round; nema bedža na ulazu; upis donosi mesto na tabeli. Za ugovor: nalaz 9 u `docs/dizajn.md`, odeljak 10 |
+| Brojevi po činovima na kraju runde | Izbačeni |
+| Kod za upis kao brojevi | Tri cifre 0–9, `bankSymbols: 10`; tastatura 3×4 na telefonu, cifre na ekranu štanda |
+
+Ekran štanda je radio fork; telefon, ulaz, dokument i zapise lead. Ikone deset IDE-ova su preuzete sa zvanične JetBrains adrese; izvori su u `design/brand/IZVORI.md`.
+
+### Posledice za druge taskove
+
+- **Task 04, vlasnik ugovora:** iz `docs/ugovor.md` otpadaju `lives`, `life` u odgovoru na upis i dozvola vrste `life`; `bankSymbols` je 10.
+- **Task 06:** nema šta da pravi za život; nastavak posle pada je samo uz oživljavanje.
+
+### Za pregled
+
+Ove izmene su posle `5d9e59b`, pa ih `confirm 02` u krugu 2 ne vidi. `apply 02` će obraditi nalaze kruga 2; pošto su i ove izmene materijalne, posle njega ide još jedan `confirm`, krug 3, koji čita i njih.
