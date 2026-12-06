@@ -82,3 +82,29 @@ Ugovor v3 nabraja 16 putanja pod `/api`. Sedamnaesta serverska putanja je `/heal
 **Dokaz iz ovog poziva.** `npm test -w server -w client` prošao je na Node-u 22.23.2 (110 server, 85 klijent). Zasebne lokalne probe iznad su pogodne za ponavljanje u uslovima koji nedostaju postojećim testovima. Javna adresa i dva fizička telefona nisu korišćeni u ovom pozivu. Prihvaćen obim oživljavanja po događaju, oblik `settings_changed` i podrška za POWER uzeti su sa kartice. A5 se odnosi na ponavljanje komande preko dve revizije, što sama odluka o obliku zapisa ne razrešava.
 
 REVIEW_READY 06 krug 1
+
+## Review 06 — krug 1, poziv B
+
+**Opseg** — završni. **Fokus** — ispravnost podataka i četiri bezbednosne provere iz odluke B. Početak 6. decembra 2026. oko 08:09, do roka 11:15 oko 3 h 6 min. Zahtevi `ddf18a1`, lokalni indeks `f937586`, kod `6b7cfd8`, ugovor v4. Tokom proba grana je prešla na `689a177`, čiji diff od `6b7cfd8` menja samo `operator/` i `tablet/`. Pregledao sam i nov način slanja ključeva u ta dva foldera. Sandbox je blokirao `git pull` repoa stanja. Nalog 06-1 pregledao je lead.
+
+1. **High · oživljavanje · 900 koraka može dati više od 900 ispravnih poteza.** U `server/src/routes/revive.ts:20–34` limit tela je 32 KB, ali schema ima `maxItems: RECRUIT_STEPS`. Ugovor v4 i snimač dopuštaju MOVE u svakom koraku i POWER uz njega. Lokalni server je primio uredan opis runde i prijavu regruta, pa odbio izveštaj od 901 poteza (10.792 bajta) sa 400. Ponavljanje simulacije pokazalo je da je regrut živ na 900. koraku. Kraći izveštaj za isti poziv vratio je 200. **Akcija.** Uskladiti granicu broja poteza sa budžetom MOVE i POWER u 900 koraka uz postojeći limit tela. U testu provući gust zapis kroz isti snimač i HTTP putanju koji se koriste u igri, uključujući MOVE i POWER u istom koraku.
+
+2. **High · I2/I10 i kapija objave · povratak sa v4 na v3 gubi potvrdu i može obrisati red slanja.** Na istom privremenom volumenu `6b7cfd8` je prihvatio rundu sa 7.000 poteza. Posle pokretanja prethodnog `1d894e4`, ponovno slanje potpuno istog tela i prvo slanje druge runde tog formata dobili su 400 `invalid`. V3 ograničenje obara zahtev pre čitanja sačuvanog ishoda (`contract/src/index.ts`, `server/src/routes/run.ts:20–47`), a klijent briše oba zapisa kad primi taj 400 sa ugovornim zaglavljem (`client/src/net/index.ts:300–313`). Isti prelaz odbio je i ranije prihvaćen `PUT /api/op/settings` sa 409, jer prethodni server poredi telo i sa novim poljem `requested`. **Akcija.** Za automatski i ručni povratak odrediti isti konkretan prethodni image koji ume da primi zapise v4 i vrati ranije ishode sa dodatim poljem. Dok takav image nije proveren, izričito dogovoriti postupak oporavka ovih zapisa i sprečiti da telefon trajno odbaci komandu samo zato što server privremeno govori starijim ugovorom. Proveriti oba slučaja runde i podešavanja na istom volumenu u oba smera.
+
+3. **Medium · I4 · greška posle COMMIT-a može ostaviti čitanja iza potvrđenog stanja.** `server/src/app.ts:47–51` upisuje pa primenjuje događaj u memoriji. U lokalnoj probi jedan kontrolisan izuzetak odmah posle COMMIT-a za promenu imena vratio je 503. Isti zahtev potom je vratio sačuvani 200, ali je `GET /api/round` još davao `nick: null`. Tek ponovno otvaranje baze vratilo je potvrđeno ime. Ovo je proba otpornosti sa podmetnutom greškom. **Akcija.** Ako primena upisanog događaja ne uspe, proces treba da prekine obradu dok ponovo ne izgradi stanje iz dnevnika ili se restartuje. U proveri zahtevati da se sačuvani 200 i čitanje stanja slažu po oporavku.
+
+4. **Medium · ključevi u dnevniku · razvojno pokretanje ispisuje i vrednosti učitane iz okruženja.** `server/src/main.ts:45–48` pri svakom pokretanju van produkcionog režima ispisuje i prikazni i operaterski ključ. `server/src/env.ts:42–45,64–66` u tom režimu i dalje učitava zadate vrednosti, pa oznaka „development key" nije ograničena na podrazumevani probni ključ. Dockerfile postavlja `NODE_ENV=production` i njegova podrazumevana konfiguracija preskače taj ispis. **Akcija.** Izbaciti vrednosti ključeva iz startup poruka i proveriti izlaz sa izmišljenim podešenim vrednostima u oba režima. Pregled nije koristio operaterske ili prikazne ključeve sa javne adrese.
+
+### Rezultati provera
+
+| Provera | Dokaz |
+|---|---|
+| Ključ operatera na svakoj putanji | Svih šest lokalnih putanja panela vratilo je 401 i bez ključa i sa pogrešnim ključem. Testirana su i čitanja stanja, igrača i izvoza. Prikaz bez ključa vratio je 401, uz svoj ključ 200. |
+| Ključ pre sačuvanog ishoda | Ponovljeni već prihvaćeni settings, reset i hide bez važećeg ključa vratili su 401. Sa važećim ključem, posle restarta iste verzije, settings je vratio prvobitno telo. |
+| Potpis na svim putanjama koje primaju opis runde | Izmena semena u opisu koji je server izdao dala je 422 `bad_signature` na `POST /api/run`, otvaranju oživljavanja i prijavi `ready`. Putanje su proverene na lokalnom serveru sa SQLite-om. |
+| Ključevi van URL-a zahteva i dnevnika | Operater i prikaz šalju ključeve u zaglavljima. Autorizovani link za prikaz nosi ključ samo u ugovorenom fragmentu. Izvoz događaja nije sadržao nijednu od tri lokalne vrednosti ključeva. Nalaz B4 važi za startup dnevnik u razvojnom režimu. Dnevnici posrednika i javne instance nisu pregledani. |
+| Ponovljena i istovremena komanda, restart | U svežem procesu sa istom SQLite bazom dva paralelna ponavljanja runde od 7.000 poteza vratila su isti 200 i ostavila jedan događaj. Testovi pokrivaju i prekid veze posle COMMIT-a i konkurentske regrute. Povratak na v3 je zaseban neuspeh iz B2. |
+
+`npm test -w server -w client` prošao je na Node-u 22.23.2 (113 server, 91 klijent). Probe iz nalaza izvedene su lokalno. Prednost za `apply 06` imaju usklađivanje regrutskog izveštaja i proveren povratak verzije sa zapisima v4. Nalazi A ostaju predmet zasebnog `confirm 06`.
+
+REVIEW_READY 06 krug 1
