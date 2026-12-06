@@ -121,3 +121,41 @@ REVIEW_READY 03 krug 1
 Pokrenuo sam tri ciljane probe u privremenom okruženju i potvrdio nalaze 1, 2 i 4. Kompletna proba iz README-a traži pristup postojećim adresama i lokalni HTTP listener, koji je sandbox odbio. Čist privremeni checkout bez `deploy/local.env` dodatno je pokazao da `loadLocalEnv()` zanemaruje `HAKATON_DIR` iz okruženja kad ga nema u lokalnom fajlu, i zato dry-run pada na podrazumevanu putanju `/srv/hakaton`. Pre ponovne samostalne probe ispraviti override i proveriti da proba uvek koristi samo svoj privremeni direktorijum. Na serveru nisam izvršavao korake iz README-a.
 
 REVIEW_READY 03 krug 1
+
+## Confirm 03 — krug 2
+
+**Opseg** — završni. **Fokus** — potvrda nalaza iz oba poziva prvog kruga. Verzija zahteva za potvrdu `54893be`, ažurirana kartica `0674bc5`, lokalno stanje `f6d39ef`, commit koda `1157aae`. Na početku kapije, oko 03.42 po beogradskom vremenu, do predaje je ostalo oko 8 h 18 min. Sandbox je blokirao `git pull`. Provere ispod su lokalne, sa zamenama za Docker i HTTPS. Izvršenje na serveru uzimam iz dnevnika na kartici.
+
+### Ishod nalaza iz kruga 1
+
+| Nalaz | Ishod i dokaz |
+|---|---|
+| A1 — žeton u zapisu | **Odstupanje prihvaćeno.** Kaludev je u 03.38 eksplicitno prihvatio da četiri pojave opozvanog žetona ostanu u originalnom zapisu. Kriterijum 5 za originalni zapis ostaje evidentiran kao neispunjen. |
+| A2 — skener | **Delom zatvoren.** Samoprovera nalazi svih 11 obrazaca i drugi žeton u istom redu. Za izostavljen i nepostojeći izvor vraća 5. Prazan direktorijum je još prihvaćen kao uspeh, C4. |
+| A3 — TLS | **Delom zatvoren, ostatak može u Deferred.** Izlaz sa servera pokazuje važeći Let's Encrypt sertifikat za ime igre. README i kartica traže proveru origin-a za isto ime pre prvog pravog ključa. To je dovoljan okidač za ponovnu proveru u 04/06. |
+| A4 — prava kopija | **Delom zatvoren, ostatak može u Deferred.** Direktorijumi kopija imaju režim 700. Backup i dalje ima pristup za pisanje u `/data`. Probu montiranja samo za čitanje vezati za stvarnu bazu u 06, kako je upisano. |
+| B1 — tačnost stanja objave | **Delom zatvoren, i dalje blokira.** `current` i `previous` su u jednom fajlu i poznat neuspeh pre upisa više ne daje `DEPLOYED`. Pri neuspehu posle upisa ili izuzetku posle promene kontejnera stanje još može da ostane neusaglašeno sa slobodnom bravom, C1 i C2. |
+| B2 — brava pre izmene | **Delom zatvoren.** Status i proba kopije više ne šalju fajlove, a objava uzima bravu pre slanja. Delimičan neuspeh slanja i ručno otključavanje još imaju ivice iz C3. |
+| B3 — povratak preko promene health putanje | **Delom zatvoren, ostatak vezati za 04.** Aktivna proba ima svoj zapis `/health`. Vežba na serveru vraća tu verziju kad nova padne na drugoj putanji. Prelaz na pravu igru i javnu potvrdu git SHA proverava 04. Stare verzije bez metapodataka i dalje koriste zadatu rezervnu putanju, pa pre prelaza potvrditi da neposredno prethodna prihvaćena verzija ima svoj zapis. |
+| B4 — lažni uspeh čitanja kopije | **Zatvoren.** Podmetnuta provera koja ispiše grešku i završi sa 17 sada daje 17. Na kartici su upisane uzastopne kopije i stvarni oporavak probnog podatka. |
+| B5 — SHA i arhiva | **Zatvoren.** Objava iz jednog lokalno utvrđenog commita uzima arhivu, Compose, pomoćne skripte, config i listu provera. Pročitani tok više ne preuzima `HEAD` u kasnijem koraku. |
+| B6 — postojeći servisi i gašenje | **Zatvoren za proveru postojećih servisa.** Polazno stanje sada čuva očekivanja i padne ako ih lista promeni. Dokaz na kartici potvrđuje dodavanje samo bloka igre. U README-u se pri gašenju uklanja samo taj blok. Bezbedniji redosled validacije ostaje u C5. |
+| B7 — README i vraćanje podataka | **Zatvoren za tok dokazan na serveru.** README navodi SSH cilj i Node, a vežba na serveru pokazuje proveru kopije, čuvanje prethodnih podataka, zamenu i ponovno čitanje broja. Ako komanda padne dok tek čuva prethodne podatke, izlaz treba da kaže da li je kopija sačuvana i da li je sadržaj živog volumena menjan. |
+
+### Nalazi potvrde
+
+1. **High · nastalo prepravkom: da — posle upisa novog `release` fajla greška može ostaviti pogrešan `current`.** U lokalnoj probi odbio sam samo čišćenje starih fajlova posle uspešnog preimenovanja novog zapisa. Klijent je odbio objavu, vratio stari image i pustio bravu, a `current` je ostao na novom tagu. Ista neizvesnost postoji kad se SSH prekine posle preimenovanja a pre potvrde. Ako ishod upisa nije potvrđen, pročitati i usaglasiti stvarni zapis i pokrenuti image pre puštanja brave. Ako veza ili provere to ne dozvoljavaju, ostaviti bravu i dati postupak za oporavak. Primena važi i za rollback, koji koristi isti `accept()`.
+
+2. **High · nastalo prepravkom: ne — izuzetak posle zamene i pokušaj oporavka istim tagom ostavljaju server na neusaglašenoj verziji.** Lokalna proba sa zastojem zapisivanja rezultata provere posle `up` dala je izlaz 1, `current` je ostao stari, novi image je ostao pokrenut, a brava je bila slobodna. Druga proba je pokrenula deploy taga koji piše u `current`, dok Docker služi drugi tag. Alat je vratio 0 uz „Nothing to do“. To obara put oporavka iz novog README-a. Od početka zamene tretirati svaki izuzetak kao nepotvrđeno stanje i vratiti potvrđenu verziju ili zadržati bravu. Za jednak tag proveriti i stvarni image i dostupnost pre izlaza 0, uz put koji vraća `current` kad se razlikuju. U postojeću probu prekida dodati oporavak baš ponovnim slanjem prihvaćenog taga.
+
+3. **Medium · nastalo prepravkom: ne — slanje fajlova je pod bravom, ali prekid tokom pisanja može ostaviti oštećene alate.** `ship()` i dalje radi `cat >` direktno u aktivne fajlove. Vraćanje greške iz slanja završava u grani koja skida bravu, a hard prekid klijenta ostavlja je zauzetom. Oba mogu ostaviti nepotpun `remote.sh`, pa oporavak pomoću njega nije pouzdan. Fajlove primiti i proveriti pre aktiviranja, uz način zamene koji čuva mount pomoćne skripte. Probu prekida iz prvog kruga ponoviti tokom slanja, uz oracle da se posle prekida može pročitati stanje i vratiti prethodna verzija. Novi `unlock.mjs` treba da traži potvrdu da je izvršavanje stalo i za staru bravu. Samo starost od 15 minuta ne dokazuje da je izvršavanje završeno.
+
+4. **Medium · nastalo prepravkom: ne — postoji put do zelenog ishoda bez ijednog zapisa sesije.** Proba u čistom privremenom repou sa postojećim praznim direktorijumom dala je izlaz 0 i `session records: 0 files`. Nula pročitanih zapisa treba da bude `NOT CHECKED` i da dobije isti nenulti status kao izostavljen direktorijum. Dodati taj slučaj u samoproveru i pri potvrdi kriterijuma navesti obuhvat konkretnih zapisa.
+
+5. **Medium · nastalo prepravkom: da — uputstvo gašenja validira tek pošto je aktivni fajl zamenjen.** Ako uklanjanje bloka proizvede pogrešan fajl, validacija zaustavlja reload, ali loš fajl ostaje za sledeći restart Caddy-ja. Validirati kandidata pre kopiranja preko aktivnog fajla, pa potvrditi konfiguraciju koja će zaista biti učitana. Dokumentovati povratak na neposredno prethodni fajl ako provera ili reload padnu. Ovo ostaje u gašenju posle događaja.
+
+**Provere otkaza.** Prihvatam obrazloženje za izostavljanje prekida usred probnog upisa kao prepreke zatvaranju. Kriterijum 2 traži potvrđen upis, restart i očuvanje broja, što kartica meri pet puta. Dokaz SQLite prekida iz 01 pripada pravoj igri. Za pun disk i konkurentnu objavu na serveru koristio sam zabeležene ishode lead-a. Ponovio sam samoproveru skenera i proveru statusa čitanja kopije, kao i tri ciljane probe promena stanja. Kompletan dry-run i produkcione komande nisam izvršavao.
+
+**Ishod potvrde.** C1 i C2 blokiraju završni `apply 03` dok oporavak ne sačuva usklađenost image-a, potvrđenog zapisa i brave, ili dok se neusaglašenost ne evidentira uz zadržanu bravu.
+
+CONFIRM_READY 03 krug 2
