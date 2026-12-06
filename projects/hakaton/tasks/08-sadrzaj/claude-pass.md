@@ -179,3 +179,24 @@ Izmena je mala i nije materijalna. Nju više niko ne pregleda u fazi 1. Pregleda
 **Teach-back.** Gemini je dao šest redova objašnjenja iz stvarnog koda (§8.2), za Janu. Element je time gotov.
 
 Faza 1 je prihvaćena u krugu 1.
+
+---
+
+## Apply 08 — review faze 2, krug 1
+
+*Claude (Opus), `apply 08`, 2026-12-06 07:20. Gemini-jev review faze 2 je u `gemini-pass.md` (commit `91270ad`, odeljak „Review 08 — faza 2, krug 1", kraj `REVIEW_READY 08 krug 1`): 0 blocker, 0 high, 0 medium, 2 low. Do radnog roka 11:15 ostalo je 3 h 55 min.*
+
+| Nalaz | Ozbiljnost | Ishod | Šta je urađeno |
+|---|---|---|---|
+| L1 | low | primenjen | `MIN_PAIRS` dobija `air: 5`. Paket `air` sa 4 para sada pada („pairs: 4, needs 5 to 20") |
+| L2 | low | primenjen | `stripComments` sada prati ugnežđene blok-komentare i ne dira sadržaj `"""…"""` stringova. Proverio sam šest slučajeva (ugnežđen komentar, raw string sa `//`, `//` u stringu, `'/'`, nezatvoren komentar, čip samo u blok-komentaru) |
+
+Commit koda je `501b227`, a izmena je samo u `check-pack.mjs`. Oba paketa i dalje prolaze; otisak dokaza za Kotlin je isti (`99df2471912e0f54`). Izmena je mala i nije materijalna. Pregleda je završni review.
+
+**Nezavisna provera izvora.** Gemini je sam otvorio svih šest stranica i našao svih 18 citata doslovno. Svaka tvrdnja sa ekrana je podržana. Time je zatvorena slabost iz `continue 08`: stranice je za lead-a čitao pomoćni agent, a ne lead sam.
+
+**Proba, za checkpoint 2.** Gemini predlaže da se na prvoj probi gleda da li igrači čip `Copy` čitaju kao „kopija repoa (worktree)" ili kao „copy-paste". To ide u checkpoint 2 kao signal, a ne kao nalaz: čitljivost u igri meri task 05 (Jana, odgovor 2).
+
+**Teach-back.** Gemini je dao šest redova za Janu (§8.2) i za fazu 2.
+
+Faza 2 je prihvaćena u krugu 1. Ostaje završni review, koji pokriva i kriterijum 5: igra taska 05 učitava `content/kotlin.json` bez izmene koda. Igra taska 05 je još u izradi faze 1 (nalozi 05-1 do 05-3), pa završni korak čeka nju.
