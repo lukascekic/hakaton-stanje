@@ -199,3 +199,36 @@ Revisit trigger: Izrada bloka `Hours and winners` u `operator/` (task 07).
 
 CONFIRM_READY 02 krug 2
 
+---
+
+## Confirm 02 — krug 3
+
+**Do roka:** 7 h 22 min (nedelja, 2026-12-06 12:00). *(Zabeleženo: 2026-12-06 04:38)*
+**Task:** `02-dizajn` · **Opseg:** završni · **Verzija zahteva (stanje):** `eea0662` · **Commit koda:** `32695c1` (`origin/task/02-dizajn`, opseg promena `5d9e59b..32695c1`), provereno uz `docs/ugovor.md` na `0b82a61` (`origin/task/01-arhitektura`) i beleške poslate taskovima 04 i 06 (`9411f27`, `3ca25ba`)
+**Provera brojeva:** `node design/check-tuning.mjs` → izlazni kod 0, svih 26 pravila prolazi; `node design/check-tuning.mjs --config 2` → 63 ključa celih brojeva bez duplikata.
+
+### Šta je provereno u krugu 3 (`5d9e59b..32695c1`)
+
+1. **Dve dopune iz kruga 2 (`32695c1`) — zatvoreno i čisto:**
+   - `docs/dizajn.md` §1 sada eksplicitno određuje sva tri detalja generatora reda kapija (`firstAtPx` i `everyPx` do donje ivice trake, bez običnih platformi između prilazne i izlaznih platformi, izlazna platforma širine obične platforme na toj visini), usklađeno sa `design/check-tuning.mjs`.
+   - `docs/dizajn.md` §6 eksplicitno pokriva i slučaj kada se `winner` i `top` konačnog sata razlikuju zbog naknadnog sakrivanja igrača, uz prikaz oba reda.
+
+2. **Lukine izmene od 04:05 / 04:08 (`3b12b64`) — usklađene u tekstu, HTML-u, slikama i sredstvima:**
+   - **Bez dodatnog života:** uklonjen je bedž `+1 life` na `tel-ulaz@2x.png` (`ekrani-igra.html`), uklonjeno je dugme `USE +1 LIFE` na `tel-pad@2x.png` (`ekrani-telefon.html`; ostaju samo `GET REVIVED` uz napomenu za rad bez mreže `No connection` i `Finish round`), uklonjen `+1 life next round` sa `tel-upis@2x.png`, a `docs/dizajn.md` §1, §4 i §10 (nalaz 9) dosledno beleže uklanjanje i prenos izmene ugovora na task 04 (i task 06). Nema preostalih zaostalih referenci na `+1 life` u izmenjenim fajlovima.
+   - **Kod za upis od 3 cifre (`bankSymbols: 10`, `0–9`):** `tel-upis@2x.png`, `tablet@2x.png`, `tablet-1440x900@2x.png`, `tablet-tabele@2x.png` i `docs/dizajn.md` §4, §5 i §10 usklađeni su na cifre `0–9` (tastatura 3×4 sa tasterima ~104×60 px ≥ 56 px minimuma dodirne površine); izmena `bankSymbols: 10` preneta je u §10 i na task 04.
+   - **Pojednostavljen kraj runde (`tel-kraj@2x.png`):** uklonjen je red sa brojevima po činovima (`By hand / IDE / Air`) iz teksta, HTML-a i slike; ostatak toka posle `POST /api/run` ostao je netaknut.
+   - **Ekran štanda u dva pogleda + sekcije kule po JetBrains IDE-ovima:** `tablet@2x.png`, `tablet-1440x900@2x.png` i `tablet-tabele@2x.png` čisto dele ekran na stalnu desnu kolonu (`KODEE JUMP`, QR, `Booth code`) i levu koja se smenjuje na 5 s između `Tower` i `Leaderboard` (u `Leaderboard` staju svih 10 redova sata po 6 cqmin unutar dostupnih 71,6 cqmin bez prelivanja). Svih 10 IDE ikona iz `design/brand/ide/` i svih 6 SVG poza Kodee-ja korišćenih u `ekrani-stand.html` (`jumping`, `waving`, `greeting`, `sitting`, `naughty`, `regular`) prisutni su na disku, a `design/brand/IZVORI.md` beleži zvanične izvore i napomenu za proveru pravila logoa u tasku 09. Svaka sekcija kule nosi i ikonu i ime uz boju, pa boja ne nosi značenje sama.
+
+### Novi nalazi (na izmenjenim delovima `5d9e59b..32695c1` i rubovima regresije)
+
+Nema blokirajućih nalaza ni regresija. Sva tri potrošača (`05`, `07`, `08`) i beleške za izmenu ugovora (`04`, `06`) usklađeni su i spremni za zatvaranje taska `02-dizajn`.
+
+### Predlog za `Deferred` (ne blokira zatvaranje taska 02)
+
+```
+Nalaz: U skici `design/ekrani-stand.html` (redovi 436–447), petlja za sekcije kule crta zasebnu `Air` traku i natpis `Air` za svakih 200 linija iznad 2000 (npr. na 2000 i 2200) umesto jedne spojene sekcije `2000+` kako piše tabela u `docs/dizajn.md` §5, a linije mreže `.s-codeax` su fiksne na 12,5% (za 1600). (nastalo prepravkom: da)
+Zašto sada ne blokira: `ekrani-stand.html` je statička skica na visini 1600, a ne produkcioni kod; task 07 pravi stvarnu kulu po tabeli iz §5 (`2000 i više → jedna Air sekcija`) i dinamičkoj visini ose.
+Revisit trigger: Implementacija dinamičke kule za visine > 1600 / > 2000 u `tablet/` (task 07).
+```
+
+CONFIRM_READY 02 krug 3
