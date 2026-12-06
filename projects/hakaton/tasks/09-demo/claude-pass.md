@@ -70,3 +70,46 @@ Pitanja za Luku:
 - **Slike u `prezentacija/air/` se prave ponovnim izvođenjem.** To zabranjuje pravilo 4. *Pravilo:* slika se pravi iz sačuvane istorije sesije, ne ponovnim pokretanjem.
 
 SEALED_READY 09
+
+---
+
+## Framing diff — 09
+
+*Lead: Claude (Opus), 2026-12-06 05:30. Drugi pass je Gemini-jev (`gemini-pass.md`), kao zamena za GPT. Novi ulazi posle oba sealed pass-a: Lukina poruka iz 05:17 (doslovno u `task.md`, `Relayed human input`).*
+
+Odluke koje smo videli obojica:
+- Jedan kostur toka u dve dužine: za stolom (prvi krug, kapija za finale) i pred svima.
+- Rezerva za svaku stavku kriterijuma 2 koja može da ne stigne (drugi paket, oživljavanje), i sečenje po R5 Lukinom odlukom.
+- Gašenje servera uživo: na kom serveru, ko ga gasi, kako bezbedno.
+- Pet sesija: izbor, šta je rađeno van Air-a, sken tajni pre slanja.
+- Uloge, i ko odgovara na koja pitanja (odgovara autor dela).
+- Šta sme da bude pripremljeno (pravilo 3).
+- Pozajmljeni iPhone ide ranije, a ne tek na generalnoj probi.
+- Pitanje organizatoru o predaji. Luka je delimično odgovorio u 05:17: Google forma, link na javan GitHub i najviše pet logova, rok 11:15.
+- Deep, sa ista dva okidača: (1) slab oracle, kasni signal i zavisnost od žirija; (2) nepovratno i tajne.
+
+Odluke koje sam video samo ja:
+- Air walkthrough je u toku uvek. Postavka (A) se tu razlikuje od usmene reči organizatora (`user assertion`). Gemini ga podrazumeva u jezgru, ali razliku ne imenuje.
+- Dokaz za restart: `restarts` poraste za jedan i `startedSecAgo` krene od nule (`GET /api/op/state`, ugovor), a tabela je ista pre i posle.
+- Svaki segment u toku nosi commit na kom je proveren i svoju rezervu.
+- **Usmeravanje se ne vidi u logu** sesije koja ide kapijama, jer su Lukini odgovori u `luka.md` i na karticama. Javan repo stanja to rešava (pitanje 2 na kartici): kartice, nalazi pregleda i Lukine odluke su tamo.
+- Stari fajlovi za slajdove u `prezentacija/` se ne koriste.
+- Ciljamo oko 6 minuta.
+
+Odluke koje je video samo drugi model:
+- **iPad-a nema; ekran štanda je MacBook.** Proverio sam: `decisions.md`, odluka taska 02. Moj pass je računao na iPad, i tu je Gemini u pravu. Menja se postavka uređaja.
+- **Server deli Caddy sa produkcionim AutoServisX-om.** Proverio sam: `decisions.md`, odluka taska 03. Gasi se samo kontejner `hakaton-game`, i to proverenom komandom.
+- Telefon žirija mora da ima učitanu igru pre gašenja. Oporavak kroz Cloudflare treba izmeriti.
+- Mobilni hotspot kao rezerva za mrežu.
+- Jezik. UI i paketi su na engleskom; proverio sam, `decisions.md`, odluka taska 08. Gemini predlaže da i govor bude na engleskom dok organizator ne potvrdi. U `00-init` piše da je organizator rekao „najverovatnije srpski". **Lead odlučuje: govor na srpskom, UI na engleskom.** Lako se vraća.
+- Predaju vodi jedan čovek.
+- Treći okidač: sveže spoljno znanje (izvoz sesija iz Air-a, način predaje). Važi; element je jeftin, izvoz jedne sesije po laptopu.
+- **Ranije provere:** popis sesija do 06:00 i proba celog puta do 08:30. To je bolje od moje probe u 09:00, jer ostaje vreme za popravku pre zamrzavanja. Usvajam: izvoz do 06:30, proba puta najkasnije u 08:30, a suva proba na zamrznutom commit-u u 09:00.
+
+Zajedničke pretpostavke koje nijedan nije dokazao:
+1. **Ceo sistem radi na javnoj adresi oko 09:00.** *Račun:* 04 je trebalo da se zatvori u 04:00, a u 05:21 je u fazi 2 (pregled). Izrada 05 je planirana od 04:00 do 08:30, što je 4 h 30 min. Ako se 04 zatvori oko 06:00, a 05 zadrži kraj u 08:30, za izradu ostaje 2 h 30 min, 44% manje. Ako zadrži obim, kraj pada oko 10:30: posle zamrzavanja u 09:00, usred pripreme za predaju. Luka je rekao da se do 08:00 ništa ne seče, pa je **08:00 checkpoint sa Lukom**.
+2. **Faza 3 staje u vreme do roka.** *Račun:* sa rokom u 11:15, faza 3 ima 75 minuta (10:00–11:15). Moja procena, nemerena: proba naglas sa postavkom oko 20 min · snimci za rezervu oko 10 · izvoz pet logova, sken tajni i odobrenje oko 30 · javni repoi, sken istorije i link u README-u oko 20 · forma i potvrda oko 5. Zbir je oko 85 minuta, više od 75. *Zaključak:* sken istorije oba repoa, izbor sesija i izvoz već zatvorenih sesija prelaze u fazu 2. U fazi 3 ostaju proba, snimci, poslednje sesije i forma.
+3. **Demo staje u 5 do 10 minuta.** *Račun:* uvod 20 s · žiri igra, od QR-a do kraja runde, oko 90 s · pad i oživljavanje oko 30 s · gašenje i restart oko 60 s · operater oko 30 s · Air 60 do 90 s · kraj 30 s. Ukupno 5 min 20 s do 5 min 50 s, pa do 10 minuta ostaje oko 4 minuta. Oporavak iza Cloudflare-a nije meren; ako traje duže od oko 30 s, segment se produžava.
+4. **Sesije za slanje postoje u Air-u na tri laptopa i mogu da se izvezu u obliku koji forma prima.** Delimično znamo: forma prima najviše pet logova, a u `00-init` piše „slanje je probano i radi", ali ne piše na kom laptopu.
+5. **Član žirija ima telefon koji otvori igru**, preko Wi-Fi-ja sale ili mobilnih podataka. Nije provereno; rezerva je naš telefon.
+6. **Kada žiri dolazi.** Nijedan pass to ne zna. Od toga zavisi da li proba i snimci smeju da idu i posle 11:15. Pitanje 3 na kartici.
