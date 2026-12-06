@@ -1,10 +1,10 @@
-## Za Luku — 2026-12-06 07:47 (task vodi kaludev)
+## Za Luku — 2026-12-06 08:04 (task vodi kaludev)
 
-**Do roka: 3 h 28 min (11:15).** Manje od tri sata ostaje od 08:15. Task 05 je spojen (odluka F), oživljavanje i upis su uključeni, i sve provere prolaze u spojenoj verziji. Ostaje da je objaviš i da je probate rukom.
+**Do roka: 3 h 11 min (11:15).** Od 08:15 do roka ostaje manje od tri sata; posle toga radim samo popravke na putu koji se pokazuje, i pitam za sve ostalo. Za demo nema nove izrade: sve je napravljeno i sada se samo popravlja ono što pregled nađe.
 
-**Uradi sada, u folderu sa kodom, na grani `task/06-server-i-sala`. Svaki blok kopiraj ceo, bez ostalog teksta.**
+**Uradi sada, ovim redom.** Svaki blok kopiraj ceo.
 
-**1. Objava spojene verzije.** Njom na javnu adresu ide i nova igra iz taska 05 (simulacija verzije 2); javi Luki jednom rečenicom.
+**1. Objava ispravljene verzije** (`6b7cfd8`: ispravke iz pregleda, plus ugovor v4 iz taska 05, „bez trzanja palca"):
 
 ```
 git pull
@@ -12,40 +12,31 @@ node deploy/deploy.mjs
 curl -s https://hakaton.autoservisx.rs/healthz; echo
 ```
 
-`/healthz` treba da vrati `"commit":"1d894e4"` i `"simVersion":2`.
+`/healthz` treba da vrati `"commit":"6b7cfd8"` i `"contractVersion":4`.
 
-**2. Uključi oživljavanje na javnoj adresi i proveri ga od kraja do kraja.** Ključ operatera komanda čita sa servera i ne ispisuje ga. U tabeli sata ostaju dva probna igrača i jedna runda (`Proba-pad`, `Proba-regrut`); pred demo operater radi reset događaja.
+**2. Proba na dva telefona (K-2)**, ako je još niste uradili: telefon A igra dok ne padne, pa GET REVIVED; telefon B, u novom privatnom prozoru, skenira QR i igra 15 s; telefon A nastavlja sa iste visine. Javi šta ste videli i na kojim telefonima.
 
-```
-OPERATOR_KEY="$(ssh "$(grep '^HAKATON_SSH=' deploy/local.env | cut -d= -f2-)" "grep '^OPERATOR_KEY=' /srv/hakaton/.env | cut -d= -f2-")" node tools/revive.mjs --base https://hakaton.autoservisx.rs
-```
+**3. Sol: poziv B pregleda.** Pošalji Codex-u (Sol) `review 06`. Poziv A je urađen i obrađen; poziv B je ispravnost podataka sa četiri provere bezbednosti (odeljak „Review"). Kad završi: `apply 06` ovde, pa `confirm 06` Sol-u.
 
-Poslednja reč u izlazu treba da bude `"pass":true`.
+**Upisano tvoje (oko 07:55):** Sol je završio poziv A · task 05 je poslao ispravku za trzanje (ugovor v4).
 
-**3. Proba na dva telefona (K-2).** Telefon A igra dok ne padne, pa GET REVIVED. Telefon B, u novom privatnom prozoru, skenira QR i igra 15 s. Telefon A nastavlja sa iste visine. Javi šta ste videli, i na kojim telefonima i browserima.
+**Odlučio lead (lako se vraća):** nalaz A2 je u fajlu taska 05 (`client/src/main.ts`), pa je prosleđen tamo, sa tačnom izmenom; za demo ne smeta, jer se paket ne menja · ime igrača se i dalje ne uzima iz položaja na kuli, jer se položaji namerno ne čuvaju (deo nalaza A7, osporen).
 
-**4. Pregled:** pošalji Codex-u (Sol) `review 06`. Opseg i fokus su u odeljku „Review" ovog fajla; poziv A, pa poziv B.
-
-**Upisano tvoje (oko 07:38):** „spoji sa 05" · Sol je završio nalog 06-1 · Cloudflare ostaje na „Full", bez pravila Full (strict); time je pitanje 20 zatvoreno tvojom odlukom.
-
-**Odlučio lead (lako se vraća):** Sol-ove fajlove sam commit-ovao (`69ef457`); u jednom njegovom testu šalju se samo `steps` i `inputs`, jer novi bot taska 05 vraća i dodatna polja · `client/src/ui/hall-port.ts` taska 05 je postao jedan red, kako sam kaže · oživljavanje i upis su uključeni (`server/src/hall/features.ts`); upis traži i da ga operater uključi, pa je podrazumevano ugašen.
-
-Stanje: `izrada gotova, sledi objava i pregled` — grana `task/06-server-i-sala`, `1d894e4`, spojena sa taskom 05 (`e0a5d4c`). Na javnoj adresi je još `ea8d7dd`.
+Stanje: `review, krug 1` — poziv A obrađen, poziv B čeka. Grana `task/06-server-i-sala`, `6b7cfd8`. Na javnoj adresi je `1d894e4`.
 Od poslednjeg puta:
 
-- **Nalog 06-1 (Sol), proveren:** P2, 5 testova; `tools/verify.mjs`, 8 testova, i nad pravim izvozom iz probe opterećenja (723 događaja, 660 potvrda) prolazi. Kontrola sa jednom izmenjenom potvrdom pada, izlazni kod 1. Oblik `node --test tools/test/` iz mog naloga na Node-u 22 ne radi; fajl se zadaje po imenu. To je greška naloga, ne Sol-a.
-- **Spojena verzija, sve provere:** testovi: simulacija 40, server 110, telefon 85, iPad 24, panel 7; `tsc`, lint i gradnja. Oživljavanje od kraja do kraja preko pravog servera (`tools/revive.mjs`): pad na 1516, regrut, nastavak do 1529, server ponovio istu visinu, dozvola potrošena jednom. Rad bez mreže: 10 od 10. Gašenje: 120 od 120, tri `kill -9` u letu i jedan pad posle upisa.
-
-**Šta ovo ne pokazuje:** Safari na telefonu · pravi ljudi na pravim telefonima (tačka 3) · kontejner sa ograničenjima pod opterećenjem sa simulacijom verzije 2.
+- **Sol, poziv A:** tri nalaza visoke težine i četiri srednje. Šest primenjeno, sa testovima; A2 prosleđen tasku 05; deo A7 osporen. Najvažnije: posle osvežavanja ista runda je mogla da se nastavi dvaput i pregazi sačuvan rezultat (A1); prva runda za zatvoren sat je stajala pre upisa dobitnika (A3). Za A1 i A3 test pada kad se ispravka ukloni. Detalji: `claude-pass.md`, „Apply — 06, krug 1, poziv A".
+- **Posle ispravki prolazi sve:** testovi (server 113, telefon 91, simulacija 40, iPad 24, panel 7), `tsc`, oživljavanje od kraja do kraja preko pravog servera.
+- **Javna adresa:** tvoja objava `1d894e4` (spojena verzija sa taskom 05) radi: `"simVersion":2`.
 
 Pitanja (doslovno):
 
-17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: task 04 je zatvoren; ako Luka kaže „da", rečenicu menjam ja, u ovom tasku.*
+17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: task 04 je zatvoren; ako Luka kaže „da", rečenicu menjam ja, u ovom tasku. Pregled to nije prijavio, jer je odstupanje upisano kao poznato.*
 
 Odluke: nema novih.
 
-Posle tvog odgovora: upisujem ishod objave, probe i K-2; kad Sol završi pregled, `apply 06`.
-Sledeća kapija: koraci 1 do 3 gore, pa `continue 06` → Claude (Opus, ova sesija) sa izlazima. Uporedo: `review 06` → Codex (Sol).
+Posle tvog odgovora: upisujem ishod objave i K-2; posle poziva B `apply 06`, pa `confirm 06`.
+Sledeća kapija: `review 06` → Codex (Sol), poziv B. Uporedo: objava i K-2 (koraci 1 i 2), pa `continue 06` → Claude (Opus, ova sesija) sa izlazom.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -54,7 +45,7 @@ Sledeća kapija: koraci 1 do 3 gore, pa `continue 06` → Claude (Opus, ova sesi
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** review, krug 1 — izrada gotova (`1d894e4`, spojeno sa taskom 05); slede objava, K-2 i `review 06` → GPT (Sol)
+**Status:** review, krug 1 — poziv A obrađen (`6b7cfd8`); čeka poziv B, zatim `confirm 06`
 **Oznaka:** Deep — okidači: istovremeni zahtevi i stanje koje preživljava restart: I1, I2 i I9, kriterijumi 1, 3, 5 i 7 (oba pass-a) · ugovor u upotrebi, veliki domet: `server/` troše taskovi 05 i 07, a ovaj task prvi izvršava četiri nepotvrđene ispravke iz `Deferred` taska 01 (oba) · slab oracle i kasni signal: kriterijumi 6 i 7 su ručna proba, iPhone-a nema (oba) · tajne i bezbednost: ključ operatera, ključ prikaza, `EVENT_SECRET` (Gemini u punoj meri; Claude ga zove slabim i pita, odluka B) · sveže spoljno znanje: `node:sqlite` u Node-u 24, service worker u Safari-ju (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Opus 5.5) od 2026-12-06 oko 05:25, kad je kaludev u istoj sesiji prebacio model; ranije Claude (Fable 5.2), od `reveal 06` · **Reviewer:** GPT (Sol). Lukina reč od 03:00 je Opus i Sol.
 **Autor okvira:** Claude (Fable 5.2) — sealed pass na Lukinom računaru, `reveal 06` na kaludev-ovom, 2026-12-06 03:40. **Autor plana:** Claude (Fable 5.2), 2026-12-06 04:10; `challenge 06` zato radi GPT (Sol). **Autor isporuke:** Claude (Fable 5.2) za rani deo, od 2026-12-06 04:45; `tools/verify` i testove P2 piše Sol, pa `review 06` za njih ne radi Sol sam nad svojim kodom.
@@ -616,3 +607,9 @@ DEPLOYED ea8d7dd. Previous: 7a310fd. Way back: node deploy/rollback.mjs
 > continue 06: spoji sa 05 a pre toga gpt je zavrsio claudfleare kaze full bez brige za to ja mislim da je nebitno ubedi me u suprotno ako nije tako
 
 *Čitanje modela, nije kaludev-ova reč:* odluka F: da, od kaludev-a; Lukino „da" nije preneto, pa je Luki na kartici ostavljena jedna rečenica pre objave. „gpt je zavrsio": Sol je završio nalog 06-1; njegovi fajlovi su bili u folderu, necommit-ovani. Cloudflare: režim „Full", bez pravila Full (strict); pitanje 20 je zatvoreno kaludev-ovom odlukom. Lead se slaže, uz razlog u chatu.
+
+**kaludev, 2026-12-06 oko 07:55, isti chat (Opus 5.5):**
+
+> continue 06 Sol je odradio review pogledaj, i na 05 je pushovan fix za to sto tweekuje malo kad menja ikonicu
+
+*Čitanje modela:* Sol je završio poziv A pregleda; njegov upis je bio necommit-ovan u `gpt-pass.md` na ovom računaru i commit-ovan je kao njegov (`bebc614`). Ispravka taska 05 je ugovor v4 (`63dd201`, potez MOVE na svakom koraku), spojena u granu taska 06. Objava `1d894e4` je urađena pre ove poruke; `/healthz` na javnoj adresi to pokazuje u 07:57.
