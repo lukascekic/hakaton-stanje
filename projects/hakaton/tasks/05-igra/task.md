@@ -1,13 +1,23 @@
-## Za Luku — 2026-12-06 07:02 (task vodi Luka)
+## Za Luku — 2026-12-06 07:22 (task vodi Luka)
 
-**Do roka (11:15): 4 h 13 min.** Challenge je primenjen, i izrada je počela u 06:35: tri naloga idu uporedo.
+**Do roka (11:15): 3 h 53 min.** Izrada teče na grani `task/05-igra`.
 
-**Prekid u 06:55 do 07:00:** sva tri pod-agenta (Fable) stala su na 5-časovnom limitu, koji se resetuje u 08:40. Sačuvano je:
-- 05-1: ništa;
-- 05-2: jedan commit (`6295f61`) i nekoliko necommit-ovanih fajlova;
-- 05-3: jedan commit (`e9ecdf5`) i necommit-ovane izmene.
+| Nalog | Stanje |
+|---|---|
+| 05-2, igra na ekranu | **gotov i spojen**, `e998a84`: 47/47 testova klijenta; Playwright: spremno za potez za 851 ms uz usporenu mrežu, a WebKit 375×550 se crta bez preklapanja sa zonom za palac. Urađene su i stavke osećaja 5–7 |
+| 05-3, ekrani i sala | pri kraju, 4 commit-a |
+| 05-1, simulacija | radi, prvi commit (`cab42cf`, testovi još nisu ažurirani) |
 
-Od 07:00 nastavljaju novi pod-agenti, **Claude Opus**, u istim worktree-ima i od zatečenog stanja. Procena se pomera za oko 25 minuta: nalozi oko 08:00, spajanje i review faze 1 oko 08:40. Ako do 08:30 nema spojene faze 1, seče se po redu sečenja. Grana je `task/05-igra`, a nalozi su u commit-u koda `9d88d01`. Po proceni, spajanje i review faze 1 su oko 08:15, a završni review oko 09:45. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
+Nalog 05-4 za Gemini je spreman (`nalozi/05-4.md`, `951b66a`). Šalje se kad se 05-1 spoji.
+
+**Prekid u 06:55:** pod-agenti (Fable) stali su na limitu, koji se resetuje u 08:40. Od 07:00 nastavljaju pod-agenti **Claude Opus**, od zatečenog stanja. Procena: spajanje i review faze 1 oko 08:40. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
+
+**Task 06 je odgovorio na belešku** (07:15, po kaludev-ovoj potvrdi, blok na dnu ovog fajla):
+- server prima Air;
+- `frozenRun()` nosi paket;
+- izvoz postoji.
+
+Sve je na grani taska 06, `7a310fd`. Na javnu adresu stiže objavom njihove grane, po proceni pre 08:00, a ne kroz `main`. Tada je R-1 ispunjen i za našu objavu.
 
 **Odlučio Luka:**
 - Oko 06:00: okvir i Deep su odobreni; pitanja 1–7 i 9 idu po preporuci; na pitanje 8 odgovor je „sve odmah".
@@ -27,10 +37,10 @@ Od poslednjeg puta:
 
 Pitanja (doslovno): nema. Pitanje 1 (beleške taskovima 06 i 07) je odgovoreno „da" i izvršeno.
 
-Nema akcije za Luku dok nalozi rade. Ako kaludev ranije doda prijem POWER na serveru, objava neće čekati.
+Nema akcije za Luku dok nalozi rade.
 Odluke: nema.
 Posle tvog odgovora: —
-Sledeća kapija: nema kapije dok nalozi rade. Kad 05-1 preda kod, `DIRECT nalog 05-4` → Gemini (Neon). Posle spajanja: `review 05` → Gemini (Neon).
+Sledeća kapija: nema kapije dok nalozi rade. Kad se 05-1 spoji, `DIRECT nalog 05-4` → Gemini (Neon), na grani `task/05-igra`. Posle spajanja svih naloga: `review 05` → Gemini (Neon).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
