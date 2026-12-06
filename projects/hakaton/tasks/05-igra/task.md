@@ -1,28 +1,25 @@
-## Za Luku — 2026-12-06 05:00 (task vodi Luka)
+## Za Luku — 2026-12-06 06:10 (task vodi Luka)
 
-**Do roka: 7 h.** Okvir čeka tvoje odobrenje. Izrada i dalje čeka da se zatvori task 04, procena je oko 06:05.
+**Do roka: 5 h 05 min** — rok je pomeren na **11:15**, kroz Google formu (`decisions.md`, task 09, 05:17). Plan je napisan i čeka proveru Gemini-ja (`challenge 05`). Izrada kreće posle toga. Po proceni iz plana, završni review taska 05 je oko 09:45, a task 09 igru treba ranije. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
 
-Stanje: `reveal` — oba sealed pass-a su gotova (Claude i Gemini). Oznaka je **Deep**.
-Od poslednjeg puta: Oba pass-a kažu isto: igra stoji ili pada na tome da li igrač u brzini zaista čita čip. Nalazi koji to menjaju:
-- **C2 kakav je sada ne meri ništa.** Igrač koji bira nasumično prolazi ga u 57% slučajeva.
-- **Mesto prave kapije se pamti,** jer svi u istom satu igraju isto seme.
-- **Vremena za čitanje ima više nego što smo mislili.** U varijanti C igrač ima bar oko 3 s, a ne 1 do 1,5 s.
-- **Kostur taska 04 nastavak posle pada (CONTINUE) daje tasku 06,** a folder `sim/` je tvoj. To sam proverio u kodu.
+**Odlučio Luka (oko 06:00):** okvir i Deep su odobreni. Pitanja 1–7 i 9 idu po preporuci. Na pitanje 8 odgovor je **„ne, sve odmah"**.
 
-Pitanja (doslovno): devet pitanja; ceo tekst je odmah ispod kartice, u odeljku „Pitanja iz sealed pass-ova". Uz svako je preporuka:
-1. [Claude] Kriterijume 1, 2, 5 i 9 prepisujem po dizajnu? — da
-2. [Claude] Da li mesto prave kapije da zavisi i od toka runde, da se ne pamti? — da, ako bot-test pokaže da se pamti
-3. [Claude] Prag C2 na bar 70% od bar 30 susreta, a rok na kraj faze 1, oko 07:30? — da
-4. [Claude] Za koga je runda od 40 do 90 s? — za čoveka koji igra prvi put; tim daje samo gornju granicu
-5. [Claude] Sme li deo u `sim/` da krene pre nego što se ceo 04 zatvori? — da
-6. [Gemini] Da li umesto starijih kriterijuma važi `docs/dizajn.md`, a C2 meri sve redove bez sijalice? — da
-7. [Gemini] Da li nastavak posle pada u `sim/` (CONTINUE) radi task 05, a ne 06? — da
-8. [Gemini] Prvo tanak deo koji se igra (kapije i roj, sa nacrtom paketa), pa tek onda moći i osećaj? — da
-9. [Gemini] Redosled sečenja: prvo osećaj 5–7, pa kod na platformama, a kapije, sijalica i Air poslednji? — da
+**Odlučio lead (lako se vraća):**
+- „Sve odmah" znači da se kapije, roj, moći, nastavak, kraj runde i osećaj 1–4 grade uporedo, kroz tri naloga, i nema tankog dela pre ostalog.
+- Posledica: C2 se meri tek posle cele igre, oko 08:30 do 09:00, a ne u 07:30.
+- `tuning.json` ostaje u `design/` i ulazi u „Dira".
+- C2 i trajanje runde mere se iz izvoza servera, bez izmene ugovora.
 
-Odluke: (A) **Okvir i oznaka Deep**, sa elementima iz tabele „Aktivirani elementi". Preporuka: odobri. (B) **Pitanja 1–9.** Ako se slažeš sa svim preporukama, dovoljan je odgovor „okvir odobren, 1–9 po preporuci".
-Posle tvog odgovora: lead u `continue 05` piše plan sa fazama, checkpoint-ima i testovima, pa `challenge 05` ide Gemini-ju. Ako je odgovor na 7 „da", na tvoj zahtev ostavljam belešku tasku 06: CONTINUE u `sim/` piše 05. Pitanje 7 menja i plan taska 06, pa je dobro da kaludev to vidi pre odgovora.
-Sledeća kapija: tvoj odgovor u `luka.md` ili u chatu, pa `continue 05` → Claude (Fable).
+Stanje: `continue` — plan je gotov (odeljak „Plan"); kriterijumi su prepisani po tvojim odgovorima (odeljak „Acceptance kriterijumi — važeća verzija").
+Od poslednjeg puta: Tri odluke su upisane u `decisions.md`: CONTINUE u `sim/` piše 05; nova definicija C2; mesto kapije se ne pamti (uslovno, po bot-testu). Task 06 je odluku o CONTINUE već upisao na svoju karticu.
+
+Pitanja (doslovno): nema.
+
+**Trenutak za demo (pravilo 4):** pri proveri planova dva modela su uhvatila dve greške. Claude je našao da je prag C2 jednak slučaju. Gemini je našao da kostur nastavak posle pada daje pogrešnom tasku. Obe su rađene u Claude Code-u i u Gemini CLI-ju, a ne u Air-u. Ako želiš da uđu u priču o pregledu rada agenata, sačuvaj sliku `claude-pass.md` (framing diff) sada.
+
+Odluke: nema novih.
+Posle tvog odgovora: —. Kad Gemini završi `challenge 05`, lead u `continue 05` primeni nalaze, napiše naloge 05-1..3 i pokrene 05-1. Nalozi 05-2 i 05-3 čekaju da se 04 zatvori. Ako se 04 ne zatvori do 07:00, pitaću te da li da krenu od grane taska 04.
+Sledeća kapija: `challenge 05` → Gemini (Neon); šalješ ti ili Jana. Zatim `continue 05` → Claude (Fable).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -55,7 +52,7 @@ Sledeća kapija: tvoj odgovor u `luka.md` ili u chatu, pa `continue 05` → Clau
 # Task: 05-igra
 
 **Tip:** software
-**Status:** reveal — čeka Lukino odobrenje okvira i odgovore 1–9 (od 2026-12-06 05:00)
+**Status:** continue — plan gotov, čeka `challenge 05` (Gemini)
 **Oznaka:** Deep. Okidači: (1) slab oracle, kasni signal i zavisnost od korisnika: čitanje kapija u brzini, zabava i trajanje runde vide se tek kad ljudi igraju (oba pass-a); (2) ugovor u upotrebi i veliki domet: `sim/` (`SIM_VERSION`, `configFor`, `maxHeight`, CONTINUE) koriste server taska 06 i telefoni u sali, a `client/src/ui/` deli ekrane pada i kraja runde sa `client/src/hall/` (oba). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini (Neon)
 **Zamena:** Gemini za GPT — sealed i sve dalje kapije drugog modela, zbog limita; Lukina reč uz `reveal 05` (doslovno u `Relayed human input`), 2026-12-06
@@ -65,10 +62,11 @@ Sledeća kapija: tvoj odgovor u `luka.md` ili u chatu, pa `continue 05` → Clau
 **Radi:** svi
 **Vodi:** Luka
 **Otvoren:** 2026-12-05 23:38
-**Dira:** `sim/`, `client/src/game/`, `client/src/ui/`
+**Dira:** `sim/`, `client/src/game/`, `client/src/ui/`, `client/src/main.ts`, `design/tuning.json`, `design/check-tuning.mjs`, `nalozi/05-*.md` *(dopuna u `continue 05`: `tuning.json` po dizajnu prelazi u task 05; `main.ts` povezuje igru sa salom)*
+**Autor plana:** Claude (Fable) · **Autor isporuke:** pod-agenti Claude iz sesije lead-a (05-1..3), Gemini za adversarial testove (05-4)
 **Zavisi od:** 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · sadržaj stiže iz 08
 **Sesija za slanje:** kandidat — pregled i usmeravanje agenta na osećaju igre
-**Next step:** Luka odobrava okvir i odgovara na pitanja 1–9; zatim `continue 05` → Claude (Fable).
+**Next step:** `challenge 05` → Gemini (Neon); zatim `continue 05` → Claude (Fable): primena nalaza, nalozi 05-1..3, početak izrade.
 
 ### Aktivirani elementi
 
@@ -77,13 +75,14 @@ Sledeća kapija: tvoj odgovor u `luka.md` ili u chatu, pa `continue 05` → Clau
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
 | Solution-light sealed pass | Deep | da — Claude i Gemini, 2026-12-06 |
-| Luka odobrava okvir | Deep | ne — čeka |
-| Checkpoint-i u pet polja: C2 preformulisan; jedan sa Lukom posle faze 1 | slab oracle, kasni signal, zavisnost od korisnika (oba) | ne |
+| Luka odobrava okvir | Deep | da — 2026-12-06 oko 06:00, uz `continue 05` |
+| Zapis odluka u `decisions.md` | odluke koje pogađaju druge taskove: CONTINUE, C2, mesto kapije | da — `continue 05` |
+| Checkpoint-i u pet polja: K-S, K-L i novi C2 | slab oracle, kasni signal, zavisnost od korisnika (oba) | upisani u `continue 05`; ishodi čekaju |
 | Rana igriva verzija ili checkpoint sa Lukom | isto (oba) | ne |
 | Checkpoint „prva stvarna upotreba" (C3 iz `00-init`, za igru u sali) | isto (oba) | ne |
 | Review fokus na ugovor i invarijante: isti ishod u Node-u, Chromium-u i WebKit-u (P5 ponovljen sa kapijama, rojem, Air-om i CONTINUE); `SIM_VERSION`; `configFor`; `height ≤ maxHeight(steps)`; zastoj samo u crtanju; granica `ui` i `hall` | ugovor u upotrebi, veliki domet (oba) | ne |
 | Rollout gate: nova verzija simulacije se objavljuje dok sala igra samo uz Lukino odobrenje | ugovor u upotrebi (oba) | ne |
-| Plan, pa `challenge` drugog modela (Gemini) | događaj: softver u tri faze (oba) | ne |
+| Plan, pa `challenge` drugog modela (Gemini) | događaj: softver u više faza (oba) | plan: da (`continue 05`, 06:05) · challenge: ne — čeka Gemini |
 | Autor koda ≠ autor adversarial testova za `sim/` | događaj: jak izvršni oracle za determinizam i invarijante (Gemini) | ne |
 | Falsifier | — | n/a — uslov nije aktiviran (nema okidača novac, nepovratnost, tajne, lični podaci, migracija ni konkurentnost) |
 | `recommend` i sinteza | — | n/a — uslov nije aktiviran (nijedan pass ne navodi više razumnih alternativa) |
@@ -140,7 +139,7 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 2. **Najtanji put.** Prvo put koji radi od početka do kraja, pa tek onda dubina. Polazimo od problema koji nervira, a ne od alata. Ono što tim već zna ima prednost.
 3. **Dokaz.** Uz ono što tvrdimo piše šta je dokaz. „Radi na primeru" nije „izmereno". U demou sme da bude pripremljeno ono što je sporo ili nepouzdano, ali ne ono što tvrdimo; na kartici piše šta je pripremljeno.
 4. **Demo i Air.** Demo je cela prezentacija: problem, pa rešenje koje radi u prvih 90 sekundi, pa kako smo koristili Air. Za deo o Air-u treba stvarna sesija jednog zadatka: zahtev, izmena, provera. Kad u tvom tasku nastane takav trenutak, na primer greška koju ste ti ili član uhvatili pri pregledu izmena, reci članu da sačuva sliku i zabeleži to na kartici. Ništa ne izvodi ponovo samo radi demoa, i tačno navedi šta je rađeno u Air-u, a šta drugim alatom.
-5. **Vreme.** Radni rok: nedelja, 2026-12-06 12:00 · potvrdio organizator. Kad se rok promeni, onaj ko vodi prvi task ispravlja ga ovde, u `decisions.md` i u intake-u svakog otvorenog taska. Na početku svake kapije proveri koliko je ostalo do roka i reci to: na vrhu kartice ako vodiš task, a u svom pass fajlu ako ga ne vodiš. Ako je manje od tri sata, a kapija traži novu izradu: reci da je vreme za novu izradu prošlo, predloži umesto nje popravku na putu koji se pokazuje, dovršavanje provere te verzije ili sužavanje tvrdnje na dokazano, i pitaj člana da li ipak želi da nastavi. Ako želi, nastavi bez odbijanja; zapiši da je tako rekao, i u tom tasku ne pitaj ponovo. Ako je manje od dva sata: podseti da rezerva za demo, slike ili snimak, treba da postoji, da se prezentacija jednom izgovori naglas, i da neko preda rad i proveri da je primljen.
+5. **Vreme.** Radni rok: ~~nedelja, 2026-12-06 12:00~~ **nedelja, 2026-12-06 11:15**, predaja kroz Google formu (`decisions.md`, 2026-12-06 05:17; ispravio lead taska 05 u `continue 05`) · potvrdio organizator. Kad se rok promeni, onaj ko vodi prvi task ispravlja ga ovde, u `decisions.md` i u intake-u svakog otvorenog taska. Na početku svake kapije proveri koliko je ostalo do roka i reci to: na vrhu kartice ako vodiš task, a u svom pass fajlu ako ga ne vodiš. Ako je manje od tri sata, a kapija traži novu izradu: reci da je vreme za novu izradu prošlo, predloži umesto nje popravku na putu koji se pokazuje, dovršavanje provere te verzije ili sužavanje tvrdnje na dokazano, i pitaj člana da li ipak želi da nastavi. Ako želi, nastavi bez odbijanja; zapiši da je tako rekao, i u tom tasku ne pitaj ponovo. Ako je manje od dva sata: podseti da rezerva za demo, slike ili snimak, treba da postoji, da se prezentacija jednom izgovori naglas, i da neko preda rad i proveri da je primljen.
 6. **Kratko za ljude.** Kartica staje na jedan ekran. Pitanje postavi tako da se na njega može odgovoriti jednom rečenicom, i uvek daj preporuku. Tehničku odluku koja se lako vraća donesi sam. Svaku takvu odluku zapiši, sa razlogom. Ako vodiš task: jedan red na vrhu kartice, šta si odlučio, a niže u fajlu detalje i zašto. Ako ga ne vodiš: u svom pass fajlu. Ako radiš po nalogu: u primopredaji. Onaj ko vodi task prenosi tuđe odluke na vrh kartice. To čita član kad hoće, i model koji radi review.
 7. **Deep research.** Predlaži ga slobodno, kad god bi odluka bila bolja uz znanje koje nije u kodu ni u zvaničnoj dokumentaciji; do sada nam je bio vrlo koristan, a tokena ima dovoljno. Prompt piši po meta-promptu. Temu koja blokira Luka šalje na GPT; za važnu odluku Gemini u isto vreme dobija isti problem sa nalogom da obori ono što se sprema. Traži izlaz koji vodi odluci. Dva ista prompta se ne šalju. Dok izveštaj ne stigne, rad koji od njega ne zavisi teče dalje.
 8. **Šta se seče prvo.** Drugi primer u demou, pa funkcije koje nisu na putu koji pokazujemo, pa doterivanje izgleda. Put koji pokazujemo seče se poslednji.
@@ -157,25 +156,188 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 
 ---
 
+### Acceptance kriterijumi — važeća verzija
+
+*Lukina odluka uz `continue 05`, 2026-12-06 oko 06:00: „okvir odobren, sve po preporuci osim 8" (doslovno u `Relayed human input`). Pitanja 1, 3, 4 i 6 menjaju kriterijume 1, 2, 3, 5, 9 i 10. Kriterijum 4 je tumačenje lead-a, koje se lako vraća. Originalni intake iznad ostaje kao istorija. **Važi ova lista.***
+
+1. **Prvi potez** je moguć najviše 2 s posle učitavanja. Meri se preko javne adrese, sa usporenom mrežom (Playwright, profil „Fast 4G") i na jednom telefonu tima. **Nova runda:** posle dodira na PLAY AGAIN prvi potez je moguć za manje od 1 s, bez učitavanja stranice. Kad je oživljavanje uključeno, posle prvog pada ekran pada taska 06 je jedan dodir više; tako propisuje dizajn.
+2. **Kapije** rade po `docs/dizajn.md` §1 i §2:
+   - najava je u varijanti C;
+   - prava kapija lansira Kodee-ja, a ispravljen kod se vidi pola sekunde;
+   - pogrešna kapija približi roj za 96 px, a pravo rešenje se vidi pola sekunde;
+   - pomoć je sijalica na prvom redu runde i kroz moć IDE.
+3. **Medijana runde** je od 40 do 90 s za čoveka koji igra prvi put, na njegove prve tri runde. Medijana tima je najviše oko 120 s. Meri se iz izvoza servera alatom `sim/tools/report.ts`, na bar 15 rundi ukupno. Ako stranaca nema, meri se samo tim, i to se zapiše.
+4. **Moći IDE i Air** rade po dizajnu §1, „Moći". Air znači: tri agenta zidaju uporedo, a igrač izmišljenu stepenicu mora da prepozna i zaobiđe. To je tumačenje lead-a za „pregleda i ispravi".
+5. **Kraj runde** izgleda kao `tel-kraj` iz dizajna §4:
+   - „Fell at line N" i stanje slanja;
+   - par koji je igraču najviše smetao: šta je izabrao, zašto to ne valja, pravo rešenje i ispravljen primer;
+   - pitanje za čoveka sa štanda;
+   - dugme PLAY AGAIN.
+
+   Dugme „Enter booth code" postoji samo uz `why: "needs_bank"`, i zove `offerBank` taska 06. Oživljavanje je pre slanja runde, na ekranu pada taska 06 (`onFall`).
+6. **Sve što menja ishod je u `sim/`,** i nastavak posle pada (CONTINUE) takođe. Test poklapanja (`tools/match.mjs`, Chromium i WebKit prema Node-u) prolazi na rundama sa kapijama, rojem, moćima i nastavkom. `SIM_VERSION` je 2.
+7. Brojevi igre se čitaju iz `design/tuning.json`. Promena broja ne traži izmenu koda, samo novu objavu.
+8. **60 sličica u sekundi:** bar 95% sličica traje najviše 20 ms, u 60 s igre na Normal, na svakom telefonu tima. Igra radi u WebKit-u (Playwright WebKit, dok ne stigne pozajmljen iPhone).
+9. **Osećaj:** četiri obavezne stavke iz dizajna §8 (1 do 4). Stavke 5 do 7 se seku po redu sečenja.
+10. **C2, nova definicija** (checkpoint C2 niže): na redovima bez sijalice, sa dve kapije, bar 21 tačan izbor od bar 30. Ishod je upisan.
+
+---
+
 ## Plan
 
-*Samo kad je deliverable softver ili ima više faza; inače se deliverable pravi direktno.*
+*Piše lead, `continue 05`, 2026-12-06 06:05. Autor plana: Claude (Fable). Plan proverava Gemini (Neon) u `challenge 05`.*
 
-*Faze: posle svake faze checkpoint. Ako reviewer ne može da pregleda celinu u jednom pozivu, review ide po fazi (`Opseg: faza N`) — ta faza i njeni ugovori sa već prihvaćenim fazama. Završni review (`Opseg: završni`) pokriva ugovore između svih faza i završni acceptance, i samo on zatvara task.*
+### Lukine odluke koje plan prati
+
+- Okvir i Deep su odobreni.
+- Pitanja 1–7 i 9 idu po preporuci.
+- **Pitanje 8 je „ne": „ipak bih sve uradio odmah".** Lead to tumači ovako, i to se lako vraća: nema tankog dela pre ostalog. Kapije, roj, moći, nastavak, kraj runde i osećaj 1–4 grade se odmah i uporedo, a C2 se meri na celoj igri. Prema pitanju 5, deo u `sim/` kreće odmah posle `challenge`, a telefon i ekrani kad se zatvori task 04. Task 04 je sada u confirm krugu. Ako se ne zatvori do 07:00, lead pita Luku da li 05-2 i 05-3 kreću od grane taska 04.
+
+### Odluke lead-a (lako se vraćaju)
+
+- **`design/tuning.json` ostaje gde je,** a u „Dira" ulaze `design/tuning.json` i `design/check-tuning.mjs`. `sim/` ga uvozi kao JSON (`import … with { type: 'json' }`), a `configFor(difficulty)` ga izravnava u 63 ključa, po dizajnu §1.
+- **Izrada ide kroz tri naloga uporedo,** kao u tasku 04. Izvršavaju ih pod-agenti Claude iz sesije lead-a, svaki u svom worktree-u (`hakaton-wt/05-1..3`) i na svojoj grani (`task/05-igra-1..3`). Lead ih spaja u `task/05-igra`. Folderi se ne preklapaju. Naloge piše lead u `nalozi/05-*.md`.
+- **C2 i trajanje runde mere se iz podataka koje server već čuva:** izvoz događaja, u kome `run_accepted` nosi poteze. Alat `sim/tools/report.ts` ponovi svaku rundu simulacijom i ispiše tabelu: redovi bez sijalice sa dve i sa tri kapije, tačni izbori, vreme od najave do linije okidanja, i trajanje runde po igraču. Ni ugovor ni telefon se ne menjaju, a radi i za tuđe telefone.
+- **UI je na engleskom** (dizajn §4). Srpski tekstovi iz taska 04 prelaze na engleski.
+
+### Ugovor između naloga: šta `sim/` daje igri
+
+`View` ima tri polja iz ugovora (`step`, `height`, `alive`). Polja ispod čita samo `client/src/game/` i `client/src/ui/`, a oba foldera su Lukina. Položaji su u jedinicama simulacije: 1/256 px, `y` raste naviše od linije 0. `height` je u **linijama** (`floor(najviša visina nogu u px / 12)`), a ne u px kao u kosturu.
+
+```ts
+interface ViewExtra {
+  kodee: { x: number; y: number; vy: number };
+  bestY: number;                       // camera anchor: bestY is 240 px above the screen bottom
+  platforms: { x: number; y: number; w: number; kind: 'plain' | 'approach' | 'exit' | 'stair' | 'fake' | 'continue'; gone: boolean }[];
+  gateRows: { id: number; y: number; pairIndex: number;
+              plates: { x: number; w: number; choice: number; state: 'idle' | 'right' | 'wrong' | 'faded' }[]; // choice 0 = right, 1..2 = trap index + 1
+              bulbPlate: number | null; announced: boolean; onScreenHint: boolean }[];
+  announce: { rowId: number; pairIndex: number; choices: number[] } | null;   // popup, variant C, plate order
+  swarm: { y: number; speed: number; nextStepInSteps: number } | null;        // null during the first 15 s
+  graceLeft: number;                   // steps of the 15 s protection, 0 when over
+  ide: { bulbRowsLeft: number }; air: { charge: number; need: number; activeSteps: number };
+  events: { kind: 'hit' | 'miss' | 'land' | 'launch' | 'airStart' | 'fakeBreak' | 'continue' | 'swarmUp' | 'fell'; rowId?: number }[]; // this step only
+  gateLog: { rowId: number; pairIndex: number; plates: number; bulb: boolean; choice: number; right: boolean }[];
+}
+```
+
+Imena polja sme da promeni 05-1, ako to javi lead-u pre spajanja. Značenje ne sme da se menja.
+
+### Nalozi
+
+**05-1 — `sim/`.** Kreće odmah posle `challenge`, od grane taska 04.
+1. `configFor(difficulty)` iz `tuning.json`; `height` u linijama; `SIM_VERSION = 2`.
+2. Pravila iz dizajna §1: platforme sa sužavanjem; kapije (prilaz, linija okidanja, lansiranje 1260 px/s, izlaz, red važi jednom, 4 para u krugovima, tri kapije od reda iz `difficulty`); roj (start, koraci, najviše 320 px ispod, hvata); zaštita prvih 15 s, sa povratkom na najvišu platformu; IDE sijalica; Air (POWER 1, stepenice na 168 px, izmišljena po pravilima, bez reda kapija tokom Air-a i 600 px posle); kamera i pad na 240 px.
+3. **CONTINUE:** važi samo kao `[fellAtStep, 3, 0]`, jednom po rundi. Kodee stoji na platformi od 200 px na visini pada, roj je na punoj daljini, a 2 s ne može da ga dotakne. `replay(…, false)` CONTINUE ne primenjuje, a `step` na telefonu ga primenjuje (telefon ga šalje samo uz dozvolu).
+4. **`maxHeight(steps, config)`** pokriva lansiranje i Air.
+5. **Bot-test pamćenja (pitanje 2) ide prvi.** Ako bot koji pamti pogađa preko 90%, mesto prave kapije meša i korak u kome je red nastao. Ishod ide u primopredaju.
+6. **Testovi** (spec i integracioni, prvo crveni):
+   - po jedan test za svako pravilo iz §1;
+   - zlatna runda (golden) ponovo napravljena za verziju 2;
+   - `tools/match.mjs` prolazi na rundama sa kapijama, Air-om i CONTINUE (dopuna bota u `sim/test/bot.ts`);
+   - `check-tuning.mjs` prolazi;
+   - lint `sim/` je čist.
+7. **Alat `sim/tools/report.ts`.**
+
+**05-2 — `client/src/game/`.** Kreće kad se 04 zatvori.
+1. Crtanje po dizajnu §2, §3 i §8, i po skicama `design/ekrani/*`:
+   - izgled IDE-a; gornja traka sa `Ln` i oznakama IDE i AIR;
+   - ploče sa čipovima; prozorčić inspekcije (varijanta C: najava, pa skupljen red, pa nestaje);
+   - roj kao panel Problems; sijalica; stepenice Air-a sa šrafurom „made up";
+   - Kodee iz zvaničnih slika (bez razvlačenja); kod na platformama, unapred iscrtan na pomoćno platno, uz prekidač `platformCode`.
+2. Dugme AIR šalje POWER 1. Dodir do 150 ms pre nego što se Air napuni pamti se u telefonu, a POWER se šalje u koraku punjenja.
+3. Osećaj 1–4: pogodak i promašaj u istom frejmu, krive od 80 do 120 ms.
+4. Pomoćna stranica `?fps` meri trajanje sličica za kriterijum 8.
+5. Simulacija ide po satu, nezavisno od ritma crtanja; to je već tako u `loop.ts`.
+
+**05-3 — `client/src/ui/` i `client/src/main.ts`.** Kreće kad se 04 zatvori.
+1. Ulaz (`tel-ulaz`) i kraj runde (`tel-kraj`), sa najtežim parom iz `gateLog` i tekstovima iz paketa. PLAY AGAIN bez učitavanja stranice: opis sledeće runde se čita unapred.
+2. **Spajanje sa salom, po interfejsu taska 06** (`06-server-i-sala/task.md`, odeljak o `client/src/hall/`):
+   - pri prvom padu, kad je `reviveEnabled`, igra zove `onFall(fall, host)` i čeka;
+   - na `continue` dodaje `[fellAtStep, 3, 0]` i nastavlja; na `end` šalje rundu;
+   - posle odgovora `needs_bank` zove `offerBank`;
+   - pri otvaranju stranice zove `frozenRun()` i rundu vraća kroz `restore`, a zatim `recruitMission()`.
+
+   Dok task 06 nije spojen, nalog radi sa zamenom (stub) istih potpisa.
+3. Tekstovi na engleskom.
+
+**05-4 — adversarial testovi za `sim/`.** Piše ih Gemini (Neon), ne autor koda (događaj „jak oracle"). Kreće kad 05-1 preda kod. Samo testovi, u `sim/test/adversarial/`, bez izmene `sim/src/`. Pošto Gemini možda ne može da piše u `.git`, ostavlja izmene necommit-ovane, a commit radi lead. Teme:
+- nasumični potezi na mnogo semena: visina nikad iznad `maxHeight`, isti otisak posle `restore`;
+- CONTINUE na pogrešnom koraku, dvaput, i bez dozvole;
+- POWER pre punjenja;
+- red kapija za vreme Air-a;
+- zaštita 15 s posle kapije;
+- prava kapija ne sme da bude češće na jednoj strani.
+
+### Faze
+
+**Faza 1 — cela igra.** Nalozi 05-1, 05-2, 05-3 i 05-4. Lead spaja, pokreće sve testove i `match.mjs`, i postavlja igru lokalno. Zatim checkpoint K-S, `review 05` (`Opseg: faza 1`, fokus: ugovor i invarijante `sim/` i granica `ui`–`hall`), pa objava (rollout gate R-1).
+**Faza 2 — merenje i podešavanje.** C2, trajanje runde, 60 sličica u sekundi, prvi potez, checkpoint sa Lukom (K-L). Podešavaju se samo brojevi u `tuning.json` i sitne popravke. Zatim završni review.
+
+**Procena** (nije mereno):
+
+| Do | Šta |
+|---|---|
+| ~06:45 | challenge |
+| ~07:45 | nalozi gotovi |
+| ~08:15 | spajanje i review faze 1 |
+| ~09:15 | faza 2 |
+| ~09:45 | završni review |
+
+To je posle grafovog „najkasnije 08:30". Ako faza 1 nije spojena do 08:30, seče se po redu sečenja (pitanje 9), i lead to javlja Luki.
+
+### Red sečenja
+
+Lukina odluka, pitanje 9. Prvo se seku:
+1. stavke osećaja 5–7 i oznaka IDE sekcije na telefonu;
+2. kod na platformama (`platformCode: 0`).
+
+Poslednje se seku kapije, sijalica i Air. Čestice i vibracija su po dizajnu već prve za sečenje.
+
+### Rollout i povratak
+
+- **R-1:** nova verzija simulacije (2) ide na javnu adresu samo kad K-S prođe. Objavljuje kaludev komandom iz taska 03. Povratak je `deploy/rollback.mjs` na verziju taska 04.
+- **R-2:** kad sala igra (C3, od 08:00), kod u `sim/` se menja samo uz Lukino odobrenje. Brojevi u `tuning.json` se menjaju bez toga, jer ne menjaju verziju.
+
+### Otvoreni rizici
+
+- **Paket Kotlin** stiže iz taska 08 oko 07:10. Do tada se igra sa jednim parom iz `content/kotlin.json`, a simulacija ponavlja parove. C2 se meri tek na pravom paketu.
+- **Interfejs `hall/`** je napisao task 06, a 05-3 ga koristi. Ako se potpisi promene, lead dogovara sa sesijom taska 06 preko Luke.
+- **Brzina servera:** task 06 meri opterećenje na golom skakaču. Nova simulacija je sporija, pa se `tools/load` pokreće ponovo (06, R3).
+- Testovi drže stalnim seme po satu, ritam crtanja i visinu ekrana. Bot koji pamti, `match.mjs` sa dva ritma crtanja i proba na iPhone SE visini (528 px, Playwright) menjaju po jednu od tih dimenzija.
 
 ---
 
 ## Checkpoints
 
-*Samo kad je aktiviran (okidač slab oracle, ili plan ima granice rizika).*
-
 ```
-Granica rizika:
-Šta mora da važi:
-Oracle / provera:
-Uslov za stop ili rollback:
+K-S — ugovor simulacije (kraj faze 1, pre objave)
+Granica rizika: nova simulacija (kapije, roj, moći, nastavak) daje drugačiji ishod na telefonu i na serveru, ili server odbija ispravne runde.
+Šta mora da važi: `tools/match.mjs` prolazi u Chromium-u i WebKit-u prema Node-u, na rundama sa kapijama, Air-om i CONTINUE; zlatna runda verzije 2 prolazi; adversarial testovi 05-4 prolaze; bot koji pamti ne pogađa preko 90%; `SIM_VERSION` je 2.
+Oracle / provera: `npm test`, `node tools/match.mjs --base <lokalni server>`, izlaz bot-testa.
+Uslov za stop ili rollback: bilo koje neslaganje → popravka pre objave; nema objave dok K-S ne prođe (R-1).
 Ishod:
 ```
+
+```
+K-L — Luka igra (faza 2, posle objave)
+Granica rizika: igra radi po testovima, ali nije jasna ili nije zabavna.
+Šta mora da važi: Luka odigra bar tri runde na svom telefonu preko javne adrese i kaže: čip se čita, vođenje palcem je prirodno, „još jednu" — da ili ne, sa jednom rečenicom zašto.
+Oracle / provera: Lukina reč (H), doslovno u `Relayed human input`.
+Uslov za stop ili rollback: „ne" na čitanje → pravilo za stop iz C2; „ne" na zabavu → Luka bira šta se menja pre C2.
+Ishod:
+```
+
+```
+C2 — kapije u brzini (zamenjuje C2 iz `00-init`, Lukina odluka uz `continue 05`)
+Granica rizika: igrač bira kapiju nasumično ili napamet, pa Kotlin ne nosi potez.
+Šta mora da važi: na redovima bez sijalice, sa dve kapije, bar 21 tačan izbor od bar 30 (pri slučaju od 50% to je p ≈ 0,02). Redovi sa tri kapije i redovi sa sijalicom vode se odvojeno. Poželjno ljudi van tima; ako ih nema, tim, i to se zapiše.
+Oracle / provera: `sim/tools/report.ts` nad izvozom servera; isti izlaz daje i trajanje runde (kriterijum 3).
+Uslov za stop ili rollback: ispod praga → redom: veći čipovi, samo dve kapije, sporiji rast brzine (`tuning.json`); ako ni tada ne raste, kapije ostaju, ali pogrešna ne kažnjava. Rok: odmah posle faze 1 (pitanje 3). Pošto je faza 1 sada cela igra (pitanje 8), to je oko 08:30 do 09:00, a ne 07:30.
+Ishod:
+```
+
+*C3 (prva stvarna upotreba) ostaje u `00-init` i deli se sa taskom 06. Igra u njemu treba da radi na javnoj adresi.*
 
 ---
 
@@ -209,3 +371,5 @@ Revisit trigger:
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
 
 - **2026-12-06 oko 04:58, chat sa Claude sesijom lead-a, uz kapiju `reveal 05`:** „Koristimo fable umesto opusa i gemini neon umesto gpt astre zbog limita; reveal 05"
+- **2026-12-06 oko 05:50, isti chat:** „moras svih 9 pitanja da mi objasnis detaljnije, i gde se sta nalazi (kriterijumi, c2 i ostale oznake), jer sam dosta sleep deprived i context switchujem izmedju vise taskova, pa sam zaboravio sta je sta, a nemam vremena da trazim rucno" — lead je objasnio svih devet pitanja u chatu.
+- **2026-12-06 oko 06:00, isti chat, uz kapiju `continue 05`:** „continue 05; okvir odobren, sve po preporuci osim 8, ipak bih sve uradio odmah"
