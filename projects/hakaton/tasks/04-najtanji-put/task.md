@@ -1,45 +1,25 @@
-## Za Luku — 2026-12-06 04:30 (task vodi Luka)
+## Za Luku — 2026-12-06 04:52 (task vodi Luka)
 
-**Do roka: 7 h 30 min.** Faza 0 je gotova na vreme po planu. Taskovi 05, 06 i 07 i dalje kreću oko 06:05 (procena), ako nalozi krenu sada.
+**Do roka: 7 h 8 min.** Tri naloga rade kod tebe od 04:47. Taskovi 05, 06 i 07 i dalje kreću oko 06:05 (procena).
 
-**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Odgovor na challenge i falsifier", i u planu):**
+**Odlučio Luka (oko 04:45):** sva tri naloga kod tebe · K-B ide kroz task 06 · blok taska 02 važi za ovu karticu · pretraga tajni se menja samo ako je izmena jedan red bez šanse za regresiju.
 
-- Svi nalazi Gemini-ja su primenjeni. Kod dva sam osporio razlog, ali mera ostaje.
-- Server radi na Node-u 22.23.5, istom kao kontejner za kopije, a ne na Node-u 24, da oba otvaraju bazu istim SQLite-om.
-- `sim/` u kosturu je već pravi goli skakač u celim brojevima, pa server može da se testira odmah. Nalog `04-1` gradi igru oko njega.
-- Jedna baza, `events.sqlite`, od prve objave.
-- Nadimak sme da ima latinicu sa našim slovima, ćirilicu, cifre, razmak, `-` i `_`.
+**Odlučio lead (lako se vraća):**
 
-Stanje: `izrada, faza 0 gotova` — grana `task/04-najtanji-put`, commit `e3a016c`. Nalozi `04-1`, `04-2` i `04-3` su u `nalozi/` i čekaju izvršioce.
-Od poslednjeg puta:
+- Naloge izvršavaju tri pod-agenta, Claude (Opus), iz sesije lead-a. Svaki radi u svom worktree-u (`hakaton-wt/04-1`, `04-2`, `04-3`) i na svojoj grani (`task/04-najtanji-put-1`, `-2`, `-3`). Lead ih spaja; folderi se ne preklapaju. Gemini ostaje reviewer, pa ne pregleda svoj kod.
+- Ugovor je na verziji 3, po bloku iz taska 02: dodatnog života nema, a kod za upis su tri cifre.
+- Pretraga tajni nije menjana. Izmena jeste jedan red, ali bi razvojni ključ, koji lokalni server ispisuje u terminalu, postao lažan nalaz u zapisima sesija baš kad task 09 proverava sesije pred slanje. Zapis je u „Deferred", sa okidačem.
+- Dopune interfejsa telefona koje traži task 06 (opciona polja `permit` i `runId` u `FinishedRun`, funkcija `reportPosition`) ulaze pri spajanju u fazi 2. Samo dodaju, pa nalozima ništa ne menjaju.
 
-- K-A je prošao ceo, u lokalnom Docker-u, pod ograničenjima sa servera:
-  - image se gradi iz čiste arhive za 35 s;
-  - `/healthz` vraća baš taj commit i ugovor 2;
-  - posle tri `kill -9` kontejner se svaki put sam vratio, bez ijednog izgubljenog upisa;
-  - kopija iz taska 03 čita bazu;
-  - najduža runda se ponavlja za 4,8 ms (medijana), najviše 182 ms.
-- Ugovor je na verziji 2, sa tvoje tri izmene.
-- README ima komandu za lokalno pokretanje: `npm install`, pa `npm start`.
-- Lead je od 04:05 Opus 5.5. Plan je pisao Fable.
+Stanje: `izrada, faza 1` — nalozi `04-1`, `04-2` i `04-3` teku uporedo. Grana taska je `6f76bec`, sa ugovorom, verzija 3.
+Od poslednjeg puta: Ugovor je na verziji 3. · K-B je kao blok na dnu `06-server-i-sala/task.md`; kaludev-ova sesija taska 06 tamo upisuje izlaz. · Task 06 piše samo nove fajlove (`server/src/hall/`, `client/src/hall/`, `tools/load`), pa se sa nalozima ne sudara.
 
-Pitanja (doslovno):
-
-15. [Claude] Ko radi koji nalog? Preporuka: `04-1` (igra) ti, `04-2` (server) kaludev, `04-3` (iPad) Jana, svako na svom računaru. Prvo `git fetch`, pa `git switch task/04-najtanji-put`, pa `DIRECT nalog 04-1` (odnosno `04-2`, `04-3`). Ko nije slobodan, taj nalog pokrećeš ti, u zasebnom worktree-u. Javi koji model radi koji nalog, da `review` ne radi autor.
-16. [Claude] kaludev, K-B, objava grane na javnu adresu:
-    1. U `/srv/hakaton/.env` treba da stoje `OPERATOR_KEY` (bar 16 znakova), `EVENT_SECRET` (bar 32, na primer `openssl rand -hex 32`) i `PUBLIC_URL=https://hakaton.autoservisx.rs`.
-    2. U Cloudflare-u treba da postoji pravilo Full strict za naše ime.
-    3. Zatim na laptopu, na grani taska: `node deploy/deploy.mjs --drill-health-path`, pa `node deploy/deploy.mjs`.
-    4. Pošalji izlaz obe komande. Vrednosti iz `.env` ne lepi nigde.
-    
-    Bez tih promenljivih igra namerno ne startuje, a alat za objavu sam vraća probu.
-
-Javi kaludev-u, za task 03: pretraga tajni ne hvata ključ prikaza u adresi (`#k=`) ni zaglavlje `X-Display-Key`. To je nalaz falsifier-a; fajl pripada tasku 03.
+Pitanja (doslovno): nema.
 
 Odluke: nema novih.
 
-Posle tvog odgovora: kad sva tri naloga pošalju primopredaju i K-B ima izlaz, spajam, pišem `tools/match` i ponavljam provere 2 i 3 na javnoj adresi (faza 2).
-Sledeća kapija: `DIRECT nalog 04-1`, `04-2` i `04-3`, po pitanju 15, i K-B kod kaludev-a; sve uporedo, odmah. Zatim `continue 04` → Claude (Opus), sa primopredajama i izlazom K-B.
+Posle tvog odgovora: —
+Sledeća kapija: ništa od tebe dok nalozi rade; kaludev radi K-B iz bloka na kartici taska 06. Kad sva tri naloga završe, nastavljam sam u ovoj sesiji: spajanje, `tools/match`, provere 2 i 3 (faza 2). Ako se ova sesija prekine: `continue 04` → Claude (Opus), i nastavlja iz `Next step:`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -48,10 +28,10 @@ Sledeća kapija: `DIRECT nalog 04-1`, `04-2` i `04-3`, po pitanju 15, i K-B kod 
 # Task: 04-najtanji-put
 
 **Tip:** software
-**Status:** izrada, faza 0 gotova — nalozi i K-B čekaju izvršioce
+**Status:** izrada, faza 1 — tri naloga teku kod Luke; K-B ide kroz task 06
 **Oznaka:** Deep — okidači: ugovor u upotrebi, veliki domet: prvi kod koji sprovodi ugovor, a `contract/`, interfejs simulacije, tabelu događaja i koren repoa nasleđuju taskovi 05 do 08 (oba pass-a) · istovremeni zahtevi i stanje koje preživljava restart: `POST /api/run` drži I1 i I2, kriterijum 3 (oba) · slab oracle, kasni signal, zavisnost od korisnika: C1 je proba sa ljudima, iPhone nemamo (oba) · tajne i bezbednost, u uskom obliku: `EVENT_SECRET`, ključ prikaza, nadimak kao tekst na stranici za iPad (oba). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini; GPT (Astra) za jedan poziv završnog pregleda, ako ga limit dozvoli
-**Autor okvira i plana:** Claude (Fable), 2026-12-06. **Lead od 04:05:** Claude (Opus 5.5); Luka nema više reseta limita, sledeći automatski je u 08:40. **Autor isporuke:** lead (Opus) za kostur, `contract/`, ugovor i `tools/`; izvršioci naloga za ostalo. Model svakog izvršioca upisuje se iz primopredaje, da `review` ne radi autor.
+**Autor okvira i plana:** Claude (Fable), 2026-12-06. **Lead od 04:05:** Claude (Opus 5.5); Luka nema više reseta limita, sledeći automatski je u 08:40. **Autor isporuke:** lead (Opus) za kostur, `contract/`, ugovor i `tools/`; nalozi `04-1`, `04-2` i `04-3`: pod-agenti Claude (Opus) iz sesije lead-a, Lukinom odlukom (oko 04:45). Review zato radi Gemini, a GPT završni ako ima poziv. Model svakog izvršioca upisuje se iz primopredaje, da `review` ne radi autor.
 **Zamena:** Gemini za GPT — sealed, challenge i falsify; razlog: GPT je blizu limita, ima možda jedan poziv, a limit se vraća u 07:00 (Luka, chat, 2026-12-06 03:34). Sealed pass je stigao sa Janinog računara, commit stanja `1146f01`.
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
@@ -62,7 +42,7 @@ Sledeća kapija: `DIRECT nalog 04-1`, `04-2` i `04-3`, po pitanju 15, i K-B kod 
 **Zavisi od:** 01 (arhitektura i ugovor) i 03 (server), oba zatvorena · **Blokira:** izradu u 05, 06 i 07
 **Stanje zavisnosti (04:10):** 01 je zatvoren, ugovor je u `main` (`0b82a61`). 03 nije zatvoren: `review, krug 3`, kod `92b6cfd`; `deploy/` još nije u `main`, pa ga ova grana uzima spajanjem `origin/task/03-server`. Luka je odlučio da 04 ide uporedo.
 **Sesija za slanje:** ne kao celina — sesije po nalozima se ne šalju; lead-ova sesija je rezervni kandidat
-**Next step:** faza 0 je gotova (2026-12-06 04:26), grana `task/04-najtanji-put`, `e3a016c`; K-A prošao. Sada uporedo: tri naloga (`DIRECT nalog 04-1`, `04-2`, `04-3`; izvršioci po pitanju 15) i K-B kod kaludev-a (pitanje 16). Zatim `continue 04` → Claude (Opus): obrada primopredaja, spajanje, `tools/match`, provere 2 i 3 lokalno i na javnoj adresi (faza 2). Ugovor: verzija 2 na grani taska.
+**Next step:** faza 1 teče od 04:47: nalozi `04-1`, `04-2` i `04-3` rade pod-agenti Claude (Opus), svaki u svom worktree-u (`C:\Users\Luka\hakaton-wt\04-1`, `04-2`, `04-3`) na granama `task/04-najtanji-put-1`, `-2`, `-3`, od `6f76bec` (ugovor, verzija 3). K-B radi kaludev po bloku na dnu `06-server-i-sala/task.md`. Zatim faza 2 (lead): primopredaje u `claude-pass.md`, spajanje tri grane u `task/04-najtanji-put`, dopune interfejsa za task 06, `tools/match`, provere 2 i 3 lokalno, pa objava i iste provere na javnoj adresi.
 
 ### Aktivirani elementi
 
@@ -328,6 +308,13 @@ Revisit trigger: u probi tima (C1) vođenje deluje trzavo ili kasni za palcem. T
 
 ---
 
+
+```
+Nalaz: pretraga tajni (`deploy/scan-secrets.mjs`, task 03) ne hvata ključ prikaza u adresi (`#k=`) ni u zaglavlju `X-Display-Key` (falsifier, scenario 1).
+Zašto sada ne blokira: ključ prikaza u tasku 04 otvara samo ono što piše na ekranu iPad-a. Ispravka jeste jedan red (`k` u obrascu `token-in-url`), ali bi razvojni ključ, koji lokalni server ispisuje u terminalu, postao lažan nalaz u zapisima sesija. Luka je tražio ispravku samo ako nema šanse za regresiju (chat, oko 04:45). Ublaženo: stranica za iPad briše `#k=` iz adrese, a `DISPLAY_KEY` menja ključ bez diranja `EVENT_SECRET`.
+Revisit trigger: (1) task 09 pre slanja sesija pušta pretragu nad zapisima: tada ide ispravka, zajedno sa hešom razvojnog ključa u `deploy/revoked.sha256`, pa se on prijavljuje, ali na njemu ne pada; (2) task 06 stavi kod za upis u `/api/tablet`.
+```
+
 ## Relayed human input
 
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
@@ -381,3 +368,11 @@ Na pitanje šta da radimo sa dodatnim životom izabrao je: „Izbaci ga".
 3. **Ostali odgovori** koje ugovor čeka od taska 02 (MOVE, POWER, visina, `SimConfig`, sličice, broj parova) su u `docs/dizajn.md`, odeljak 10, na grani `task/02-dizajn`, commit `32695c1`. Task 02 još nije zatvoren; čeka `confirm 02` krug 3.
 
 Ista beleška je i na kartici taska 06.
+- 2026-12-06 oko 04:40, chat (ova sesija), bez kapije, na pitanja 15 i 16 i na nalaz o pretrazi tajni. Doslovno:
+
+  > 1. zasto se radi kroz naloge, i jel moze sve u istom tasku, isti modeli (ti i gemini) kod mene, kroz worktree?
+  > 2. ostavi mu ovo kroz task 06 da odgovori tamo
+  > 3. task 03 je zatvoren. jel taj nalaz blocker za demo?
+
+  Kartica je posle mog poslednjeg upisa dobila blok iz taska 02 (Luka, 04:32, po Lukinom nalogu), pa sam pre upisa tražio potvrdu.
+- 2026-12-06 oko 04:45, chat (ova sesija). Doslovno: „potvrdjujem za task 02; pitanje 1 sve kod mene; a za 3, ako je samo jedna linija, ispravi je odmah, ako ne postoji sansa za regresiju i ne dira nista drugo"

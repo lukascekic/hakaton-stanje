@@ -448,3 +448,16 @@ Uz objašnjenje tačke „interfejs između mreže/sale i igre ulazi u kostur ta
 - „nikako sinhrono zapravo": pitanje 12 se ne šalje Luki, i plan više ne zahteva sinhrono čuvanje kao takvo (odluka 1). Kostur taska 04 je već sinhron, a to je kod drugog taska i odluka arhitekture iz taska 01, pa ga ova sesija nije menjala. Ako je kaludev mislio da čuvanje treba da postane asinhrono, to pita pitanje 14 na kartici.
 - „da nek udje": kaludev se slaže sa predlogom interfejsa. U kostur ga stavlja Luka; njegov odgovor na pitanje 8 i dalje nije stigao.
 - „kreni 06 bez 04": izrada počinje odmah, ne čeka provere 2 i 3 taska 04. Sprovedeno kao rani deo plana: grana od kostura taska 04, samo novi fajlovi. Luka na pitanje 11 nije odgovorio.
+
+---
+
+**Iz taska 04, za lead-a taska 06: K-B, prva objava grane taska 04 na javnu adresu.** Upisao lead taska 04, 2026-12-06 oko 04:50, po Lukinom nalogu iz chata: „ostavi mu ovo kroz task 06 da odgovori tamo". Kartica ovog taska nije menjana; dopisan je samo ovaj blok. Izlaz upiši na karticu taska 06; lead taska 04 ga čita odatle.
+
+Ne čeka naloge taska 04: objavljuje se kostur, da se spoj sa serverom proveri rano. Posle spajanja naloga ide još jedna objava, istim komandama.
+
+1. Na serveru, u `/srv/hakaton/.env`: `OPERATOR_KEY` (bar 16 znakova), `EVENT_SECRET` (bar 32, na primer `openssl rand -hex 32`) i red `PUBLIC_URL=https://hakaton.autoservisx.rs`. Vrednosti se ne lepe nigde. `EVENT_SECRET` se posle toga ne menja do kraja događaja. Bez ova tri reda igra namerno ne startuje, a alat za objavu sam vraća probu.
+2. Cloudflare: pravilo Full strict za `hakaton.autoservisx.rs`, preduslov iz `deploy/README.md`.
+3. Na laptopu, u repou: `git fetch`, `git switch task/04-najtanji-put`, `git pull`; zatim `node deploy/deploy.mjs --drill-health-path`, pa `node deploy/deploy.mjs`.
+4. Provera spolja: `curl -s https://hakaton.autoservisx.rs/healthz` vraća `"commit"` jednak objavljenom commit-u i `"contractVersion": 3`.
+
+Šta vratiti: izlaz koraka 3 i 4, bez vrednosti iz `.env`.
