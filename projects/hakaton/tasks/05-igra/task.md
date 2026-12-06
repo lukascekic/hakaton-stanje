@@ -1,10 +1,15 @@
-## Za Luku — 2026-12-06 10:00 (task vodi Luka)
+## Za Luku — 2026-12-06 10:18 (task vodi Luka)
 
-**Do roka (11:15): 1 h 15 min.** Rad staje u **10:15** (Lukin bypass pravila 5, 08:25). Podsetnik po pravilu 5 (manje od dva sata): rezerva za demo (slike ili snimak) treba da postoji, prezentacija se jednom izgovori naglas, i neko predaje rad i proverava da je primljen.
+**Do roka (11:15): 57 min.** Kod se menja do **10:35** (Lukina reč, 10:10). Rezerva za demo, jedno izgovaranje prezentacije i provera predaje su na tasku 09.
 
 Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`3c508e7`** (simulacija **verzije 5**). Prolaze svi testovi (sim 84, od toga 33 adversarial; server 111; klijent 98), lint, tipovi, build, provera podešavanja i poklapanje telefona i servera 12/12. Na serveru je i dalje verzija 3 (`bda9d47`).
 
-**Najnovije (09:58):**
+**Najnovije (10:18), po prvim korisnicima:**
+- **urađeno, `d38ace8`:** najviše 2 odgovora (tri ploče isključene u `tuning.json`); uputstvo na ulaznom ekranu (sijalica, AIR, ime); kod sa štanda je krupan i istaknut kad ga server traži, a PLAY AGAIN se tada povlači;
+- **u toku (pod-agenti Opus, do 10:30):** prva dva reda su probni (`select true`: true/false, `select red`: red/blue), simulacija verzije 6; posle pada odmah ekran sa QR kodom („Bring a friend to revive you"), u JetBrains temi, bez međuekrana.
+- Znak mesta pada se ne radi (tvoja reč).
+
+**Ranije (09:58):**
 - **Sijalica na prvom redu svakog para u rundi:** igrač prvi put vidi tačan odgovor, a sledeći put proba sam. Moć IDE ide povrh toga. Kriterijum 2 je ažuriran, a C2 i dalje meri redove bez sijalice.
 - **Sporija Kodee-jeva animacija:** poza na platformi traje 280 ms (bilo 140), a odskok na pogotku 360 ms (bilo 220). Fizika skoka se ne menja. Ako si mislio na brzinu samog skoka, javi; to je veća izmena.
 - **Duh se ne radi**, po tvojoj reči.
@@ -496,3 +501,4 @@ Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `run
 - **2026-12-06 oko 09:00, isti chat:** „Jos jedna izmena, neka sporije krece (jer novi ljudi nemaju vremena da procitaju pitanja), ali neka se brze ubrzava (jer sam ja uspeo da igram 138 sekundi jednom, to mi je rekord, score oko 2000)." — lead: Normal, roj kreće sa 15 px/s (bilo 45) i ubrzava na svakih 6 s (bilo 10 s), `9fe7639`.
 - **2026-12-06 oko 09:11, isti chat:** „I jos jedna stvar, umesto 5 sekundi kula 5 sekundi leaderboard, neka bude 7 sekundi kula a 3 sekunde leaderboard" — lead: to je ekran štanda taska 07; beleška upisana tasku 07.
 - **2026-12-06 oko 09:50, isti chat:** „Jos jedna stvar, malo uspori animaciju (prebrza je) kodija. Duha ne pravimo, ali jel mozemo samo da obelezimo mesto na kome je prijatelj umro? Neka ide pomoc (sijalica) na svako novo pitanje prvi put kad se pojavi (da osoba vidi tacan odgovor, da ne nagadja, a onda drugi put da proba da se seti)." — lead: animacija i sijalica u `3c508e7` (sim v5); duh se ne radi; znak za mesto pada: pitanje na kartici.
+- **2026-12-06 oko 10:10, isti chat:** „Znak mesta pada onda ne; dodatne stvari, na osnovu feedbacka od prvih korisnika: 1. 2 odgovora max (ne tri), nekakvo uputstvo u pocetku (za menjanje imena, za koriscenje Air moci i za slicicu sijalice sta znaci, i prve 2 platforme neka budu trivijalne nevezano za programiranje (tipa select true i onda polja true i false, i isto tako za drugu samo red i blue), i skloni medjuekran izmedju umiranja i revieovanja, neka odmah bude review screen sa qr kodom i neka bude jasnije da treba da dovedes prijatelja da te ozivi, i neka ekran ne bude skroz plain (neka bude u jetbrains temi). Kada umres drugi put (ili odustanes posle prve smrti), treba da bude jasnije da treba da se ukuca booth code, slova za to su previse mala, a za ovo ostalo privlace vise paznje; Sto se tice vremena, pomeramo na 10:35 (do tada menjamo kod)" — lead: 2 odgovora, uputstvo i kod sa štanda u `d38ace8`; probni redovi i ekran posle pada rade dva pod-agenta (Opus), spajanje do 10:35.
