@@ -1,18 +1,20 @@
-## Za Luku — 2026-12-06 06:50 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 07:10 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka (11:15): 4 h 25 min.** Faza 1 je prihvaćena u 06:50, ranije od procene (07:10). Faza 2 je procenjena na oko 08:15. To je posle odluke o sečenju u 08:00, ali faza 2 nikoga ne zadržava.
+**Do roka (11:15): 4 h 5 min.** Faza 2 je napravljena i čeka review. Kraj faze 2 sada procenjujem na oko 07:45, pre odluke o sečenju u 08:00.
 
-**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`):**
-- oba sitna nalaza iz review-a su primenjena odmah (`check-pack.mjs`, `31dcc04`), umesto da čekaju fazu 2.
+**Odlučio lead (lako se vraća; razlozi u planu, „Izrada faze 2"):**
+- paket „Agents and Air" ima 6 parova, jedan više od kriterijuma, kao rezervu: `Review` · `Copy` (worktree) · `Ask` · `Other` (drugi agent) · `Status` · `Note`;
+- izvor je samo zvanična dokumentacija „Air in IDEs" (`jetbrains.com/help/air-ides`). Blog se nije otvorio (403), pa se ne koristi;
+- Gemini CLI i GitHub Copilot se ne pominju, jer ih dokumentacija ne imenuje.
 
-*Ranije:* par 4 je `twins differ` · par 8 se proverava redosledom ispisa · 8 parova, a `suspend` je pitanje za štand · tekstovi su na engleskom · čipovi za Air su reči do 6 znakova.
+*Ranije:* faza 1 (paket Kotlin, 8 parova) je prihvaćena u 06:50 · tekstovi su na engleskom · čipovi za Air su reči do 6 znakova.
 
-Stanje: faza 1 (paket Kotlin) je prihvaćena, na grani `task/08-sadrzaj` (`31dcc04`). Task 05 može odmah da uzme `content/kotlin.json` sa grane. U `main` paket ulazi tek pri završnom `apply`.
-Od poslednjeg puta: Gemini je proveru pokrenuo na Janinom računaru (kotlinc 2.4.0) i dobio isto: 35/35 i isti otisak fajlova. Protivprimer nije našao. Nalaza koji blokiraju nema; dva sitna su primenjena. Checkpoint 1 je prošao.
+Stanje: oba paketa su na grani `task/08-sadrzaj` (`0e1f772`). Paket Kotlin task 05 može odmah da uzme sa grane.
+Od poslednjeg puta: napravljeni su `content/air.json` i `content/air/IZVORI.md`, sa doslovnim citatom i adresom za svaku tvrdnju. Provera paketa sada traži izvor za svaki par. Oba paketa prolaze proveru i šemu ugovora, a svih 105 testova prolazi.
 Pitanja (doslovno): nema.
 Odluke: nema.
 Posle tvog odgovora: —
-Sledeća kapija: `continue 08` → Claude (Opus), šalje Luka: faza 2, paket „agenti i Air". Za Janu: šest redova objašnjenja za checkpoint 1 su u `gemini-pass.md`, odeljak „Objašnjenje za Janu".
+Sledeća kapija: `review 08` → Gemini (Neon); šalje Jana, jednim redom: „Read .workflow/prompts/review.md and execute it for task 08." Zatim `apply 08` → Claude (Opus).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -21,7 +23,7 @@ Sledeća kapija: `continue 08` → Claude (Opus), šalje Luka: faza 2, paket „
 # Task: 08-sadrzaj
 
 **Tip:** other
-**Status:** faza 1 prihvaćena; sledi faza 2
+**Status:** review, faza 2, krug 1
 **Oznaka:** Deep. Okidače imenuju oba sealed pass-a: (1) Jana ne bi mogla da vidi da je odgovor pogrešan (tačnost Kotlin tvrdnji pred ljudima iz JetBrains-a) · (2) slab oracle (čitljivost u brzini) · (3) više razumnih alternativa (koji parovi) · (4) sveže spoljno znanje (Air, faza 2)
 **Lead:** Claude (Opus) · **Reviewer:** Gemini (Neon)
 **Zamena:** Gemini za GPT — sealed, challenge i review. Razlog: GPT je blizu limita tokena, pa Jana šalje kapije Gemini-ju. Rekao Luka, 2026-12-06 03:14.
@@ -34,8 +36,8 @@ Sledeća kapija: `continue 08` → Claude (Opus), šalje Luka: faza 2, paket „
 **Dira:** `content/`
 **Zavisi od:** 01 (format paketa) i 02 (ograničenja prikaza) · nacrt parova je u `00-init/task.md`, odeljak „Odgovori na 22–24 i Lukina ideja o Kotlinu"
 **Sesija za slanje:** kandidat — agent proverava svaki Kotlin par u IntelliJ IDEA
-**Next step:** `continue 08` → Claude (Opus): faza 2, paket „agenti i Air" (tabela parova, izvori iz zvanične dokumentacije, paket, provera).
-**Kod:** grana `task/08-sadrzaj`, commit `31dcc04` (worktree lead-a: `hakaton-wt/08-sadrzaj`).
+**Next step:** `review 08` (`Opseg: faza 2`, krug 1) → Gemini (Neon), šalje Jana. Zatim `apply 08` → Claude (Opus).
+**Kod:** grana `task/08-sadrzaj`, commit `0e1f772` (worktree lead-a: `hakaton-wt/08-sadrzaj`).
 
 ### Aktivirani elementi
 
@@ -46,10 +48,10 @@ Sledeća kapija: `continue 08` → Claude (Opus), šalje Luka: faza 2, paket „
 | Sealed pass, solution-light | Deep | da: Claude i Gemini |
 | Odobrenje okvira | Deep | da — Jana, 2026-12-06 05:00 (A: da; B: da) |
 | Teach-back pri izboru parova. U planu, uz svaki par dva do tri reda: zašto pravi čip rešava, zašto svaka zamka ne rešava, i gde tvrdnja prestaje da važi. Posle faze 1 reviewer daje 5 do 10 redova objašnjenja (§8.2) | okidač 1 (oba) | da za fazu 1: objašnjenja su u planu (05:20, dopunjena posle challenge-a); reviewer je dao šest redova (`gemini-pass.md`, review faze 1, 06:41) |
-| Nezavisan izvor koji nije model: kotlinc za Kotlin (prevođenje i pokretanje), zvanična dokumentacija za Air | okidač 1 (oba) | Kotlin: da — 35/35 kod lead-a (kotlinc 2.4.10, 06:24) i kod Gemini-ja na Janinom računaru (kotlinc 2.4.0, 06:41), isti otisak `99df2471912e0f54`. Air: ne (faza 2) |
+| Nezavisan izvor koji nije model: kotlinc za Kotlin (prevođenje i pokretanje), zvanična dokumentacija za Air | okidač 1 (oba) | Kotlin: da — 35/35 kod lead-a (kotlinc 2.4.10, 06:24) i kod Gemini-ja na Janinom računaru (kotlinc 2.4.0, 06:41), isti otisak `99df2471912e0f54`. Air: zvanična dokumentacija, `content/air/IZVORI.md` (07:05) |
 | Nezavisne preporuke (`recommend`) | okidač 3 (oba) | **odbijeno** — Jana, 2026-12-06 04:25, odgovor 5. Umesto toga Gemini traži protivprimere za svaku zamku, u challenge-u i u review-u. Zapis je u `decisions.md` |
 | Sinteza lead-a, unakrsno ispitivanje | `recommend` | n/a — `recommend` nije rađen |
-| Ciljana provera zvanične dokumentacije, za svaku tvrdnju o Air-u, sa adresom i datumom | okidač 4 (oba) | ne (faza 2) |
+| Ciljana provera zvanične dokumentacije, za svaku tvrdnju o Air-u, sa adresom i datumom | okidač 4 (oba) | da — `content/air/IZVORI.md` (07:05): 6 parova, doslovni citati sa stranica pomoći „Air in IDEs". Nezavisno čitanje istih stranica je deo review-a faze 2 |
 | Checkpoint sa pet polja posle faze 1, sa Janom | okidač 2 (oba) | da — prošao (06:50); objašnjenje za Janu je na kartici i u `gemini-pass.md` |
 | Checkpoint „prvo pravo korišćenje": task 05 učita paket i runda se odigra. Tada se gleda i čitljivost, po Janinom odgovoru 2 | okidač 2 (oba) | ne (posle taska 05) |
 | Plan | događaj: isporuka ima dve faze | da — `continue 08`, 2026-12-06 05:20 |
@@ -319,6 +321,34 @@ Rezerva prolazi istu proveru. Ako ostane manje od 8 parova, pita se Jana.
 - **Provera.** `check-pack.mjs` važi i za ovaj paket.
 - **Redosled.** Tabela parova i izvori se pišu posle checkpoint-a 1. Faza ima svoj review (`Opseg: faza 2`). Ako vreme ne stigne, faza se seče po redu sečenja iz taska 00. Ako bude tesno, o sečenju se odlučuje u 08:00 (`decisions.md`, 05:17).
 
+**Izrada faze 2** (`continue 08`, 2026-12-06 07:05; grana `task/08-sadrzaj`, `0e1f772`). Paket je `content/air.json` (`packId: air`, naslov „Agents and Air"); izvori su u `content/air/IZVORI.md`.
+
+| # | `id` | Sličica | Neprijatelj | Pravi čip | Zamka 1 | Zamka 2 | `fixed` | Tvrdnja o Air-u (izvor u `IZVORI.md`) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `claims-done` | `mask` | claims done | `Review` | `Commit` | `Rerun` | Review diff, then commit | izmene se pregledaju kao diff pre commit-a |
+| 2 | `lost-edits` | `clone` | lost edits | `Copy` | `Merge` | `Save` | New session in worktree | sesija može da radi u svojoj kopiji repoa (worktree) |
+| 3 | `acts-unasked` | `robot` | acts unasked | `Ask` | `Full` | `Watch` | Agent asks before acting | agent traži dozvolu, zavisno od režima; korisnik bira šta sme bez pitanja |
+| 4 | `self-review` | `ghost` | self review | `Other` | `Again` | `Skip` | Another agent reviews it | Air radi sa više različitih agenata |
+| 5 | `both-waiting` | `clock` | both waiting | `Status` | `Wait` | `Kill` | Check the session list | lista sesija pokazuje da li sesija radi ili čeka tvoj odgovor |
+| 6 | `wrong-line` | `bomb` | wrong line | `Note` | `Redo` | `Accept` | Attach line comments | beleška uz liniju ide agentu, koji odgovara ili menja kod |
+
+Tekstovi `why` i `ask` su u paketu. Dužine proverava `check-pack.mjs`: najduži `why` ima 69 znakova (par 2), a najduže pitanje 50 (par 6). Nijedna zamka se od pravog čipa ne razlikuje samo poslednjim znakom. Šest parova je jedan više od kriterijuma: ako review obori jedan, paket i dalje ima 5.
+
+**Izbor.** Parovi su iz tabele grešaka agenata u `00-init` (pet redova) i iz dokumentacije (beleška uz liniju). Pravi čip je ono što dokumentacija pokazuje. Zamke su potezi koji deluju razumno, a ne pomažu protiv neprijatelja kako piše na ekranu. Ton je onaj iz `00-init`: greše agenti, a Air pomaže da ih pregledaš i usmeriš. Namerno nisu zamke `Prompt` (uputstvo agentima da rade odvojeno ponekad uspe), `Revert` (dokumentacija dozvoljava vraćanje svake izmene posebno) ni `Split` (podela po fajlovima je takođe rešenje).
+
+**Objašnjenja (teach-back).**
+
+1. **claims done.** „Gotovo, testovi prolaze" je tvrdnja agenta. Diff u kartici Code Review pokazuje šta se stvarno promenilo. `Commit` čuva neproverene izmene, a `Rerun` daje novu tvrdnju, ne proveru. *Granica:* pregled pokazuje izmene, a ne da li su testovi pokrenuti. Pokretanje provere je sledeći korak, i na njega navodi pitanje za štand.
+2. **lost edits.** Dva agenta u istom folderu prepisuju jedan drugome fajlove. Sesija u svom worktree-ju je posebna kopija i ne dira tvoj checkout. `Merge` dolazi posle i radi samo kad izmene postoje u odvojenim kopijama, a `Save` ne sprečava drugog agenta da prepiše fajl. *Granica:* worktree sprečava prepisivanje, a ne sukob: dva agenta koja menjaju iste linije i dalje dobijaju sukob pri spajanju, samo vidljiv. Worktree se bira pri pokretanju sesije; podrazumevano je `Local`.
+3. **acts unasked.** U režimu koji pita, agent traži dozvolu pre akcije, a korisnik bira šta sme bez pitanja. `Full` znači manje pitanja, a `Watch` je posmatranje posle akcije. *Granica:* da li agent pita zavisi od njegovog režima („Depending on its mode"). Imena režima su na stranici samo na slici, pa ih paket ne navodi.
+4. **self review.** Model koji pregleda svoj rad deli sopstvene slepe tačke; drugi agent (Codex, Junie, Claude Agent…) gleda nezavisno. `Again` ponavlja istu slepu tačku, a `Skip` pušta ono što je prvi propustio. *Granica:* drugi agent nije automatski u pravu, i dva agenta mogu da pogreše isto. Zato u našem workflow-u oba prvo rade nezavisno (sealed). Air sam ne poredi dva agenta.
+5. **both waiting.** Lista sesija pokazuje da li sesija još radi ili čeka tvoj odgovor. `Wait` ne pomaže, jer agent čeka tebe, a `Kill` baca rad kome je trebao samo odgovor. *Granica:* status kaže da sesija čeka, ali ne i šta pita; to se vidi u samoj sesiji.
+6. **wrong line.** Beleška uz liniju, pa „Finish & Attach Comments": agent odgovara ili menja kod, a ostatak izmene ostaje. `Redo` rizikuje delove koji su bili dobri, a `Accept` zadržava grešku. *Granica:* agent može i samo da odgovori na belešku, bez izmene koda („answers your notes or updates the code"), pa se izmena pregleda ponovo.
+
+**Izvori.** Dokumentacija je pročitana 2026-12-06 oko 07:05, preko WebFetch-a, za lead-a. Stranice su „Air in IDEs" na `jetbrains.com/help/air-ides/`, sa datumima od 19. novembra do 3. decembra 2026. Tri objave na blogu su vratile 403 i nisu korišćene. Dokumentacija ne imenuje Gemini CLI ni GitHub Copilot, pa ih paket ne pominje. `check-pack.mjs` sada traži za paket `air` odeljak `## <id>` sa bar jednom adresom u `IZVORI.md`.
+
+**Provera.** `check-pack.mjs` prolazi za oba paketa. Paket prolazi i šemu `Pack` iz `contract/` (proba lead-a, jer test ugovora čita samo `kotlin.json`). Svih 105 testova u repou prolazi.
+
 ### Završno
 
 Završni review pokriva oba paketa i kriterijum 5: igra taska 05 učitava `content/kotlin.json` bez izmene koda. Uz to ide i checkpoint 2.
@@ -380,16 +410,29 @@ Ishod: —
 
 ## Review
 
-Opseg: faza 1 *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: faza 2 *(samo završni review zatvara task; krugovi se broje unutar opsega)*
 Review krug: 1
 Fokus:
+1. **Izvori, nezavisno.** Za svaki par u `content/air.json` pročitati sam adrese iz `content/air/IZVORI.md` i potvrditi: (a) citat postoji doslovno, (b) podržava tvrdnju sa ekrana (čip, `fixed`, `ask`). Ako Jana ima Air (ili Air u IntelliJ-u), proveriti da li se to tako vidi i tamo. Tvrdnja bez izvora je nalaz.
+2. **Protivprimeri.** Za svaku zamku: kratak realan slučaj u kome baš taj potez sam rešava neprijatelja kako piše na ekranu (naziv do 12 znakova). Isto za slučaj u kome pravi čip ne rešava problem. Posebno `Merge` (par 2), `Watch` (par 3), `Again` (par 4) i `Wait` (par 5).
+3. **Granice i provera.** `node content/check-pack.mjs content/kotlin.json content/air.json` na grani `task/08-sadrzaj`, commit `0e1f772`. Izmene u `check-pack.mjs` posle faze 1 (`31dcc04`: L1 i L2; `0e1f772`: provera izvora) niko još nije pregledao, pa su u ovom opsegu.
+4. **Ton.** Greše agenti, a ne Air; nijedan tekst se ne ruga proizvodu (`00-init`, odeljak „2. Air kao osnova").
+
+Van opsega: paket Kotlin, koji je prihvaćen u fazi 1 (osim izmena u `check-pack.mjs`), i učitavanje u igri (kriterijum 5, završni review).
+Prepravka materijalna: —
+
+### Faza 1 (završen opseg)
+
+*Opseg faza 1, završen.*
+Krug: 1
+Fokus faze 1:
 1. **Tačnost, protivprimeri.** Za svaku zamku i svaki pravi čip u `content/kotlin.json`, protivprimer po pravilu iz plana („Pravilo za protivprimer"). Posebno par 4, koji je posle C1 nov: `twins differ`, `data`, zamke `==` i `===`.
 2. **Ponovno pokretanje na Janinom računaru.** Grana `task/08-sadrzaj`, commit `1c4f6fc`. Iz korena repoa pokrenuti `node content/kotlin/proof/run.mjs --out <privremeni fajl van repoa>` (ne menja `REZULTAT.md` u repou), pa `node content/check-pack.mjs content/kotlin.json`. U `gemini-pass.md` upisati verziju kotlinc-a i Jave, zbir i svaki fajl koji se razlikuje od `REZULTAT.md` lead-a.
 3. **Da li fajl dokazuje tvrdnju sa ekrana.** Za svaki `why`: da li fajl zamke pokazuje baš to što `why` kaže, i da li se kod zamke od koda neprijatelja razlikuje samo za čip.
 4. **Granice iz ugovora i dizajna.** `docs/ugovor.md`, odeljak 9; `docs/dizajn.md`, odeljci 3 i 9. Da li `check-pack.mjs` proverava ono što tvrdi.
 
 Van opsega: paket „agenti i Air" (faza 2) i učitavanje u igri (kriterijum 5, završni review). Čitljivost u igri meri task 05.
-Prepravka materijalna: ne. Krug 1: 0 blocker, 0 high, 0 medium, 2 low. Oba low su primenjena u `check-pack.mjs` (`31dcc04`), a dokaz se nije menjao (`claude-pass.md`, „Apply 08").
+Prepravka materijalna (faza 1): ne. Krug 1: 0 blocker, 0 high, 0 medium, 2 low. Oba low su primenjena u `check-pack.mjs` (`31dcc04`), a dokaz se nije menjao (`claude-pass.md`, „Apply 08").
 
 **Faza 1: prihvaćena (krug 1)** — 2026-12-06 06:50.
 
