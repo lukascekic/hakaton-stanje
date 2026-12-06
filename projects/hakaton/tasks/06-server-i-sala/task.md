@@ -1,49 +1,31 @@
-## Za Luku — 2026-12-06 08:40 (task vodi kaludev)
+## Za Luku — 2026-12-06 08:50 (task vodi kaludev)
 
-**Do roka: 2 h 35 min (11:15).** Pregled je gotov: krug 2 je obrađen i ništa blokirajuće ne ostaje. Zatvaranje čeka tvoju odluku G.
+**Do roka: 2 h 25 min (11:15).** Task 06 je zatvoren. Kod je u `main`, `bda9d47`, potvrđeno u `origin/main`. Po tvojoj odluci G, u `main` su ušli i taskovi 05 i 07.
 
-**G. Spajanje u `main` sada?** (odlučuješ ti; Luka i Jana treba da znaju)
+Stanje: `closed` — završni pregled (GPT Sol, dva poziva i potvrda) bez ičega blokirajućeg; tri srednja nalaza su u `Deferred`, svaki sa okidačem. `outcome.md` je popunjen.
+Od poslednjeg puta: Spajanje po `CLAUDE.md`: folder čist, `origin/main` spojen, provere nad `bda9d47` (testovi: server 119, telefon 105, simulacija 80, iPad 51, panel 17; `tsc`, lint, gradnja, oživljavanje od kraja do kraja), isti commit poslat u `main`.
 
-Zatvoriti task 06 znači spojiti njegovu granu u `main`. Grana sada sadrži i task 05 (`63b7e06`, simulacija verzije 3) i task 07 (`442debe`), čiji završni pregledi još traju (`confirm 05` i `confirm 07` kod Gemini-ja).
-
-- **(a) Spojiti sada.** `main` postaje tačno ono što je proveravano i što ide na javnu adresu. Taskovi 05 i 07 posle svojih pregleda spajaju `main` u svoje grane i u `main` dodaju samo svoje ispravke. Predaja gleda `main` javnog repoa, pa on ima sve na vreme.
-- **(b) Čekati da se 05 i 07 zatvore**, pa tek onda spojiti 06. `main` do tada ostaje na kodu taska 04, a 06 se zatvara posle njih, po sadašnjem tempu oko 10:00 ili kasnije.
-- **Preporuka: (a)**, i javi Luki i Jani jednom rečenicom. Odgovor: `G: a` ili `G: b`.
-
-**Uradi i ovo, nezavisno od G:**
-
-1. **Objava** (`bda9d47`: najnoviji taskovi 05 i 07, i ispravke iz drugog kruga):
+**Nije blokirajuće, ali vredi pre demoa (od sada se objavljuje `main`):**
 
 ```
+git switch main
 git pull
 node deploy/deploy.mjs
 curl -s https://hakaton.autoservisx.rs/healthz; echo
+git switch task/06-server-i-sala
 ```
 
-`/healthz` treba da vrati `"commit":"bda9d47"` i `"simVersion":3`. Kao prethodnu alat će zapisati `5c1612a`; vraćanje na nju je bezbedno. Telefoni sa starom igrom šalju runde verzije 2; server ih prima, ali ih ne stavlja na tabelu, pa neka svi osveže stranicu.
+`/healthz` treba da vrati `"commit":"bda9d47"` i `"simVersion":3`. Zatim proba na dva telefona (K-2), i pred demo reset događaja iz panela. Vraćanje: nikad na `1d894e4` ili stariji.
 
-2. **Panel, iPad i dva telefona (K-2)**, ako još niste: javi šta ste videli i na kojim telefonima.
+**Javi Luki i Jani:** taskovi 05 i 07 su u `main` sa granom taska 06; posle svojih pregleda spajaju `origin/main` u svoje grane.
 
-**Upisano tvoje (08:32):** „apply 06 i merguj sve promene sa 05 i 07".
+Pitanje za Luku koje ostaje otvoreno (doslovno):
 
-**Odlučio lead (lako se vraća):** prvi položaj sada upoznaje igrača i daje mu nadimak, kako ugovor kaže; moje ranije osporavanje tog dela nalaza A7 je bilo pogrešno · svaka greška od upisa do izmene stanja zaustavlja proces · tri srednja nalaza koja ne diraju kriterijume su u `Deferred`, svaki sa okidačem.
+17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora.
 
-Stanje: `review, krug 2 obrađen` — grana `task/06-server-i-sala`, `bda9d47`. Na javnoj adresi je `5c1612a`.
-Od poslednjeg puta:
+Nema akcije za Luku u ovom tasku.
 
-- **Sol, potvrda (krug 2):** od 11 nalaza zatvoreno je šest; A2 je ispravio task 05 i sada je na grani; dva nova srednja nalaza: C2 je ispravljen, C1 je u `Deferred` uz pravilo vraćanja. Detalji: `claude-pass.md`, „Apply — 06, krug 2 (confirm)".
-- **Sve provere nad `bda9d47`:** testovi: server 119, telefon 105, simulacija 80, iPad 51, panel 17; lint, `tsc` i gradnja. Oživljavanje od kraja do kraja preko pravog servera sa simulacijom verzije 3. Rad bez mreže 10 od 10.
-
-**Šta nije provereno:** Safari na telefonu; ispravka A2 u browseru; dva prava telefona (K-2).
-
-Pitanja (doslovno):
-
-17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: task 04 je zatvoren; ako Luka kaže „da", rečenicu menjam ja, u ovom tasku. Pregled to nije prijavio, jer je odstupanje upisano kao poznato.*
-
-Odluke: G, gore.
-
-Posle tvog odgovora: na `G: a` zatvaram task po `CLAUDE.md`: spajam `origin/main`, pokrećem sve provere, šaljem baš proveren commit u `main`, potvrđujem ga u `origin/main`, pa `outcome.md` i `closed`.
-Sledeća kapija: `apply 06` → Claude (Opus, ova sesija), sa odgovorom na G.
+Sledeća kapija: za task 06 nema.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -52,7 +34,7 @@ Sledeća kapija: `apply 06` → Claude (Opus, ova sesija), sa odgovorom na G.
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** review, krug 2 obrađen — ništa blokirajuće (`bda9d47`); zatvaranje i spajanje u `main` čekaju odluku G
+**Status:** closed — 2026-12-06 08:50, kod u `main`, `bda9d47` (sa taskovima 05 i 07, odluka G)
 **Oznaka:** Deep — okidači: istovremeni zahtevi i stanje koje preživljava restart: I1, I2 i I9, kriterijumi 1, 3, 5 i 7 (oba pass-a) · ugovor u upotrebi, veliki domet: `server/` troše taskovi 05 i 07, a ovaj task prvi izvršava četiri nepotvrđene ispravke iz `Deferred` taska 01 (oba) · slab oracle i kasni signal: kriterijumi 6 i 7 su ručna proba, iPhone-a nema (oba) · tajne i bezbednost: ključ operatera, ključ prikaza, `EVENT_SECRET` (Gemini u punoj meri; Claude ga zove slabim i pita, odluka B) · sveže spoljno znanje: `node:sqlite` u Node-u 24, service worker u Safari-ju (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Opus 5.5) od 2026-12-06 oko 05:25, kad je kaludev u istoj sesiji prebacio model; ranije Claude (Fable 5.2), od `reveal 06` · **Reviewer:** GPT (Sol). Lukina reč od 03:00 je Opus i Sol.
 **Autor okvira:** Claude (Fable 5.2) — sealed pass na Lukinom računaru, `reveal 06` na kaludev-ovom, 2026-12-06 03:40. **Autor plana:** Claude (Fable 5.2), 2026-12-06 04:10; `challenge 06` zato radi GPT (Sol). **Autor isporuke:** Claude (Fable 5.2) za rani deo, od 2026-12-06 04:45; `tools/verify` i testove P2 piše Sol, pa `review 06` za njih ne radi Sol sam nad svojim kodom.
@@ -66,7 +48,7 @@ Sledeća kapija: `apply 06` → Claude (Opus, ova sesija), sa odgovorom na G.
 **Dira:** `server/`, `client/src/hall/`, `client/src/net/`, `client/public/sw.js`. Dopunjeno u `continue 06`, uz kaludev-ovo odobrenje okvira: `tools/load` i `tools/verify`, i proširenje `tools/kill`. `tools/match` i prva verzija `tools/kill` pripadaju tasku 04.
 **Zavisi od:** 01 (ugovor) za sealed pass; 04 (najtanji put) za izradu
 **Sesija za slanje:** kandidat — proba gašenja servera usred slanja rundi
-**Next step:** `challenge 06` je obrađen (2026-12-06 04:45): svih osam nalaza i četiri reda falsifier-a su primenjeni na plan; odgovor je u `claude-pass.md`, „Odgovor na challenge — 06". K-0 je prošao. Teče rani deo, na grani `task/06-server-i-sala` od kostura taska 04 (`e3a016c`): samo novi fajlovi u `server/src/hall/`, `client/src/hall/` i `tools/`. Kad grana taska 04 prođe provere 2 i 3: spajanje sa njenim vrhom, pa faza 1 po planu. Sledeća kapija je `continue 06` → Claude (Fable 5.2, sesija na kaludev-ovom računaru). Luka još nije odgovorio na pitanja 2, 8 i 11; pitanje 12 je povučeno. Ugovor po kom se radi: verzija 2 sa grane taska 04; izmenu zbog života i cifara piše task 04.
+**Next step:** nema — task je zatvoren 2026-12-06 08:50, kod u `main` (`bda9d47`), potvrđeno u `origin/main`. Otvoreno van taska: K-2 na dva telefona, objava `main`, pitanje 17. `outcome.md` je popunjen.
 
 ### Aktivirani elementi
 
@@ -379,6 +361,7 @@ Fokus: dva poziva, po aktiviranim elementima.
 Commit koda: `1d894e4`.
 Prepravka materijalna: da — krug 1: poziv A obrađen u 08:02 (`6b7cfd8`), poziv B u 08:18 (`5c1612a`); obrada je u `claude-pass.md`, „Apply — 06, krug 1, poziv A" i „… poziv B". Krug 2 je `confirm 06`, nad `5c1612a`: potvrda ispravki iz oba poziva.
 Krug 2 (confirm, Sol, 08:19–08:26): obrađen u `apply 06`, 08:38, kod `bda9d47`. Prepravka materijalna: ne. Ništa blokirajuće ne ostaje; C1, deo A5 i deo A7 su u `Deferred`. Zatvaranje čeka odluku G.
+Zatvoreno: 2026-12-06 08:50, posle odluke G (kaludev, „G: a"). Spajanje u `main` po `CLAUDE.md`: proveren commit `bda9d47`, poslat kao `bda9d47:refs/heads/main`, potvrđen sa `git merge-base --is-ancestor`.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -651,3 +634,9 @@ DEPLOYED ea8d7dd. Previous: 7a310fd. Way back: node deploy/rollback.mjs
 > apply 06 i merguj sve promene sa 05 i 07
 
 *Čitanje modela:* Sol je završio `confirm 06`; upis je bio necommit-ovan i commit-ovan je kao njegov (`c02a93a`). „Merguj" se odnosi na granu taska 06; spajanje u `main` pri zatvaranju je zasebna odluka, G, jer nosi i kod taskova 05 i 07.
+
+**kaludev, 2026-12-06 oko 08:45, isti chat:**
+
+> apply 06 G: a
+
+*Čitanje modela:* odluka G: (a), spojiti granu taska 06 u `main` sada, sa taskovima 05 i 07 u njoj.
