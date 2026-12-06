@@ -1,6 +1,6 @@
-## Za Luku — 2026-12-06 06:45 (task vodi Luka)
+## Za Luku — 2026-12-06 06:36 (task vodi Luka)
 
-**Do roka (11:15): 4 h 30 min.** Challenge je primenjen, pa izrada počinje: tri naloga idu uporedo. Po proceni, spajanje i review faze 1 su oko 08:15, a završni review oko 09:45. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
+**Do roka (11:15): 4 h 39 min.** Challenge je primenjen, i izrada je počela u 06:35: tri naloga idu uporedo. Grana je `task/05-igra`, a nalozi su u commit-u koda `9d88d01`. Po proceni, spajanje i review faze 1 su oko 08:15, a završni review oko 09:45. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
 
 **Odlučio Luka:**
 - Oko 06:00: okvir i Deep su odobreni; pitanja 1–7 i 9 idu po preporuci; na pitanje 8 odgovor je „sve odmah".
