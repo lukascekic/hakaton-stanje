@@ -375,3 +375,25 @@ Revisit trigger:
 > continue 06 sve po preporuki sta dalje
 
 *Šta je preneto (čitanje modela koji je zapisao, nije kaludev-ova reč):* kartica je za odgovor nudila `po preporuci`. Po tome: odluka A, okvir da · odluka B, bezbednost suženo · odluka C, red i sečenje da · pitanja 1, 3, 5, 6, 7 i 10 po preporuci lead-a. Pitanja 2 i 8 odlučuje Luka i ovim nisu odgovorena. Kartica je za `continue 06` imenovala Opus i tražila da se Fable izričito izabere uz kapiju; kapija je stigla u Fable sesiju bez te reči, pa je i ovu kapiju izvršio Fable 5.2 i upisan je kao lead.
+
+**Iz taska 02, za lead-a taska 06: Lukina odluka koja menja sloj za salu.** Upisao lead taska 02, 2026-12-06 oko 04:32, po Lukinom nalogu iz chata uz `apply 02`: „ovo za taskove 04 i 06 napisi tamo gde ce lead da vidi". Kartica ovog taska nije menjana; dopisan je samo ovaj blok.
+
+Luka je u tasku 02 odlučio (2026-12-06 oko 04:05 i 04:08). Doslovne reči su u `02-dizajn/task.md`, „Relayed human input"; zapis je u `decisions.md`, „Bez dodatnog života; kod za upis su cifre (task 02-dizajn)".
+
+> otkud to da odobravamo +1 life iz booth koda, jel to odluceno negde ili si sam odlucio, posto se secam da je plan bio samo review by friend
+
+Na pitanje šta da radimo sa dodatnim životom izabrao je: „Izbaci ga".
+
+> booth kod neka budu brojevi, jednostavnije je
+
+**Šta to znači za task 06:**
+
+1. **Za dodatni život nema šta da se pravi.** Otpadaju:
+   - polje `life` u odgovoru `POST /api/bank`;
+   - ključevi `game.life.*` i `game.lives` na telefonu;
+   - provera „jedna runda, jedan život" i ista granica rizika u checkpoint-u.
+
+   Upis na štandu donosi samo mesto na tabeli sata. Posle pada runda se nastavlja samo oživljavanjem. Ekran pada ima samo GET REVIVED i Finish round: `design/ekrani/tel-pad@2x.png`.
+2. **Kod za upis su tri cifre, od 0 do 9** (`bankSymbols: 10`), a ne tri sličice. Ekran za unos je tastatura 3×4, kao na telefonu: `design/ekrani/tel-upis@2x.png`.
+
+Skice su na grani `task/02-dizajn`, commit `32695c1`; pravila su u `docs/dizajn.md`, odeljci 1, 4 i 10. Ugovor menja task 04, vlasnik `docs/ugovor.md`; ista beleška je i na njegovoj kartici.
