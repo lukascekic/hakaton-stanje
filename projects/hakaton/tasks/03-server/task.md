@@ -1,19 +1,18 @@
-## Za Luku — 2026-12-06 03:02 (task vodi kaludev)
+## Za Luku — 2026-12-06 03:06 (task vodi kaludev)
 
 **Do roka: 9 h.** Izrada je gotova i ide na review kod GPT-a. Objava i vraćanje verzije rade na serveru, sa obe vežbe pada. Kraj taska oko 04:00 ako review prođe čisto (procena).
 
 Stanje: `review, krug 1` — na serveru radi `4dfbf65`, isti commit koji se pregleda. Broj 234543 je preživeo pet zamena verzije. Tvoji servisi prolaze sve tri provere (03:00).
-Od poslednjeg puta: K2 prošao na serveru: objava, pokvarena verzija se sama vratila, verzija sa padom provere tvog sajta se sama vratila, vraćanje, ponovna objava. · K3 delom: kopija postoji, čita se na serveru i na laptopu; druga kopija zaredom još nije viđena. · Upisan je odeljak „Review" sa dva poziva.
+Od poslednjeg puta: Stiglo merenje preko mobilnih podataka: medijana 49 ms, 95. percentil 56 ms, bez grešaka. Time su kriterijumi 1 i 6 ispunjeni, i K1 je prošao ceo. · K2 prošao na serveru: objava, pokvarena verzija se sama vratila, verzija sa padom provere tvog sajta se sama vratila, vraćanje, ponovna objava. · K3 delom: kopija postoji, čita se na serveru i na laptopu; druga kopija zaredom još nije viđena. · Upisan je odeljak „Review" sa dva poziva.
 
 Pitanja (doslovno):
 
-1. [Claude] Telefon, mobilni podaci: otvori adresu sa žetonom, „Measure 50 pings" sa oznakom `mobilni`, i pošalji red sa rezultatom. Bez toga kriterijumi 1 i 6 nisu ispunjeni i task se ne zatvara.
-2. [Claude] Pet kratkih komandi iz odeljka „Pre zatvaranja" niže, i nalepi izlaze: druga kopija, vremena pokretanja tvojih kontejnera, dnevnik, i vežba dve objave u isto vreme.
-3. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Ne blokira; samo pročitaj i javi.
-4. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: 5 GB diska i 1,5 GB memorije; to je sada upisano u alat.
-5. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
+1. [Claude] Pet kratkih komandi iz odeljka „Pre zatvaranja" niže, i nalepi izlaze: druga kopija, vremena pokretanja tvojih kontejnera, dnevnik, i vežba dve objave u isto vreme.
+2. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Ne blokira; samo pročitaj i javi.
+3. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: 5 GB diska i 1,5 GB memorije; to je sada upisano u alat.
+4. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
 
-Na 4 i 5 možeš reći „po preporuci".
+Na 3 i 4 možeš reći „po preporuci".
 
 Odluke:
 
@@ -43,7 +42,7 @@ Sledeća kapija: `review 03, poziv A` → GPT (Sol), u folderu `hakaton-jetbrain
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** `review 03, poziv A` → GPT (Sol), pa `review 03, poziv B` → GPT (Sol), kao nov poziv; zatim `apply 03` → Claude (Fable). Uporedo kaludev: merenje preko mobilnih podataka i komande iz „Pre zatvaranja".
+**Next step:** `review 03, poziv A` → GPT (Sol), pa `review 03, poziv B` → GPT (Sol), kao nov poziv; zatim `apply 03` → Claude (Fable). Uporedo kaludev: komande iz „Pre zatvaranja".
 
 ### Aktivirani elementi
 
@@ -58,9 +57,9 @@ Sledeća kapija: `review 03, poziv A` → GPT (Sol), u folderu `hakaton-jetbrain
 | Review, fokus bezbednost i tajne, u zasebnom pozivu | okidač: tajne i bezbednost (oba) | čeka: `review 03, poziv A` |
 | Review, fokus ugovori (sa 04 i 06) i invarijanta „ništa postojeće nije promenjeno" | okidač: veliki domet greške (oba) | čeka: `review 03, poziv B` |
 | Kapija pre puštanja (odluka C na kartici) | okidači: tajne i bezbednost; veliki domet greške | da — K0 01:49 i K0b 02:21; svaku komandu na serveru kucao je kaludev |
-| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | K0, K0b prošli · K1 prošao osim merenja preko mobilnih podataka · K2 prošao osim vežbe zaključavanja na serveru · K3 delom |
+| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | K0, K0b, K1 prošli · K2 prošao osim vežbe zaključavanja na serveru · K3 delom |
 | Checkpoint sa kaludev-om pre prve izmene na serveru | okidač: zavisnost od korisnika (Claude) | da — K0, 2026-12-06 01:49 |
-| Checkpoint „prva stvarna upotreba": telefon u sali, obe mreže | okidač: kasni signal iz sale (GPT) | delom — Wi-Fi sale 02:17; mobilni podaci čekaju |
+| Checkpoint „prva stvarna upotreba": telefon u sali, obe mreže | okidač: kasni signal iz sale (GPT) | da — Wi-Fi sale 02:17; mobilni podaci 03:03 |
 | Provera da član može doslovno da izvrši `deploy/README.md` | događaj: deliverable sadrži uputstvo za osobu (kriterijum 8) | delom — kaludev je otkucao objavu, vraćanje, stanje, kopiju, probu vraćanja, kill test; dnevnik i gašenje su u „Pre zatvaranja". Drugi čitalac: GPT, poziv B |
 | Provere otkaza piše model koji nije pisao skripte, u `review 03`, bez posebne kapije | događaj: izrada sa čvrstom proverom (kriterijumi 2 i 3) | čeka: `review 03, poziv B` |
 
@@ -627,7 +626,7 @@ Granica rizika: javna adresa se daje tasku 04.
 Šta mora da važi: `/health` odgovara sa telefona preko Wi-Fi mreže sale i preko mobilnih podataka; kill test prolazi pet puta ispod 5 s, sa brojem upisanim sa telefona; postojeći servisi su nepromenjeni; proba ne vidi bazu ni keš; pretraga tajni je čista i dokazana na podmetnutim vrednostima; brojevi kašnjenja su na kartici.
 Oracle / provera: telefon u sali; `deploy/kill-test.sh`; `deploy/check-existing.sh`; vremena pokretanja iz K0; `deploy/scan-secrets.sh`.
 Uslov za stop ili rollback: postojeći servis je promenjen → vraćanje Caddy bloka i gašenje našeg kontejnera. Wi-Fi sale ne propušta → adresa se ne daje tasku 04 dok se ne zna zašto. Nađena prava tajna → stop dok je kaludev ne zameni.
-Ishod: **prošao 2026-12-06 02:32, osim jedne stavke: preko mobilnih podataka nije mereno.** Wi-Fi sale sa telefona: da. Kill test: pet od pet ispod 5 s, najgori 1475 ms, broj upisan sa telefona je ostao. Postojeći servisi nepromenjeni (02:31). Proba ne vidi bazu ni keš. Žeton zamenjen, stari vraća 401; pretraga bez živih nalaza. Adresa se daje tasku 04; otvorena stavka je na kartici, i kriterijumi 1 i 6 se ne zatvaraju bez nje.
+Ishod: **prošao ceo, 2026-12-06 03:03**, kad je stiglo merenje preko mobilnih podataka (medijana 49 ms, bez grešaka). Stanje od 02:32, pre tog merenja: Wi-Fi sale sa telefona: da. Kill test: pet od pet ispod 5 s, najgori 1475 ms, broj upisan sa telefona je ostao. Postojeći servisi nepromenjeni (02:31). Proba ne vidi bazu ni keš. Žeton zamenjen, stari vraća 401; pretraga bez živih nalaza. Adresa se daje tasku 04; otvorena stavka je na kartici, i kriterijumi 1 i 6 se ne zatvaraju bez nje.
 ```
 
 **K1, ostalo.** Zamena žetona, na serveru; ponovo se pravi samo naš kontejner:
@@ -646,7 +645,7 @@ Brojevi kašnjenja (kriterijum 6), do sada:
 | Odakle | Mreža | n | medijana | 95. percentil | najviše | greške | Vreme |
 |---|---|---|---|---|---|---|---|
 | telefon, stranica probe | Wi-Fi sale | 50 | 48 ms | 87 ms | 104 ms | 0 | 02:17 |
-| telefon, stranica probe | mobilni podaci | — | — | — | — | — | čeka |
+| telefon, stranica probe | mobilni podaci | 50 | 49 ms | 56 ms | 182 ms | 0 | 03:03 |
 | laptop, 200 zahteva za 20 s | Wi-Fi sale | 200 | 35 ms | 46 ms | 99 ms | 0 | 02:24 |
 
 Oporavak posle `kill -9` (kriterijum 2), kroz HTTPS: 1475, 530, 619, 693, 651 ms; granica 5000 ms.
@@ -733,12 +732,12 @@ Traži se:
 
 | # | Kriterijum | Stanje | Dokaz |
 |---|---|---|---|
-| 1 | HTTPS sa telefona, obe mreže, sertifikat važi | **nije ispunjen:** Wi-Fi da, mobilni podaci nisu mereni | K1; tabela kašnjenja |
+| 1 | HTTPS sa telefona, obe mreže, sertifikat važi | ispunjen (03:03): stranica i 50 zahteva bez greške na obe mreže | K1; tabela kašnjenja |
 | 2 | `kill -9`, ispod 5 s, broj ostaje | ispunjen, na probnoj aplikaciji | kill test: 1475, 530, 619, 693, 651 ms |
 | 3 | Objava i vraćanje jednom komandom, obe isprobane | ispunjen | K2, izlaz sa servera |
 | 4 | Postojeći servisi rade; spisak i provera pre i posle | ispunjen do 03:00; završno čitanje vremena pokretanja je u „Pre zatvaranja" | `existing.txt`; polazno stanje 01:25; K0, K1 |
 | 5 | Tajne nisu u repou ni u zapisu; pretraga; sesija se ne šalje | **sporno:** kod i stanje čisti; u zapisu sesije ostaje zamenjeni žeton na četiri mesta | dnevnik izrade, 02:30 i 02:40 |
-| 6 | Kašnjenje izmereno na obe mreže, brojevi na kartici | **nije ispunjen:** fali merenje preko mobilnih podataka | tabela kašnjenja |
+| 6 | Kašnjenje izmereno na obe mreže, brojevi na kartici | ispunjen (03:03): Wi-Fi 48 ms, mobilni 49 ms medijana | tabela kašnjenja |
 | 7 | Podaci van foldera verzije; kopije u pravilnim razmacima | delom: volumen da; jedna kopija viđena, druga zaredom nije | K3 |
 | 8 | `deploy/README.md`, najviše jedna strana | ispunjen: 71 red | repo |
 
@@ -831,3 +830,8 @@ U folderu `hakaton-jetbrains-2026` izabrana je grana `task/01-arhitektura` (refl
 **2026-12-06 02:57 · chat u sesiji Claude Code (Air), uz kapiju `continue 03` · kaludev**
 
 Izlaz šest komandi K2 i tri komande K3, bez drugog teksta; ključni redovi su doslovno u dnevniku izrade.
+
+**2026-12-06 03:04 · chat u sesiji Claude Code (Air), bez reči kapije · kaludev**
+
+> mobilni: n=50 failed=0 median=49 ms p95=56 ms max=182 ms
+> 2026-12-06T02:03:03.763Z
