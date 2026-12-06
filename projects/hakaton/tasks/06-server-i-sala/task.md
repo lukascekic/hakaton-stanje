@@ -1,6 +1,6 @@
-## Za Luku — 2026-12-06 05:51 (task vodi kaludev)
+## Za Luku — 2026-12-06 06:08 (task vodi kaludev)
 
-**Do roka: 5 h 24 min (11:15, Lukina odluka iz 05:17; rokovi taskova se ne menjaju).** Po pravilu 5, manje od tri sata ostaje od 08:15, a manje od dva od 09:15.
+**Do roka: 5 h 7 min (11:15, Lukina odluka iz 05:17; rokovi taskova se ne menjaju).** Po pravilu 5, manje od tri sata ostaje od 08:15, a manje od dva od 09:15.
 
 **Od sada radi Claude (Opus 5.5).** Ti si prebacio model oko 05:25, u istoj sesiji. To se slaže sa Lukinom rečju od 03:00 (Opus i Sol). Sve ranije u ovom tasku pisao je Fable 5.2.
 
@@ -10,11 +10,18 @@
 
 **Odlučio lead (lako se vraća):** dok simulacija nema potez „nastavi", oživljavanje ostaje ugašeno i kad ga operater uključi; isto važi za upis na štandu dok nema njegove putanje (odluka plana 12, `server/src/hall/features.ts`) · sat se pri prijemu runde čita jednom, pa dobitnik sata uvek stoji pre runde koja stigne na granici · izvoz događaja ima tačno oblik iz ugovora.
 
-Stanje: `izrada, faza 1 i 2a` — grana `task/06-server-i-sala`, `7768958`. Testovi: server 85, telefon 36, svi prolaze; `tsc` čist.
-Novo od 05:35: promena nadimka · položaj za kulu i tabela regruta na iPad-u · prekidač za probu P2 koji posle upisa prekida vezu · ekran pada sa QR kodom, čekanje, 3-2-1 i regrutova strana (`client/src/hall/`) · **rad bez mreže je dokazan** u Chromium-u i WebKit-u: posle jedne posete, bez mreže, osvežavanje otvara igru (`tools/offline.mjs`, 10 od 10); kontrola bez service worker-a pada na istim proverama. Service worker služi server, pa `vite.config.ts` nije menjan (pitanje 16b otpada).
-Od poslednjeg puta: Luka je odgovorio na pitanje 19, u tasku 05 (pitanje 7, „da"): potez „nastavi" u simulaciji piše task 05. Task 06 radi serversku stranu, i ona je gotova. · Putanje panela: podešavanja, reset događaja, sakrivanje, spisak igrača, izvoz. · Prijem runde troši dozvolu za oživljavanje jednom, u istom događaju. · Ispravljena rupa iz taska 04 sa dvostrukim čitanjem sata. · Svaka nova provera pada kad se namerno pokvari pravilo koje čuva.
+Stanje: `izrada, K-1 lokalno` — grana `task/06-server-i-sala`, `51546e7`, spojena sa pregledom taska 04 (`fec7dd0`). Testovi: server 97, telefon 39, svi prolaze; `tsc` čist.
+Od poslednjeg puta: Promena nadimka, položaj za kulu, tabela regruta na iPad-u, prekidač za probu P2, ekran pada sa QR kodom i regrutova strana (`client/src/hall/`), service worker. Luka je u tasku 05 (pitanje 7, „da") odlučio da potez „nastavi" u simulaciji piše task 05; serverska strana je ovde gotova.
 
-**Šta još ne radi:** oživljavanje do kraja (čeka potez „nastavi" iz taska 05, i da igra pozove `onFall`) · upis na štandu · skripte opterećenja i gašenja (K-1). Na javnoj adresi je i dalje verzija taska 04. Proveru u Safari-ju na telefonu niko nije radio.
+**Izmereno lokalno, na MacBook-u, bez kontejnera (Docker ovde nema), simulacija golog skakača:**
+
+- Kriterijum 1, `tools/crash.mjs`: 200 rundi; pet `kill -9` dok je zahtev bio u letu, i jedan kontrolisani pad tačno posle upisa runde. 200 od 200 potvrđeno; u izvozu nijedna ne fali, nijedna nije dvaput, svaki odgovor isti kao sačuvan.
+- Kriterijum 3, `tools/load.mjs`: model A (30 igrača, runda na 5 s, 60 s): 360 od 360, 95% ispod 4,3 ms na serveru, 8 ms u skripti; prag je 300 ms. Model B, skraćen (100 igrača po 3 runde, položaj na 2 s, iPad čita svake sekunde): 300 rundi i 2.786 položaja, bez greške, 95% ispod 3,8 ms. Nalet od 30 rundi odjednom: 95% ispod 24 ms u skripti. Svih 660 potvrda je u izvozu tačno jednom. Memorija servera: 72 MB.
+- Kriterijum 6, `tools/offline.mjs`: 10 od 10 u Chromium-u i WebKit-u; kontrola bez service worker-a pada na istim proverama.
+
+**Šta ovi brojevi ne pokazuju:** server u kontejneru sa ograničenjima sa servera (pola procesora, 256 MB) · simulaciju iz taska 05 · Safari na telefonu · javnu adresu.
+
+**Šta još ne radi:** oživljavanje do kraja (čeka potez „nastavi" iz taska 05, i da igra pozove `onFall`) · upis na štandu · nezavisna provera izvoza i P2 (nalog 06-1, Sol) · proba vraćanja verzije na kopiji podataka, uslov za prvu objavu. Na javnoj adresi je i dalje verzija taska 04.
 
 Pitanja (doslovno):
 
@@ -23,7 +30,7 @@ Pitanja (doslovno):
 
 Odluke: nema novih.
 
-Posle tvog odgovora: nastavljam bez čekanja: `tools/load` i proširen `tools/kill` za K-1, pa upis na štandu.
+Posle tvog odgovora: nastavljam bez čekanja: proba vraćanja verzije (task 04 → 06 → 04) nad istom bazom, pa upis na štandu.
 Sledeća kapija: `continue 06` → Claude (Opus, ova sesija), kad hoćeš stanje. Uporedo: `DIRECT nalog 06-1` → Codex (Sol).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
