@@ -1,25 +1,23 @@
-## Za Luku — 2026-12-06 06:35 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 07:10 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 4 h 40 min** (rok je 11:15, `decisions.md`; prošla kartica je greškom računala do 12:00). Tri sata pre roka su u 08:15. Posle toga nova izrada traži tvoju reč (pravilo 5), zato pitanje F.
+**Do roka: 4 h 05 min.** Izrada staje u 08:15 (odgovor na F: „ne"). Posle toga ide samo pregled, popravke na putu koji se pokazuje i spajanje.
 
-**Odlučio lead (lako se vraća; razlozi u „Odluke lead-a"):**
-- QR je gotova biblioteka (Project Nayuki, MIT), prepisana u `tablet/`;
-- da li se spisak za operatera može izvesti doslovno, proverava automatski test, jer štoperice nema (D);
-- ekran ostaje budan na dva načina: klikom na ekran štanda, i komandom `caffeinate -d`, koju panel navodi. Razlog: Safari posle promene prozora vraća zaključavanje ekrana samo na klik;
-- pravi server se proverava u privremenom spoju sa granom taska 06, koji se ne šalje na GitHub.
+**Odlučio lead (lako se vraća; razlozi u „Odluke lead-a" i u `claude-pass.md`, „Obrada challenge-a"):**
+- QR je gotova biblioteka (Project Nayuki, MIT), prepisana bez izmena;
+- da li se spisak za operatera može izvesti doslovno, proverava automatski test;
+- ekran ostaje budan klikom na ekran štanda i komandom `caffeinate -d`, koju navodi panel;
+- ime je **Kodee Jump** svuda u `tablet/` i `operator/`.
 
-Stanje: plan je gotov; čeka `challenge 07`.
+Stanje: `challenge 07` je obrađen; **izrada faze 1 je u toku**, na grani `task/07-ipad-i-operater`.
 Od poslednjeg puta:
-- tvoji odgovori A–E su upisani: kriterijumi po A, odluka u `decisions.md`;
-- čitljivost sa 3 m, QR sa 0,5 m i vreme panela niko ne meri. Vode se kao **nepotvrđeni** i demo ih ne tvrdi;
-- dokumentacija: Safari na Mac-u drži ekran budnim (Wake Lock), ali kad mu se prozor sakrije, to vraća samo klik.
+- Gemini je našao 10 stvari; 9 je primenjeno, a jedan deo sam osporio (detalji u `claude-pass.md`);
+- najvažnija ispravka: pravilo B je u planu bilo pogrešno napisano. Sada nov red prebaci ekran na tabelu odmah, a čeka samo ako je prethodno prebacivanje bilo pre manje od 5 s;
+- obim po F: prvo ceo ekran štanda, pa na panelu podešavanja, START NEW EVENT, brojevi i link. Sati i Hide se seku prvi.
 
-Pitanja (doslovno):
-  1. [Claude] F — Ako izrada ne bude gotova do 08:15, da li nastavljam do 09:00 po redosledu seče? Prvo ekran štanda, pa na panelu podešavanja i START NEW EVENT, pa sati, pa Hide. Preporuka: da, jer je ekran štanda put koji se pokazuje.
-
-Odluke: F.
-Posle tvog odgovora: `challenge 07` ne čeka F; F treba do 08:15.
-Sledeća kapija: `challenge 07` → Gemini (Neon), sa falsifier-om u istom pozivu (odluka E); kapiju šalješ ti. Zatim `continue 07` → Claude (Opus): nalazi, pa faza 1. Odgovor na F u `luka.md` ili preko Luke u chatu.
+Pitanja: nema.
+Odluke: nema novih.
+Posle tvog odgovora: —
+Sledeća kapija: nema, izrada traje. Ako sesija stane zbog limita, `continue 07` → Claude (Opus) nastavlja od poslednjeg commit-a grane.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -28,7 +26,7 @@ Sledeća kapija: `challenge 07` → Gemini (Neon), sa falsifier-om u istom poziv
 # Task: 07-ipad-i-operater
 
 **Tip:** software
-**Status:** challenge — plan gotov, čeka `challenge 07` (Gemini, sa falsifier-om u istom pozivu)
+**Status:** izrada, faza 1 — challenge obrađen; izrada staje u 08:15 (odgovor F)
 **Oznaka:** Deep. Okidači:
 1. slab oracle i jaka zavisnost od korisnika: kriterijume 2 i 6 meri čovek koji ekran nije pravio (oba pass-a). Jana je odbila te provere (odluke A i D). Kriterijumi 2 i 6 zato ostaju nepotvrđeni;
 2. tajne i bezbednost: panel drži `OPERATOR_KEY` u browseru i prikazuje nadimke koje piše bilo ko (oba). Sužen odlukom E;
@@ -47,7 +45,7 @@ Sledeća kapija: `challenge 07` → Gemini (Neon), sa falsifier-om u istom poziv
 **Dira:** `tablet/`, `operator/`
 **Zavisi od:** 01 (ugovor) i 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · podatke daje server iz 06; do tada primeri iz `docs/ugovor.md`
 **Sesija za slanje:** kandidat — operater koji igru nije pravio izvodi start, promenu paketa i reset
-**Next step:** `challenge 07` → Gemini (Neon), sa falsifier-om u istom pozivu, šalje Jana. Zatim `continue 07` → Claude (Opus): nalazi challenge-a, pa faza 1 na grani `task/07-ipad-i-operater` od `origin/main`. Kod taska 04 je već u `main` (`97ea51e`). Jana: pitanje F do 08:15.
+**Next step:** izrada faze 1 na grani `task/07-ipad-i-operater` (od `origin/main`, `97ea51e`), pa osnova panela, do 08:15. Zatim `review 07` → Gemini (Neon), `Opseg: završni`, sa odeljkom za bezbednost. Ako sesija stane zbog limita, `continue 07` → Claude (Opus) nastavlja od poslednjeg commit-a grane.
 
 ### Aktivirani elementi
 
@@ -64,7 +62,7 @@ Sledeća kapija: `challenge 07` → Gemini (Neon), sa falsifier-om u istom poziv
 | Fokus pregleda na bezbednost | isto | ne. Odeljak u `review 07` (odluka E) |
 | Rollout gate: spisak pre spajanja u `main` | isto; obavezan i po odluci E | ne — spisak u „Plan" |
 | Plan | događaj: softver u dve faze | da — 2026-12-06 06:35 |
-| `challenge 07` → Gemini | isto | ne |
+| `challenge 07` → Gemini | isto | da — 2026-12-06 06:41; obrada u `claude-pass.md`, „Obrada challenge-a — 07" |
 | Adversarial testovi drugog modela: oporavak posle pada servera, I8, kriterijum 3 | događaj: jaka automatska provera za kriterijume 3, 4 i 8 | ne — u `review 07` |
 | Zapis u `decisions.md`: odluke A–E | odluke A i E | da — 2026-12-06 |
 | `recommend` | n/a — uslov nije aktiviran. Nijedan pass ne imenuje više razumnih alternativa; izbor u B je Janin vrednosni sud | — |
@@ -203,6 +201,8 @@ Gemini (`gemini-pass.md`, „Sealed pass — 07"):
 
 *Autor: Claude (Opus), 2026-12-06 06:35. Proverava ga `challenge 07` → Gemini, sa falsifier-om u istom pozivu (odluka E). Kriterijumi su u odeljku „Usklađeni kriterijumi".*
 
+**Posle challenge-a (07:05):** nalazi C1–C6 i F1–F4 menjaju plan kako piše u `claude-pass.md`, „Obrada challenge-a — 07". Ta tabela važi ispred teksta ispod kad se razlikuju. Pravilo B je ispravljeno i ovde.
+
 ### Polazište
 
 - **Grana i kod.** Grana `task/07-ipad-i-operater` pravi se od `origin/main` (`97ea51e`), gde je kod taska 04:
@@ -250,15 +250,13 @@ Koraci idu obrnutim redom seče: prvo ono što se seče poslednje.
    - natpis „Click for full screen" stoji samo do prvog klika;
    - stranica radi i bez fullscreen-a i bez Wake Lock-a.
 
-**Pravilo B, tačno.** `rotation.ts` je čista funkcija od vremena i dve uzastopne slike, bez DOM-a.
-- Nov red je par (nadimak, visina) kog u prethodnoj slici nije bilo. Promena samog mesta nije nov red.
+**Pravilo B, tačno** (ispravljeno posle nalaza C1). `rotation.ts` je čista funkcija od vremena i dve uzastopne slike, bez DOM-a.
+- Nov red je par (nadimak, visina) kog u prethodnoj slici nije bilo, brojano kao multiskup. Promena samog mesta nije nov red.
 - Prvo čitanje ne ističe ništa.
-- Kula je na ekranu:
-  - ako je bila bar 5 s, ekran odmah prelazi na tabelu;
-  - ako nije, prelazi kad kula navrši 5 s.
-- Nov red zasvetli 3 s. Tabela ostaje na ekranu bar dok isticanje traje, pa smena ide dalje.
+- Nov red dok je kula na ekranu prebaci ekran na tabelu **odmah**. Izuzetak: ako se kula vratila sa prethodne prinudne tabele pre manje od 5 s, prelazi tek kad tih 5 s istekne.
+- Isticanje traje 3 s i kreće kad tabela postane vidljiva. Tabela ostaje na ekranu dok isticanje traje, pa smena ide dalje.
 - Bez novih redova pogledi se smenjuju strogo na 5 s.
-- Najgori slučaj: 1 s do čitanja, plus najviše 5 s kule, ukupno 6 s.
+- U mirnoj sali upis stiže za najviše oko 1 s. U gužvi stiže za najviše 6 s: 1 s do čitanja, plus najviše 5 s kule.
 
 **Moduli.** Logika ostaje odvojena od DOM-a, kao u kosturu:
 - `logic.ts` (postoji);
@@ -341,13 +339,13 @@ Ako se faza 2 iseče, završni review pokriva ono što je predato, a tvrdnja se 
 
 | Korak | Do |
 |---|---|
-| `challenge 07` (Gemini) | 07:05 |
+| `challenge 07` (Gemini) | gotovo, 06:41 |
 | obrada nalaza, faza 1, checkpoint 1 | 07:50 |
-| faza 2, checkpoint 3 | 08:15 — tri sata pre roka |
+| osnova panela (korak 1 faze 2), checkpoint 3 | 08:15 — izrada staje (F: „ne") |
 | checkpoint 2, nad pravim serverom: kad Luka pokrene server | uporedo |
 | `review 07`, `apply 07`, spajanje u `main` | 09:00 |
 
-Posle 08:15 nova izrada traži Janinu reč (pravilo 5). To je pitanje F.
+Posle 08:15 nema nove izrade (odgovor na F). Ostaju pregled, popravke na putu koji se pokazuje i spajanje.
 
 ### Šta se ne tvrdi
 
@@ -455,3 +453,4 @@ Revisit trigger:
   > 5: Da. Neka Gemini uključi pokušaj obaranja bezbednosnog plana u isti poziv sa challenge 07, a bezbednosne provere budu odeljak u review 07. Rollout kontrolna lista pre spajanja u main ostaje obavezna.
 
 - **Beleška iz taska 05-igra (lead taska 05, Claude), 2026-12-06 06:42, na Lukin zahtev.** Luka, u chatu sesije taska 05, na pitanje „Da li da upišem beleške drugim taskovima?": „da, posalji beleske". Šta to znači za task 07: ime igre je **Kodee Jump** (`docs/dizajn.md` §7), a u `main` u fajlovima taska 07 još piše staro ime: `tablet/index.html`, red 6 (`<title>Kodee skače — štand</title>`), i `operator/index.html`, red 7 (`<title>Kodee skače — panel</title>`). Na to je ukazao lead taska 04. Task 05 menja ime samo u svojim fajlovima (`client/index.html`, `client/src/ui/`).
+- **Luka, 2026-12-06 oko 07:00, chat (Claude sesija), uz kapiju `continue 07`; odgovor na pitanje F sa kartice od 06:35:** „Odgovor: ne, jer postoji sansa da ostanemo bez tokena i budemo morali da cekamo do 8:30 za reset; ime treba da bude Kodee Jump (ispravi ako nije); continue 07"
