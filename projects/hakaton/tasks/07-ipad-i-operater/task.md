@@ -1,23 +1,29 @@
-## Za Luku — 2026-12-06 07:10 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 07:30 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 4 h 05 min.** Izrada staje u 08:15 (odgovor na F: „ne"). Posle toga ide samo pregled, popravke na putu koji se pokazuje i spajanje.
+**Do roka: 3 h 45 min.** Izrada je gotova u 07:25, pre granice 08:15 (odgovor F).
 
-**Odlučio lead (lako se vraća; razlozi u „Odluke lead-a" i u `claude-pass.md`, „Obrada challenge-a"):**
-- QR je gotova biblioteka (Project Nayuki, MIT), prepisana bez izmena;
-- da li se spisak za operatera može izvesti doslovno, proverava automatski test;
-- ekran ostaje budan klikom na ekran štanda i komandom `caffeinate -d`, koju navodi panel;
-- ime je **Kodee Jump** svuda u `tablet/` i `operator/`.
+**Odlučio lead (lako se vraća; razlozi u „Odluke lead-a" i „Primopredaja"):**
+- vremena je bilo, pa je urađena i lista igrača sa Hide; ona je jedini način da operater skloni ružan nadimak sa ekrana štanda;
+- QR je gotova biblioteka (Project Nayuki, MIT); test proverava da je ista kao izvorna, uz jednu reč razlike po prostoru imena;
+- da li se spisak za operatera može izvesti doslovno, proverava test u tri browsera, jer štoperice nema (D).
 
-Stanje: `challenge 07` je obrađen; **izrada faze 1 je u toku**, na grani `task/07-ipad-i-operater`.
+Stanje: izrada je gotova; čeka `review 07`. Kod je na grani `task/07-ipad-i-operater`, commit `8e0002e`.
 Od poslednjeg puta:
-- Gemini je našao 10 stvari; 9 je primenjeno, a jedan deo sam osporio (detalji u `claude-pass.md`);
-- najvažnija ispravka: pravilo B je u planu bilo pogrešno napisano. Sada nov red prebaci ekran na tabelu odmah, a čeka samo ako je prethodno prebacivanje bilo pre manje od 5 s;
-- obim po F: prvo ceo ekran štanda, pa na panelu podešavanja, START NEW EVENT, brojevi i link. Sati i Hide se seku prvi.
+- ekran štanda i panel su napravljeni po skicama. Ime je svuda Kodee Jump, a tekst na engleskom;
+- prolazi 65 testova `tablet/` i `operator/`, i ceo `npm test` i `npm run check`;
+- u WebKit-u, Chromium-u i Firefox-u prolazi 60 provera ekrana štanda i 39 provera panela. Novi upis je na tabeli za 0,3 do 0,8 s, a ekran se posle pada servera vraća bez dodira;
+- čitljivost sa 3 m, skeniranje QR-a i vreme panela nisu provereni (A, D).
+
+**Uporedo sa pregledom, Luka (oko 5 min, checkpoint 2 nad pravim serverom):** kod 07 i servera iz taska 06 je spojen u `C:\Users\Luka\hakaton-wt\07-proba-06`. Spoj je izgrađen i ne šalje se na GitHub.
+1. U Claude sesiji ukucaj `! cd C:\Users\Luka\hakaton-wt\07-proba-06; npm run serve`.
+2. U Safari-ju otvori `http://localhost:8080/operator/`, ključ je `dev-operator-key`, pa Connect i Open booth screen.
+3. Ugasi server (Ctrl+C), sačekaj 5 s, pa ga ponovo pokreni.
+4. Reci mi jednu rečenicu: šta je pisalo na ekranu štanda dok server nije radio, i da li se ekran vratio sam.
 
 Pitanja: nema.
 Odluke: nema novih.
 Posle tvog odgovora: —
-Sledeća kapija: nema, izrada traje. Ako sesija stane zbog limita, `continue 07` → Claude (Opus) nastavlja od poslednjeg commit-a grane.
+Sledeća kapija: `review 07` → Gemini (Neon), `Opseg: završni`, sa odeljkom za bezbednost (odluka E); kapiju šalje Jana. Uporedo Luka radi checkpoint 2. Zatim `apply 07` → Claude (Opus).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -26,7 +32,7 @@ Sledeća kapija: nema, izrada traje. Ako sesija stane zbog limita, `continue 07`
 # Task: 07-ipad-i-operater
 
 **Tip:** software
-**Status:** izrada, faza 1 — challenge obrađen; izrada staje u 08:15 (odgovor F)
+**Status:** review, krug 1 — izrada gotova 07:25 (`8e0002e`); čeka `review 07` (Gemini)
 **Oznaka:** Deep. Okidači:
 1. slab oracle i jaka zavisnost od korisnika: kriterijume 2 i 6 meri čovek koji ekran nije pravio (oba pass-a). Jana je odbila te provere (odluke A i D). Kriterijumi 2 i 6 zato ostaju nepotvrđeni;
 2. tajne i bezbednost: panel drži `OPERATOR_KEY` u browseru i prikazuje nadimke koje piše bilo ko (oba). Sužen odlukom E;
@@ -45,7 +51,7 @@ Sledeća kapija: nema, izrada traje. Ako sesija stane zbog limita, `continue 07`
 **Dira:** `tablet/`, `operator/`
 **Zavisi od:** 01 (ugovor) i 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · podatke daje server iz 06; do tada primeri iz `docs/ugovor.md`
 **Sesija za slanje:** kandidat — operater koji igru nije pravio izvodi start, promenu paketa i reset
-**Next step:** izrada faze 1 na grani `task/07-ipad-i-operater` (od `origin/main`, `97ea51e`), pa osnova panela, do 08:15. Zatim `review 07` → Gemini (Neon), `Opseg: završni`, sa odeljkom za bezbednost. Ako sesija stane zbog limita, `continue 07` → Claude (Opus) nastavlja od poslednjeg commit-a grane.
+**Next step:** `review 07` → Gemini (Neon), `Opseg: završni`, kod `8e0002e` na grani `task/07-ipad-i-operater`; uporedo checkpoint 2 kod Luke (uputstvo na kartici). Zatim `apply 07` → Claude (Opus): nalazi, ishod checkpoint-a 2, spisak pre spajanja, spajanje u `main`.
 
 ### Aktivirani elementi
 
@@ -54,16 +60,16 @@ Sledeća kapija: nema, izrada traje. Ako sesija stane zbog limita, `continue 07`
 | Sealed pass, bez detaljnog rešenja | Deep | da, oba |
 | Jana odobrava okvir | Deep | da — odluka A, sa Janinim izmenama |
 | Rani checkpoint sa članom: sa 3 m čita ime i visinu rekorda na skici | slab oracle i zavisnost od korisnika (oba) | ne radi se — Jana, odluka A. Čitljivost je nepotvrđena |
-| Checkpoint-i sa pet polja: kraj faze 1 nad primerima iz ugovora · prvi rad nad pravim serverom · kraj faze 2 | isto | ne — u „Checkpoints" |
+| Checkpoint-i sa pet polja: kraj faze 1 nad primerima iz ugovora · prvi rad nad pravim serverom · kraj faze 2 | isto | 1 i 3 da (07:25); 2 čeka Luku |
 | Checkpoint „prvo pravo korišćenje": štoperica, član koji panel nije video, prazan browser (kriterijum 6) | isto | ne radi se — Jana, odluka D. Vreme nije mereno |
-| Provera izvršivosti spiska za operatera i uputstva za budan ekran | događaj: uputstvo za čoveka (Gemini) | ne. Bez čoveka (D): automatski test prolazi spisak doslovno, po natpisima na panelu, a reviewer čita uputstvo |
+| Provera izvršivosti spiska za operatera i uputstva za budan ekran | događaj: uputstvo za čoveka (Gemini) | da za spisak: `operator/test/e2e.mjs` ga prolazi doslovno u tri engine-a. Uputstvo za budan ekran čita reviewer |
 | Ciljana provera zvanične dokumentacije: Wake Lock i fullscreen u Safari-ju i Chrome-u; `navigator.clipboard` | sveže spoljno znanje (Claude) | da — u „Plan", 2026-12-06 06:30 |
 | Falsifier | tajne i bezbednost (oba) | ne. U istom pozivu sa `challenge 07` (odluka E) |
 | Fokus pregleda na bezbednost | isto | ne. Odeljak u `review 07` (odluka E) |
 | Rollout gate: spisak pre spajanja u `main` | isto; obavezan i po odluci E | ne — spisak u „Plan" |
 | Plan | događaj: softver u dve faze | da — 2026-12-06 06:35 |
 | `challenge 07` → Gemini | isto | da — 2026-12-06 06:41; obrada u `claude-pass.md`, „Obrada challenge-a — 07" |
-| Adversarial testovi drugog modela: oporavak posle pada servera, I8, kriterijum 3 | događaj: jaka automatska provera za kriterijume 3, 4 i 8 | ne — u `review 07` |
+| Adversarial testovi drugog modela: oporavak posle pada servera, I8, kriterijum 3 | događaj: jaka automatska provera za kriterijume 3, 4 i 8 | ne — u `review 07`. Autorovi testovi su u `tablet/test` i `operator/test` |
 | Zapis u `decisions.md`: odluke A–E | odluke A i E | da — 2026-12-06 |
 | `recommend` | n/a — uslov nije aktiviran. Nijedan pass ne imenuje više razumnih alternativa; izbor u B je Janin vrednosni sud | — |
 | Unakrsno ispitivanje | n/a — uslov nije aktiviran. Nema materijalnog neslaganja; jedino neslaganje, okidač 3, rešila je provera dokumentacije | — |
@@ -179,6 +185,12 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 - **Redosled seče (pravilo 8).**
   - Ekran štanda: prvo QR, kod, tabela sata, oznaka da veze nema i oporavak; zatim kula; zatim smena pogleda i tabela regruta.
   - Panel: prvo podešavanja, START NEW EVENT i brojevi; zatim sati i dobitnici; zatim lista igrača sa Hide.
+- **Izrada (07:25):**
+  - Lista igrača sa Hide je urađena, jer je vremena bilo pre 08:15. Ona je jedini način da operater skloni ružan nadimak sa javnog ekrana.
+  - `tabletUrl` nosi ključ prikaza, pa se ne prikazuje kao tekst, nego samo kao dugme-link „Open booth screen". Dugme „Copy link" sa skice zato nije urađeno.
+  - Natpis „Click once for full screen" stoji do prvog klika, a najduže 30 s.
+  - Kad server javi noviji `X-Contract-Version`, stranica štanda se jednom sama osveži.
+  - U biblioteku za QR dodata je samo reč `export` na tri prostora imena. Test proverava otisak (SHA-256) u odnosu na izvor.
 
 ## Pitanja iz sealed pass-ova
 
@@ -372,6 +384,42 @@ Kartica i demo ih vode kao nepotvrđene. Ako neko usput skenira QR telefonom, is
 
 ---
 
+## Primopredaja — izrada, 2026-12-06 07:25
+
+**Kod:** grana `task/07-ipad-i-operater`, commit `8e0002e`, na GitHub-u. Grana je od `origin/main` `97ea51e`, a menja samo `tablet/` i `operator/`.
+
+**Šta je urađeno:**
+- **Ekran štanda (`tablet/`)**, po `design/ekrani-stand.html`:
+  - stalni deo: naziv, QR sa „Scan to play" i adresom, kod od tri cifre sa trakom do promene;
+  - pogledi Tower i Leaderboard se smenjuju po pravilu B (`rotation.ts`);
+  - kula: najviše 12 igrača i „+N more", sekcije po 200 linija i jedna Air sekcija iznad 2000 (`tower.ts`);
+  - stanja: Connecting, offline uz poslednju sliku, pogrešan ključ, `lenient`;
+  - `bank.code: null` daje veći QR na mestu koda, a prazni regruti tabelu sata preko cele širine;
+  - Wake Lock i fullscreen idu na klik;
+  - stranica se gradi jednom, a QR se ne pravi ponovo dok se `joinUrl` ne promeni.
+- **Panel (`operator/`)**, po skici „operater":
+  - ključ i Lock;
+  - šest podešavanja i SAVE SETTINGS;
+  - Open booth screen i uputstvo za budan ekran (`caffeinate -d`);
+  - brojevi i red zdravlja servera, sati i dobitnici;
+  - igrači sa pretragom i Hide;
+  - spisak „How to run";
+  - START NEW EVENT sa potvrdom (Cancel na mestu prvog klika);
+  - komande ponavljaju isti `changeId` kad odgovor ne stigne.
+- **Za oba:** CSP u `<meta>` i tekst na engleskom. Ime je „Kodee Jump" u naslovima, a „KODEE JUMP" na ekranu.
+
+**Kako se pokreće:**
+- `npm ci`, `npm test`, `npm run check`;
+- `npm run build`, pa `node tablet/test/e2e.mjs [folder za slike]` i `node operator/test/e2e.mjs`. Ovi testovi ne pokreću server: Playwright sam služi `dist/web` i lažni API;
+- server: `npm start` (lokalno `http://localhost:8080`, ključ operatera `dev-operator-key`).
+
+**Šta nije urađeno ili nije provereno:**
+- Checkpoint 2 nad pravim serverom čeka Luku.
+- Čitljivost sa 3 m, skeniranje QR-a i vreme panela nisu provereni (A, D).
+- Testovi nisu pisani pre koda niti pušteni prvo crveni, zbog roka. Zamena: pravilo B je proveren namerno pokvarenim kodom, i test za gužvu tada pada.
+- Za WebKit je otkriveno da Playwright, dok snima ekran, ubacuje svoj stil, i naš CSP ga odbija. Greške nastale tokom snimanja se zato ne broje. Bez snimanja WebKit nema nijednu CSP grešku.
+- Pravi Safari na MacBook-u nije proban; WebKit iz Playwright-a jeste.
+
 ## Checkpoints
 
 *Aktivirani okidačem „slab oracle". Ishod upisuje lead kad checkpoint prođe ili padne.*
@@ -382,7 +430,17 @@ Granica rizika: ekran štanda prvi put ceo, nad primerima iz ugovora §7
 Šta mora da važi: kriterijumi 1, 3, 7 i 8; veličine i raspored kao na skici
 Oracle / provera: testovi faze 1 u tri engine-a. Slike ekrana 1024×768 i 1440×900 uporedo sa `design/ekrani/tablet*.png`. Čitljivost se ne proverava (A)
 Uslov za stop ili rollback: test pada i posle dve popravke, ili raspored odstupa od skice → stop, opis na kartici
-Ishod:
+Ishod: prošao, 2026-12-06 07:25, kod `8e0002e`.
+  - vitest: 48 testova u `tablet/` (pravilo B, kula, QR, oblik odgovora, I8). Test za gužvu pada kad se pravilo B pokvari: proveren namerno pokvarenim kodom.
+  - `node tablet/test/e2e.mjs`: 60 provera u WebKit-u, Chromium-u i Firefox-u, na 1024×768 i 1440×900.
+    · ništa ne izlazi van ekrana; sve slike se učitaju; nema CSP greške;
+    · `#k=` nestaje iz adrese; "+26 more" pri 38 igrača;
+    · kriterijum 3: nov red je na tabeli i zasvetli za 0,3 do 0,8 s;
+    · kriterijum 4: odgovor 502 daje oznaku "offline" uz poslednju sliku, a ekran se vraća bez dodira;
+    · I8: markup u svakom tekstualnom polju ostaje tekst.
+  - Slike ekrana su uporedo sa `design/ekrani/tablet*.png`: raspored je isti.
+  - Razlika od skice: igrači sa skoro istom niskom visinom se preklapaju pri dnu kule, jer kula, kao i skica, ima samo dve trake.
+  - Čitljivost nije proverena (A).
 ```
 
 **Checkpoint 2 — prvi rad nad pravim serverom**
@@ -398,7 +456,7 @@ Oracle / provera:
   - server na localhost pokreće Luka; komandu daje lead kad stigne do ovog koraka;
   - Playwright protiv localhost-a, i Luka jednom pogleda ekran u Safari-ju
 Uslov za stop ili rollback: oblik odgovora se razlikuje od ugovora → stop. To je nalaz za task 06; ugovor važi
-Ishod:
+Ishod: čeka Luku. Spoj 07 i 06 (`7a310fd`) je u `C:\Users\Luka\hakaton-wt\07-proba-06`: izgrađen, 63 testa `tablet/` i `operator/` prolaze. Uputstvo je na kartici.
 ```
 
 **Checkpoint 3 — kraj faze 2**
@@ -409,17 +467,37 @@ Oracle / provera:
   - Playwright prolaz po spisku, u tri engine-a;
   - isto nad pravim serverom iz checkpoint-a 2: `epoch` raste, paket se menja
 Uslov za stop ili rollback: ponovljena komanda posle prekida ide sa novim `changeId`, ili čitanje prepiše polje u izmeni → stop
-Ishod:
+Ishod: prošao nad lažnim API-jem, 2026-12-06 07:25 (`node operator/test/e2e.mjs`), 39 provera u tri engine-a:
+  - spisak se izvodi doslovno, po natpisima;
+  - dupli klik na Confirm reset šalje jednu komandu;
+  - SAVE SETTINGS šalje svih šest podešavanja;
+  - ključ operatera nije u adresi, tekstu ni linku;
+  - čitanje ne prepisuje polje koje se menja;
+  - 401 vraća na ključ i krije komande;
+  - Hide šalje jednu komandu za igrača nađenog pretragom.
+
+  Nad pravim serverom: čeka checkpoint 2.
 ```
 
 ---
 
 ## Review
 
-Opseg: završni | faza N *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: završni
 Review krug: 1
+Kod: grana `task/07-ipad-i-operater`, commit `8e0002e` (od `origin/main` `97ea51e`). Stanje: verzija zahteva iz commit-a kartice.
 Fokus:
-Prepravka materijalna: da | ne
+1. Usklađeni kriterijumi 1–8 i ugovor §7 i §8. Pravilo B je u `tablet/src/rotation.ts`.
+2. **Bezbednost**, kao odeljak (odluka E):
+   - I8: samo `textContent`, a statički test skenira `.ts` i `index.html`;
+   - CSP u oba `index.html`;
+   - ključ operatera samo u zaglavlju, `localStorage` i dugme Lock;
+   - `#k=` se briše pre prvog crtanja;
+   - `safeHttpUrl` za link ka ekranu štanda;
+   - komande: `changeId` po telu, zaključano dugme, potvrda reseta;
+   - Hide.
+3. Adversarial testovi (Gemini): oporavak posle pada servera, I8, kriterijum 3.
+Prepravka materijalna: —
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
