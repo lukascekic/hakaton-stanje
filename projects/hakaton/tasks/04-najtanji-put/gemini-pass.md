@@ -228,3 +228,86 @@ FALSIFY_READY 04
 - **Predložena akcija:** U `04-1` obavezno sprovesti završavanje runde na bilo kojoj od dve granice (`steps === 36000` ili `inputs.length === 6000`), a u `Deferred` belešci uz opciju (a)/(b) dodati napomenu da `POWER` i `CONTINUE` dele isti budžet od 6000 poteza.
 
 CHALLENGE_READY 04
+---
+
+## Review 04 — krug 1 (poziv B)
+
+*Task: `04-najtanji-put` · Opseg: `završni` · Krug: `1` (poziv B) · Reviewer: Gemini · 2026-12-06 05:29 · Do roka (11:15 po `45d5695`): ~5 h 46 min · Verzija zahteva: `7f093d4` (stanje pri upisu: `fca5784`) · Commit koda: `93daa82` (grana `task/04-najtanji-put`, worktree `hakaton-wt/04-najtanji-put`).*
+
+Fokus: bezbednost i ispravnost podataka — ključ operatera i ključ prikaza (poređenje, izvođenje, gde se pojavljuju) · granice ulaza i redosled obrade komande · isti ključ najviše jednom i pri istovremenim zahtevima · stanje samo kroz `applyEvent` · trajni upis · odbijanje starta u produkciji · nadimak kao tekst · `#k=` na stranici za iPad.
+
+**Dodati testovi otkaza (nisu commit-ovani, po uputstvu kartice):**
+- `server/test/review-b.test.ts` — 12 testova: **6 pada** (reprodukcije nalaza B1, B3, B4), **6 prolazi** (konkurentni sukob ključa, odbačena komanda bez traga, `__proto__` / loš JSON / neuređeni potezi / zaglavlja, 404 zaglavlja, `Bearer` rubni slučajevi, sačuvan ishod posle `event_reset`).
+- `client/test/review-b.test.ts` — 3 testa: **1 pada** (reprodukcija nalaza B2), **2 prolaze** (`QuotaExceededError` samo na ključu runde, `403` bez `X-Contract-Version` ne briše rundu).
+- `npm run check` (`tsc --noEmit`) prolazi bez greške i sa novim testovima. Postojećih 90 testova i `npm run lint` prolaze.
+
+---
+
+### Nalaz B1 — `hour_final` se upisuje samo u `onRequest`, pa komanda ili čitanje preko granice sata kvare redosled događaja i dobitnika
+
+- **Nalaz:** `closeHours(ctx)` se poziva samo u Fastify `onRequest` hook-u (`server/src/app.ts:59`), pre asinhronog čitanja tela zahteva i pre nego što sama ruta pročita `ctx.now()`. Ako sat pređe `hourBoundary(hour)` između `onRequest` i tela handlera (npr. spor 100 KB `POST /api/run` preko Wi-Fi-ja u sali, ili otkucaj sata između `onRequest` i `GET /api/op/state`): (1) `POST /api/run` upiše `run_accepted` (sa `ts >= hourBoundary`, `late: true`) **pre** nego što je `hour_final` uopšte upisan u tabelu događaja, suprotno ugovoru (odeljak 12: *"`hour_final` … u prvom koraku obrade na granici sata ili posle nje, pre same komande"*); u tasku 06 ista šema dopušta da `POST /api/op/hide` stigne preko granice i sakrije dobitnika **pre** upisa `hour_final`; (2) `GET /api/op/state` vraća `final: true` uz `winner: null` iako važeći dobitnik postoji.
+- **Težina:** `high` (narušava redosled tabele događaja, ugovor odeljak 12 / P6 i kriterijum 4).
+- **Dokaz ili reprodukcija:** `server/src/app.ts:55-61`, `server/src/routes/run.ts:42`, `server/src/routes/opState.ts:20,46-52`. Reprodukovano sa dva pada u `server/test/review-b.test.ts`:
+  - `writes hour_final BEFORE a command whose handler timestamp is at or after hourBoundary` → `finalIdx === -1` (`run_accepted` je upisan bez prethodnog `hour_final`).
+  - `GET /api/op/state never reports final: true with winner: null when a winning run exists` → `hourEntry.final === true`, `hourEntry.winner === null`.
+- **Predložena akcija:** Dodati parametar `ts: number = ctx.now()` u `closeHours(ctx, ts)` (`server/src/table.ts:44`) i pozivati `closeHours(ctx, ts)` sinhrono unutar svake `/api` rute sa istim `ts` odmah nakon `const ts = ctx.now()` (pre upisa komande u `run.ts`, pre čitanja `state.finals` u `opState.ts`, i u `round.ts`/`tablet.ts`), umesto oslanjanja na `onRequest`.
+
+---
+
+### Nalaz B2 — Presečeno telo `200 OK` odgovora briše sačuvanu rundu sa telefona i ruši prikaz rezultata
+
+- **Nalaz:** U `client/src/net/index.ts:151-156`, `call()` guta grešku iz `await res.json()` i vraća `{ status: 200, json: null }`. Zatim `send()` (`client/src/net/index.ts:222-227`) proverava samo `res.status >= 200 && res.status < 300`, odmah poziva `remove(key)` (trajno briše `game.cmd.run:{runId}` iz `localStorage`) i šalje slušaocima `{ kind: 'accepted', runId, response: null as RunResponse }`. U `client/src/ui/texts.ts:32`, `s.response.height` baca `TypeError` (koji `emit` proguta), pa runda nestaje sa telefona bez ponovnog slanja, a ekran kraja ostaje zauvek na „Sačuvano na telefonu, šalje se". Za razliku od `tablet/src/logic.ts` i `operator/src/logic.ts` (koji proveravaju oblik JSON-a i pri kvaru tela ostaju u `offline`), `client/src/net/` ne proverava telo `2xx` odgovora pre brisanja komande.
+- **Težina:** `high` (gubitak potvrde / sačuvane runde pri prekidu veze usred tela odgovora — direktno krši I1/I2 i pravilo telefona iz odeljka 1 ugovora).
+- **Dokaz ili reprodukcija:** `client/src/net/index.ts:151-156, 222-227`, `client/src/ui/texts.ts:32`. Reprodukovano u `client/test/review-b.test.ts`:
+  - `truncated 200 JSON body (mid-stream drop with X-Contract-Version) must NOT delete the stored run` → `storage.getItem(key)` je `null` posle prvog presečenog odgovora `new Response('{"runId":', { status: 200, headers: OUR })`.
+- **Predložena akcija:** U `call()` ne gutati grešku parsiranja JSON-a za `2xx` (baciti `NetError` da bi `send()` sačuvao komandu i ponovio zahtev); dodatno u `send()` pre `remove(key)` proveriti da `res.json` ima oblik `RunResponse` (`runId === cmd.body.runId`, `typeof height === 'number'`, `status === 'accepted'`), a inače ga tretirati kao grešku mreže i ponoviti slanje.
+
+---
+
+### Nalaz B3 — `POST /api/run` prihvata i trajno upisuje neispravan `permit` (bez poteza vrste 3) i `MOVE` van opsega `0..1023`
+
+- **Nalaz:** `server/src/routes/run.ts` ne sprovodi dva izričita ograničenja iz odeljka 4 ugovora pre trajnog upisa `run_accepted` u append-only tabelu događaja:
+  1. `permit` se prihvata (`200`, `onTable: true`, `permitUsed: false`) i upisuje u `events.body` čak i kad među `inputs` nema nijednog poteza vrste 3 (`CONTINUE`), suprotno pravilu: *"`permit`: postoji samo ako među potezima ima vrsta 3."*
+  2. Za istu verziju simulacije (`sameVersion === true`), `run.ts:52` proverava samo `input[1] !== INPUT_MOVE`, ali nikad ne proverava da je vrednost `input[2]` u opsegu `0 .. MOVE_MAX` (`0..1023`, konstanta već izvezena iz `@hakaton/contract`). Iako `sim/src/index.ts:169` tiho odseca vrednost na `0..1023`, neispravni potezi (`-1`, `1024`) prolaze kao `200` i trajno ulaze u `events.sqlite`.
+- **Težina:** `medium` — utiče na acceptance kriterijum 4 (poštovanje `docs/ugovor.md`, odeljak 4, i čistoća zapisa u tabeli događaja koju nasleđuju taskovi 05 i 06).
+- **Dokaz ili reprodukcija:** `server/src/routes/run.ts:24-27, 51-54`, `contract/src/index.ts:102-113`. Reprodukovano u `server/test/review-b.test.ts`:
+  - `rejects permit when there is no CONTINUE (kind 3) input` → vraća `200` umesto `400 invalid`.
+  - `rejects out-of-range MOVE values (< 0 or > 1023) for same simVersion` → vraća `200` umesto `400 invalid`.
+- **Predložena akcija:** (1) U koraku 1 (`run.ts`, ili pomoćnoj funkciji u `contract/`) odbiti sa `400 invalid` ako postoji `body.permit` a u `body.inputs` nema poteza vrste `INPUT_CONTINUE` (3); (2) u koraku 4 (`if (sameVersion)`) proveriti `input[1] !== INPUT_MOVE || input[2] < 0 || input[2] > MOVE_MAX` i vratiti `400 invalid`.
+
+---
+
+### Nalaz B4 — Prazan `DISPLAY_KEY=` (kao u `deploy/.env.example`) obara start u produkciji; provera `PUBLIC_URL` propušta neispravne URL-ove
+
+- **Nalaz:** `deploy/.env.example:18` sadrži liniju `DISPLAY_KEY=` bez vrednosti (`# Leave it out normally.`). Pod Docker Compose `env_file: .env`, prazna linija `DISPLAY_KEY=` postavlja `process.env.DISPLAY_KEY = ""` (ne `undefined`). U `server/src/env.ts:36`, uslov `src.DISPLAY_KEY !== undefined && src.DISPLAY_KEY.length < 32` odbija prazan string i **ruši pokretanje servera u produkciji**, iako linija 50 (`src.DISPLAY_KEY || deriveDisplayKey(eventSecret)`) tretira prazan string kao nepostavljen. Uz to, izraz `!/^https:\/\/[^/]+$/.test(publicUrl)` (`server/src/env.ts:35`) prihvata `https://hakaton.autoservisx.rs?x=1` i `https://user:pass@hakaton.autoservisx.rs`, što bi pokvarilo `tabletUrl` i `joinUrl`.
+- **Težina:** `medium` — utiče na acceptance kriterijum 1 / K-B (start i objava na javnom serveru ako se `/srv/hakaton/.env` pravi iz `deploy/.env.example`).
+- **Dokaz ili reprodukcija:** `server/src/env.ts:35-36, 50`, `deploy/.env.example:18`. Reprodukovano u `server/test/review-b.test.ts`:
+  - `empty DISPLAY_KEY="" (as copied from deploy/.env.example) falls back to derived key instead of crashing` → baca `refusing to start in production: DISPLAY_KEY, when set, must be at least 32 characters`.
+  - `rejects malformed PUBLIC_URL with query string or credentials` → ne baca grešku.
+- **Predložena akcija:** U `server/src/env.ts:36` promeniti proveru u `if (src.DISPLAY_KEY && src.DISPLAY_KEY.length < 32)` (da prazan string pada na `deriveDisplayKey`, usklađeno sa linijom 50), a `publicUrl` proveriti preko `new URL(publicUrl)`: `u.protocol === 'https:' && u.pathname === '/' && !u.search && !u.hash && !u.username && !u.password`.
+
+---
+
+### Obavezno pitanje za adversarni prolaz (`workflow.md`, §4.5)
+
+- **Koju dimenziju ulaza, stanja ili okruženja svi postojeći testovi drže stalnom, i koji je najmanji test koji menja najrizičniju?**
+  1. Svi postojeći testovi servera držali su **sat konstantnim tokom jednog HTTP zahteva** (pretpostavljajući da `now()` u `onRequest` uvek daje isto vreme kao `now()` u samom handleru posle čitanja tela), što je sakrilo B1. Najmanji test koji to menja je prvi test u `server/test/review-b.test.ts` (sat prelazi sa `boundary - 1` na `boundary` između poziva 1 i poziva 2).
+  2. Svi postojeći testovi `client/src/net/` držali su **JSON telo svakog `200 OK` odgovora sa `X-Contract-Version` kompletnim i ispravnim**, što je sakrilo B2. Najmanji test koji to menja je prvi test u `client/test/review-b.test.ts` (odgovor `200` sa `X-Contract-Version` i presečenim JSON telom `{"runId":`).
+
+---
+
+### Provereno bez nalaza (poziv B)
+
+- **Ključ operatera i ključ prikaza:** domenski razdvojen `HMAC-SHA256(EVENT_SECRET, "display-key:v1").slice(0, 32)` (`server/src/env.ts:25`), poređenje u konstantnom vremenu preko SHA-256 + `timingSafeEqual` (`server/src/sign.ts:24-28`), `Bearer` rubni slučajevi odbijeni sa `401` i `no-store`, u produkciji ključevi se ne štampaju u log (`server/src/main.ts:43-47`).
+- **`#k=` na stranici za iPad i panel operatera:** `tablet/src/main.ts` čita `#k=`, čuva u `localStorage` i odmah briše fragment sa `history.replaceState`; `operator/src/view.ts` proverava `safeHttpUrl` i stavlja `rel="noopener noreferrer"`; `input.type = 'password'` i `autocomplete = 'off'`.
+- **Nadimak kao tekst (I8):** nijedan fajl u `tablet/src/`, `operator/src/`, `client/src/` ne koristi `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` ni `new Function`; sav tekst servera ide isključivo kroz `textContent`.
+- **Isti ključ najviše jednom i konkurentnost:** nula `await`-ova između `findByKey` i `ctx.record()` u `run.ts` (i u `round.ts`); sinhroni `node:sqlite` (`PRAGMA synchronous = FULL`, `busy_timeout = 5000`, `key TEXT UNIQUE`); istovremena dva `POST /api/run` sa istim `runId` i **različitim** telima daju tačno jedan `200`, jedan `409` i jedan događaj; odbijena runda ne ostavlja trag i isti `runId` posle toga uspeva; prihvaćen `runId` vraća sačuvan `200` i posle `event_reset`; `__proto__`, loš JSON, `text/plain`, neuređeni potezi, `step === steps`, `steps === 0`, višak polja i `404 /api/*` svi vraćaju ispravan kod sa `X-Contract-Version` i `Cache-Control: no-store`.
+- **Stanje samo kroz `applyEvent`:** provera celog `server/src/` potvrđuje da se `state` nigde ne menja van `server/src/state.ts:applyEvent`.
+- **Statički fajlovi i paketi:** učitani jednom u memoriju (`Map`) pri pokretanju (`server/src/files.ts`) — bez čitanja sa diska po zahtevu, path traversal nemoguć.
+- **I7 i captive portal u `client/src/net/`:** `QuotaExceededError` samo na ključu runde pada u memoriju i runda se ipak šalje; `403` bez `X-Contract-Version` ne briše sačuvanu rundu.
+
+### Pitanja za Luku
+
+*(Nema — sva četiri nalaza su jasna po ugovoru v3 i `deploy/.env.example`, rešava ih lead u `apply 04`.)*
+
+REVIEW_READY 04 krug 1
