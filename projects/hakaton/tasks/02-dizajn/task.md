@@ -1,11 +1,11 @@
-## Za Luku — 2026-12-06 01:32 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 02:04 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 10 h 28 min.** Isporuka je gotova pre granice 02:00. Ostaju proba čitanja, izbor varijante i pregled.
+**Do roka: 9 h 56 min.** Isporuka je gotova. Ostaju proba čitanja, izbor varijante i pregled.
 **Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Continue — 02"):** jedinice u fajlu su px sveta od 360 i ms, sve bez ostatka · roj tera tempo, a prvih 15 s je zaštita · IDE se pali sam, Air dugmetom · čip ima najviše 6 znakova · `recommend 02` i plan sa `challenge` nisam tražio, jer si rekao „implementiraj sve sad".
-**Upisane tvoje odluke:** prevlačenje palcem u donjoj polovini · zvanične slike Kodee-ja, do tada zamena · ime Kodee Jump · ekran štanda ide na MacBook · raspored ekrana štanda po Gemini-jevoj preporuci.
+**Upisane tvoje odluke:** prevlačenje palcem u donjoj polovini · zvanične slike Kodee-ja, do tada zamena · ime Kodee Jump · ekran štanda ide na MacBook · raspored ekrana štanda po Gemini-jevoj preporuci · **proba čitanja traje dosta duže od jedne sekunde** (02:00).
 
-Stanje: `review` — isporuka je na grani `task/02-dizajn`, commit `8cf98da`. Čeka pregled Gemini-ja i probu tima.
-Od poslednjeg puta: `docs/dizajn.md` pokriva svih osam pitanja. · Brojevi su u `design/tuning.json`; 16 provera doslednosti prolazi. · Tri varijante prikaza kapija kao slike, i stranica za probu `design/proba.html`. · Sedam skica ekrana u `design/ekrani/`.
+Stanje: `review` — isporuka je na grani `task/02-dizajn`, commit `096c80b`. Čeka pregled Gemini-ja i probu tima. Pregled je zadat nad `8cf98da`; razlika je samo stranica za probu i opis probe.
+Od poslednjeg puta: Prvi pokušaj probe (Luka, oko 01:50) bio je prebrz. Stranica je promenjena: vežba pre merenja, palac vuče Kodee-ja kao u igri, a kapije se vide 4 s, 6 s ili dok ne podigneš palac. · Samoproba toka prolazi; podizanje palca i proba sa ljudima nisu provereni. · **Posledica:** proba više ne meri čitanje pri tempu sa kraja runde (oko 1 do 1,5 s). To se meri tek na igrivoj verziji, u tasku 05.
 
 Pitanja (doslovno):
 
@@ -14,8 +14,8 @@ Pitanja (doslovno):
 
 Šta radi tim, oko 10 minuta:
 
-1. U folderu `C:\Users\Luka\hakaton-wt\02-dizajn` pokreni `npx --yes http-server -p 8123 -c-1`. Meni je alat odbio pokretanje servera, pa komanda nije proverena.
-2. Svako na svom telefonu otvori `http://192.168.15.140:8123/design/proba.html` (adresa laptopa na Wi-Fi mreži u 01:28) i izabere svoj broj gledaoca: 1, 2 ili 3.
+1. Server već radi kod Luke (`npx --yes http-server -p 8123 -c-1` u `C:\Users\Luka\hakaton-wt\02-dizajn`). Osveži stranicu da stigne nova verzija.
+2. Svako na svom telefonu otvori `http://192.168.15.140:8123/design/proba.html`, izabere svoj broj gledaoca (1, 2 ili 3) i trajanje **4 s**. Zatim još jednom „No limit": tu stranica meri koliko ti je trebalo, i to razlikuje varijante.
 3. Tabelu sa kraja prepišite u `docs/dizajn.md`, odeljak 2, „Ishod probe", ili je pošaljite meni u poruci.
 4. Izaberite varijantu A, B ili C. Moja preporuka je B, uslovno.
 
@@ -38,7 +38,7 @@ Sledeća kapija: **odmah** `review 02` → Gemini (Neon), šalje Jana; ne čeka 
 **Lead:** Claude (Fable) · **Reviewer:** Gemini (Neon)
 **Zamena:** Gemini za GPT — sealed i sve dalje kapije drugog modela, Lukina reč uz `reveal 02` (doslovno u `Relayed human input`), 2026-12-06
 **Sesije:** Claude sesiju drži Luka i on šalje kapije lead-u. Jana šalje kapije Gemini-ju sa svog računara.
-**Grana:** `task/02-dizajn`, commit `8cf98da`; worktree `C:\Users\Luka\hakaton-wt\02-dizajn` na Lukinom laptopu
+**Grana:** `task/02-dizajn`, commit `096c80b`; worktree `C:\Users\Luka\hakaton-wt\02-dizajn` na Lukinom laptopu
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** svi
@@ -157,10 +157,10 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 
 ```
 Granica rizika: izbor varijante prikaza; po njoj task 05 crta kapije, a task 08 piše čipove
-Šta mora da važi: problem i mesto čipa se pročitaju za 1 s, na telefonu u ruci, mirno i u pokretu, na dve i na tri kapije
-Oracle / provera: design/proba.html, tri gledaoca; varijanta prolazi ako dva od tri imaju bar 5 od 6 tačnih
+Šta mora da važi: problem i mesto čipa se pročitaju za 4 s (početak runde), na telefonu u ruci, mirno i u pokretu, na dve i na tri kapije. Prvobitno je pisalo 1 s; Luka je 2026-12-06 oko 02:00 rekao da tako kratka proba nema smisla
+Oracle / provera: design/proba.html, tri gledaoca; varijanta prolazi ako na 4 s dva od tri imaju bar 5 od 6 tačnih; između onih koje prođu gleda se vreme gledanja bez ograničenja
 Uslov za stop ili rollback: nijedna varijanta ne prođe → ne bira se; lead crta novu (veći čip, samo dve kapije) i proba se ponavlja
-Ishod: nije rađeno — čeka tim
+Ishod: prvi pokušaj (Luka, oko 01:50, prva verzija stranice, 1 s) bio je prebrz i ne boduje se. Stranica je promenjena (096c80b). Proba na novoj verziji čeka tim. Čitanje pri tempu sa kraja runde prelazi u C2
 ```
 
 **C2 — prva stvarna upotreba (prenosi se na task 05)**
@@ -181,7 +181,7 @@ Opseg: završni
 Review krug: 1
 Reviewer: Gemini (Neon) · Autor isporuke: Claude (Fable)
 Fokus: (1) Ugovori: može li task 05 da napravi igru samo iz `docs/dizajn.md` i `design/tuning.json`, task 07 ekran štanda i panel operatera iz skica, a task 08 sadržaj iz odeljka 9. Radi doslovno po dokumentu i zapiši prvo pitanje koje si morao da postaviš. (2) Usklađenost sa ugovorom taska 01 (`docs/ugovor.md` na grani `task/01-arhitektura`): MOVE, POWER, visina, `bankSymbols`, polja ekrana štanda i panela, format paketa.
-Šta se čita: repo `hakaton`, grana `task/02-dizajn`, commit `8cf98da`: `docs/dizajn.md`, `design/tuning.json`, `design/check-tuning.mjs`, `design/proba.html`, `design/ekrani.html`, slike u `design/kapije/` i `design/ekrani/`. Provera brojeva: `node design/check-tuning.mjs`.
+Šta se čita: repo `hakaton`, grana `task/02-dizajn`, commit `8cf98da` (ako pregled još nije počeo, čitaj `096c80b`; razlika je samo `design/proba.html` i opis probe u `docs/dizajn.md`, odeljci 2 i 11): `docs/dizajn.md`, `design/tuning.json`, `design/check-tuning.mjs`, `design/proba.html`, `design/ekrani.html`, slike u `design/kapije/` i `design/ekrani/`. Provera brojeva: `node design/check-tuning.mjs`.
 Poznato otvoreno, nije nalaz: proba čitanja nije rađena, varijanta nije izabrana, a ime čeka potvrdu tima (kriterijumi 3, 4 i 8). To zatvara tim; `apply 02` ne zatvara task dok to nije upisano.
 Prepravka materijalna: —
 
@@ -224,3 +224,11 @@ Revisit trigger:
 > 9. radi po preporuci
 > 10. ime igrice Kodee jump
 > 11. implementiraj sve sad, jer jos uvek nije zavrsen ni task 1 ni task 2 ni task 3, ako mislis da je to ok, ako ne pitaj me jos pitanja
+
+**Luka, chat bez kapije, 2026-12-06 oko 01:56:**
+
+> Pokrenuo sam server i probao na telefonu, ali je previse brzo, odmah me pita what was the problem, pola sekunde nakon sto prikaze ekran
+
+**Luka, chat bez kapije, 2026-12-06 oko 02:00:**
+
+> Neka vreme probe bude dosta duze, nema nikakvog smisla da bude toliko kratko.
