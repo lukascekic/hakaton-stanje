@@ -248,3 +248,38 @@ Stranice su pročitane 2026-12-06 oko 04:05, kroz alat za čitanje stranica. Niv
 - Izazov i „duh", nalozi, podešavanje servera: van obima po intake-u.
 - Rezervni režim provere: ne pravi se, po ugovoru.
 - Izmena ugovora: nijedna. Pitanje 2 traži jednu rečenicu u ugovoru, i nju piše task 04 ako Luka odgovori.
+
+---
+
+## Odgovor na challenge — 06
+
+*`continue 06`, 2026-12-06 04:45. **Do roka je ostalo 7 h 15 min.** Verzija zahteva: `eea0662`. `gpt-pass.md` ima `CHALLENGE_READY 06`; falsifier je u istom pozivu. Sedam nalaza visoke težine i jedan srednje: svi su primenjeni na plan, nijedan nije osporen. Činjenice na koje se nalazi pozivaju proverio sam u repou.*
+
+| # | Nalaz | Provereno | Šta je promenjeno u planu |
+|---|---|---|---|
+| 1 | Prva objava nema proveren povratak na istom volumenu | Tačno: `deploy/deploy.mjs` pri neuspeloj proveri zove `goBack` na prihvaćenu verziju; `rollback.mjs` bira zapisanu prethodnu. `applyEvent` u kosturu preskače nepoznate događaje | „Puštanje i vraćanje": kopija volumena i SHA pre objave, proba vraćanja na kopiji, i vraćanje u dva koraka ako verzija taska 04 ne čita novu tabelu ispravno. Proba je uslov K-1 |
+| 2 | Interfejs ne vraća dovoljno za nastavak zamrznute runde | Tačno: `sim.restore` traži `config` i oblik paketa te runde, a `game.round` može da prepiše druga kartica | „Interfejs u klijentu": zapis nosi ceo `config`, `packHash`, `reviveId` i stanje; pravilo izbora i brisanja. K-2 dobija probu sa promenjenim paketom i težinom |
+| 3 | Granica sata i dobitnik traže jednu semantiku | Tačno: ugovor, odeljak 8, kaže da `hours[].winner` dolazi iz događaja `hour_final`, pa bi se tabela i panel razlikovali do prve komande | Odluka 3: `hour_final` se upisuje na početku svakog zahteva, i čitanja; sat se čita jednom po zahtevu; runda za zatvoren sat prvo dobija `hour_final`. Čitanje kao okidač javlja se Luki |
+| 4 | K-1 traži pun P1 pre nego što njegove putanje uđu u obim | Tačno: 1000 rundi na 1,3 u sekundi je oko 13 minuta; `pos` i `hide` su bili iza K-1 | Red faze 1: `hide` uz stavku 1, najmanji `pos` ispred opterećenja. K-1 pokreće skraćen model B; šta se beleži je u „Provere" |
+| 5 | K-2 i C3 imaju različite uslove, a objava nije u rasporedu | Tačno | „Vremena": red za probu vraćanja, odobrenje i objavu. K-2 ima lokalni i javni deo. U 08:00 lead javlja šta se pokazuje; sečenje upisa je jedna odluka za kriterijum 8, C3, task 07 i demo |
+| 6 | Podrazumevano pravilo za regruta menja doslovni ugovor | Tačno: ugovor kaže „nikad ranije nije bio regrut", a „po događaju" važi samo za brojače | Odluka 10: do Lukine odluke važi doslovni tekst, kroz celu istoriju identiteta |
+| 7 | P2 i P3 mogu da prođu sa pogrešnim efektom | Tačno: dve komande sa različitim ključem daju po jedan red i mogu da potroše istu dozvolu | „Provere": spisak potvrda van procesa kao ulaz za `tools/verify`; kontrolna varijanta sa barijerom i isključenim redom; beleženje trenutka svakog gašenja; ponavljanje nad prelazima sale i nad dva `bankId` |
+| 8 | Prekidači operatera moraju da prate napravljene faze | Tačno: `bankRequired` važi po izdatom podešavanju runde, pa bi runde ostale na `needs_bank` | Odluka 12: izdata podešavanja nose `false` dok funkcija nije napravljena. Dopuna testova za kriterijum 9 |
+
+**Falsifier.**
+
+| Red | Šta je promenjeno |
+|---|---|
+| 1. „Sačuvano", pa rezultat nestane pri objavi | „Provere", stavka „Preko objave i reseta". Ako ne stane, piše da nije izvršeno |
+| 2. Server živ posle greške pri primeni događaja | Odluka 11: greška posle upisa gasi proces. Uslov K-1 |
+| 3. Mreža sale blokira rundu iako je K-0 prošao | K-0 ostaje rana sonda; pravi tok se potvrđuje u javnom delu K-2. Test za odgovor posrednika |
+| 4. Ključ u dnevniku | Odluka 13, i četiri provere u pregledu ispravnosti podataka |
+
+### Dve stvari koje nisu iz challenge-a
+
+- **Lukina odluka iz taska 02** (04:05, beleška u `task.md`): upis na štandu ne donosi život, kod su tri cifre. Iz plana su izašli `life`, `game.life.*` i provera „jedna runda, jedan život". Ugovor menja task 04.
+- **kaludev, „nikako sinhrono zapravo".** Kostur taska 04 je već sinhron: `server/src/store.ts` koristi `DatabaseSync`, a nalog `04-2` kaže „između koraka 2 i 6 nema nijednog `await`". To je kod drugog taska i odluka arhitekture iz taska 01, pa ga ne menjam. Promenio sam ono što je moje: plan više ne traži sinhrono čuvanje, nego da komande idu jedna po jedna, a pitanje 12 se ne šalje Luki. Moja preporuka je da čuvanje ostane kakvo jeste: `node:sqlite` nema asinhron oblik, a asinhron omotač bi tražio red komandi da bi dozvola ostala „jednom". Ako kaludev hoće promenu, odlučuje Luka (pitanje 14).
+
+### Rani deo
+
+Po kaludev-ovoj reči „kreni 06 bez 04" grana `task/06-server-i-sala` polazi od `e3a016c`. Pišu se samo novi fajlovi. Ovo odstupa od pravila da se grana pravi od `origin/main` i od Lukinog uslova „posle provera 2 i 3"; razlog i rizik su u planu, „Rani deo".
