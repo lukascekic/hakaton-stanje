@@ -207,3 +207,43 @@ To su tri stvarna primera za demo (pravilo 4).
 ### Nalazi za task 01
 
 U `docs/dizajn.md`, odeljak 10: značenje MOVE i POWER, visina, `bankSymbols`; regrut koji ne dira ekran stiže do `ready`; sijalica u `view`; „reset sata" ne postoji u ugovoru; jezik tekstova u paketu.
+
+---
+
+## Apply — 02, krug 1 (2026-12-06, 02:26 do 02:36)
+
+*Pregled: `gemini-pass.md`, „Review 02 — krug 1", nad `096c80b` i ugovorom `8fab0e2`. Opseg: završni. Lukina reč uz kapiju je doslovno u `task.md`, „Relayed human input".*
+
+### Nalazi
+
+Svih pet je primenjeno; nijedan nije osporen.
+
+| # | Težina | Nalaz | Šta je urađeno |
+|---|---|---|---|
+| 1 | high | Pad, oživljavanje, život i tekstovi slanja se kose sa ugovorom | Nov ekran `tel-pad` za trenutak pada, pre slanja runde: USE +1 LIFE, Get revived, Finish round. `tel-kraj` je ekran posle slanja i ima samo „Enter booth code" uz `needs_bank`. Ekran oživljavanja više ne odbrojava regrutovih 15 s. Dodati tekstovi za `old_event`, `old_version` i `permit_invalid`. `docs/dizajn.md`, odeljci 1 i 4 |
+| 2 | high | Nema pravila kako `tuning.json` postaje `SimConfig`, ni tri pravila za simulaciju | Pravilo ravnanja u odeljku 1, a `check-tuning.mjs --config 2` ispisuje gotovu mapu (59 ključeva). Air: red od tri stepenice, izmišljena najviše jedna, nikad dva reda zaredom, pa ispod nje uvek stoji prava. Kapiju bira Kodee-jev centar: granice 180, odnosno 121 i 239 px. Red kapija važi jednom. Nepoznat broj moći se preskače |
+| 3 | high | Panel operatera: sakrivanje po nadimku, nema dobitnika sata ni režima provere | Lista igrača sa Hide i Unhide po `playerId`; odeljak „Hours and winners"; red o zdravlju sa `verifyMode` i `notReplayed`. Odeljak 6 i skica |
+| 4 | high | Ekran štanda: nema oznaka za `lenient` i za red koji nije ponovljen, nema „Connecting", tekst i skica se ne slažu oko tabela | Oznaka reda i oznaka režima; nov ekran `tablet-povezivanje`; tabele stalno jedna pored druge; vrh kule se sam pomera; „+38 more". Odeljak 5 i skica |
+| 5 | medium | Nema broja parova; šest znakova i sličica ne staju na kapiju | Bar 4 para, preporuka 8 do 12, bar 4 sa dve zamke. Čip: tekst do 6 znakova, ili sličica sa tekstom do 4. Sličice uz čip crta task 05. Odeljci 3 i 9 |
+
+**Jedno odstupanje od predloga:** pregled predlaže granicu zida 14 do 346 px. Stavio sam 20 do 340, da cela slika Kodee-ja ostane na ekranu; provera u `check-tuning.mjs` potvrđuje da na zidu noge i dalje stoje nad krajnjom kapijom.
+
+**Pitanje 1 [Gemini], tabele na ekranu štanda:** odlučio lead, lako se vraća: obe stalno jedna pored druge, po preporuci. Skica je već tako nacrtana, a Luka je za raspored rekao „radi po preporuci".
+
+### Predlozi za Deferred
+
+- Rubni slučajevi ekrana `tel-kraj`: u `Deferred`.
+- Prvi unos ključa operatera: u `Deferred`.
+- Prednost varijante B na stranici za probu i traka koja pokriva kapije: nije u `Deferred`, nego primenjeno. Tim je izabrao C, a pravilo da se traka skupi čim red kapija uđe u kadar je u `docs/dizajn.md`, odeljak 2.
+
+### Lukina reč uz kapiju
+
+- **Izbor: C.** Upisano u odeljak 2 i u `decisions.md`. Moja uslovna preporuka je bila B; tim je izabrao drugačije.
+- **Proba meri pamćenje, a ne vidljivost.** Tačno, i to je druga greška u istoj stranici: pitala je posle nestanka slike, a u igri se bira dok se gleda. Stranicu više ne popravljam. Čitanje u brzini meri igriva verzija u tasku 05 (checkpoint C2).
+- **Kada ide opšti feedback za dizajn:** sada, pre `confirm 02`. Posle zatvaranja taska izmena dizajna ide kroz task 05 ili 07, i košta više.
+
+### Prepravka
+
+Materijalna: da. Menjani su pravila simulacije, tok ekrana i dva ekrana po ugovoru. Sledi `confirm 02`, krug 2.
+
+Provera posle prepravke: `node design/check-tuning.mjs`, 22 provere, sve prolaze.

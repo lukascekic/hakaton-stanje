@@ -1,30 +1,28 @@
-## Za Luku — 2026-12-06 02:04 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 02:36 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 9 h 56 min.** Isporuka je gotova. Ostaju proba čitanja, izbor varijante i pregled.
-**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Continue — 02"):** jedinice u fajlu su px sveta od 360 i ms, sve bez ostatka · roj tera tempo, a prvih 15 s je zaštita · IDE se pali sam, Air dugmetom · čip ima najviše 6 znakova · `recommend 02` i plan sa `challenge` nisam tražio, jer si rekao „implementiraj sve sad".
-**Upisane tvoje odluke:** prevlačenje palcem u donjoj polovini · zvanične slike Kodee-ja, do tada zamena · ime Kodee Jump · ekran štanda ide na MacBook · raspored ekrana štanda po Gemini-jevoj preporuci · **proba čitanja traje dosta duže od jedne sekunde** (02:00).
+**Do roka: 9 h 24 min.** Pregled je obrađen; prepravka je materijalna, pa sledi još jedan krug.
+**Odgovor na tvoje pitanje: opšti feedback za dizajn daj sada,** pre drugog kruga pregleda. Posle zatvaranja taska izmena ide kroz task 05 ili 07 i košta više.
+**Odlučio lead u ovom krugu (lako se vraća; razlozi u `claude-pass.md`, „Apply — 02, krug 1"):** tabele na ekranu štanda stoje stalno jedna pored druge · zid je na 20 i 340 px, da cela slika Kodee-ja ostane na ekranu · Air zida red od tri stepenice, najviše jedna izmišljena · stranicu za probu više ne popravljam.
+**Upisane tvoje odluke:** varijanta **C** za prikaz kapija (02:25) · proba čitanja traje dosta duže od jedne sekunde (02:00) · prevlačenje palcem u donjoj polovini · zvanične slike Kodee-ja, do tada zamena · ime Kodee Jump · ekran štanda ide na MacBook.
 
-Stanje: `review` — isporuka je na grani `task/02-dizajn`, commit `096c80b`. Čeka pregled Gemini-ja i probu tima. Pregled je zadat nad `8cf98da`; razlika je samo stranica za probu i opis probe.
-Od poslednjeg puta: Prvi pokušaj probe (Luka, oko 01:50) bio je prebrz. Stranica je promenjena: vežba pre merenja, palac vuče Kodee-ja kao u igri, a kapije se vide 4 s, 6 s ili dok ne podigneš palac. · Samoproba toka prolazi; podizanje palca i proba sa ljudima nisu provereni. · **Posledica:** proba više ne meri čitanje pri tempu sa kraja runde (oko 1 do 1,5 s). To se meri tek na igrivoj verziji, u tasku 05.
+Stanje: `review`, krug 2 — prepravka posle prvog kruga je na grani `task/02-dizajn`, commit `acfaa7e`. Čeka tvoje primedbe na dizajn, pa drugi krug pregleda.
+Od poslednjeg puta: Gemini je u prvom krugu našao 4 nalaza visoke težine i 1 srednje; svih pet je primenjeno. · Nov ekran za trenutak pada (`tel-pad`), a kraj runde je sada ekran posle slanja. · Panel operatera ima listu igrača i dobitnike sati; ekran štanda oznake za rezultate koje server nije ponovio. · Pravila za simulaciju su dopunjena; 22 provere brojeva prolaze. · Upisan je izbor C i ishod probe kao reč tima, bez brojeva. · **Nije izmereno:** čitanje kapija pri tempu sa kraja runde; to meri igriva verzija u tasku 05.
 
 Pitanja (doslovno):
 
 1. [Claude] Ime „Kodee Jump" zvuči kao „Doodle Jump", najpoznatija igra ovog žanra, a kriterijum 7 traži da ime bude naše. Ostaje li ime? Preporuka: zadrži „Kodee", a drugu reč promeni, na primer „Kodee Climb". Ako ostaje, napiši da tim to zna.
-2. [Claude] Hoćeš li pre izbora i Gemini-jevu nezavisnu varijantu prikaza kapija? Preporuka: ne. Tri varijante su već na probi, a Gemini ih vidi u pregledu.
+2. [Claude] Jesu li Jana i kaludev videli varijantu C i ime, i protivi li se neko? Kriterijum 8 traži da to piše. Preporuka: jedna rečenica u odgovoru.
+3. [Claude] Šta bi menjao u dizajnu? Skice su u `design/ekrani/` i `design/kapije/`, pravila u `docs/dizajn.md`, odeljak 1. Preporuka: pošalji sve odjednom, pre drugog kruga pregleda.
+4. **[Gemini] Tabele na ekranu štanda (`tablet`):** Da li na ekranu štanda ostavljamo obe tabele stalno jednu pored druge (top 5 sata + top 5 regruta, kao na `tablet@2x.png`), ili jednu punu tabelu koja se smenjuje na svakih 10 s (do 10 redova, kako piše tekst u `docs/dizajn.md` §5)? *Preporuka:* obe stalno jednu pored druge sa po 5 redova kao na `tablet@2x.png` — krupno, bez skakanja pred očima i bez tajmera, a kad regruta nema tabela sata se raširi na celu širinu (do 10 redova).
 
-Šta radi tim, oko 10 minuta:
-
-1. Server već radi kod Luke (`npx --yes http-server -p 8123 -c-1` u `C:\Users\Luka\hakaton-wt\02-dizajn`). Osveži stranicu da stigne nova verzija.
-2. Svako na svom telefonu otvori `http://192.168.15.140:8123/design/proba.html`, izabere svoj broj gledaoca (1, 2 ili 3) i trajanje **4 s**. Zatim još jednom „No limit": tu stranica meri koliko ti je trebalo, i to razlikuje varijante.
-3. Tabelu sa kraja prepišite u `docs/dizajn.md`, odeljak 2, „Ishod probe", ili je pošaljite meni u poruci.
-4. Izaberite varijantu A, B ili C. Moja preporuka je B, uslovno.
+Pitanje 4 sam odlučio po preporuci; odgovori samo ako hoćeš drugačije.
 
 Odluke: nema drugih.
 
-Za demo (pravilo 4): tri stvarna primera su u `claude-pass.md`, „Šta su provera i slike uhvatile". Ako ova sesija teče u Air-u, sačuvaj sliku.
+Za demo (pravilo 4): pregled drugog modela je našao četiri neslaganja sa ugovorom taska 01 koja ja nisam video (`gemini-pass.md`, „Nalazi"), a ti si našao da proba meri pamćenje. Ako ova sesija teče u Air-u, sačuvaj sliku.
 
-Posle tvog odgovora: upisujem ishod probe, izbor i ime, primenjujem nalaze pregleda i zatvaram task ako je pregled čist.
-Sledeća kapija: **odmah** `review 02` → Gemini (Neon), šalje Jana; ne čeka probu. Kad `gemini-pass.md` završi sa `REVIEW_READY 02 krug 1`, a proba i izbor su gotovi: `apply 02` → Claude (Fable), sa ishodom probe, izborom i odgovorima u poruci.
+Posle tvog odgovora: unosim primedbe i odgovore, pa task ide na drugi krug pregleda.
+Sledeća kapija: `continue 02` → Claude (Fable), sa primedbama na dizajn i odgovorima na 1 i 2 u poruci; ako primedbi nema, napiši „nema primedbi". Zatim `confirm 02` → Gemini (Neon), šalje Jana.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -33,12 +31,12 @@ Sledeća kapija: **odmah** `review 02` → Gemini (Neon), šalje Jana; ne čeka 
 # Task: 02-dizajn
 
 **Tip:** research/decision
-**Status:** review
+**Status:** review, krug 2 — čeka Lukine primedbe
 **Oznaka:** Deep — okidači: slab oracle, kasni signal i zavisnost od korisnika: čitljivost za jednu sekundu, brojevi koji se mere tek igranjem, utisak tima (oba pass-a) · više razumnih alternativa: prikaz kapija, upravljanje palcem, raspored iPad-a, ime (oba) · veliki domet: po dokumentu grade 05, 06, 07 i 08, a fajl sa podešavanjima i ograničenja sadržaja su ugovori (Claude; Gemini isto traži kao proveru za tri potrošača) · spoljno znanje: pravila za Kodee-ja i logo, zauzetost imena (Claude). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini (Neon)
 **Zamena:** Gemini za GPT — sealed i sve dalje kapije drugog modela, Lukina reč uz `reveal 02` (doslovno u `Relayed human input`), 2026-12-06
 **Sesije:** Claude sesiju drži Luka i on šalje kapije lead-u. Jana šalje kapije Gemini-ju sa svog računara.
-**Grana:** `task/02-dizajn`, commit `096c80b`; worktree `C:\Users\Luka\hakaton-wt\02-dizajn` na Lukinom laptopu
+**Grana:** `task/02-dizajn`, commit `acfaa7e`; worktree `C:\Users\Luka\hakaton-wt\02-dizajn` na Lukinom laptopu
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** svi
@@ -47,7 +45,7 @@ Sledeća kapija: **odmah** `review 02` → Gemini (Neon), šalje Jana; ne čeka 
 **Dira:** `docs/dizajn.md` i `design/` u repou `hakaton`
 **Zavisi od:** odobrenog grafa · **Blokira:** 05 i 07; ograničenja prikaza za 08
 **Sesija za slanje:** kandidat — varijante prikaza kapija, poređenje i izbor
-**Next step:** `review 02` → Gemini (Neon), krug 1, opseg završni; uporedo tim radi probu čitanja na `design/proba.html` i bira varijantu. Zatim `apply 02` → Claude (Fable), sa ishodom probe, izborom i odgovorom o imenu.
+**Next step:** `continue 02` → Claude (Fable), sa Lukinim primedbama na dizajn i odgovorima o imenu i kriterijumu 8. Zatim `confirm 02` → Gemini (Neon), krug 2, opseg završni; pa `apply 02` → Claude (Fable).
 
 ### Aktivirani elementi
 
@@ -62,7 +60,7 @@ Sledeća kapija: **odmah** `review 02` → Gemini (Neon), šalje Jana; ne čeka 
 | Ciljana provera zvaničnog izvora, sa datumom: pravila za Kodee-ja i logo; da li je ime zauzeto | okidač: spoljno znanje (Claude); kriterijum 7 | da, slabo — po jedna pretraga 2026-12-06; čitan je sažetak, ne cele stranice. Ishod je u `docs/dizajn.md`, odeljci 3, 7 i 11 |
 | Plan sa fazama, pa `challenge 02` → Gemini | događaj: deliverable ima više faza | n/a — uslov nije aktiviran: odluka B nije usvojena, isporuka je pravljena odjednom |
 | Checkpoint-i sa pet polja | okidač: slab oracle (oba pass-a) | da — C1 i C2 niže; ishodi čekaju ljude |
-| Rani prototip: stranica za probu čitanja, na telefonu u ruci, mirno i u pokretu; skica ekrana štanda sa 3 m | okidač: slab oracle i zavisnost od korisnika (oba); kriterijum 4 | delom — stranica postoji i prošla je samoprobu toka; sa ljudima nije rađena; skica ekrana štanda nije gledana sa 3 m |
+| Rani prototip: stranica za probu čitanja, na telefonu u ruci, mirno i u pokretu; skica ekrana štanda sa 3 m | okidač: slab oracle i zavisnost od korisnika (oba); kriterijum 4 | delom — tim je gledao tri varijante na telefonu i izabrao C; brojeva nema, jer je stranica merila pamćenje (C1). Skica ekrana štanda nije gledana sa 3 m |
 | Checkpoint „prva stvarna upotreba": prva igriva verzija u tasku 05; proba sa ljudima van tima kad ih bude | okidač: kasni signal (oba) | prenosi se na task 05 (C2); proba sa ljudima van tima ujutru |
 | Pregled sa fokusom na ugovore: fajl sa podešavanjima i ograničenja sadržaja. Kapija puštanja: taskovi 05, 07 i 08 se oslanjaju na dokument tek posle čistog pregleda | okidač: veliki domet (Claude) | čeka `review 02` |
 | Provera da potrošači mogu doslovno da rade po dokumentu: 05, 07 i 08 | događaj: deliverable je uputstvo za ljude i taskove (Gemini) | čeka `review 02` |
@@ -160,7 +158,7 @@ Granica rizika: izbor varijante prikaza; po njoj task 05 crta kapije, a task 08 
 Šta mora da važi: problem i mesto čipa se pročitaju za 4 s (početak runde), na telefonu u ruci, mirno i u pokretu, na dve i na tri kapije. Prvobitno je pisalo 1 s; Luka je 2026-12-06 oko 02:00 rekao da tako kratka proba nema smisla
 Oracle / provera: design/proba.html, tri gledaoca; varijanta prolazi ako na 4 s dva od tri imaju bar 5 od 6 tačnih; između onih koje prođu gleda se vreme gledanja bez ograničenja
 Uslov za stop ili rollback: nijedna varijanta ne prođe → ne bira se; lead crta novu (veći čip, samo dve kapije) i proba se ponavlja
-Ishod: prvi pokušaj (Luka, oko 01:50, prva verzija stranice, 1 s) bio je prebrz i ne boduje se. Stranica je promenjena (096c80b). Proba na novoj verziji čeka tim. Čitanje pri tempu sa kraja runde prelazi u C2
+Ishod: delom. Tim (Luka, oko 02:25): sve tri varijante se vide dovoljno jasno; izabrana je C. Tabele nisu popunjene, pa pravilo prolaza nije primenjeno; pitanje o mestu čipa je merilo pamćenje, a ne vidljivost. Čitanje pri tempu sa kraja runde nije mereno i prelazi u C2. Prvi pokušaj (oko 01:50, 1 s) bio je prebrz i ne boduje se
 ```
 
 **C2 — prva stvarna upotreba (prenosi se na task 05)**
@@ -178,12 +176,13 @@ Ishod: nije rađeno — nema igrive verzije
 ## Review
 
 Opseg: završni
-Review krug: 1
+Review krug: 2
 Reviewer: Gemini (Neon) · Autor isporuke: Claude (Fable)
 Fokus: (1) Ugovori: može li task 05 da napravi igru samo iz `docs/dizajn.md` i `design/tuning.json`, task 07 ekran štanda i panel operatera iz skica, a task 08 sadržaj iz odeljka 9. Radi doslovno po dokumentu i zapiši prvo pitanje koje si morao da postaviš. (2) Usklađenost sa ugovorom taska 01 (`docs/ugovor.md` na grani `task/01-arhitektura`): MOVE, POWER, visina, `bankSymbols`, polja ekrana štanda i panela, format paketa.
-Šta se čita: repo `hakaton`, grana `task/02-dizajn`, commit `8cf98da` (ako pregled još nije počeo, čitaj `096c80b`; razlika je samo `design/proba.html` i opis probe u `docs/dizajn.md`, odeljci 2 i 11): `docs/dizajn.md`, `design/tuning.json`, `design/check-tuning.mjs`, `design/proba.html`, `design/ekrani.html`, slike u `design/kapije/` i `design/ekrani/`. Provera brojeva: `node design/check-tuning.mjs`.
-Poznato otvoreno, nije nalaz: proba čitanja nije rađena, varijanta nije izabrana, a ime čeka potvrdu tima (kriterijumi 3, 4 i 8). To zatvara tim; `apply 02` ne zatvara task dok to nije upisano.
-Prepravka materijalna: —
+Šta se čita u krugu 2: repo `hakaton`, grana `task/02-dizajn`, commit `acfaa7e` ili noviji ako Lukine primedbe donesu izmene; razlika prema `096c80b`, koji je čitan u krugu 1, je `git diff 096c80b..acfaa7e`. Fajlovi: `docs/dizajn.md`, `design/tuning.json`, `design/check-tuning.mjs`, `design/proba.html`, `design/ekrani.html`, slike u `design/kapije/` i `design/ekrani/`. Provera brojeva: `node design/check-tuning.mjs`.
+Poznato otvoreno, nije nalaz: ime čeka Lukin odgovor, a potvrda da su Jana i kaludev videli varijantu C i ime nije zapisana (kriterijumi 7 i 8). To zatvara tim; `apply 02` ne zatvara task dok to nije upisano. Varijanta je izabrana (C), a ishod probe je upisan kao reč tima, bez brojeva.
+Krug 1 (Gemini, 02:24): 4 high i 1 medium. Svi su primenjeni, nijedan nije osporen; obrada je u `claude-pass.md`, „Apply — 02, krug 1".
+Prepravka materijalna: da — pravila simulacije, tok ekrana posle pada, panel operatera i ekran štanda. Sledi `confirm 02`, krug 2.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -196,9 +195,21 @@ Odluka za krug N (opseg): *(nastavi · promeni pristup · stani — prihvata riz
 *(Samo research/decision. Svaka stavka mora imati revisit trigger.)*
 
 ```
-Nalaz:
-Zašto sada ne blokira:
-Revisit trigger:
+Nalaz: Rubni slučajevi ekrana tel-kraj: „YOUR NEMESIS" kad igrač nema nijedan promašaj ili nije stigao do kapije; koji par je najgori kad su izjednačeni; tačna definicija brojeva „By hand", „IDE" i „Air". (Gemini, review krug 1)
+Zašto sada ne blokira: ne menja ugovor ni pravila; task 05 može da sakrije karticu kad nema promašaja.
+Revisit trigger: početak izrade ekrana tel-kraj u tasku 05.
+```
+
+```
+Nalaz: Nema skice prvog unosa ključa operatera (game.opKey iz ugovora, odeljak 11). (Gemini, review krug 1)
+Zašto sada ne blokira: jedno polje za ključ posle odgovora 401, ili čitanje iz adrese; ne utiče na druge taskove.
+Revisit trigger: početak izrade operator/ u tasku 07.
+```
+
+```
+Nalaz: Čitanje kapija pri tempu sa kraja runde (oko 1 do 1,5 s) nije izmereno. Proba je po Lukinoj odluci trajala 4 s i duže, a pitala je posle nestanka slike, pa je merila pamćenje. (lead, apply krug 1)
+Zašto sada ne blokira: tim je izabrao varijantu C po utisku; pravo merenje traži igru u kojoj se bira dok se gleda.
+Revisit trigger: prva igriva verzija u tasku 05 (checkpoint C2). Ako se C tada ne čita, vraća se izbor varijante.
 ```
 
 ---
@@ -232,3 +243,7 @@ Revisit trigger:
 **Luka, chat bez kapije, 2026-12-06 oko 02:00:**
 
 > Neka vreme probe bude dosta duze, nema nikakvog smisla da bude toliko kratko.
+
+**Luka, chat uz kapiju `apply 02`, 2026-12-06 oko 02:25:**
+
+> Najvise nam se svidja C, nismo popunjavali onu tabelu jer ovo vise testira pamcenje (bukvalno zaboravim gde je bila koja opcija), a ne vidljivost (vidi se uvek dovoljno jasno). Jel u ovom trenutku dajem feedback za dizajn generalno, ili to ide kasnije? apply 02
