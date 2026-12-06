@@ -47,3 +47,95 @@ Pitanja za Luku:
 5. [Gemini] Da li u Fazi 2 („agenti i Air") čipove pišemo isključivo kao reči do 6 znakova (rade odmah u igri bez novih ikona), ili se oslanjamo na čip-sličice iz nacrta `docs/dizajn.md` koje task 05 tek treba da nacrta? Preporuka: čiste reči do 6 znakova, da Faza 2 ne zavisi od crtanja novih ikona u tasku 05.
 
 SEALED_READY 08
+
+---
+
+## Challenge — 08
+
+*Gemini (Neon), 2026-12-06 06:06, na Janinom računaru. Verzija zahteva (stanje): `324faf7`. Do radnog roka (11:15, `decisions.md`, task `09-demo`) ostalo je **5 h 9 min** (kartica taska 08 još navodi stari rok 12:00 — vidi nalaz C5).*
+*Lokalno provereno u repou i alatima:* `origin/main:docs/dizajn.md` (`e9f4f8b`, zatvoren task 02; odeljci 3 i 9 nepromenjeni), `origin/task/04-najtanji-put:contract/src/index.ts` (šema `Pack`) i `docs/ugovor.md` (odeljak 9 nepromenjen), `Node v26.13.0`, `IntelliJ IDEA 2026.2.3` sa `kotlinc-jvm 2.4.0`, `JBR-25.0.4` i `kotlinc/lib/kotlinx-coroutines-core-jvm.jar`.
+*Falsifier (Lens 2):* n/a — nije aktiviran u `task.md`.
+
+### Pregled protivprimera za svih 8 parova (16 zamki + 8 pravih čipova)
+
+Po pravilu iz plana (`task.md`, odeljak „Zadatak za `challenge 08`"), svaki par je napadnut na nivou ekrana (naziv do 12 znakova + čipovi) i proveren na `kotlinc-jvm 2.4.0` gde god je imalo šta da se pokrene:
+
+| # | Par (`label`) | Zamka 1 | Zamka 2 | Pravi čip | Ishod |
+|---|---|---|---|---|---|
+| 1 | `null-user` (`null user`) | `!!` — nema protivprimera (uvek baca NPE nad `null`) | `as` — nema protivprimera pod pravilom (`null as User` baca NPE; `(user as User?)?.name` rešava `?.`, ne `as`) | `?.` — drži (`user?.name` vraća `null` bez pada) | Prolazi |
+| 2 | `bad-cast` (`bad cast`) | `as` — nema protivprimera (baca `ClassCastException`) | `!!` — nema protivprimera (ne prevodi se: `unresolved reference 'meow'`) | `is` — drži za lokalnu/nepromenljivu vrednost i konkretan tip (granice: `var` svojstvo je u teach-back-u; dodati i izbrisane generičke tipove npr. `is List<Int>`) | Prolazi |
+| 3 | `missed-case` (`missed case`) | `else` — nema protivprimera (guta nove podtipove bez upozorenja) | `open` — nema protivprimera; ali vidi C6 za preciznost `why` (`when` naredba vs izraz) | `sealed` — drži (granica bez `else` je u teach-back-u) | Prolazi uz C6 |
+| 4 | `duplicates` (`duplicates`) | `==` — nema protivprimera nad običnom klasom | **`toSet` — VAŽEĆI PROTIVPRIMER (C1)** | **`data` — VAŽEĆI PROTIVPRIMER (C1)** | **Pada (C1, high)** |
+| 5 | `leaked-file` (`leaked file`) | `.let` — nema protivprimera pod pravilom | `.apply` — nema protivprimera pod pravilom | `.use` — drži (dodatna granica za teach-back: vraćanje lenje sekvence `lineSequence()` iz `use` zatvara čitač prerano) | Prolazi |
+| 6 | `reassigned` (`reassigned`) | `var` — nema protivprimera | `final` — nema protivprimera (ne sprečava ponovnu dodelu), ali vidi C6 (`final var` se prevodi samo u klasi) | `val` — drži za ponovnu dodelu (mutacija liste je u `ask` i teach-back-u) | Prolazi uz C6 |
+| 7 | `loop-removal` (`loop removal`) | **`for` — delimičan protivprimer / neprecizan `why` (C3)** | `map` — nema protivprimera (uvek čuva broj elemenata) | `filter` — vraća novu listu, ne menja original (pokriveno u `ask` i teach-back-u) | **Popraviti (C3, medium)** |
+| 8 | `stuck-thread` (`stuck thread`) | `sleep` — nema protivprimera (blokira nit) | `while` — nema protivprimera, ali vidi C4 za `why` | `delay` — rešava čekanje u korutini (granica: ne rešava blokirajući I/O/CPU — za to je `Dispatchers.IO`/`Default`); vidi C2 i C4 za dokaz | **Popraviti (C2, C4)** |
+
+*(Napomena za rezervu: ako se ikad povuče rezerva 2 `shared edit` → `copy`, u teach-back dodati granicu da `copy()` pravi plitku kopiju pa `MutableList` svojstvo ostaje deljeno.)*
+
+### Nalazi (Lens 1 + protivprimeri)
+
+#### C1 — Par 4 (`duplicates`): važeći protivprimer za zamku `toSet` i za pravi čip `data`
+- **Severity:** high
+- **Evidence:** Na ekranu igrač vidi samo naziv neprijatelja `duplicates` i čipove `data`, `==`, `toSet`.
+  1. **Protivprimer za zamku `toSet`** (3 linije, pokrenuto na `kotlinc-jvm 2.4.0`, ispis `[1, 2]`):
+     ```kotlin
+     val ids = listOf(1, 2, 1)
+     val unique = ids.toSet()
+     println(unique) // [1, 2]
+     ```
+     Za svaki standardni tip (`Int`, `String`, `data class`, `enum`), `toSet()` jeste doslovno najidiomatskije Kotlin rešenje za `duplicates`. Inženjer iz JetBrains-a koji na ekranu `duplicates` izabere `toSet` dobija „pogrešno" samo zato što skriveni kod već zove `toSet()` nad običnom klasom.
+  2. **Protivprimer za pravi čip `data`** (pokrenuto na `kotlinc-jvm 2.4.0`):
+     - `data class P(val x: Int); println(listOf(P(1), P(1)).size)` ispisuje `2` — samo `data` ne uklanja duplikate iz liste.
+     - Čak i u skupu, `data class Box(val a: IntArray); println(setOf(Box(intArrayOf(1)), Box(intArrayOf(1))).size)` ispisuje `2` jer nizovi koriste identitetno poređenje.
+- **Proposed action:** Sužiti naziv neprijatelja tako da jasno označava pokvareno poređenje jednakosti obične klase (npr. `P(1)!=P(1)` — 10 znakova, 1 reč, ili `equal fails` — 11 znakova, 2 reči), i zameniti zamku `toSet` zamkom koja stvarno ne rešava jednakost (npr. `===` ili `open`), uz dopunu teach-back-a granicom za nizove (`Array`/`IntArray`). Alternativno: izbaciti par 4 i ubaciti jednu od dve rezerve iz plana.
+
+#### C2 — `run.mjs`: dva konkretna pada pri pokretanju na Janinom računaru (nivo 1 dokaz)
+- **Severity:** high
+- **Evidence:** Lokalno isprobano na Janinom računaru (`Node v26.13.0`, `IntelliJ IDEA 2026.2.3`, `kotlinc-jvm 2.4.0`, `JBR-25.0.4`, bez `java` i `kotlinc` u sistemskom `PATH`-u):
+  1. Pokretanje `kotlinc.bat -version` bez postavljenog `JAVA_HOME` u okruženju podprocesa odmah pada: `'java' is not recognized as an internal or external command`. Sa `JAVA_HOME=C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.3\jbr` radi čisto (`kotlinc-jvm 2.4.0`). Plan u `run.mjs` opisuje pronalaženje Jave, ali ne navodi da se `JAVA_HOME` mora proslediti u `env` procesa za `kotlinc.bat`.
+  2. Prevođenje korutina sa `kotlinc -cp ...\kotlinx-coroutines-core-jvm.jar coro.kt -include-runtime -d coro.jar` prolazi (exit 0), ali pokretanje `java -jar coro.jar` pada sa `NoClassDefFoundError: kotlinx/coroutines/BuildersKt`, jer `-include-runtime` pakuje samo Kotlin stdlib, ne i spoljne jar-ove sa `-cp`. Pokretanje preko `java -cp "coro.jar;...\kotlinx-coroutines-core-jvm.jar" CoroKt` prolazi (exit 0).
+- **Proposed action:** U planu i u `run.mjs` izričito uvesti: (a) prosleđivanje `JAVA_HOME` (i dodavanje `<JAVA_HOME>/bin` u `PATH`) u `env` kad se poziva `kotlinc.bat`; (b) pokretanje prevedenog jar-a preko `java -cp <out.jar><path.delimiter><coroutines.jar> <MainClassKt>` umesto `java -jar`. Otvoreni rizik 5 iz plana je ovim zatvoren: Node `v26.13.0`, `kotlinc 2.4.0`, `JBR 25.0.4` i `kotlinx-coroutines-core-jvm.jar` postoje i rade na Janinom računaru.
+
+#### C3 — Par 7 (`loop-removal`): obrnuta `for` petlja ne baca CME, a `why` zamke 1 je preširok
+- **Severity:** medium
+- **Evidence:** Pokrenuto na `kotlinc-jvm 2.4.0`, ispis `[2, 4]`, bez kopiranja liste i bez izuzetka:
+  ```kotlin
+  val xs = mutableListOf(-1, 2, -3, 4)
+  for (i in xs.lastIndex downTo 0) {
+      if (xs[i] <= 0) xs.removeAt(i)
+  }
+  ```
+  Čak i ako se `downTo` + `removeAt` pod strogim pravilom za protivprimer smatra promenom stila iteracije (ne samo čipa), tekst `why` zamke 1 glasi `"Removing while iterating throws ConcurrentModificationException."` — što nije tačno ni za obrnutu indeksnu `for` petlju ni za `MutableIterator.remove()`. Pred ljudima iz JetBrains-a to je nepotrebna nepreciznost.
+- **Proposed action:** Sužiti `why` zamke 1 na tačnu tvrdnju za `for-in` petlju, npr. `"Removing inside a for-in loop throws ConcurrentModificationException."` (69 znakova) ili `"Mutating a list in for (x in xs) throws ConcurrentModificationException."` (72 znaka), i u teach-back dodati granicu za obrnutu indeksnu `for` petlju i `MutableIterator.remove()`.
+
+#### C4 — Par 8 (`stuck-thread`): vremenski pragovi su osetljivi na opterećenje, a `why` zamke 2 je preširok
+- **Severity:** medium
+- **Evidence:**
+  1. Plan se oslanja na merenje vremena (`elapsedMin: 550`, `elapsedMax: 500`), što i sam navodi kao rizik 2 na sporijoj mašini. Istovremeno, na `kotlinc-jvm 2.4.0` je provereno da se kooperativno oslobađanje niti dokazuje **determinističkim redosledom izvršavanja**, uz zadržavanje `fixed` (`launch { delay(300) }`) doslovno u `after.kt`:
+     ```kotlin
+     val log = mutableListOf<String>()
+     val j1 = launch { delay(300) }
+     j1.invokeOnCompletion { log.add("first-done") }
+     val j2 = launch { log.add("second-ran") }
+     ```
+     Sa `delay(300)` ispis je deterministički `second-ran,first-done`; sa `Thread.sleep(300)` (i zauzetom `while` petljom) ispis je deterministički `first-done,second-ran`. Nema nikakve zavisnosti od brzine procesora ili GC pauze.
+  2. `why` zamke 2 (`"A busy loop keeps the thread busy; nothing else runs."`) važi samo na jednonitnom dispečeru (`runBlocking`); na višenitnom dispečeru druge niti normalno rade.
+- **Proposed action:** Za par 8 u `expect.json` proveravati deterministički `stdout` redosled (`second-ran,first-done` naspram `first-done,second-ran`) umesto (ili kao primarni uslov ispred) pragova u milisekundama. Sužiti `why` zamke 2 na `"A busy loop pins the thread; other coroutines wait."` (51 znak), usklađeno sa zamkom 1. U teach-back dodati granicu da `delay` rešava čekanje, a ne blokirajući I/O/CPU rad (`Dispatchers.IO`/`Default`).
+
+#### C5 — Lens 1 (usklađenost sa odlukama i stanjem): zastareo radni rok (12:00 umesto 11:15) i status taska 02 u `task.md`
+- **Severity:** medium
+- **Evidence:**
+  1. U `decisions.md` (zapis „Rok predaje 11:15 i predaja kroz Google formu", task `09-demo`, 05:17), radni rok je pomeren sa `12:00` na **`11:15`** (sa tačkom preseka u `08:00`). U `08-sadrzaj/task.md`, Pravilo 5 (red 126) i zaglavlje kartice (red 3: `Do roka: 6 h 35 min`) i dalje računaju rok `12:00`.
+  2. U `08-sadrzaj/task.md` (red 147), `docs/dizajn.md` stoji kao nezatvoren nacrt sa grane `task/02-dizajn` (`830c69a`), iako je task 02 zatvoren u 04:41 i spojen u `origin/main` (`e9f4f8b`). Lokalno provereno na `origin/main:docs/dizajn.md`: spisak 9 sličica (odeljak 3) i ograničenja dužine (odeljak 9) nisu menjani, pa plan ostaje usklađen sa konačnim dizajnom.
+- **Proposed action:** Pri `continue 08` ažurirati radni rok na `11:15` u kartici i u Pravilu 5 u `08-sadrzaj/task.md`, i osvežiti status ulaza `Ograničenja prikaza` na `verified locally (origin/main, e9f4f8b)`. Voditi računa o granici preseka u `08:00` za Fazu 2.
+
+#### C6 — Sitne preciznosti u parovima 3 i 6 i proveri `check-pack.mjs`
+- **Severity:** low
+- **Evidence:**
+  1. **Par 6 (`reassigned`), `trap-2.kt` (`final`):** Na `kotlinc-jvm 2.4.0`, `final var limit = 3` kao lokalna promenljiva daje grešku prevođenja (`modifier 'final' is not applicable to 'local variable'`). Radi samo kao svojstvo klase (`class C { final var limit = 3 }`). Ako se `before`/`after`/`trap-1` pišu kao lokalna promenljiva, a samo `trap-2` u klasi, fajlovi nemaju isti kontekst.
+  2. **Par 3 (`missed-case`), `why` za `open`:** Na `kotlinc-jvm 2.4.0`, `when (s)` kao *naredba* nad `open class` bez `else` prolazi prevođenje bez greške i tiho preskače `Triangle`; `else` je obavezan samo za `when` *izraz*.
+  3. **`check-pack.mjs`:** Plan navodi proveru da „svaki par ima prolaz u `REZULTAT.md`" i da reč „Java" ne stoji nigde. Ako se ne proveri prisustvo sva četiri obavezna fajla (`before.kt`, `after.kt`, `trap-1.kt`, `trap-2.kt`) po paru i provera reči `java` bez obzira na velika/mala slova (`/\bjava\b/i`), propušten fajl zamke ili malo slovo `java` mogli bi da prođu nezapaženo.
+- **Proposed action:** (1) U paru 6 koristiti svojstvo klase u svih pet fajlova (`val limit = 3` i dalje doslovno stoji u `after.kt`). (2) U paru 3 koristiti `when` izraz u `trap-2.kt` i po želji precizirati `why` na `"Open classes allow new subclasses; when expression needs else."` (62 znaka). (3) U `check-pack.mjs` proveriti da svaki par ima sva 4 obavezna fajla u `expect.json`/`REZULTAT.md` (plus `nocompile.kt` gde postoji) i zabraniti `/\bjava\b/i` u celom JSON-u.
+
+CHALLENGE_READY 08
