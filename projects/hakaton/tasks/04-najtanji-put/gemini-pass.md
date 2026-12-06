@@ -355,3 +355,43 @@ Fokus: sitna usklađenost sa ugovorom v3 i rubni slučajevi klijenta
 Nema.
 
 REVIEW_READY 04 krug 1
+
+---
+
+## Confirm 04 — krug 2
+
+- **Preostalo vreme do roka (`2026-12-06 11:15`, `decisions.md` `45d5695`):** ~5 h 27 min (u 05:48).
+- **Task:** `04` (`04-najtanji-put`) · **Verzija zahteva:** `355fd04` · **Commit koda:** `fec7dd0` (diff `93daa82..fec7dd0`).
+- **Opseg:** završni · **Krug:** 2 (`confirm 04` nad nalazima kruga 1 iz poziva A i B).
+- **Nezavisno pokrenute provere nad `fec7dd0`:** `npm test` — 105/105 prošlo (`contract` 7, `sim` 12, `server` 31 uključujući svih 12 iz `server/test/review-b.test.ts`, `client` 24 uključujući sva 3 iz `client/test/review-b.test.ts`, `tablet` 24, `operator` 7); `npm run check` — prošlo; `npm run lint` — prošlo; `npm run build` — prošlo.
+
+### Status nalaza iz kruga 1
+
+| Nalaz | Težina | Status | Provera nad `fec7dd0` i `task.md` |
+|---|---|---|---|
+| **B1 · A2** (`hour_final` u `onRequest` sa drugim `ctx.now()`) | high | **zatvoren** | Poziv uklonjen iz `onRequest` (`server/src/app.ts:55-58`); `closeHours(ctx, ts = ctx.now())` (`server/src/table.ts:60`) poziva se sinhrono sa istim `ts` u `run.ts:28`, `round.ts:27`, `tablet.ts:18` i `opState.ts:21` (posle provere pristupa na `tablet` i `opState`). Oba prilagođena testa u `server/test/review-b.test.ts:414-461` realno proveravaju redosled `hour_final` i `final: true` sa dobitnikom; oba prolaze. |
+| **B2 · A1** (presečen/ne-JSON `2xx` briše sačuvanu rundu) | high | **zatvoren** | `call()` (`client/src/net/index.ts:198-200`) baca `NetError` na nečitljivo telo za `2xx`; `send()` (`client/src/net/index.ts:253-284`) proverava `isRunResponse(res.json, runId)` (`runId`, `status === 'accepted'`, `height`, `verify`, `onTable`, `why`) pre `remove(key)` i `emit('accepted')`. Test u `client/test/review-b.test.ts:92-117` prolazi. |
+| **B3 · A5(1)** (`permit` bez `CONTINUE` i `MOVE` van `0..1023`) | medium | **zatvoren** | `server/src/routes/run.ts:26-28` odbija `permit` bez `INPUT_CONTINUE` sa `400 invalid`; `server/src/routes/run.ts:60-61` za `sameVersion` odbija `input[2] < 0 || input[2] > MOVE_MAX` sa `400 invalid`. Oba testa u `server/test/review-b.test.ts:465-481` prolaze. |
+| **B4** (prazan `DISPLAY_KEY=` ruši start; slab `PUBLIC_URL`) | medium | **zatvoren** | `server/src/env.ts:28-35, 49-50`: `if (src.DISPLAY_KEY && src.DISPLAY_KEY.length < 32)` usklađeno sa fallback-om na `deriveDisplayKey`; `isPlainHttpsOrigin()` proverava `new URL` (`https:`, `pathname === '/'`, bez query/hash/user/pass i `value === u.origin`, posle skidanja završnog `/`). Oba testa u `server/test/review-b.test.ts:492-499` prolaze. |
+| **A3** (`tools/match` ne vodi pravog klijenta) | medium | **zatvoren** | Primenjena druga ponuđena opcija iz nalaza: u `task.md` (`Za Luku` i `K-C`, linija 279) tvrdnja je izričito sužena na dokazivanje simulacije i servera (20/20 lokalno i 20/20 na javnoj adresi), dok put pravog klijenta nose C1 sa telefonima + brojač `mismatches: 0` i `/check` u Safari-ju. |
+| **A4** (`idiv` izvezen van §10; lint bez zabrane `*`) | low | **zatvoren** | `export` uklonjen sa `idiv` (`sim/src/index.ts:77`); `eslint.config.js:18-19` zabranjuje `*` i `*=` u `sim/src`. `npm run lint` i `npm test` prolaze. |
+| **A5(2)** (`NICK_PATTERN` razmaci i kombinujući znaci) | low | **zatvoren (Deferred)** | Upisano u `task.md` `## Deferred` (linije 330-333) sa jasnim revisit trigger-om (task 06, `POST /api/player`). |
+| **A5(3)** (`memory` runda pri `noRound()` reload-u) | low | **zatvoren (Deferred)** | Upisano u `task.md` `## Deferred` (linije 336-339) sa jasnim revisit trigger-om (task 05 ili 06). |
+| **A5(4)** (tabela „Rez po odeljku ugovora“ i ime igre) | low | **zatvoren** | Tabela u `task.md` (linije 154-155) usklađena sa ugovorom v3 (bez `lives`, `hour_final` označen kao urađen); „Kodee Jump“ ostavljen za task 05. |
+
+### Provera neposrednih ivica regresije
+
+- **`client/src/net/index.ts`:** Za ne-`2xx` odgovore (`4xx`, `429`, `5xx`) `call()` i dalje vraća `json: null` bez bacanja greške, pa rukovanje greškama i ponavljanje ostaju netaknuti; u `loadRound()` prekinut `200` sada baca `NetError` i uredno pada na sačuvanu rundu iz `localStorage`; `isRunResponse` pokriva sva polja koja čitaju `runStateLines` i `reloadsAfter` (`height`, `why`).
+- **`server/src/routes/run.ts`:** Provera `MOVE` opsega (`0..1023`) je unutar `if (sameVersion)`, pa runde drugih verzija simulacije i dalje prolaze bez tumačenja poteza (`I10` očuvan); provera `permit` bez `CONTINUE` u koraku 1 usklađena je sa `docs/ugovor.md:189,237`; između `findByKey` i `ctx.record` i dalje nema `await`-a.
+- **`server/src/routes/{tablet,opState}.ts`:** Neautorizovan zahtev (`401`) izlazi pre `closeHours(ctx, ts)`, pa ne može da okine upis u SQLite.
+- **`server/src/env.ts`:** `PUBLIC_URL` sa završnim `/` se normalizuje na liniji 41 pre `isPlainHttpsOrigin`, pa prolazi ispravno, dok query, fragment, putanja, kredencijali i `http://` bivaju odbijeni u produkciji.
+
+### Novi nalazi
+
+Nema novih nalaza (`nastalo prepravkom: ne`).
+
+### Pitanja za Luku
+
+Nema.
+
+CONFIRM_READY 04 krug 2
