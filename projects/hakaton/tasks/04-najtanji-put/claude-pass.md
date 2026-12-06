@@ -194,3 +194,28 @@ Sve primenjeno, osim dva dela koja osporavam (niže). Plan u `task.md` je isprav
 **Nalaz za task 05, ne rešava se ovde.** Igrač koji ne vodi Kodee-ja odskače večno, sa poda ili sa prve platforme na koju slučajno doskoči, pa runda ne mora da se završi. Probao sam da pod nestane posle 10 s ili prvog doskoka: test je pokazao da igrač tada večno odskače sa platforme. Kraj takve runde donosi roj koji se penje i brzina koja raste, a to su pravila taska 05. Izmena je vraćena; `SIM_VERSION` ostaje 1.
 
 **Dopuna za task 06.** U `client/src/net/` su dodata opciona polja `permit` i `runId` u `FinishedRun` i prazna funkcija `reportPosition`; ništa postojeće nije promenjeno (`93daa82`).
+---
+
+## Apply — 04, krug 1
+
+*Claude (Opus 5.5), lead · 2026-12-06 05:45 · nalazi iz `gemini-pass.md`, „Review 04 — krug 1", pozivi A i B · kod `fec7dd0`.*
+
+| Nalaz | Težina | Šta je urađeno |
+|---|---|---|
+| B1 · A2: `hour_final` se upisivao u `onRequest`, drugim vremenom nego ruta; radnja na granici je mogla da stigne pre njega, a `op/state` je mogao da pokaže `final: true` bez dobitnika | high | Primenjeno. `closeHours(ctx, ts)` zove svaka `/api` ruta, posle provere pristupa i pre svega ostalog, istim `ts` koji koristi sama obrada; poziv iz `onRequest` je uklonjen. Neovlašćen zahtev više ne upisuje ništa |
+| B2 · A1: odgovor 2xx sa presečenim ili ne-JSON telom brisao je sačuvanu rundu na telefonu | high | Primenjeno. Nečitljivo telo odgovora 2xx je greška mreže; potvrda važi samo kad je ceo `RunResponse` za tu rundu. Inače runda ostaje i šalje se ponovo |
+| B3 · A5(1): `permit` bez poteza CONTINUE i MOVE van 0..1023 su prolazili | medium | Primenjeno. Oba daju 400 `invalid` |
+| B4: prazan `DISPLAY_KEY=` iz `deploy/.env.example` obarao je start; `PUBLIC_URL` je propuštao upit i korisnika | medium | Primenjeno. Prazan `DISPLAY_KEY` znači da nije postavljen; `PUBLIC_URL` mora biti čist `https://` origin |
+| A3: `tools/match` ne vodi pravog klijenta | medium | Primenjeno drugo rešenje koje nudi sam nalaz: tvrdnja za kriterijum 2 je sužena. Automatski deo dokazuje simulaciju i server u Chromium-u, WebKit-u i Node-u, lokalno i na javnoj adresi. Put pravog klijenta (snimač, petlja, slanje) dokazuju runde sa naših telefona na javnoj adresi uz brojač neslaganja na panelu (C1), i `/check` u Safari-ju |
+| A4: `idiv` izvezen van spiska iz ugovora; lint ne zabranjuje `*` | low | Primenjeno: `idiv` više nije izvezen; lint zabranjuje `*` i `*=` |
+| A5(2): nadimak od samih razmaka; ćirilični kombinujući znaci | low | `Deferred` |
+| A5(3): bez čuvanja i bez mreže, dodir na „nova runda" može da izgubi rundu iz memorije | low | `Deferred` |
+| A5(4): tabela „Rez po odeljku ugovora" pominje `lives` i drži `hour_final` u „još nije"; ime igre | low | Tabela ispravljena u planu. Ime igre („Kodee Jump", task 02) ide tasku 05 |
+
+**Reviewer-ovi testovi otkaza** su commit-ovani (`server/test/review-b.test.ts`, `client/test/review-b.test.ts`). Pre ispravki je sedam padalo, kako je reviewer javio; posle ispravki svih 15 prolazi. Dva testa su usklađena: brojala su pozive sata po starom redosledu (koji `now()` vraća vreme pre granice). Posle ispravke svaka ruta čita sat jednom, pa testovi sada rade na samoj granici; tvrdnja ostaje ista: `hour_final` je u tabeli pre svake radnje na granici, a `final: true` dolazi sa dobitnikom.
+
+**Provere posle ispravki:** 105 testova, tip-provera, lint, gradnja; `node tools/kill.mjs --local` nad `fec7dd0`: 24 od 24.
+
+**Provera na javnoj adresi, pre ispravki** (`93daa82`, 05:40): `node tools/match.mjs --base https://hakaton.autoservisx.rs`: 20 od 20 rundi i obe kontrole, kroz Cloudflare i Caddy. Ispravke ne diraju simulaciju ni ponavljanje.
+
+Prepravka je materijalna: menja redosled obrade komande na serveru i pravilo potvrde na telefonu. Zato sledi `confirm`.
