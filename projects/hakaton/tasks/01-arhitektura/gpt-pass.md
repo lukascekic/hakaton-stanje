@@ -256,3 +256,24 @@ U memoriji sam napravio server koji vodi dnevnik i klijent koji šalje rundu i �
 **Pitanja za Luku:** nema novih iz poziva A.
 
 CONFIRM_READY 01 krug 3
+
+## Confirm 01 — krug 3, poziv B
+
+**Opseg** završni. **Verzija zahteva** `b6eacac`. **Predmet** nacrt 4 na commitu `8fab0e2`, grana `task/01-arhitektura`. U 02:10 po beogradskom vremenu do roka je ostalo 9 h 50 min.
+
+| Nalaz iz kruga 2 | Ishod | Dokaz |
+|---|---|---|
+| B6 · nagrada | Delimično zatvoren | Ugovor filtrira `replay` pre izbora najbolje runde svakog igrača i panel čita sačuvanog dobitnika. Tako dve istorije iz kruga 2 daju različite dobitnike uz istu javnu tabelu. Ostaje ishod na granici zatvaranja sata. Ugovor 253–290, 484–490 i 657–665. |
+| B7 · reset između prijave i odobrenja | Zatvoren | Ako je reset prvi, `claimed` prelazi u `expired` i prvi `ready` dobija `old_event`. Ako je `ready` prvi, dozvola čeka svoju staru rundu, a ponovljen zahtev dobija sačuvan ishod. P7 sadrži oba redosleda. Ugovor 53–58, 404–430 i arhitektura 228. |
+| B8 · nepoznata vrsta poteza | Zatvoren | Provera oblika više ne tumači vrstu poteza. Za ispravnu potpisanu rundu druge verzije server čuva sve trojke, dodeljuje `verify: "none"` i vraća potvrdu i pri ponavljanju. Nepoznata vrsta daje 400 samo kad se verzije poklapaju. P7 uključuje ovaj slučaj. Ugovor 53–58, 186–199 i 233–251. |
+| Dve kartice · identitet | Delimično zatvoren | Ekskluzivna brava rešava prvi paralelni pristup za kartice koje dele skladište i imaju Web Locks. Ugovor dopušta isti nerešeni slučaj kada brave nema. Ugovor 637–639 i arhitektura 225, 241 i 252–254. |
+
+**B6 · high · Na granici od 120 s ishod nagrade zavisi od redosleda obrade. nastalo prepravkom: da.** Ugovor 246 i 336 smatra rundu ili upis zakasnelim tek posle više od 120 s. Redovi 268–270 u istoj milisekundi nalažu da se dobitnik već trajno upiše. U lokalnom modelu Mika ima proverenu visinu 800, a Iva sa 1000 stiže tačno na granici. Ako se Iva obradi prva, dobija nagradu. Ako se prvo upiše `hour_final`, Mika dobija nagradu iako je Ivina runda po pravilu još na vreme. Isto važi za završni upis na štandu. **Predlog.** Propisati jedan presek za obe komande i nagradu. Na primer, vreme prijema određuje se unutar serijalizovanog koraka, zahtevi prolaze samo dok je vreme strogo manje od preseka, a od preseka se pri prvoj prilici trajno zaključava dobitnik. Upis je jedinstven po paru `(epoch, hour)`. Ako događaj već postoji, restart ga samo učitava. Ako nedostaje, server ga računa iz stanja na preseku pre obrade novih komandi. U P6 proveriti vreme neposredno pre, tačno na i neposredno posle granice, kao i gašenje na granici.
+
+**B6 · medium · Prikaz može pogrešno objasniti razliku između prvog mesta i dobitnika. nastalo prepravkom: da.** Ugovor 261 i 531–543 dopušta da se sakrivanjem igrača promeni prikaz. Sačuvan `winner` ostaje isti (269), a `top` može da postane sledeći rezultat sa `verify: "replay"`. Tvrdnja iz reda 484 da svaka razlika znači da prvi red nije ponovljen tada daje pogrešno objašnjenje. **Predlog.** Trenutni prvi red objašnjavati njegovim poljem `verify`. Navesti da zaključani dobitnik ostaje zapisan i kad naknadno moderiranje promeni prikaz. Za taj slučaj je dovoljna izmena teksta i jedan primer u P6.
+
+**Dve kartice · high · Pravilo „jednom po sačuvanom browseru“ još nije ispunjeno u browseru bez Web Locks. nastalo prepravkom: ne.** Luka je prihvatio jedno pravo po sačuvanom browseru, a ugovor 639 izričito dozvoljava dva prva identiteta kad kartice dele prazno skladište i brave nema. Lokalni model je u ponovljenom redosledu iz kruga 2 dao isti ID uz bravu i dva ID-ja u zamenskom postupku. P4 pritom traži jedan ID bez navođenja uslova. Web Locks serijalizuje pristup u zajedničkom skladištu u bezbednom kontekstu. WebKit ga navodi od Safari-ja 15.4. **Predlog.** Za klijente bez pouzdanog zajedničkog identiteta ostaviti običnu igru dostupnom, a učešće kao regrut omogućiti tek kad se identitet dobije atomskim upisom. Sadašnji izuzetak za regrutovanje može da ostane ako ga Luka prihvati. P4 treba da zabeleži očekivani ishod i sa Web Locks i bez Web Locks. [W3C Web Locks](https://www.w3.org/TR/web-locks/) · [WebKit za Safari 15.4](https://webkit.org/blog/12445/new-webkit-features-in-safari-15-4/)
+
+**Ishod poziva B.** Ostaju dva nalaza visoke težine. Lokalne probe izvršavaju pravila iz dokumenata. Provere nad serverom i na telefonu pripadaju izradi. Ako je potreban još jedan krug, lead beleži poređenje krugova i traži Lukinu odluku po pravilima za krug 3.
+
+CONFIRM_READY 01 krug 3
