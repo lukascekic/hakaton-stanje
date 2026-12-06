@@ -376,3 +376,25 @@ Materijalna: da. Ne zbog kruga 2, nego zbog Lukinih izmena od 04:05 (`3b12b64`):
 ### Beleške za taskove 04 i 06
 
 Po Lukinom nalogu („ovo za taskove 04 i 06 napisi tamo gde ce lead da vidi") dopisao sam po jedan blok na kraj odeljka „Relayed human input" u `04-najtanji-put/task.md` i `06-server-i-sala/task.md`. Kartice tih taskova nisam dirao. Pre upisa sam proverio da nijedan od ta dva fajla nema nesačuvanu izmenu. Posledica: provera kartice (`refs/kartice/<broj>`) kod lead-a tih taskova javiće da je kartica menjana, pa će lead stati i pitati člana. To je i cilj, da beleška ne prođe neviđena.
+
+---
+
+## Apply — 02, krug 3 i zatvaranje (2026-12-06, 04:40 do 04:44)
+
+*Pregled: `gemini-pass.md`, „Confirm 02 — krug 3", nad `32695c1`, opseg završni. Lead sesija radi na Claude Opus 5.5.*
+
+**Nalazi:** nema nalaza ni regresija. Jedan predlog za `Deferred`: skica kule iznad 2000 linija ne prati tekst odeljka 5. Upisan je u `Deferred` taska, jer pravilo u dokumentu važi, a kulu pravi task 07. Ništa nije osporeno. Prepravka materijalna: ne. Ništa ne blokira, pa se task zatvara.
+
+**Ulazak u `main`** (pravila hakatona, `CLAUDE.md`):
+1. Radni folder grane bez izmena.
+2. `git fetch origin`, pa na grani `git merge origin/main`: spojen `966df91` (taskovi 01 i 03), bez konflikata.
+3. Proveren commit `e9f4f8b`: `node design/check-tuning.mjs`, 26 pravila prolazi. Posle provere isti commit i bez izmena.
+4. `git push origin e9f4f8b:refs/heads/main`.
+5. `git merge-base --is-ancestor e9f4f8b origin/main`: da.
+
+**Zatvaranje:**
+- Zapisi u `decisions.md`: šest, uneti usput; zatvaranje ne traži novi.
+- `outcome.md`: popunjen.
+- `ORIENTATION.md`: u repou ne postoji, pa nema šta da se dopuni.
+- Registar eksperimenata: prazan po odluci za hakaton; red se ne upisuje.
+- Red u `TASKS.md`: `closed`.
