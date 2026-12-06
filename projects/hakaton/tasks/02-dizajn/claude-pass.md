@@ -351,3 +351,28 @@ Ekran štanda je radio fork; telefon, ulaz, dokument i zapise lead. Ikone deset 
 ### Za pregled
 
 Ove izmene su posle `5d9e59b`, pa ih `confirm 02` u krugu 2 ne vidi. `apply 02` će obraditi nalaze kruga 2; pošto su i ove izmene materijalne, posle njega ide još jedan `confirm`, krug 3, koji čita i njih.
+
+---
+
+## Apply — 02, krug 2 (2026-12-06, 04:29 do 04:35)
+
+*Pregled: `gemini-pass.md`, „Confirm 02 — krug 2", nad `5d9e59b`. Opseg: završni. Lead sesija radi na Claude Opus 5.5.*
+
+### Nalazi
+
+Novih nalaza nema. Svih pet nalaza iz kruga 1 Gemini vodi kao zatvorene.
+
+| Predlog za `Deferred` | Šta je urađeno |
+|---|---|
+| Tri detalja generatora reda kapija: od čega se meri `firstAtPx` i `everyPx`, nema običnih platformi između prilazne i izlaznih, širina izlazne platforme | Primenjeno odmah, `docs/dizajn.md`, odeljak 1, „Kapije". Kratko je, a štedi pitanje tasku 05 |
+| `winner` i `top` mogu da se razlikuju i posle sakrivanja igrača, ne samo zbog „received" | Primenjeno odmah, `docs/dizajn.md`, odeljak 6 |
+
+Ništa nije osporeno. Commit sa dopunama je `32695c1`.
+
+### Prepravka
+
+Materijalna: da. Ne zbog kruga 2, nego zbog Lukinih izmena od 04:05 (`3b12b64`): bez dodatnog života, kod od cifara, ekran štanda u dva pogleda, kula po IDE-ovima, kraj runde bez brojeva po činovima. Krug 2 ih nije video. Zato `confirm 02`, krug 3.
+
+### Beleške za taskove 04 i 06
+
+Po Lukinom nalogu („ovo za taskove 04 i 06 napisi tamo gde ce lead da vidi") dopisao sam po jedan blok na kraj odeljka „Relayed human input" u `04-najtanji-put/task.md` i `06-server-i-sala/task.md`. Kartice tih taskova nisam dirao. Pre upisa sam proverio da nijedan od ta dva fajla nema nesačuvanu izmenu. Posledica: provera kartice (`refs/kartice/<broj>`) kod lead-a tih taskova javiće da je kartica menjana, pa će lead stati i pitati člana. To je i cilj, da beleška ne prođe neviđena.

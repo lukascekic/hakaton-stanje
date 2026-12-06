@@ -1,19 +1,18 @@
-## Za Luku — 2026-12-06 04:20 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 04:35 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 7 h 40 min.** `confirm 02` krug 2 je čist; tvoje izmene od 04:05 su unete posle njega.
-**Upisane tvoje odluke (04:05 i 04:08):** bez dodatnog života; posle pada samo oživljavanje · kod za upis su tri cifre 0–9 · ekran štanda: QR i kod stalno, kula i tabele se smenjuju na 5 s · kula ima sekcije po JetBrains IDE-ovima i Kodee-je u različitim pozama · kraj runde bez brojeva po činovima.
-**Odlučio lead (lako se vraća):** tastatura za kod je 3×4, kao na telefonu · Air je najviša sekcija kule, iznad 2000 linija · ekran pada ima jedno glavno dugme, GET REVIVED.
-**Važno za druge taskove:** task 04, čiji je sada `docs/ugovor.md`: izbaciti `lives`, `life` i dozvolu vrste `life`; `bankSymbols` je 10. Task 06 (kaludev): za život nema šta da se pravi. Detalji: `docs/dizajn.md`, odeljak 10, nalazi 4 i 9.
+**Do roka: 7 h 25 min.** Krug 2 je obrađen. Tvoje izmene od 04:05 su materijalne, pa ide treći krug pregleda.
+**Odlučio lead (lako se vraća):** oba Gemini-jeva predloga za `Deferred` su kratka, pa su uneta odmah u dokument: kako generator postavlja red kapija, i zašto dobitnik i prvi red tabele mogu da se razlikuju posle sakrivanja igrača.
+**Beleške za taskove 04 i 06 (tvoj nalog):** dopisane su na kraj kartice svakog od njih, u odeljak „Relayed human input": bez dodatnog života, a kod za upis su tri cifre. Kad lead tog taska sledeći put proveri svoju karticu, videće da ju je menjao neko drugi i staće da pita. Tada potvrdi da je u redu; za task 06 to radi kaludev.
 
-Stanje: `review`, krug 2 — Gemini je potvrdio da je svih pet nalaza iz kruga 1 zatvoreno, i nema novih (pregledao je `5d9e59b`). Predložio je dve stavke za `Deferred`. Tvoje izmene su u `3b12b64`.
-Od poslednjeg puta: Odakle je bio „+1 life": iz razrade taska 00 (`00-init/task.md`, red 909) i ugovora taska 01, ne iz taska 02. · Ekran štanda u dva pogleda (`tablet`, `tablet-tabele`), telefon (pad, kraj runde, upis), ulaz bez bedža, dokument i `design/brand/ide/` sa ikonama deset IDE-ova. · Od 04:05 lead sesija radi na Claude Opus 5.5.
+Stanje: `review`, krug 3 — čeka `confirm 02` nad `32695c1`.
+Od poslednjeg puta: Krug 2 (nad `5d9e59b`) je čist: svih pet nalaza iz kruga 1 je zatvoreno, novih nema. · Krug 3 čita tvoje izmene od 04:05 (`3b12b64`) i dve dopune (`32695c1`).
 
 Pitanja (doslovno): nema.
 
 Odluke: nema.
 
 Posle tvog odgovora: —
-Sledeća kapija: `apply 02` → Claude, sada. On upisuje krug 2 i dve stavke u `Deferred`. Pošto su izmene od 04:05 materijalne, zatim `confirm 02` krug 3 → Gemini (Neon), nad `3b12b64`; šalje Jana.
+Sledeća kapija: `confirm 02` → Gemini (Neon), krug 3, nad `32695c1`; šalje Jana. Zatim `apply 02` → Claude. Ako i treći krug traži još jedan, staću sa izveštajem o konvergenciji, a ti biraš `krug 3: nastavi | promeni pristup | stani`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -22,13 +21,13 @@ Sledeća kapija: `apply 02` → Claude, sada. On upisuje krug 2 i dve stavke u `
 # Task: 02-dizajn
 
 **Tip:** research/decision
-**Status:** review, krug 2 — confirm je čist; čeka `apply 02`
+**Status:** review, krug 3 — čeka `confirm 02`
 **Oznaka:** Deep — okidači: slab oracle, kasni signal i zavisnost od korisnika: čitljivost za jednu sekundu, brojevi koji se mere tek igranjem, utisak tima (oba pass-a) · više razumnih alternativa: prikaz kapija, upravljanje palcem, raspored iPad-a, ime (oba) · veliki domet: po dokumentu grade 05, 06, 07 i 08, a fajl sa podešavanjima i ograničenja sadržaja su ugovori (Claude; Gemini isto traži kao proveru za tri potrošača) · spoljno znanje: pravila za Kodee-ja i logo, zauzetost imena (Claude). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini (Neon)
 **Model lead sesije:** od 2026-12-06 04:05 Claude Opus 5.5 (Luka je promenio model komandom `/model`). Isporuku do `5d9e59b` pravio je Claude Fable 5.2; izmene od `3b12b64` Claude Opus 5.5. Gemini nije autor ni jedne, pa i dalje pregleda.
 **Zamena:** Gemini za GPT — sealed i sve dalje kapije drugog modela, Lukina reč uz `reveal 02` (doslovno u `Relayed human input`), 2026-12-06
 **Sesije:** Claude sesiju drži Luka i on šalje kapije lead-u. Jana šalje kapije Gemini-ju sa svog računara.
-**Grana:** `task/02-dizajn`, commit `3b12b64`; worktree `C:\Users\Luka\hakaton-wt\02-dizajn` na Lukinom laptopu
+**Grana:** `task/02-dizajn`, commit `32695c1`; worktree `C:\Users\Luka\hakaton-wt\02-dizajn` na Lukinom laptopu
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** svi
@@ -37,7 +36,7 @@ Sledeća kapija: `apply 02` → Claude, sada. On upisuje krug 2 i dve stavke u `
 **Dira:** `docs/dizajn.md` i `design/` u repou `hakaton`
 **Zavisi od:** odobrenog grafa · **Blokira:** 05 i 07; ograničenja prikaza za 08
 **Sesija za slanje:** kandidat — varijante prikaza kapija, poređenje i izbor
-**Next step:** `apply 02` → Claude: upis kruga 2 i dve stavke u `Deferred`. Zatim `confirm 02`, krug 3, → Gemini (Neon), nad `3b12b64`, jer su Lukine izmene od 04:05 materijalne. Pa `apply 02` → Claude.
+**Next step:** `confirm 02`, krug 3, → Gemini (Neon), nad `32695c1`; zatim `apply 02` → Claude. Ako i krug 3 traži još jedan, lead piše izveštaj o konvergenciji i staje za Luku.
 
 ### Aktivirani elementi
 
@@ -168,13 +167,14 @@ Ishod: nije rađeno — nema igrive verzije
 ## Review
 
 Opseg: završni
-Review krug: 2
-Reviewer: Gemini (Neon) · Autor isporuke: Claude (Fable)
+Review krug: 3
+Reviewer: Gemini (Neon) · Autor isporuke: Claude (Fable 5.2 do `5d9e59b`, Opus 5.5 od `3b12b64`)
 Fokus: (1) Ugovori: može li task 05 da napravi igru samo iz `docs/dizajn.md` i `design/tuning.json`, task 07 ekran štanda i panel operatera iz skica, a task 08 sadržaj iz odeljka 9. Radi doslovno po dokumentu i zapiši prvo pitanje koje si morao da postaviš. (2) Usklađenost sa ugovorom taska 01 (`docs/ugovor.md` na grani `task/01-arhitektura`): MOVE, POWER, visina, `bankSymbols`, polja ekrana štanda i panela, format paketa.
-Šta se čita u krugu 2: repo `hakaton`, grana `task/02-dizajn`, commit `5d9e59b`. Od kruga 1 (`096c80b`) su dve prepravke: nalazi kruga 1 (`acfaa7e`) i nov izgled sa pravilom o kapijama kroz koje se prolazi (`5d9e59b`). Fajlovi: `docs/dizajn.md`, `design/tuning.json`, `design/check-tuning.mjs`, `design/tokens.css`, `design/ekrani-igra.html`, `design/ekrani-telefon.html`, `design/ekrani-stand.html`, slike u `design/ekrani/`, `design/brand/IZVORI.md`. Provera brojeva: `node design/check-tuning.mjs`. Stari redovi ispod ove linije koji pominju `design/ekrani.html` ili `design/kapije/` više ne važe.
+Šta se čita u krugu 3: repo `hakaton`, grana `task/02-dizajn`, commit `32695c1`. Krug 2 je čitao `5d9e59b`; od tada su Lukine izmene od 04:05 (`3b12b64`: bez dodatnog života, kod od tri cifre, ekran štanda u dva pogleda sa kulom po JetBrains IDE-ovima, kraj runde bez brojeva po činovima) i dve dopune iz kruga 2 (`32695c1`). Razlika: `git diff 5d9e59b..32695c1`. Fajlovi: `docs/dizajn.md`, `design/ekrani-igra.html`, `design/ekrani-telefon.html`, `design/ekrani-stand.html`, slike u `design/ekrani/`, `design/brand/ide/`, `design/brand/IZVORI.md`. Provera brojeva: `node design/check-tuning.mjs`.
 Poznato otvoreno, nije nalaz: čitanje ploča pri tempu sa kraja runde nije izmereno (Deferred, C2). `design/proba.html` i slike u `design/kapije/` su istorija u starom izgledu i ne prave se ponovo. Sve ostalo iz kriterijuma je upisano: varijanta C, ime, saglasnost tima, izgled.
 Krug 1 (Gemini, 02:24): 4 high i 1 medium. Svi su primenjeni, nijedan nije osporen; obrada je u `claude-pass.md`, „Apply — 02, krug 1".
-Prepravka materijalna: da — pravila simulacije, tok ekrana posle pada, panel operatera i ekran štanda. Sledi `confirm 02`, krug 2.
+Krug 2 (Gemini, confirm, 04:09, nad `5d9e59b`): čist. Svih pet nalaza kruga 1 je zatvoreno, novih nema. Dva predloga za `Deferred` su primenjena odmah (`32695c1`); obrada je u `claude-pass.md`, „Apply — 02, krug 2“.
+Prepravka materijalna: da — Lukine izmene od 04:05 (`3b12b64`), koje krug 2 nije video. Sledi `confirm 02`, krug 3.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -272,3 +272,7 @@ Revisit trigger: prva igriva verzija u tasku 05 (checkpoint C2). Ako se C tada n
 
 > „+1 life" za upis koda na štandu … Šta radimo sa njim? — Izbaci ga (Recommended)
 > Kula na ekranu štanda dobija sekcije različitih boja po visini. Čemu da odgovara svaka boja? — JetBrains IDE-ovi (Recommended)
+
+**Luka, chat uz kapiju `apply 02`, 2026-12-06 oko 04:29:**
+
+> apply 02; ovo za taskove 04 i 06 napisi tamo gde ce lead da vidi;
