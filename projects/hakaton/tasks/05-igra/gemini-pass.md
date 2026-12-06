@@ -118,3 +118,88 @@ SEALED_READY 05
 - **Predlog radnje:** (1) U 05-2 osigurati da slike i fontovi ne blokiraju prvi potez (crtanje kreće odmah, slike se crtaju čim su spremne uz fallback) i dodati kratku Playwright proveru za AC 1 (Fast 4G ≤ 2 s, PLAY AGAIN < 1 s) i 528 px WebKit. (2) U 05-1 precizirati da se mesto prave kapije za svaki red posle 1. reda određuje tek pri zakazivanju tog reda (prvo sletanje posle prethodnog reda, uz korak i `x`), i da `hashOf` pokriva sva polja stanja simulacije koja utiču na buduće korake.
 
 CHALLENGE_READY 05
+
+---
+
+## Review 05 — krug 1
+
+**Task:** `05-igra` · **Opseg:** `faza 1` · **Verzija zahteva (stanje):** `8afd839` · **Commit koda:** `e0a5d4c` (grana `task/05-igra`, u odnosu na `origin/main` `97ea51e`; provereno i prema `origin/task/06-server-i-sala` `ea8d7dd`).
+**Do roka (2026-12-06 11:15):** 2026-12-06 07:47 — ostalo ~3 h 28 min (> 3 h).
+**Lokalne provere pokrenute u pregledu na `e0a5d4c`:** `tsc --noEmit` (PASS), `vitest` (`sim` 40/40, `client` 67/67), plus dve determinističke reprodukcije nad `sim/src/index.ts` navedene ispod.
+
+---
+
+### Fokus 1 — Ugovor i invarijante `sim/`
+
+#### Nalaz 1 — Zaštita prvih 15 s (`grace`) zaglavi Kodee-ja bez dostižne platforme posle prolaza kroz red kapija
+- **Težina:** `high` *(krši `docs/dizajn.md` §1 „Zaštita prvih 15 sekundi” i AC 2)*
+- **Dokaz / reprodukcija:**
+  - `sim/src/index.ts`: `trigger()` (linije 539–577) ne pomera `s.touchY` (ostaje na `approach` platformi na `row.y - 60 px`), a iznad nje je zona reda kapija bez običnih platformi do `exit` platformi na `row.y + 132 px` (`192 px` iznad `approach`, dok je običan skok `144 px`).
+  - Posle **prave kapije**, lansiranje diže `anchorY` na `row.y + 487 px`, pa `prune()` (linije 417–423) sa `floor = anchorY - 440 = row.y + 47 px` briše samu `approach` platformu (`row.y - 60 < row.y + 47`). Ako igrač u prvih 15 s promaši platforme iznad i padne ispod `anchorY - 240`, povratak u zaštiti (linije 792–799) vraća Kodee-ja na `s.y = s.touchY = row.y - 60` u prazan prostor, odakle nijedna platforma nije dostižna ni u skoku (`+144 px < +192 px`) ni ispod, pa ostaje u beskonačnoj petlji vraćanja dok ne istekne 15 s i odmah ne pogine.
+  - Posle **pogrešne kapije**, `approach` nije obrisana, ali red je već potrošen (`triggered = true`), pa Kodee posle povratka na `approach` (`row.y - 60`) skače samo do `row.y + 84 < row.y + 132` (`exit`) i ne može da se popne dok ne dođe roj.
+  - **Reprodukcija na `e0a5d4c`** (`seed = 42`, `configFor(2)`, `trapsPerPair = [1, 2, 2, 1]`): prolaz kroz pravu kapiju reda 0 u koraku `238` (`y = 646.0`), promašaj platformi pri padu → povratak u zaštiti u koraku `311` sa `y = 862.0` na `y = 540.0`, dostižne platforme u `[300, 684]`: `[]` (`0` komada) → zaglavljen u praznini do smrti čim istekne zaštita (korak `917`, `15.28 s`).
+- **Predložena akcija:** U `trigger()` podići `s.touchY` na visinu izlazne platforme reda (`row.y + c.band + c.exitAbove`, `s.touchX` na centar izabrane ploče — ta visina `row.y + 132` je uvek iznad `floor = row.y + 47` posle lansiranja i iznad nje kreću obične platforme na ≤ `104 px`), i u povratku zaštite obezbediti da ako je platforma na `touchY` ipak uklonjena, Kodee stane na najnižu postojeću ne-`fake` platformu iznad `anchorY - fallDepth` ili dobije sigurnu platformu. Dodati test u `sim/test/rules.test.ts`.
+
+#### Nalaz 2 — `CONTINUE` posle pada ispod pogrešne kapije postavlja platformu u mrtvu zonu bez izlaza
+- **Težina:** `high` *(osporava prihvaćenu odluku „Platforma za CONTINUE stoji na visini nogu u koraku pada” i krši `docs/dizajn.md` §1 „Nastavak posle pada”)*
+- **Dokaz / reprodukcija:**
+  - `sim/src/index.ts`, `applyContinue()` (linije 708–724): kad Kodee prođe kroz pogrešnu kapiju (`lineY = row.y + 46`, običan skok `144 px` → vrh `row.y + 190`), linija pada je `row.y + 190 - 240 = row.y - 50`. Ako promaši `exit` platformu (`row.y + 132`) i padne, noge prelaze liniju pada oko `s.y ≈ row.y - 50` (unutar prazne zone već potrošenog reda kapija).
+  - `applyContinue()` stavlja platformu `continue` na `s.y`. Najveća visina skoka sa nje je `s.y + 144 ≈ row.y + 94`, što je `~38 px` ispod `exit` platformi (`row.y + 132`). Red kapija je već potrošen, običnih platformi u zoni nema, pa oživljeni igrač ne može nijednim potezom da se popne iznad `continue` platforme i gubi jedino oživljavanje čim ga stigne roj.
+  - **Reprodukcija na `e0a5d4c`** (`seed = 42`, `configFor(2)` sa `graceMs = 0`, `swarmStartMs = 700000`): pogrešna kapija reda 0 u koraku `238` (`y = 646.0`), promašaj `exit` i `approach` → pad u koraku `293` na `y = 549.8`; `restore(..., [...inputs, [293, 3, 0]], 294)` postavlja `continue` na `y = 549.8`, `maxJumpY = 693.8 < exitY = 732.0`, dostižne platforme iznad: `[]`.
+- **Predložena akcija:** U `applyContinue()` proveriti da li je `s.y` u mrtvoj zoni nekog već potrošenog reda kapija (`r.triggered && s.y >= r.y - c.approach - c.thick && s.y + jumpHeight <= r.y + c.band + c.exitAbove`; `jumpHeight = 144 px` ili tačno iz `jumpVel` i `gravity`) i u tom slučaju podići `s.y`, `continue` platformu, `anchorY` i `touchY` na `r.y + c.band + c.exitAbove` (ili postaviti `continue` na bezbednu visinu sa koje je `exit` dostižan). Dodati test u `sim/test/rules.test.ts`.
+
+#### Nalaz 3 — `sim/tools/report.ts` ograničava i tim na prve tri runde po igraču
+- **Težina:** `medium` *(utiče na AC 3 — merenje trajanja runde)*
+- **Dokaz:**
+  - `sim/tools/report.ts` (linije 82–84):
+    ```ts
+    for (const list of byPlayer.values()) {
+      for (const r of list.slice(0, 3)) (teamSet.has(r.nick) ? teamLengths : otherLengths).push(r.steps / 60);
+    }
+    ```
+  - AC 3 i dopuna plana u `task.md` eksplicitno prave razliku: „Medijana runde je od 40 do 90 s za čoveka koji igra prvi put, na njegove prve tri runde. Medijana tima je najviše oko 120 s. Meri se iz izvoza servera alatom `sim/tools/report.ts`, na bar 15 rundi ukupno. Ako stranaca nema, meri se samo tim”; „`--team <nadimci>` odvaja tim, a za ostale se uzimaju prve tri runde.”
+  - Kada tim (3–4 člana) odigra ≥ 15 rundi ukupno bez stranaca, `list.slice(0, 3)` odbacuje sve runde od 4. nadalje, pa `teamLengths` ne može ni da sakupi 15 rundi i meri samo prve tri runde svakog člana.
+- **Predložena akcija:** Primenjivati `.slice(0, 3)` samo za igrače koji nisu u `--team`, a za `--team` računati sve runde; prilagoditi ispis i test u `sim/test/report.test.ts`.
+
+#### Nalaz 4 — Sitne nepreciznosti u `sim/src/index.ts` (ne blokiraju)
+- **Težina:** `low`
+- **Dokaz:**
+  - Linija 852 (`view()`): `nextStepIn: s.swarmSpeed >= c.swarmMax ? 0 : c.swarmEvery - (elapsed % c.swarmEvery)`. Na koraku neposredno pre ubrzanja (`elapsed > 0 && elapsed % c.swarmEvery === 0`), `nextStepIn` skoči na `600` umesto na `0`/`1`, pa HUD puls ima jednofrejmski preskok. Ne utiče na ishod ni otisak.
+  - Linije 759–765 (`step()`): pri istovremenom preklapanju `fake` i prave `stair` na istom `y` (preko 12 px razmaka, jer `feetReach = 20 px`), petlja bira prvu po redosledu kolona — kad je `fake` levo (`col 0`) stepenica puca, a kad je `fake` desno (`col 1`) igrač odskače sa prave.
+- **Predložena akcija:** Opciono pri popravci nalaza 1–2: za `p.y === hit.y` dati prednost ne-`fake` platformi, a `nextStepIn` poravnati na `elapsed % c.swarmEvery === 0 ? 0 : ...`.
+
+#### Šta je provereno i uredno u Fokusu 1
+- **Determinističnost i isti ishod:** `sim/src/index.ts` koristi isključivo cele 32-bitne brojeve (`Math.imul`, `idiv`), nema `Date`/spoljnog RNG/floating-point računa, stabilan `sort`. `SIM_VERSION = 2`.
+- **Protokol `CONTINUE` (`nalozi/05-1.md`, tačka 4):** deluje samo na `s.fellAtStep === k` posle fizike, najviše jednom (`continueUsed`), `replay(..., false)` ga ignoriše, pogrešan korak i drugi pokušaj nemaju dejstvo, `restore(..., [...inputs, [k, 3, 0]], k + 1)` daje identičan ishod kao `replay(..., true)`.
+- **`hashOf` i `maxHeight`:** `hashOf` pokriva sva polja stanja koja utiču na buduće korake i ispravno izostavlja `allowContinue` (da bi `step`/`restore` i `replay(..., false)` bez CONTINUE davali isti otisak). `maxHeight` pokriva `max(jumpVel, launch, stairVel)` bez 32-bitnog preliva do `MAX_STEPS = 36000`.
+- **Pravila `docs/dizajn.md` §1 i pamćenje mesta kapije:** svih 63 ključa `configFor(1|2|3)` poklapaju se sa `check-tuning.mjs`; granice ploča (180 px; 121 i 239 px, granica levo), lansiranje 441 px, 4 para u krugovima, 3 ploče tek od reda 5 (Normal) / 3 (Hard) / nikad (Easy) za parove sa 2 zamke, IDE sijalica, Air stepenice (nikad lažna u 1. redu ni dva reda zaredom, 600 px bez kapija posle) i mešanje `(step + 1, x)` u `gateRng` za `id > 0` su uredni.
+
+---
+
+### Fokus 2 — Granica `client/src/ui` i `client/src/hall`
+
+#### Nalaz 5 — `hall-port.ts` i `resumeFrozen()` u `main.ts` zaostaju za novim poljem `pack: Pack | null` u `frozenRun()` na grani taska 06
+- **Težina:** `medium` *(predlog: popraviti u ovom krugu uz nalaze 1–3, ili upisati u `Deferred` sa okidačem spajanja taska 06 jer `export * from '../hall'` i ovako kompajlira)*
+- **Dokaz:**
+  - Na stvarnoj grani `origin/task/06-server-i-sala:client/src/hall/index.ts` (`ea8d7dd`, javljeno na kartici u 07:15), `frozenRun()` vraća `(Fall & { reviveId: string; pack: Pack | null }) | null`, čitajući paket iz `game.pack.{packHash}`.
+  - `client/src/ui/hall-port.ts` (linija 42) još ima potpis `(Fall & { reviveId: string }) | null` bez `pack`, a `client/src/main.ts` (`resumeFrozen`, linija 166) i dalje odbacuje zamrznutu rundu čim `frozen.round.packHash !== info.round.packHash`, umesto da koristi `frozen.pack` (i prosledi ga u `startRound`, `replay`, `endOfRound`, `gateLogOf` i `pickLesson`). Time izmena koju je task 06 napravio za očuvanje runde pri promeni paketa ostaje neiskorišćena.
+  - Svi ostali potpisi u `hall-port.ts` (`onFall`, `dropFrozen`, `recruitMission`, `offerBank`, tipovi `Fall`, `FallResult`, `Mission`, `BoothResult`) potpuno se poklapaju sa `origin/task/06-server-i-sala:client/src/hall/index.ts`.
+- **Predložena akcija:** Dodati `pack: Pack | null` u povratni tip `frozenRun()` u `hall-port.ts`; u `resumeFrozen()` u `main.ts` uzeti `const pack = frozen.pack ?? (frozen.round.packHash === info.round.packHash ? info.pack : null)`, odbaciti sa `dropFrozen` samo kad je `pack === null` ili `simVersion !== SIM_VERSION`, i taj `pack` proslediti u `startRound` / `replay` / `endOfRound`.
+
+#### Nalaz 6 — Kašnjenje izveštaja regruta ako regrut padne tačno na koraku 900 uz uključeno oživljavanje (ne blokira)
+- **Težina:** `low`
+- **Dokaz:** `client/src/ui/round.ts` (linije 86–127): ako regrut u istom frejmu pređe korak 900 i padne na koraku `fellAtStep >= 900` (npr. na Hard težini kad roj stigne igrača odmah po isteku zaštite) dok je `mayRevive === true`, `onFrame` preskače `reportMission` jer je `v.alive === false`, a `onEnd` prvo otvara `onFall` i zove `finish()` tek po povratku — pa onaj ko čeka oživljavanje čeka dok regrut ne izabere opciju na svom ekranu pada.
+- **Predložena akcija:** Na početku `onEnd` (pre provere `mayRevive`) pozvati isti uslov `if (end.steps >= MISSION_STEPS && (fellAt === null || fellAt >= MISSION_STEPS)) reportMission(end.inputs)`.
+
+#### Šta je provereno i uredno u Fokusu 2
+- **Tok posle pada (`ui/round.ts`, `main.ts`, `game/recorder.ts`):** isti `runId` ide od početka runde kroz `Fall` i `submitRun({ ..., runId, permit })`; na `continue` se prosleđuje `resume: { inputs: [...inputs, [fellAtStep, 3, 0]], steps: fellAtStep + 1 }`; `mayRevive` se gasi posle prvog pada i na obnovljenoj rundi (`plan.resume !== undefined`), pa drugi pad ne zove `onFall`; `reviveEnabled: false` i kraj zbog granice (`steps`/`inputs`) ne zovu `onFall`.
+- **`reserveInputs`:** postavljen na `1` samo dok `mayRevive === true`; `Recorder` čuva oba upisa (`MOVE` i `POWER`) ispod `limit = MAX_INPUTS - 1 = 5999`, pa dodatak `[fellAtStep, 3, 0]` nikad ne prelazi `MAX_INPUTS = 6000`.
+- **`offerBank` i `recruitMission`:** `offerBank` se otvara iz sloja iznad ekrana samo za `why === 'needs_bank'` i na `banked` osvežava ekran kraja (`setBanked`); `recruitMission` prikazuje red na ulazu i šalje `inputs` pre koraka `900` sa `steps = 900` (`POST /api/revive/{id}/ready` u tasku 06).
+
+---
+
+### Pitanja za Luku
+
+*(Nema pitanja za Luku — svi nalazi su tehnički i provereni reprodukcijom ili čitanjem stvarnog ugovora.)*
+
+REVIEW_READY 05 krug 1
