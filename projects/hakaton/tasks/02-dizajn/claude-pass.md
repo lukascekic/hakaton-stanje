@@ -153,3 +153,57 @@ Granica 02:00 se probija za oko 45 minuta za ono što čekaju 08 i 05, a za oko 
 - **Jedinice u fajlu.** Gemini: širina 1000 i ms, bez čekanja taska 01. Ja: zavisi od taska 01. Odluka lead-a, jer se lako vraća: celi brojevi, u px skice od 360 i u ms. Tako se broj čita pravo sa skice, a pretvaranje u korake simulacije radi `sim/`. Task 01 potvrđuje.
 - **Kod od tri sličice sa 3 m.** Račun D. Ide u `recommend 02`, uz raspored iPad-a.
 - **Proba u pokretu sada ili u tasku 05.** Uzimam oba: Gemini-jevu probu sa telefonom u ruci i moju stranicu sa kapijom u pokretu, na istoj stranici.
+
+---
+
+## Continue — 02 (2026-12-06, 01:06 do 01:30)
+
+*Lukini odgovori su doslovno u `task.md`, „Relayed human input". Ovde je kako sam ih pročitao, šta sam odlučio sam i šta je provereno.*
+
+### Kako sam pročitao odgovore
+
+- **1 i 11, „implementiraj sve sad":** okvir je odobren (odluka A), a isporuka ide cela odjednom, bez dve tranše (odluka B otpada). Luka je dodao „ako misliš da je to ok, ako ne pitaj". Mislim da jeste: ništa niz graf još ne čeka. Ovo je moje čitanje, a ne njegova izričita reč o odlukama A, B i C.
+- **`recommend 02` nisam tražio.** Od četiri teme tri je Luka odlučio sam (6, 9, 10). Za četvrtu, prikaz kapija, isporuka i onako mora da ima bar dve varijante i probu koja bira. Nezavisan pogled ostaje u `review 02`. Ako tim želi i Gemini-jevu varijantu pre izbora, to je pitanje 2 na kartici.
+- **Plan i `challenge` nisu aktivirani:** nema faza, pa uslov ne važi.
+- **8, „po preporuci, ali proveri task 01":** proverio sam. Nacrt ugovora već zadaje MOVE od 0 do 1023, cele brojeve, korak 1/60 s i `config.sim`. Fajl sa podešavanjima sam pisao prema tome.
+- **4, MacBook umesto iPad-a:** ekran štanda se razvlači na ceo prozor; 1024×768 je najmanja mera.
+
+### Odluke lead-a, lako se vraćaju
+
+| Odluka | Razlog |
+|---|---|
+| Jedinice u `tuning.json`: px sveta od 360, ms, px/s, px/s²; sve bez ostatka u korake i 1/256 px | broj se čita sa skice, a simulacija ne dobija razlomke |
+| MOVE = cilj po širini, `vrednost × 90` jedinica; zidovi na ivicama | 360 × 256 / 1024 = 90, ceo broj |
+| Roj tera tempo; brzina raste u skokovima od 15 px/s | „brzina raste" iz razrade; skokovi su celi brojevi |
+| Zaštita prvih 15 s: nema roja, pad vraća na platformu | kriterijum „početnik preživi 15 s" važi po pravilu, i regrut stiže do 900 koraka |
+| IDE se pali sam; Air pali igrač dugmetom (POWER 1) | jedan palac; Air je trenutak koji se vidi u demou |
+| Sijalica iz stanja simulacije | telefon ne pamti ništa novo |
+| Čip najviše 6 znakova, uvek | isto kao u nacrtu ugovora; svaki par staje i na tri kapije |
+| Varijanta B: pločica ispod kapija | iznad kapija bi stigla posle odgovora, jer svet klizi naniže |
+| Skice kao HTML sa slikama, a ne SVG | brže se prave i bliže su izradi |
+
+### Šta je provereno, i čime
+
+- **Doslednost brojeva (nivo 1):** `node design/check-tuning.mjs`, 16 provera, sve prolaze.
+- **Trajanje runde (nivo 5, model):** isti skript, 2000 rundi po profilu. Profili su pretpostavke.
+- **Stranica za probu (nivo 1, samo tok):** prošla svih devet pokušaja u automatskom režimu i dala ispravnu tabelu. Sa ljudima nije rađena.
+- **Slike:** 10 slika kapija i igre i 7 slika ekrana; svaku je gledao lead ili fork koji ih je crtao.
+- **Ime i Kodee (nivo 2, slabo):** po jedna obična pretraga; čitan je sažetak, ne cele stranice.
+
+### Šta su provera i slike uhvatile
+
+1. **Model:** igrač koji zna sve parove nikad ne bi bio uhvaćen, jer prava kapija vraća roj na punu daljinu. Najveća brzina roja je podignuta sa 225 na 360 px/s i dodato je pravilo koje to proverava.
+2. **Slika:** u prvoj verziji varijante B naziv problema je stajao iznad kapija, pa bi u pokretu stigao posle njih. Premešten je ispod.
+3. **Fork:** JetBrains Mono spaja `?.`, `!!` i `=>` u ligature. Isključene su u `tokens.css`.
+
+To su tri stvarna primera za demo (pravilo 4).
+
+### Odstupanja
+
+- Skice ekrana je crtao jedan fork ove sesije, uporedo; ja sam pisao brojeve, proveru, stranicu za probu i dokument.
+- Lokalni server nisam pokrenuo: alat mi je odbio tu radnju. Komanda u `docs/dizajn.md` zato nije proverena.
+- Čitao sam i nacrt ugovora taska 01 (`task/01-arhitektura`, `972851e`), jer je Luka to tražio. Nacrt se posle toga menjao; proveru usklađenosti radi `review 02`.
+
+### Nalazi za task 01
+
+U `docs/dizajn.md`, odeljak 10: značenje MOVE i POWER, visina, `bankSymbols`; regrut koji ne dira ekran stiže do `ready`; sijalica u `view`; „reset sata" ne postoji u ugovoru; jezik tekstova u paketu.
