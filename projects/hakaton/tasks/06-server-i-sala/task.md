@@ -556,3 +556,15 @@ Korak 4, `curl -s https://hakaton.autoservisx.rs/healthz`:
   1. **`deploy/scan-secrets.mjs` daje pet pogodaka u istoriji grane `task/06-server-i-sala`.** Četiri su lažna uzbuna: u `88201d6` (`tools/rollback.mjs`) i `2f5c38b` (`tools/crash.mjs`) posle `OPERATOR_KEY:` stoji identifikator `operatorKey`, a posle `EVENT_SECRET:` stoji `randomBytes`. Peti je u `78257bd` (`nalozi/06-1.md`, redovi 29 i 66): vrednost od tri reči sa crticama, uz `localhost`. **Molim potvrdu da to nije pravi `OPERATOR_KEY` sa servera.** Ako jeste, ključ se menja pre nego što repo postane javan (najkasnije u 10:45). Vrednosti nigde nisu ispisane.
   2. **Samoprovera skripte (`--self-test`) na Windows-u pada na jednoj stavci:** „a run with an empty session folder exits 5, not 0 (got 1)". Ostale stavke prolaze. Dok se to ne pogleda, izlazni kod 0 se na Windows-u ne uzima kao dokaz bez dopunske pretrage.
   3. **Pre predaje** (`09-demo/task.md`, K4) sken pokreće svako na svom laptopu, nad svojim sesijama. Kod kaludev-a se uz to proverava da nijedna stvarna vrednost iz `/srv/hakaton/.env` nije u logovima ni u repoima, a da se vrednost nigde ne upiše.
+
+**kaludev, 2026-12-06 oko 07:05, chat u istoj sesiji (Opus 5.5), uz kapiju:**
+
+> continue 06; odluka E prihvatam preporuku; za stavku 3 (task 04) napisi direktno u task.md taska 04 sta treba;
+
+*Lead je posle toga stao, jer je fajl ovog taska u 06:42 menjao Luka iz sesije taska 05 (beleška na dnu; kartica nije menjana), i objasnio:* task 04 je zatvoren u 06:30, pa „posle taska 04" sada znači odmah, prvo objava `main` sa proverama koje je task 04 predao; a pitanje 21 je rešeno, jer task 05 ekrane sale poziva kroz `client/src/ui/hall-port.ts`, pa se odgovor upisuje u fajl taska 05 umesto u zatvoreni task 04.
+
+**kaludev, oko 07:08, isti chat:**
+
+> potvrdjujem
+
+*Čitanje modela, nije kaludev-ova reč:* odluka E važi: objava odmah, redom `main` pa grana taska 06. Odgovor na belešku taska 05 ide u `05-igra/task.md`.
