@@ -1,6 +1,12 @@
-## Za Luku — 2026-12-06 08:06 (task vodi Luka)
+## Za Luku — 2026-12-06 08:14 (task vodi Luka)
 
-**Do roka (11:15): 3 h 09 min.** `apply 05`: review faze 1 (Gemini, krug 1) i adversarial testovi (05-4) se primenjuju.
+**Do roka (11:15): 3 h 01 min.** `apply 05`: review faze 1 (Gemini, krug 1) i adversarial testovi (05-4) se primenjuju.
+
+**Tvoje primedbe posle igranja (08:10):**
+- **Engleski:** urađeno, `e399d84`. Srpski u „komentarima" na telefonu dolazio je iz privremenog paketa parova (kraj runde: „// TODO ask at the booth: …" i „zašto ne"). Ubačeni su engleski paketi taska 08 (Kotlin 8 parova, Air 6), kako je task 08 sam ponudio. Prevedeni su i podrazumevana nagrada na serveru i stranica `/check`. Ekran štanda i panel su na engleskom na grani taska 07; stižu kad se 07 spoji.
+- **Kodee-jeva animacija:** urađeno, `e399d84`. Dve zvanične slike nose lik u različitoj veličini: stara `regular` je 55 px sa stopalima 6 px ispod platforme, a `jumping` 39 px; izmereno u Chromium-u. Sada se svaka crta po okviru samog lika: 50 px, stopala na platformi, centrirano.
+- **Preklapanje platformi:** to je generisanje u `sim/`, pa je dato istom pod-agentu koji popravlja simulaciju (verzija 3), sa testom na 200 semena.
+- **Oživljavanje (prijatelj te oživi):** ugrađeno i objavljeno (task 06), ali je podrazumevano **isključeno**. Uključuje se u panelu operatera („Revive" → ON → SAVE SETTINGS).
 
 Stanje: `apply, krug 1` — dva high nalaza su u simulaciji, i oba imaju reprodukciju:
 - **Povratak u zaštiti posle reda kapija** baca Kodee-ja u prazan prostor, odakle ne može dalje.
