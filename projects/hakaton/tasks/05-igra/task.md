@@ -1,33 +1,28 @@
-## Za Luku — 2026-12-06 08:14 (task vodi Luka)
+## Za Luku — 2026-12-06 08:23 (task vodi Luka)
 
-**Do roka (11:15): 3 h 01 min.** `apply 05`: review faze 1 (Gemini, krug 1) i adversarial testovi (05-4) se primenjuju.
+**Do roka (11:15): 2 h 52 min — manje od tri sata.** Po pravilu 5 nova izrada više ne počinje: ostaju popravke na putu koji se pokazuje i dovršavanje provere. Sve što je rađeno posle 08:15 bile su popravke onoga što si video u igri.
 
-**Tvoje primedbe posle igranja (08:10):**
-- **Engleski:** urađeno, `e399d84`. Srpski u „komentarima" na telefonu dolazio je iz privremenog paketa parova (kraj runde: „// TODO ask at the booth: …" i „zašto ne"). Ubačeni su engleski paketi taska 08 (Kotlin 8 parova, Air 6), kako je task 08 sam ponudio. Prevedeni su i podrazumevana nagrada na serveru i stranica `/check`. Ekran štanda i panel su na engleskom na grani taska 07; stižu kad se 07 spoji.
-- **Kodee-jeva animacija:** urađeno, `e399d84`. Dve zvanične slike nose lik u različitoj veličini: stara `regular` je 55 px sa stopalima 6 px ispod platforme, a `jumping` 39 px; izmereno u Chromium-u. Sada se svaka crta po okviru samog lika: 50 px, stopala na platformi, centrirano.
-- **Preklapanje platformi:** to je generisanje u `sim/`, pa je dato istom pod-agentu koji popravlja simulaciju (verzija 3), sa testom na 200 semena.
-- **Dugme AIR (08:18):** urađeno; „AIR" je ispisano tačkicama, koje igra crta sama, bez tuđeg fonta. Airov font i znak nisu dostupni.
-- **Oživljavanje (prijatelj te oživi):** ugrađeno i objavljeno (task 06). Od `6e05242` je **podrazumevano uključeno**, po tvojoj odluci u 08:22. Ako je na serveru panel već jednom sačuvan sa isključenim oživljavanjem, važi sačuvano: tada ga uključi u panelu.
+Stanje: `apply, krug 1 primenjen` — sve je spojeno na `task/05-igra`, commit **`845e899`**. Svi testovi (sim 80, od toga 33 adversarial; server 111; klijent 94), lint, tipovi, build i poklapanje telefona i servera (12/12) prolaze.
+- **Simulacija, verzija 3:**
+  - oba high nalaza su popravljena;
+  - svih 33 adversarial testa prolazi;
+  - platforme se više ne preklapaju. Na 200 semena bilo je 4864 preklapanja, a sada nema nijednog. Najčešće je stepenica Air-a stajala u traci kapija, ili je obična platforma bila odmah ispod prilazne.
+- **Tvoje primedbe posle igranja**, sve urađene:
+  - engleski: paketi taska 08, tekstovi;
+  - Kodee crtan po okviru lika;
+  - dugme AIR tačkicama;
+  - oživljavanje podrazumevano uključeno. Ako je panel na serveru već sačuvan sa isključenim oživljavanjem, uključi ga u panelu.
+- **Ugovor v4:** MOVE u svakom koraku, pa nema kašnjenja palca.
 
-Stanje: `apply, krug 1` — dva high nalaza su u simulaciji, i oba imaju reprodukciju:
-- **Povratak u zaštiti posle reda kapija** baca Kodee-ja u prazan prostor, odakle ne može dalje.
-- **Nastavak posle pada ispod potrošenog reda kapija** stavlja platformu sa koje se ne stiže do izlaza, pa se jedino oživljavanje gubi.
+**Tvoje pitanje (08:19), „Kodee padne, a ne umre":** to je namerno, i važi samo prvih 15 s runde (dizajn §1, „Zaštita prvih 15 sekundi"). U tom vremenu nema roja, a pad vraća Kodee-ja na najvišu platformu koju je dotakao. Tako početnik sigurno preživi 15 s, a regrut sigurno odigra 900 koraka koje traži oživljavanje. Posle 15 s prvi pad završava rundu, ili otvara ekran za oživljavanje. Na verziji koja je sada na serveru povratak je ponekad vodio u prazan prostor, pa je Kodee bio vraćan ukrug; to je bio high nalaz, i popravljen je u verziji 3.
 
-Od 33 adversarial testa padaju 4 (dva su ista greška). Popravke simulacije radi pod-agent (Opus) na grani `task/05-igra-5`, procena oko 08:50. Klijentski nalazi 5 i 6 su već popravljeni (`5f9d2d3`).
+Pitanja (doslovno):
+1. [Claude] Da li kaludev sada objavljuje `845e899` (verzija 3 i sve izmene iznad), a `confirm 05` ide uporedo? Preporuka: da. Popravlja dve high greške pre nego što sala stvarno igra. Runde sa telefona na kojima je još verzija 2 dobiju `old_version`, a stranica se sama ponovo učita.
+2. [Claude] Zaštita prvih 15 s se na ekranu ne vidi, pa izgleda kao greška. Da li da dodam mali znak: „protected 12 s" u gornjoj traci, koji odbrojava? Preporuka: da, ali to je nova izrada posle granice od tri sata, oko 15 minuta, samo u crtanju. Ako ne, ostaje kako jeste.
 
-**Posledica za objavu:** simulacija verzije 2 je već na serveru, pa popravka podiže verziju na **3**. Runde sa starim telefonima posle nove objave ne ulaze u tabelu (`old_version`). Zato je bolje objaviti pre nego što sala stvarno krene. Do tada na serveru važi verzija 2, sa ove dve greške; one se vide samo u retkim situacijama.
-
-Od poslednjeg puta:
-- Lead taska 06 je spojio našu granu i objavio igru (oko 07:45). Time su ranija pitanja 1 i 2 rešena događajima, bez tvog odgovora.
-- Ugovor v4 (MOVE u svakom koraku, protiv kašnjenja palca) je na `task/05-igra`, `63dd201` i kasnije. Javi kaludev-u da objavi; ako je već objavio, kašnjenje bi trebalo da nestane.
-- Gemini je radio u glavnom checkout-u (`C:\Users\Luka\hakaton`) na svojoj grani. Lead je checkout vratio na `main`.
-
-Pitanja (doslovno): nema.
-
-Nema akcije za Luku dok traje popravka.
-Odluke: nema.
-Posle tvog odgovora: —
-Sledeća kapija: kad lead spoji popravke, `confirm 05` → Gemini (Neon) (krug 2, opseg faza 1), na commit-u koji lead upiše ovde. Uporedo sa tim objava verzije 3 (kaludev), uz tvoje „da" (R-2).
+Odluke: pitanja 1 i 2.
+Posle tvog odgovora: na „da" za 1 javljaš kaludev-u (ili meni, pa upisujem belešku tasku 06) da objavi `845e899`. Na „da" za 2 dodajem znak i on ide u istu objavu, ako stigne pre nje.
+Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit `845e899`. Šalješ ti ili Jana; ne čeka tvoje odgovore.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -395,7 +390,7 @@ Ishod:
 ## Review
 
 Opseg: faza 1 *(samo završni review zatvara task; krugovi se broje unutar opsega)*
-Review krug: 1
+Review krug: 2 *(krug 1 je dole; krug 2 počinje kod „Review krug: 2")*
 Reviewer: Gemini (Neon), zamena za GPT
 Šta se pregleda: grana `task/05-igra`, commit `e0a5d4c`, u odnosu na `origin/main` `97ea51e`. To su nalozi 05-1, 05-2 i 05-3 i spajanje lead-a. *Posle `e0a5d4c` na grani su još i grana taska 06 (`1d894e4`, spojila je naš kod i uključila salu) i ugovor v4 (`63dd201`); to je van opsega ovog kruga i ulazi u završni review.*
 Fokus 1, ugovor i invarijante `sim/`:
@@ -423,6 +418,26 @@ Prepravka materijalna: da — krug 1: 2 high, 2 medium, 2 low i 4 pala adversari
 - Platforma sa `gone` ostaje u `view` još 30 koraka.
 - Dozvola za CONTINUE nije u otisku.
 - `maxHeight` je gruba granica, najveća brzina naviše × broj koraka.
+
+**Review krug: 2** (opseg: faza 1) · `confirm 05` → Gemini (Neon) · 2026-12-06 08:22
+Šta se pregleda: grana `task/05-igra`, commit `845e899`, u odnosu na `e0a5d4c` (krug 1). Ulazi:
+- **Primena nalaza kruga 1:**
+  - simulacija verzije 3 (`efadbfc`, spojeno u `5f5871c`): R1, R2, R3, R4 i A1–A2; uz to nema preklapanja platformi (`CLEAR_PX`), testovi `sim/test/review.test.ts` i `sim/test/overlap.test.ts`;
+  - klijent, R5 i R6 (`5f9d2d3`);
+  - događaj `return` posle povratka u zaštiti, da telefon uzme Kodee-jev novi položaj kao cilj (`845e899`).
+- **Izmene posle kruga 1, po Lukinim rečima** (doslovno u `Relayed human input`):
+  - ugovor v4: MOVE u svakom koraku, `MAX_INPUTS` 36000, telo runde 640 KB, regrutov izveštaj 32 KB (`63dd201`);
+  - engleski paketi taska 08, engleski tekstovi i Kodee crtan po okviru lika (`e399d84`);
+  - dugme AIR tačkicama (`93b4e53`);
+  - oživljavanje podrazumevano uključeno (`6e05242`).
+- **Spajanje grane taska 06** (`1d894e4`): ono je van opsega taska 05. Pregleda se samo granica `ui`–`hall`.
+
+Fokus: isti kao u krugu 1 (ugovor i invarijante `sim/`; granica `ui`–`hall`), uz ugovor v4 (granice tela i broja poteza na serveru i telefonu).
+Provere lead-a na `845e899`, sve prolaze:
+- `npm run lint`, `npm run check` i `npm run build`;
+- `npm test`: sim 80/80 (od toga 33 adversarial), server 111/111, klijent 94/94, ostali workspace-ovi;
+- `node design/check-tuning.mjs`;
+- `node tools/match.mjs --local`: „PASS, 12 runs".
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -474,3 +489,4 @@ Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `run
 - **2026-12-06 oko 08:10, isti chat, posle igranja objavljene verzije:** „- neka sve bude na engleskom (nije trenutno) - platforme se nekad preklapaju i to pogorsava ux - animacija kodija izgleda cudno, kao da se translira i resizuje pri promeni slike" — zatim „I jos jedno pitanje, jel dodata opcija za revive (da me ozivi prijatelj)?" i „mislio sam na tekst u komentarima, na telefonu, neka bas sve bude na engleskom". Lead: engleski i Kodee u `e399d84`; preklapanje platformi je dato pod-agentu koji popravlja `sim/` (verzija 3); odgovor o oživljavanju u chatu.
 - **2026-12-06 oko 08:18, isti chat:** „Jos jedna stvar, dugme air za aktiviranje moci neka ima font od Air-a (onaj font sa tackicama)" — lead: slova „AIR" na dugmetu crta igra od tačkica (5×7), bez fajla fonta; Airov font ni znak nisu u repou ni na stranici JetBrains brenda.
 - **2026-12-06 oko 08:22, isti chat:** „Neka ozivljavanje podrazumevano bude ukljuceno" — lead: `DEFAULT_SETTINGS.reviveEnabled = true` u `server/src/state.ts`, `6e05242`.
+- **2026-12-06 oko 08:19, isti chat:** „Jos jedna stvar, na trenutnoj verziji koja je na serveru, kada kodi padne sa platforme (udari u crvenu liniju), prezivi par puta, ne umire odmah. Jel ovo namerno?" — lead: namerno u prvih 15 s (dizajn §1); ponovljeni povratak u prazninu je bio high nalaz, popravljen u verziji 3; pitanje 2 na kartici (vidljiv znak zaštite).
