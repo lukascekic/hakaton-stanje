@@ -49,3 +49,98 @@ Pitanja za Luku:
 6. **[Gemini] Opseg `recommend 02` zbog granice 02:00:** S obzirom na to da je granica taska 02 u 02:00 (~1 h 45 min), da li `recommend 02` sužavamo samo na najrizičnije odluke (varijante prikaza kapija, upravljanje palcem, iPad raspored i predlozi imena), dok ostala pitanja i skice odmah razrađuje lead u `continue 02`? *Preporuka:* da — suženi `recommend 02` daje nezavisna rešenja tamo gde je najveći rizik, a čuva vreme da 05, 07 i 08 krenu na vreme.
 
 SEALED_READY 02
+
+---
+
+## Review 02 — krug 1
+
+**Do roka:** 9 h 36 min (nedelja, 2026-12-06 12:00; granica grafa 02:00 je prošla za 24 min). *(Zabeleženo: 2026-12-06 02:24)*
+**Task:** `02-dizajn` · **Opseg:** završni · **Verzija zahteva (stanje):** `b6eacac` · **Commit koda:** `096c80b` (`origin/task/02-dizajn`), provereno uz `docs/ugovor.md` na `8fab0e2` (`origin/task/01-arhitektura`)
+**Provera brojeva:** `node design/check-tuning.mjs` → izlazni kod 0, svih 16 pravila prolazi.
+
+Fokus:
+1. Ugovori i doslovna izvodljivost za task 05 (`docs/dizajn.md` + `design/tuning.json`), task 07 (ekran štanda i panel operatera) i task 08 (sadržaj iz odeljka 9).
+2. Usklađenost sa `docs/ugovor.md` (`8fab0e2`): `MOVE`, `POWER`, visina, `bankSymbols`, polja ekrana štanda i panela, format paketa.
+
+### Prvo pitanje koje je svaki potrošač morao da postavi (doslovna provera)
+
+- **Task 05 (igra i `sim/`):** Kada igrač padne, zašto na skici završenog i već poslatog rezultata (`Saved: 842`, `tel-kraj@2x.png`) stoje zajedno dugmad `Get revived` i `Enter booth code`, kad ugovor (§6) traži da se oživljavanje pokrene pre slanja `POST /api/run` — i kako/kad igrač troši `+1 life`? (Odmah iza toga u `sim/`: kako se ugnježdeni `design/tuning.json` pretvara u pljosnati `SimConfig = Record<string, number>`, koliko stepenica po redu zida Air da jedna lažna ne ubije igrača padom od 240 px, i koja kapija važi kad stopala sa oproštajem od 40 px preklope procep od 10 px između dve kapije?)
+- **Task 07 (ekran štanda i panel operatera):** Za ekran štanda: da li se tabela sata i tabela regruta smenjuju na 10 s u jednom bloku (`docs/dizajn.md` §5) ili stoje jedna pored druge po 5 redova (`tablet@2x.png`), i kako označiti `verifyMode: "lenient"` i redove gde `verify !== "replay"`? Za panel operatera: kako da pozovem `POST /api/op/hide` (traži `playerId` i `hidden: true|false` uz `GET /api/op/players`) kad skica ima samo slobodno polje „Nickname" i dugme „Hide", i gde prikazujem `hours` (dobitnike zatvorenih sati)?
+- **Task 08 (sadržaj):** Koliko ukupno parova paket mora da ima (i koliko sa po 2 zamke za red sa 3 kapije), i koliko znakova sme da ima `chip` ako dodam sličicu (`right.icon` / `traps[].icon`) na kapiju od 108 px gde 6 znakova već zauzima 93,6 od 96 px?
+
+### Šta je provereno i usklađeno sa ugovorom (nema nalaza)
+
+- **`MOVE`:** `vrednost = round(cilj × 1024 / 360)` i `vrednost × 90` u `sim/` daje tačno `1024 × 90 = 92160 = 360 × 256` subpiksela, centar `512 × 90 = 180 × 256`.
+- **`POWER`:** vrednost `1` za Air, bez drugih moći u v1; IDE je automatski i bez poteza.
+- **Visina:** `floor(najviša visina nogu u px / 12)` (`linePx: 12`), jasno i dosledno u svim ekranima.
+- **`bankSymbols`:** `8`, tačan redosled `0..7` (`λ # @ & % ? {} =>`), usklađen sa primerom `[3, 0, 5]` (`& λ ?`) na skicama i u ugovoru.
+- **Pristupačnost i font:** boja nigde nije jedini nosilac značenja (`tokens.css` i `proba.html`), `font-variant-ligatures: none` čuva doslovne čipove (`?.`, `!!`, `=>`).
+- **Brojevi:** `node design/check-tuning.mjs` potvrđuje da se svi brojevi pretvaraju bez ostatka i da svih 16 ograničenja važi.
+
+### Nalazi
+
+1. **Nalaz:** Tok pada, oživljavanja (`revive`), korišćenja dozvole `life` i tekstovi stanja slanja kose se sa `docs/ugovor.md` §4 i §6.
+   - **Težina:** `high`
+   - **Dokaz ili reprodukcija:**
+     - `design/ekrani.html` (redovi 340, 374–375; `design/ekrani/tel-kraj@2x.png`) prikazuje `Get revived` i `Enter booth code` na istom ekranu na kom već piše `Saved: 842 · #7 this hour`. Po `docs/ugovor.md` §6 (redovi 347–365, 420), `POST /api/revive` zamrzava rundu **pre** slanja `POST /api/run` (nastavak dodaje potez `[atStep, 3, 0]` u isti `runId`), dok se `POST /api/bank` nudi **tek pošto** je runda potvrđena (red 317). Ta dva dugmeta ne mogu postojati u istom stanju runde.
+     - `design/ekrani.html` (red 390; `design/ekrani/tel-ozivljavanje@2x.png`) prikazuje `Kodee-9077 is playing… 9 s to go`, ali `GET /api/revive/{reviveId}` (`docs/ugovor.md` §6, redovi 383–386) vraća samo `state`, `byNick` i `expiresInSec` (istek poziva od 600 s) — server ne šalje preostale sekunde regrutove igre.
+     - `docs/dizajn.md` §1 (red 100) i §4 (`tel-ulaz` ima bedž `+1 life`) ne navode kako i kad igrač troši postojeću dozvolu `life` pri padu (automatski ili na upit pre slanja runde).
+     - `docs/dizajn.md` §4 (red 236) izostavlja tri `why` teksta iz `docs/ugovor.md` §4 (red 300): `old_event`, `old_version` (uz ponovno učitavanje stranice) i `permit_invalid`.
+   - **Predložena akcija:** U `docs/dizajn.md` §4 i `design/ekrani.html` razdvojiti stanje **prvi pad pre slanja runde** (ako postoji `life` ili je `reviveEnabled`: kratak izbor `Use +1 life` / `Get revived` / `Finish run`) od ekrana **završene runde** (`tel-kraj`, posle `POST /api/run`: samo `Enter booth code` kad je `why: "needs_bank"` i `PLAY AGAIN`). Na `tel-ozivljavanje` ukloniti `9 s to go` (npr. `Kodee-9077 joined — playing 15 s…`). Dopuniti engleske tekstove u §4 (red 236) za `old_event`, `old_version` i `permit_invalid`.
+
+2. **Nalaz:** Nedostaju mapiranje `design/tuning.json` → `SimConfig` (`docs/ugovor.md` §10) i tri deterministička pravila za `sim/` u tasku 05 (Air stepenice, kolizija na procepu dve kapije, stanje reda posle pogrešne kapije).
+   - **Težina:** `high`
+   - **Dokaz ili reprodukcija:**
+     - `docs/ugovor.md` §10 (red 594) i §3 (red 157) definišu `SimConfig = Readonly<Record<string, number>>` (pljosnata mapa samo celih brojeva). `design/tuning.json` je ugnježden, ima ista imena ključeva u različitim blokovima (`platforms.thicknessPx` i `gates.thicknessPx`) i tekstualna polja (`about`, `units.*`, `difficulty.*.label`). `docs/dizajn.md` §1 (red 35) ne navodi tačne ključeve ni jedinice (dizajn-jedinice vs subpikseli/koraci) koje `configFor(difficulty)` vraća, niti da `display` ne ulazi u `config.sim`.
+     - `docs/dizajn.md` §1 (red 90) i `design/tuning.json` (redovi 62–69) navode `stairEveryPx: 168`, `stairWidthPx: 96`, `fakeOneIn: 5`, bez broja stepenica po redu. Ako je po redu samo 1 stepenica i ona se raspadne pod nogama, igrač sa vrha skoka (225 px) pada u prazno preko granice pada (`anchorBelowPx: 240 px`, red 61) i završava rundu od sopstvene Air moći. (U `00-init/task.md` red 887 zamisao je bila više stepenica uporedo od tri agenta.)
+     - `docs/dizajn.md` §1 (redovi 55, 65–68) daje širinu stopala sa oproštajem `28 + 2×6 = 40 px`, dok je razmak između 2 kapije `16 px` a između 3 kapije `10 px`, pa Kodee redovno dodiruje dve kapije odjednom bez pravila razrešavanja. Takođe nije napisano šta se dešava sa redom kapija posle pogrešnog izbora (da li ostaje obična platforma bez ponovne kazne), niti da li `sim/` seče `x` na `14..346` (`feetWidthPx/2`) ili `20..340` (`widthPx/2`), ni da li ignoriše nepoznat `POWER !== 1`.
+   - **Predložena akcija:** U `docs/dizajn.md` §1 dopisati: (a) pravilo ravnanja `tuning.json` → `SimConfig` (npr. prefiksovani ključevi celih brojeva bez `display`, `about`, `units`, `label`, uz jasnu oznaku da su u dizajn-jedinicama), (b) koliko stepenica po redu zida Air (npr. 3 stepenice širine 96 px u redu, najviše 1 lažna u redu — uvek postoje bar 2 prave), (c) pravilo sletanja na procep dve kapije (odlučuje centar `x` Kodee-ja), da se red kapija razoružava posle prvog dodira i ostaje čvrsta platforma, granicu zida u `sim/` (`14..346`) i ignorisanje `POWER !== 1`.
+
+3. **Nalaz:** Panel operatera (`docs/dizajn.md` §6, `design/ekrani/operater@2x.png`) kosi se sa `docs/ugovor.md` §8 za moderaciju i izostavlja obavezna polja iz nacrta 4 ugovora (`hours`/`winner`, `verifyMode`, `notReplayed`).
+   - **Težina:** `high`
+   - **Dokaz ili reprodukcija:**
+     - `docs/dizajn.md` §6 (red 269) i `design/ekrani.html` (redovi 549–553) predviđaju unos teksta `Nickname` i samo dugme `Hide`. U `docs/ugovor.md` §8 (redovi 497–503, 531–543) nadimci nisu jedinstveni, moderacija radi isključivo po `playerId` (`POST /api/op/hide` sa `hidden: true | false`), a za izbor igrača služi `GET /api/op/players`. Skica nema ni izbor iz liste ni vraćanje igrača (`Unhide`).
+     - `docs/ugovor.md` §8 (redovi 475–485) daje `hours` (dobitnik svakog konačnog sata `winner` iz `hour_final`, biran samo među `replay` rundama, uz `top` i `verify`), `stats.notReplayed` i `server.verifyMode`. Bez bloka `hours` operater ne vidi kome dodeljuje nagradu sata; u redu `Health` (`ekrani.html` red 547) fale `verifyMode` i `notReplayed`.
+   - **Predložena akcija:** U `docs/dizajn.md` §6 i `design/ekrani.html` (`operater`): (a) zameniti slobodno polje „Nickname + Hide" pretragom/listom iz `GET /api/op/players` sa `Hide / Unhide` po `playerId`, (b) dodati odeljak „Hours / Winners" iz `hours` (sa jasnom oznakom kad se `winner` razlikuje od `top`), i (c) u red `Health` dodati `verifyMode` i `notReplayed`.
+
+4. **Nalaz:** Ekran štanda (`docs/dizajn.md` §5, `design/ekrani/tablet@2x.png`) izostavlja obavezne oznake iz `docs/ugovor.md` §7 (`verifyMode: "lenient"`, `verify !== "replay"`, stanje „Connecting") i protivreči sam sebi oko rasporeda dve tabele.
+   - **Težina:** `high`
+   - **Dokaz ili reprodukcija:**
+     - `docs/ugovor.md` §7 (red 453) izričito propisuje: „Uz `lenient` stranica pokazuje da nove rezultate server samo prima. Red tabele čiji `verify` nije `replay` stranica označava." Red 458 propisuje početno stanje „Povezivanje" (`Connecting…`) pre prvog uspešnog čitanja. Ništa od toga nije opisano u `docs/dizajn.md` §5 niti nacrtano u `design/ekrani.html`.
+     - `docs/dizajn.md` §5 (red 255) i `design/ekrani.html` (red 420) kažu: „Kad su uključene obe tabele, smenjuju se na 10 s", dok sama skica `tablet@2x.png` (`ekrani.html` redovi 166, 480–495) crta obe tabele stalno jednu pored druge sa po 5 redova (iako `GET /api/tablet` šalje do 10 redova).
+     - Uz to, osa kule na `tablet@2x.png` (`ekrani.html` red 123, 428–430) je fiksna `0..1600`, dok model u `check-tuning.mjs` daje medijanu `1809` za dobrog i `2922` za vrlo dobrog igrača; task 07 nema pravilo skaliranja kule (ni mesto oznake `+38 more` iz §5 red 256).
+   - **Predložena akcija:** U `docs/dizajn.md` §5 i `design/ekrani.html` uskladiti jedan raspored tabela (vidi pitanje 1 ispod), dodati izgled za `verifyMode === "lenient"` i oznaku oblika+boje za red sa `verify !== "replay"`, dodati početno stanje `Connecting…`, te definisati dinamički plafon kule (npr. `max(1600, ceil(maxVisina / 200) * 200)`) i mesto za `+N more`.
+
+5. **Nalaz:** Odeljak 9 (ugovor za task 08) ne navodi koliko parova paket treba da ima i dopušta kombinaciju `6 znakova + sličica` koja ne staje na kapiju od 108 px.
+   - **Težina:** `medium` (utiče direktno na ugovor sa taskom 08 i 05, i otvorenu tačku iz `docs/ugovor.md` §14 red 708)
+   - **Dokaz ili reprodukcija:**
+     - `docs/ugovor.md` §9 (red 573) i §14 (red 708) delegiraju u `docs/dizajn.md` koliko parova paket treba da ima. `docs/dizajn.md` §9 to ne navodi (samo §1 red 69 navodi 4 para po rundi; fali minimum paketa, preporučen broj za raznolikost, koliko parova mora imati 2 zamke za 3 kapije, i ponašanje `sim/` kad paket ima < 4 para).
+     - `docs/dizajn.md` §9 (red 326) dopušta da paket „agenti i Air" stavi reč do 6 znakova (`Review`) **i** sličicu na isti čip, ali `check-tuning.mjs` (redovi 60–62) dokazuje da 6 znakova na 26 px zauzima `93,6 px` od `96 px` upotrebljive širine kapije (ostaje 2,4 px — sličica ne može da stane).
+     - `docs/dizajn.md` §3 (red 219) kaže da sličice uz čip (`eye`, `split`, `plan`, `test`, `branch`, `two`) „crta task 08", dok po grafu task 08 dira samo `content/` (JSON), a crtanje pripada tasku 05 (`client/src/game/`).
+   - **Predložena akcija:** U `docs/dizajn.md` §9 upisati: (a) paket ima bar 4 para (preporučeno 8–12, od toga bar 4 sa po dve zamke; za test-paket sa manje od 4 para `sim/` ponavlja dostupne parove), (b) budžet za čip sa sličicom (ili samo tekst do 6 znakova bez sličice, ili sličica 18 px + tekst do 4 znaka), i (c) da `client/src/game/` (task 05) crta sličice po imenima iz §3, a task 08 samo navodi ime sličice u JSON-u.
+
+### Predlozi za `Deferred` (ne blokiraju zatvaranje taska 02)
+
+```
+Nalaz: Rubni slučajevi ekrana `tel-kraj` (`YOUR NEMESIS` kad igrač nema nijedan promašaj ili nije stigao do kapije, i pravilo izjednačenja za najgori par; precizna definicija kolona `By hand` / `IDE` / `Air`).
+Zašto sada ne blokira: Ne menja ugovor ni arhitekturu; task 05 može da postavi jednostavan fallback (npr. ako nema promašaja, prikazati poslednju pogođenu kapiju ili sakriti karticu kad nije bilo kapija).
+Revisit trigger: Početak izrade ekrana `tel-kraj` u tasku 05.
+```
+
+```
+Nalaz: U `design/proba.html` (red 386), u režimu `moving` pre `enterAt = 1400 ms`, `rowY` počinje od `-37 px`, pa pločica problema varijante B ulazi u kadar ispod HUD-a pre `enterAt`, dok u varijantama A i C gornji baner prekriva kapije tokom prvih 30–55% putanje (naročito na visini 528 px).
+Zašto sada ne blokira: Ne sprečava tim da odmah uradi probu na `proba.html`; samo je važno uzeti u obzir malu prednost B u vidljivosti pri tumačenju rezultata i, ako se izaberu A ili C, u tasku 05 sakriti baner čim red kapija uđe u gornju trećinu ekrana.
+Revisit trigger: Tumačenje ishoda probe u `apply 02` i crtanje izabrane varijante u tasku 05.
+```
+
+```
+Nalaz: `docs/dizajn.md` §6 nema skicu prvog unosa ključa operatera (`game.opKey` iz `docs/ugovor.md` §11).
+Zašto sada ne blokira: Jedno polje za ključ na odgovoru 401 (ili čitanje iz `#k=`) je trivijalan detalj u tasku 07 i ne utiče na druge taskove.
+Revisit trigger: Početak izrade `operator/` u tasku 07.
+```
+
+### Pitanja za Luku
+
+1. **[Gemini] Tabele na ekranu štanda (`tablet`):** Da li na ekranu štanda ostavljamo obe tabele stalno jednu pored druge (top 5 sata + top 5 regruta, kao na `tablet@2x.png`), ili jednu punu tabelu koja se smenjuje na svakih 10 s (do 10 redova, kako piše tekst u `docs/dizajn.md` §5)? *Preporuka:* obe stalno jednu pored druge sa po 5 redova kao na `tablet@2x.png` — krupno, bez skakanja pred očima i bez tajmera, a kad regruta nema tabela sata se raširi na celu širinu (do 10 redova).
+
+REVIEW_READY 02 krug 1
