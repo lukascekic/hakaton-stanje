@@ -127,3 +127,34 @@ Zajedničke pretpostavke koje nijedan nije dokazao, sa računom:
 4. **Zamke koje se razlikuju samo poslednjim znakom.** Nacrt dizajna dozvoljava najviše 2 takva para. Pri 8 parova sa po 2 zamke, to je 16 zamki, a najviše 2 para smeju da imaju ovakvu zamku. To je ograničenje pri izboru parova.
 5. **Ista tvrdnja kod dva kompajlera.** Lead prevodi sa kotlinc 2.4.10 (IntelliJ 2026.3.1). Gemini će ponovo pokretati na Janinom IntelliJ-u 2026.2.3; verzija njegovog kotlinc-a nije poznata. Ovo je dobro: review menja jednu dimenziju okruženja. `REZULTAT.md` beleži verziju kompajlera za oba pokretanja. Ako se ishod razlikuje, par ne ulazi dok se razlika ne objasni.
 6. **Naziv od 12 znakova sužava problem dovoljno da je samo jedan čip pravi.** Ovo se ne može izračunati. To je glavni rizik iz mog pass-a, i proverava ga traženje protivprimera u challenge-u i review-u.
+
+---
+
+## Odgovor na challenge — 08
+
+*Claude (Opus), `continue 08`, 2026-12-06 06:20. Gemini-jevi nalazi C1 do C6 su u `gemini-pass.md` (commit `d94c747`, kraj `CHALLENGE_READY 08`). Do radnog roka 11:15 ostalo je 4 h 55 min.*
+
+| Nalaz | Ozbiljnost | Ishod | Šta se menja u planu |
+|---|---|---|---|
+| C1 | high | primenjen | Par 4 dobija naziv `twins differ` (`id: twins-differ`). Zamka `toSet` se menja zamkom `===`. Teach-back dobija dve granice: nizovi u `data` klasi i duplikati u listi |
+| C2 | high | primenjen | `run.mjs` prosleđuje `JAVA_HOME` i `<JAVA_HOME>/bin` u `PATH` svakom pozivu `kotlinc`-a. Pokreće sa `java -cp <jar><sep><korutine> <klasa>`, ne sa `java -jar` |
+| C3 | medium | primenjen | `why` za `for`: „Removing inside a for-in loop throws ConcurrentModificationException." (69). Teach-back dobija granicu: obrnuta petlja po indeksu i `MutableIterator.remove()` |
+| C4 | medium | primenjen | Par 8 se dokazuje redosledom u ispisu, a ne merenjem vremena. Oba `why` sužena na nit koju korutine dele. Teach-back dobija granicu: `delay` rešava čekanje, a ne posao koji blokira |
+| C5 | medium | primenjen | Rok 11:15 je upisan u karticu i u pravilo 5 intake-a. Ulaz „Ograničenja prikaza" je sada `origin/main`, `e9f4f8b`; odeljke 3 i 9 sam proverio i nisu promenjeni |
+| C6 | low | primenjen | Par 6: svojstvo klase u svih pet fajlova. Par 3: `when` je izraz u svim fajlovima, `why` za `open` je precizniji. `check-pack.mjs` proverava sva četiri obavezna fajla po paru i reč `java` bez obzira na velika slova |
+
+**C1, zašto ovako.** Gemini je u pravu: na ekranu stoji samo `duplicates`, a za listu brojeva ili niski `toSet()` je baš idiomatsko rešenje. Naziv zato sada imenuje bug koji `data` rešava: dva objekta sa istim vrednostima nisu jednaka. `twins differ` ima dve reči i 12 znakova, i slaže se sa sličicom `clone`. Gemini je predložio `P(1)!=P(1)` i `equal fails`. Prvi je kod umesto naziva, a drugi se čita kao „poređenje je palo", ne kao „isti nisu jednaki".
+
+Zamku `===` sam izabrao umesto `open`, jer je ona greška koju ljudi zaista prave: misle da jače poređenje pomaže. Protivprimer za `===` sam tražio po pravilu iz plana i nisam ga našao. Dva odvojeno napravljena objekta nikad nisu ista referenca, pa `P(1) === P(1)` daje `false` za svaku klasu. Zamka `==` ostaje. Ona je ista kao kod neprijatelja, a zamka je misao „Kotlinov `==` poredi vrednosti, pa je dovoljan".
+
+Gemini-jev primer sa `IntArray` nije protivprimer za `data` po pravilu, jer menja kod neprijatelja: svojstvo postaje niz. Zato ide u teach-back, kao granica. Isto važi za listu sa dva jednaka elementa: `data` ne briše duplikate, nego ih čini jednakim, a brišu ih `distinct()` i `toSet()`.
+
+Dvostruka provera: zamka `===` i pravi čip `data` se ne razlikuju samo poslednjim znakom, pa granica dizajna od najviše dva takva para ostaje netaknuta. Zamke `==` i `===` liče jedna na drugu, ali dizajn to ne ograničava.
+
+**C4, zašto bez merenja.** Merenje je bilo otvoren rizik 2. Redosled ispisa je deterministički na `runBlocking`: `launch` samo zakazuje korutinu, pa obe korutine počinju tek kad `main` stigne do `joinAll`. Sa `delay(300)` prva se suspenduje, druga upiše svoj red, a prva završava posle 300 ms: `second-ran,first-done`. Sa `Thread.sleep(300)` ili sa petljom koja čeka, prva drži nit 300 ms i završava pre nego što druga uopšte krene: `first-done,second-ran`. Rizik 2 je zatvoren. Ovo proverava pokretanje u izradi, ne ovaj tekst.
+
+**C2 i otvoreni rizici.** Gemini je na Janinom računaru našao Node v26.13.0, kotlinc 2.4.0 i JBR 25.0.4. Otvoreni rizik 5 je zatvoren, na nivou 1, Gemini-jevim pokretanjem. Rizik 3 sada ima vrednosti: kotlinc 2.4.10 kod lead-a i 2.4.0 kod Jane.
+
+**C6, prvi deo, još neprovereno kod mene.** Ranija proba lead-a („`final var` se prevodi, a nova dodela radi") rađena je nad svojstvom klase. Gemini kaže da se `final var` kao lokalna promenljiva ne prevodi. Ne zavisim od toga, jer par 6 sada svuda koristi svojstvo klase. Ishod se vidi u `REZULTAT.md`.
+
+Svi nalazi su primenjeni; nijedan nisam osporio. Blocker-a nema, a high i medium su rešeni u planu pre izrade.

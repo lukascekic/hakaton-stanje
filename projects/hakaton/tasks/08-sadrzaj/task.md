@@ -1,21 +1,20 @@
-## Za Luku — 2026-12-06 05:25 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 06:30 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 6 h 35 min.** Faza 1 je i dalje procenjena na oko 07:10, rok koji je Jana prihvatila.
+**Do roka (11:15): 4 h 45 min.** Faza 1 je napravljena i čeka review. Kraj faze 1 je i dalje procenjen na oko 07:10.
 
-**Odlučio lead (lako se vraća; razlozi u planu):**
-- 8 parova: `?.` · `is` · `sealed` · `data` · `.use` · `val` · `filter` · `delay`;
-- par sa `==` izbačen, `suspend` je pitanje za štand umesto čipa;
-- provera i paket idu po dve skripte (`run.mjs` i `check-pack.mjs`);
-- rezerva su dva para.
+**Odlučio lead (lako se vraća; razlozi u planu i u `claude-pass.md`):**
+- svih 6 nalaza iz challenge-a je primenjeno. Par 4 je sada `twins differ` (`data`, zamke `==` i `===`), jer je `toSet` stvarno rešenje za duplikate;
+- par 8 se dokazuje redosledom ispisa, a ne merenjem vremena;
+- kompajler se pokreće direktno preko Jave, bez `kotlinc.bat`, pa `JAVA_HOME` i `PATH` ne smetaju.
 
-*Ranije (reveal):* počinjemo po ugovoru i nacrtu dizajna · fazu 1 zatvara provera paketa, a kriterijum 5 završni review · čipovi za Air su reči do 6 znakova.
+*Ranije:* 8 parova, a `suspend` je pitanje za štand · tekstovi su na engleskom · čipovi za Air su reči do 6 znakova.
 
-Stanje: plan je gotov i čeka `challenge` (Gemini).
-Od poslednjeg puta: Jana je odobrila okvir (A) i rok za fazu 1 (B). Plan ima 8 parova, svaki sa objašnjenjem, i 35 fajlova za proveru. Četiri tvrdnje u koje nisam bio siguran probao sam kompajlerom, i drže.
+Stanje: faza 1 je na grani `task/08-sadrzaj` (`1c4f6fc`, sa spojenim `main`-om) i čeka review (Gemini).
+Od poslednjeg puta: Gemini je u challenge-u našao 6 stvari, i sve su primenjene. Svih 35 fajlova daje očekivan ishod (kotlinc 2.4.10). `check-pack.mjs` prolazi. Paket prolazi i test ugovora iz `main`-a („the pack in content/ is a valid pack"); svih 105 testova u repou prolazi.
 Pitanja (doslovno): nema.
 Odluke: nema.
 Posle tvog odgovora: —
-Sledeća kapija: `challenge 08` → Gemini (Neon); šalje Jana, jednim redom: „Read .workflow/prompts/challenge.md and execute it for task 08." Zatim `continue 08` → Claude (Opus): nalazi challenge-a, pa izrada faze 1.
+Sledeća kapija: `review 08` → Gemini (Neon); šalje Jana, jednim redom: „Read .workflow/prompts/review.md and execute it for task 08." Zatim `apply 08` → Claude (Opus).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -24,7 +23,7 @@ Sledeća kapija: `challenge 08` → Gemini (Neon); šalje Jana, jednim redom: �
 # Task: 08-sadrzaj
 
 **Tip:** other
-**Status:** challenge
+**Status:** review, faza 1, krug 1
 **Oznaka:** Deep. Okidače imenuju oba sealed pass-a: (1) Jana ne bi mogla da vidi da je odgovor pogrešan (tačnost Kotlin tvrdnji pred ljudima iz JetBrains-a) · (2) slab oracle (čitljivost u brzini) · (3) više razumnih alternativa (koji parovi) · (4) sveže spoljno znanje (Air, faza 2)
 **Lead:** Claude (Opus) · **Reviewer:** Gemini (Neon)
 **Zamena:** Gemini za GPT — sealed, challenge i review. Razlog: GPT je blizu limita tokena, pa Jana šalje kapije Gemini-ju. Rekao Luka, 2026-12-06 03:14.
@@ -37,7 +36,8 @@ Sledeća kapija: `challenge 08` → Gemini (Neon); šalje Jana, jednim redom: �
 **Dira:** `content/`
 **Zavisi od:** 01 (format paketa) i 02 (ograničenja prikaza) · nacrt parova je u `00-init/task.md`, odeljak „Odgovori na 22–24 i Lukina ideja o Kotlinu"
 **Sesija za slanje:** kandidat — agent proverava svaki Kotlin par u IntelliJ IDEA
-**Next step:** `challenge 08` → Gemini (Neon), šalje Jana. Zatim `continue 08` → Claude (Opus): nalazi challenge-a, pa izrada faze 1 po planu.
+**Next step:** `review 08` (`Opseg: faza 1`, krug 1) → Gemini (Neon), šalje Jana. Zatim `apply 08` → Claude (Opus).
+**Kod:** grana `task/08-sadrzaj`, commit `1c4f6fc` (worktree lead-a: `hakaton-wt/08-sadrzaj`).
 
 ### Aktivirani elementi
 
@@ -48,15 +48,15 @@ Sledeća kapija: `challenge 08` → Gemini (Neon); šalje Jana, jednim redom: �
 | Sealed pass, solution-light | Deep | da: Claude i Gemini |
 | Odobrenje okvira | Deep | da — Jana, 2026-12-06 05:00 (A: da; B: da) |
 | Teach-back pri izboru parova. U planu, uz svaki par dva do tri reda: zašto pravi čip rešava, zašto svaka zamka ne rešava, i gde tvrdnja prestaje da važi. Posle faze 1 reviewer daje 5 do 10 redova objašnjenja (§8.2) | okidač 1 (oba) | delimično: objašnjenja su u planu (05:20); ostaje deo reviewer-a posle faze 1 |
-| Nezavisan izvor koji nije model: kotlinc za Kotlin (prevođenje i pokretanje), zvanična dokumentacija za Air | okidač 1 (oba) | ne |
+| Nezavisan izvor koji nije model: kotlinc za Kotlin (prevođenje i pokretanje), zvanična dokumentacija za Air | okidač 1 (oba) | delimično: Kotlin je proveren kod lead-a (`run.mjs`, 35/35, kotlinc 2.4.10, 06:24). Ponovno pokretanje na Janinom računaru (kotlinc 2.4.0) je deo review-a faze 1. Air: faza 2 |
 | Nezavisne preporuke (`recommend`) | okidač 3 (oba) | **odbijeno** — Jana, 2026-12-06 04:25, odgovor 5. Umesto toga Gemini traži protivprimere za svaku zamku, u challenge-u i u review-u. Zapis je u `decisions.md` |
 | Sinteza lead-a, unakrsno ispitivanje | `recommend` | n/a — `recommend` nije rađen |
 | Ciljana provera zvanične dokumentacije, za svaku tvrdnju o Air-u, sa adresom i datumom | okidač 4 (oba) | ne (faza 2) |
 | Checkpoint sa pet polja posle faze 1, sa Janom | okidač 2 (oba) | ne |
 | Checkpoint „prvo pravo korišćenje": task 05 učita paket i runda se odigra. Tada se gleda i čitljivost, po Janinom odgovoru 2 | okidač 2 (oba) | ne (posle taska 05) |
 | Plan | događaj: isporuka ima dve faze | da — `continue 08`, 2026-12-06 05:20 |
-| `challenge` plana, sa traženjem protivprimera za svaku zamku iz tabele parova | događaj: dve faze; Jana, odgovor 5 | ne |
-| Autor isporuke nije autor adversarial provere: Claude piše fajlove, Gemini traži protivprimere i ponovo pokreće proveru na Janinom računaru | događaj: jak oracle (prevođenje i pokretanje); Jana, odgovor 4 | ne |
+| `challenge` plana, sa traženjem protivprimera za svaku zamku iz tabele parova | događaj: dve faze; Jana, odgovor 5 | da — Gemini, 06:06 (`CHALLENGE_READY 08`). Svih 6 nalaza je primenjeno, nijedan nije osporen (`claude-pass.md`, 06:20) |
+| Autor isporuke nije autor adversarial provere: Claude piše fajlove, Gemini traži protivprimere i ponovo pokreće proveru na Janinom računaru | događaj: jak oracle (prevođenje i pokretanje); Jana, odgovor 4 | delimično: Claude je napisao fajlove; Gemini ponovo pokreće proveru u review-u faze 1 |
 | Odluke u `decisions.md` | Jana je odbila `recommend`; jezik paketa važi i za druge taskove | da, 2026-12-06 04:45 |
 | Falsifier | — | n/a — uslov nije aktiviran (nema okidača za novac, bezbednost, nepovratnost, lične podatke, migraciju ili istovremenost) |
 | Pregled sa fokusom na ugovor | — | n/a — ugovor se ne menja, samo se koristi; granice paketa proverava skripta |
@@ -123,7 +123,7 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 2. **Najtanji put.** Prvo put koji radi od početka do kraja, pa tek onda dubina. Polazimo od problema koji nervira, a ne od alata. Ono što tim već zna ima prednost.
 3. **Dokaz.** Uz ono što tvrdimo piše šta je dokaz. „Radi na primeru" nije „izmereno". U demou sme da bude pripremljeno ono što je sporo ili nepouzdano, ali ne ono što tvrdimo; na kartici piše šta je pripremljeno.
 4. **Demo i Air.** Demo je cela prezentacija: problem, pa rešenje koje radi u prvih 90 sekundi, pa kako smo koristili Air. Za deo o Air-u treba stvarna sesija jednog zadatka: zahtev, izmena, provera. Kad u tvom tasku nastane takav trenutak, na primer greška koju ste ti ili član uhvatili pri pregledu izmena, reci članu da sačuva sliku i zabeleži to na kartici. Ništa ne izvodi ponovo samo radi demoa, i tačno navedi šta je rađeno u Air-u, a šta drugim alatom.
-5. **Vreme.** Radni rok: nedelja, 2026-12-06 12:00 · potvrdio organizator. Kad se rok promeni, onaj ko vodi prvi task ispravlja ga ovde, u `decisions.md` i u intake-u svakog otvorenog taska. Na početku svake kapije proveri koliko je ostalo do roka i reci to: na vrhu kartice ako vodiš task, a u svom pass fajlu ako ga ne vodiš. Ako je manje od tri sata, a kapija traži novu izradu: reci da je vreme za novu izradu prošlo, predloži umesto nje popravku na putu koji se pokazuje, dovršavanje provere te verzije ili sužavanje tvrdnje na dokazano, i pitaj člana da li ipak želi da nastavi. Ako želi, nastavi bez odbijanja; zapiši da je tako rekao, i u tom tasku ne pitaj ponovo. Ako je manje od dva sata: podseti da rezerva za demo, slike ili snimak, treba da postoji, da se prezentacija jednom izgovori naglas, i da neko preda rad i proveri da je primljen.
+5. **Vreme.** Radni rok: ~~nedelja, 2026-12-06 12:00~~ **nedelja, 2026-12-06 11:15**, predaja kroz Google formu (`decisions.md`, 2026-12-06 05:17; ispravio lead taska 08 u `continue 08`, po Gemini-jevom nalazu C5) · potvrdio organizator. Kad se rok promeni, onaj ko vodi prvi task ispravlja ga ovde, u `decisions.md` i u intake-u svakog otvorenog taska. Na početku svake kapije proveri koliko je ostalo do roka i reci to: na vrhu kartice ako vodiš task, a u svom pass fajlu ako ga ne vodiš. Ako je manje od tri sata, a kapija traži novu izradu: reci da je vreme za novu izradu prošlo, predloži umesto nje popravku na putu koji se pokazuje, dovršavanje provere te verzije ili sužavanje tvrdnje na dokazano, i pitaj člana da li ipak želi da nastavi. Ako želi, nastavi bez odbijanja; zapiši da je tako rekao, i u tom tasku ne pitaj ponovo. Ako je manje od dva sata: podseti da rezerva za demo, slike ili snimak, treba da postoji, da se prezentacija jednom izgovori naglas, i da neko preda rad i proveri da je primljen.
 6. **Kratko za ljude.** Kartica staje na jedan ekran. Pitanje postavi tako da se na njega može odgovoriti jednom rečenicom, i uvek daj preporuku. Tehničku odluku koja se lako vraća donesi sam. Svaku takvu odluku zapiši, sa razlogom. Ako vodiš task: jedan red na vrhu kartice, šta si odlučio, a niže u fajlu detalje i zašto. Ako ga ne vodiš: u svom pass fajlu. Ako radiš po nalogu: u primopredaji. Onaj ko vodi task prenosi tuđe odluke na vrh kartice. To čita član kad hoće, i model koji radi review.
 7. **Deep research.** Predlaži ga slobodno, kad god bi odluka bila bolja uz znanje koje nije u kodu ni u zvaničnoj dokumentaciji; do sada nam je bio vrlo koristan, a tokena ima dovoljno. Prompt piši po meta-promptu. Temu koja blokira Luka šalje na GPT; za važnu odluku Gemini u isto vreme dobija isti problem sa nalogom da obori ono što se sprema. Traži izlaz koji vodi odluci. Dva ista prompta se ne šalju. Dok izveštaj ne stigne, rad koji od njega ne zavisi teče dalje.
 8. **Šta se seče prvo.** Drugi primer u demou, pa funkcije koje nisu na putu koji pokazujemo, pa doterivanje izgleda. Put koji pokazujemo seče se poslednji.
@@ -144,7 +144,8 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 | Ulaz | Status |
 |---|---|
 | Format paketa | verified locally: `docs/ugovor.md`, odeljak 9 (`main`, `0b82a61`); ugovor verzija 2 na grani taska 04 ga ne menja |
-| Ograničenja prikaza | nacrt: `docs/dizajn.md`, odeljak 9 (grana `task/02-dizajn`, `830c69a`); task 02 nije zatvoren. Iste granice su u ugovoru, a on važi |
+| Ograničenja prikaza | verified locally: `docs/dizajn.md`, odeljci 3 i 9 (`origin/main`, `e9f4f8b`; task 02 je zatvoren). Imena sličica i granice su iste kao u nacrtu `830c69a` (provera lead-a, 06:15; Gemini isto, nalaz C5) |
+| Node i kotlinc na Janinom računaru | verified locally (Gemini, challenge, 06:06): Node v26.13.0, kotlinc 2.4.0 uz IntelliJ IDEA 2026.2.3, JBR 25.0.4, biblioteka korutina u `kotlinc/lib` |
 | Kompajler kod lead-a | verified locally: kotlinc 2.4.10 uz IntelliJ IDEA 2026.3.1, JDK Temurin 25.0.4, oko 4,4 s po fajlu (`claude-pass.md`) |
 | Jana ima IntelliJ IDEA | user assertion (Jana, 04:25) i verified locally na njenom računaru (Gemini pass: IntelliJ IDEA 2026.2.3, `kotlinc.bat` uz njega, nije u `PATH`-u) |
 
@@ -197,6 +198,14 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 
 *Autor: Claude (Opus), `continue 08`, 2026-12-06 05:20. Okvir je odobrila Jana (A, B). Plan proverava Gemini u `challenge 08`.*
 
+**Izmene posle challenge-a** (`continue 08`, 06:20; nalazi C1 do C6 iz `gemini-pass.md`, odgovori u `claude-pass.md`). Tabele i objašnjenja niže su već ispravljeni:
+
+- **C1:** par 4 je sada `twins-differ` („twins differ"), sa zamkama `==` i `===`. `toSet` je ispao, jer jeste rešenje za duplikate.
+- **C2:** `run.mjs` pokreće kompajler direktno preko Jave, bez `kotlinc.bat`, a program pokreće sa `-cp` koji uključuje i biblioteku korutina.
+- **C3, C4, C6:** `why` je precizniji za `for`, `sleep`, `while` i `open`. Par 8 se dokazuje redosledom ispisa umesto merenjem vremena. Par 6 je svojstvo klase u svih pet fajlova, a par 3 koristi `when` izraz.
+- **C5:** rok je 11:15 (pravilo 5). Dizajn je u `main`, i granice su iste.
+- **Ispravka lead-a:** `val` i `var` se razlikuju samo poslednjim znakom. Plan je od 05:20 tvrdio da takvih parova nema; ima ih jedan (par 6). Dizajn dozvoljava dva, a `check-pack.mjs` ih broji.
+
 ### Zadatak za `challenge 08` (Jana, odgovor 5)
 
 Uz proveru da li plan pokriva kriterijume (lens 1), Gemini za **svaku zamku iz tabele ispod** pokuša da napiše najviše pet linija Kotlina u kojima ta zamka rešava neprijatelja kako piše na ekranu. Isto pokuša i za slučaj u kome pravi čip ne rešava problem.
@@ -223,7 +232,7 @@ Falsifier se ne radi (n/a, tabela aktiviranih elemenata).
 | 1 | `null-user` | `ghost` | null user | `?.` | `!!` | `as` | `user?.name` |
 | 2 | `bad-cast` | `mask` | bad cast | `is` | `as` | `!!` | `if (a is Cat) a.meow()` |
 | 3 | `missed-case` | `maze` | missed case | `sealed` | `else` | `open` | `sealed interface Shape` |
-| 4 | `duplicates` | `clone` | duplicates | `data` | `==` | `toSet` | `data class P(val x: Int)` |
+| 4 | `twins-differ` | `clone` | twins differ | `data` | `==` | `===` | `data class P(val x: Int)` |
 | 5 | `leaked-file` | `leak` | leaked file | `.use` | `.let` | `.apply` | `reader.use { it.read() }` |
 | 6 | `reassigned` | `lock` | reassigned | `val` | `var` | `final` | `val limit = 3` |
 | 7 | `loop-removal` | `bomb` | loop removal | `filter` | `for` | `map` | `xs.filter { it > 0 }` |
@@ -235,27 +244,29 @@ Falsifier se ne radi (n/a, tabela aktiviranih elemenata).
 |---|---|---|---|
 | 1 | Throws NullPointerException when user is null. | Casting null to User throws NullPointerException. | When is !! still the right call? |
 | 2 | Throws ClassCastException when it isn't a Cat. | !! only checks for null; Animal still has no meow(). | When would you use as? instead of is? |
-| 3 | else swallows new subtypes; the compiler can't warn. | An open class can have any subclass, so when needs else. | sealed or enum: which would you pick here? |
-| 4 | == calls equals(), which a plain class inherits as identity. | A set uses equals(); without data, both copies stay. | What else does a data class generate? |
+| 3 | else swallows new subtypes; the compiler can't warn. | An open class can gain subclasses, so a when expression needs else. | sealed or enum: which would you pick here? |
+| 4 | == calls equals(), which a plain class inherits as identity. | === compares references; two separate objects never match. | What else does a data class generate? |
 | 5 | let only runs the block; nothing closes the reader. | apply returns the reader open; nothing closes it. | Does use close the reader if read() throws? |
 | 6 | var allows the mistaken reassignment. | In Kotlin, final stops overriding, not reassignment. | Can a val list still change? |
-| 7 | Removing while iterating throws ConcurrentModificationException. | map transforms every item; it never removes one. | How would you remove items in place? |
-| 8 | Thread.sleep blocks the thread; other coroutines wait. | A busy loop keeps the thread busy; nothing else runs. | Why doesn't marking a function suspend help? |
+| 7 | Removing inside a for-in loop throws ConcurrentModificationException. | map transforms every item; it never removes one. | How would you remove items in place? |
+| 8 | Thread.sleep blocks the thread; coroutines sharing it wait. | A busy loop holds the thread; coroutines sharing it wait. | Why doesn't marking a function suspend help? |
 
-Sve dužine su prebrojane i staju u granice. Najduži su: `why` 64 znaka (par 7), `fixed` 24 (parovi 4 i 5), `ask` 44 (par 8). Nijedna zamka se od pravog čipa ne razlikuje samo poslednjim znakom; dizajn takvih dozvoljava najviše dva para.
+Sve dužine proverava `check-pack.mjs`, i sve staju u granice. Najduži su: `why` 69 znakova (par 7), `fixed` 24 (parovi 4 i 5), `ask` 44 (par 8). Jedan par ima zamku koja se od pravog čipa razlikuje samo poslednjim znakom: par 6 (`val` i `var`). Dizajn takvih dozvoljava najviše dva para.
 
 **Objašnjenja (teach-back): zašto pravi čip rešava, zašto zamke ne rešavaju, i gde tvrdnja prestaje da važi.**
 
 1. **null user.** `?.` vraća `null` umesto da pozove `name` nad `null`, pa nema pada. `!!` i `as User` nad `null` bacaju NullPointerException. *Granica:* `?.` ne daje ime, nego `null`; šta dalje sa `null` (`?:`, `return`) je posebna odluka.
-2. **bad cast.** Posle `a is Cat` kompajler zna da je `a` mačka (smart cast), pa je `meow()` dozvoljen. Kad je `a` pas, grana se preskače. `as Cat` nad psom baca ClassCastException. `!!` proverava samo `null` i ne menja tip, pa se `meow()` ne prevodi. *Granica:* smart cast radi samo nad vrednošću koja ne može da se promeni između provere i upotrebe (`val`, lokalna promenljiva).
-3. **missed case.** `when` bez `else` nad `sealed` tipom mora da pokrije svaki podtip. Kad se doda `Triangle`, kompajler javlja grešku dok se grana ne doda. `else` pokrije novi podtip pogrešnim ishodom, bez upozorenja. Nad `open` klasom kompajler ne zna sve podtipove, pa traži `else`. *Granica:* provera važi samo za `when` bez `else`; `enum` daje istu proveru.
-4. **duplicates.** `data` pravi `equals` i `hashCode` od svojstava iz konstruktora, pa su `P(1)` i `P(1)` jednaki i skup ima jedan element. Obična klasa nasleđuje poređenje po identitetu, pa i `==` i `toSet()` vide dva različita objekta. *Granica:* u obzir ulaze samo svojstva iz primarnog konstruktora.
-5. **leaked file.** `use` zatvara resurs i kad blok baci izuzetak. `let` i `apply` samo izvrše blok i ništa ne zatvaraju. *Granica:* `use` postoji samo za `Closeable` i `AutoCloseable`.
+2. **bad cast.** Posle `a is Cat` kompajler zna da je `a` mačka (smart cast), pa je `meow()` dozvoljen. Kad je `a` pas, grana se preskače. `as Cat` nad psom baca ClassCastException. `!!` proverava samo `null` i ne menja tip, pa se `meow()` ne prevodi. *Granica:* smart cast radi samo nad vrednošću koja ne može da se promeni između provere i upotrebe (`val`, lokalna promenljiva). `is` ne vidi generički tip u vreme izvršavanja (Gemini, challenge): za `x: Any`, `x is List<Int>` se ne prevodi („erased type"), a `x is List<*>` radi.
+3. **missed case.** `when` bez `else` nad `sealed` tipom mora da pokrije svaki podtip. Kad se doda `Triangle`, kompajler javlja grešku dok se grana ne doda. `else` pokrije novi podtip pogrešnim ishodom, bez upozorenja. Nad `open` klasom kompajler ne zna sve podtipove, pa `when` izraz traži `else` („Add an 'else' branch"). *Granica:* provera važi samo za `when` bez `else`; `enum` daje istu proveru. Nad `open` klasom `when` **naredba** (čiji se rezultat ne koristi) prevodi se i bez `else`, i tiho preskoči podtip (Gemini, C6); zato svi fajlovi para koriste `when` izraz.
+4. **twins differ.** `data` pravi `equals` i `hashCode` od svojstava iz konstruktora, pa su `P(1)` i `P(1)` jednaki. Obična klasa nasleđuje poređenje po identitetu. Zato `==`, koji zove `equals()`, vidi dva različita objekta. `===` uvek poredi reference, pa dva posebno napravljena objekta nikad nisu ista, ni uz `data`. *Granica:* u obzir ulaze samo svojstva iz primarnog konstruktora. Svojstvo koje je niz (`IntArray`) poredi se po identitetu i u `data` klasi (Gemini, C1). `data` ne briše duplikate iz liste, nego ih samo čini jednakim; brišu ih `distinct()` i `toSet()`.
+5. **leaked file.** `use` zatvara resurs i kad blok baci izuzetak. `let` i `apply` samo izvrše blok i ništa ne zatvaraju. *Granica:* `use` postoji samo za `Closeable` i `AutoCloseable`. Lenja sekvenca vraćena iz `use` (npr. `lineSequence()`) čita se tek posle zatvaranja, pa pada (Gemini, challenge).
 6. **reassigned.** Nova dodela `val` vrednosti se ne prevodi. `var` je dozvoljava. `final` u Kotlinu zabranjuje nadjačavanje, a ne novu dodelu, pa `final var` i dalje može da se promeni. *Granica:* `val` zabranjuje novu dodelu, ali ne čini objekat nepromenljivim. `val` lista tipa `MutableList` može da se menja; to je i pitanje za štand.
-7. **loop removal.** `filter` pravi novu listu, a ne menja listu kroz koju prolazi. Brisanje iz `ArrayList` usred `for` petlje baca ConcurrentModificationException. `map` menja svaku stavku i nikad ne briše. *Granica:* `filter` ne menja originalnu listu. Za brisanje u mestu služe `removeAll { }` i `retainAll { }`. Izuzetak zavisi od mesta obrisane stavke, pa su podaci izabrani tako da se izuzetak sigurno javi.
-8. **stuck thread.** `delay` suspenduje korutinu i oslobađa nit, pa dve korutine na jednoj niti čekaju uporedo (oko 300 ms ukupno). `Thread.sleep` i petlja koja čeka zauzimaju nit, pa se čekanja nižu (oko 600 ms). *Granica:* tvrdnja važi za jednu nit (`runBlocking`). Na dispečeru sa više niti i `sleep` bi išao uporedo. Zato se `suspend` ne nudi kao zamka, nego je pitanje za štand: oznaka `suspend` ne čini poziv koji blokira neblokirajućim.
+7. **loop removal.** `filter` pravi novu listu, a ne menja listu kroz koju prolazi. Brisanje iz `ArrayList` usred `for (x in xs)` petlje baca ConcurrentModificationException. `map` menja svaku stavku i nikad ne briše. *Granica:* `filter` ne menja originalnu listu. Za brisanje u mestu služe `removeAll { }` i `retainAll { }`. Izuzetak zavisi od mesta obrisane stavke, pa su podaci izabrani tako da se izuzetak sigurno javi. Obrnuta petlja po indeksu (`for (i in xs.lastIndex downTo 0)` sa `removeAt(i)`) i `MutableIterator.remove()` brišu bez izuzetka (Gemini, C3); zato `why` govori samo o `for-in` petlji.
+8. **stuck thread.** `delay` suspenduje korutinu i oslobađa nit, pa druga korutina na istoj niti radi dok prva čeka: ispis je `second-ran,first-done`. `Thread.sleep` i petlja koja čeka drže nit, pa druga korutina krene tek kad prva završi: `first-done,second-ran`. Redosled je deterministički na `runBlocking`, pa provera ne meri vreme (Gemini, C4). *Granica:* tvrdnja važi za korutine koje dele nit (`runBlocking`). Na dispečeru sa više niti i `sleep` bi išao uporedo. `delay` rešava čekanje, a ne posao koji blokira (I/O, račun); za to služi `withContext(Dispatchers.IO)` ili `Dispatchers.Default`. Zato se `suspend` ne nudi kao zamka, nego je pitanje za štand: oznaka `suspend` ne čini poziv koji blokira neblokirajućim.
 
 **Već probano kompajlerom** (proba lead-a pri pisanju plana, kotlinc 2.4.10; ovo nije provera taska): `null as User` baca `java.lang.NullPointerException: null cannot be cast to non-null type User` · `final var` u klasi se prevodi, a nova dodela radi (ispis `30`) · `when` nad `sealed` bez grane za `Triangle` daje grešku „'when' expression must be exhaustive. Add the 'is Triangle' branch or an 'else' branch." · `a!!.meow()` nad `Animal` daje grešku „unresolved reference 'meow'". Kompajler u toj poruci sam predlaže `else`. Zato `why` za `else` kaže šta `else` sakriva, a ne da ne može da se prevede.
+
+**Provera u izradi** (`run.mjs`, kotlinc 2.4.10, 06:24): svih 35 fajlova daje očekivan ishod. Poruke koje fajlovi `nocompile.kt` i zamke očekuju su doslovne: „Only safe (?.) or non-null asserted (!!.) calls are allowed…" (par 1), „Unresolved reference 'meow'" (par 2), „Add the 'is Triangle' branch" za `sealed` i „Add an 'else' branch" za `open` (par 3), „'val' cannot be reassigned" (par 6).
 
 **Fajlovi i skripta** (grana `task/08-sadrzaj`, od svežeg `origin/main`):
 
@@ -263,6 +274,8 @@ Sve dužine su prebrojane i staju u granice. Najduži su: `why` 64 znaka (par 7)
 content/
   kotlin.json              paket, format iz ugovora (odeljak 9), krajevi redova LF
   check-pack.mjs           provera paketa (vidi niže)
+  proof-hash.mjs           otisak fajlova za proveru; koriste ga run.mjs i check-pack.mjs
+  .gitattributes           LF u svakom checkout-u, i kod Jane
   kotlin/proof/
     expect.json            za svaki fajl: šta se očekuje
     run.mjs                prevodi, pokreće, poredi, piše REZULTAT.md
@@ -270,24 +283,26 @@ content/
     <id>/before.kt  after.kt  trap-1.kt  trap-2.kt  [nocompile.kt]
 ```
 
-- **Fajlovi.** Svaki par ima „pre", „posle" i po jedan fajl za svaku zamku (Jana, odgovor 3). Zamka koja je ista kao „pre" ipak ima svoj fajl. `nocompile.kt` imaju parovi 1, 3 i 6, čija je tvrdnja „kompajler to hvata". Ukupno je 35 fajlova, oko 2,6 minuta po pokretanju.
-- **Šta se očekuje** (`expect.json`): `throws` (klasa izuzetka u ispisu greške) · `stdout` (tačan ispis) · `compileError` (deo poruke kompajlera) · `elapsedMin` ili `elapsedMax` (ms, iz reda `elapsed=` koji fajl ispisuje). Za par 8: „pre" i zamke bar 550 ms, „posle" najviše 500 ms.
+- **Fajlovi.** Svaki par ima „pre", „posle" i po jedan fajl za svaku zamku (Jana, odgovor 3). Zamka koja je ista kao „pre" ipak ima svoj fajl. `nocompile.kt` imaju parovi 1, 3 i 6, čija je tvrdnja „kompajler to hvata". Ukupno je 35 fajlova, oko 1 minut po pokretanju (četiri u isto vreme).
+- **Šta se očekuje** (`expect.json`): `throws` (klasa izuzetka u ispisu greške) · `stdout` (tačan ispis) · `compileError` (deo poruke kompajlera, bez obzira na velika slova). `throws` i `stdout` mogu zajedno. Merenja vremena nema (C4).
 - **`run.mjs`** (Node, bez zavisnosti):
-  - Kompajler traži redom: promenljiva `KOTLINC`, pa IntelliJ u `%LOCALAPPDATA%\Programs\` i `C:\Program Files\JetBrains\` (na oba računara kotlinc nije u `PATH`-u). Javu traži redom: `JAVA_HOME`, pa `jbr` iz IntelliJ-a. Biblioteku korutina uzima iz `kotlinc/lib`.
-  - Svaki fajl prevodi posebno, u privremeni folder van repoa, i pokreće ga sa granicom od 10 s.
-  - Upisuje `REZULTAT.md`: datum, verzije kotlinc-a i Jave, i za svaki fajl očekivano, dobijeno i prolaz.
-  - Par prolazi samo ako prolaze svi njegovi fajlovi. Izlazni kod je 1 ako bilo šta padne.
+  - Kompajler traži redom: promenljiva `KOTLIN_HOME`, pa Kotlin uz IntelliJ u `%LOCALAPPDATA%\Programs\` i `C:\Program Files\JetBrains\` (i `/Applications` na Mac-u). Javu traži redom: `JAVA_HOME`, pa `jbr` iz IntelliJ-a, pa `java` u `PATH`-u.
+  - Kompajler pokreće direktno preko Jave (`kotlin-preloader.jar` i `kotlin-compiler.jar`, kao što radi `kotlinc.bat`), pa mu ne trebaju `kotlinc.bat`, `JAVA_HOME` ni `PATH` (C2, prvi deo). Program pokreće sa `java -cp <folder>;kotlin-stdlib.jar;kotlinx-coroutines-core-jvm.jar <Klasa>Kt` (C2, drugi deo).
+  - Svaki fajl prevodi posebno, u privremeni folder van repoa, po četiri u isto vreme, i pokreće ga sa granicom od 10 s. Ceo krug traje oko 1 minut.
+  - Upisuje `REZULTAT.md`: vreme, verzije kotlinc-a i Jave, otisak fajlova za proveru, i za svaki fajl očekivano, dobijeno i prolaz. Sa `--out <fajl>` piše na drugo mesto (za review, da ne menja repo), a sa `--only <par>` proverava samo jedan par.
+  - Par prolazi samo ako prolaze svi njegovi fajlovi. Fajl koji postoji, a nije u `expect.json`, pada, i obrnuto. Izlazni kod je 1 ako bilo šta padne.
 - **`check-pack.mjs <paket>`** proverava:
   - granice iz ugovora i dizajna: `formatVersion`, `packId` jednak imenu fajla, oblik i jedinstvenost `id`-ja, dve reči i 12 znakova u nazivu, čip do 6 znakova bez razmaka na krajevima, 1 ili 2 zamke, dužine `why`, `fixed` i `ask`, sličicu sa spiska, broj parova, bar 4 para sa dve zamke, najviše 2 para sa zamkom koja se razlikuje samo poslednjim znakom;
-  - za paket Kotlin još i ovo: bar 8 parova; svaki par ima prolaz u `REZULTAT.md`; `fixed` i pravi čip se doslovno nalaze u `after.kt`, a svaka zamka u svom fajlu; nigde se ne pojavljuje reč „Java".
+  - za paket Kotlin još i ovo: bar 8 parova; svaki par ima sva četiri fajla (`before`, `after`, `trap-1`, `trap-2`) u `expect.json` i na disku; svaki fajl i svaki par imaju PASS u `REZULTAT.md`; otisak u `REZULTAT.md` je isti kao otisak fajlova sada; `fixed` i pravi čip se doslovno nalaze u `after.kt`, a svaka zamka u svom fajlu;
+  - za svaki paket: nema reči `java` ni u jednom obliku slova (`/\bjava\b/i`, C6), nema CRLF ni BOM, nema polja kojih nema u ugovoru.
 
-  Kad šema `Pack` iz `contract/` (task 04) uđe u `main`, provera koristi i nju.
+  Šema `Pack` iz `contract/` je u `main`-u od zatvaranja taska 04 (`97ea51e`). Paket proverava test ugovora (`npm test -w contract`, „the pack in content/ is a valid pack"), i prolazi (06:28). `check-pack.mjs` zato ne uvozi šemu, nego proverava ono čega u njoj nema: dve reči u nazivu, sličice sa spiska, broj parova, zamke na poslednjem znaku, dokaz.
 - **Review ne prepisuje rezultate lead-a.** Gemini pokreće `run.mjs` na Janinom računaru (Jana, odgovor 4). Ispis i verzije kompajlera upisuje u `gemini-pass.md`, a ne u repo. Ako se ishodi na dva kompajlera razlikuju, par ne ulazi dok se razlika ne objasni.
 
 **Redosled izrade, faza 1:**
 
-1. Grana; `expect.json`, `run.mjs` i 35 fajlova; pokretanje i `REZULTAT.md`; commit.
-2. `kotlin.json` i `check-pack.mjs`; provera; commit; grana ide na GitHub.
+1. Grana; `expect.json`, `run.mjs` i 35 fajlova; pokretanje i `REZULTAT.md`; commit. — **urađeno**, `fc7a425`, 35/35.
+2. `kotlin.json` i `check-pack.mjs`; provera; commit; grana ide na GitHub. — **urađeno**, `3306379`, `check-pack.mjs` prolazi. Zatim je spojen `main` sa zatvorenim taskom 04 (`1c4f6fc`): u sukobu oko `content/kotlin.json` zadržan je paket taska 08, po planu („Spajanje"). Svih 105 testova prolazi; grana je na GitHub-u.
 3. Stop: `review 08`, `Opseg: faza 1` → Gemini. Fokus: tačnost (protivprimeri po pravilu iznad) i granice iz ugovora, uz ponovno pokretanje na Janinom računaru.
 4. Posle čistog review-a: checkpoint 1 sa Janom; reviewer daje 5 do 10 redova objašnjenja (§8.2).
 
@@ -304,7 +319,7 @@ Rezerva prolazi istu proveru. Ako ostane manje od 8 parova, pita se Jana.
 - **Parovi.** Bar 5 parova, iz tabele grešaka agenata u `00-init/task.md` (odeljak „2. Air kao osnova…"). Čipovi su reči do 6 znakova (odluka lead-a). Sličice neprijatelja su sa spiska; `robot` je slobodan.
 - **Izvori.** Za svaku tvrdnju o Air-u ciljana provera zvanične dokumentacije. Adresa i datum čitanja idu u `content/air/IZVORI.md`. Tvrdnja bez izvora ne ulazi.
 - **Provera.** `check-pack.mjs` važi i za ovaj paket.
-- **Redosled.** Tabela parova i izvori se pišu posle checkpoint-a 1. Faza ima svoj review (`Opseg: faza 2`). Ako vreme ne stigne, faza se seče po redu sečenja iz taska 00.
+- **Redosled.** Tabela parova i izvori se pišu posle checkpoint-a 1. Faza ima svoj review (`Opseg: faza 2`). Ako vreme ne stigne, faza se seče po redu sečenja iz taska 00. Ako bude tesno, o sečenju se odlučuje u 08:00 (`decisions.md`, 05:17).
 
 ### Završno
 
@@ -313,10 +328,10 @@ Završni review pokriva oba paketa i kriterijum 5: igra taska 05 učitava `conte
 ### Otvoreni rizici
 
 1. Protivprimer za neku zamku (glavni rizik). Proveravaju ga `challenge` i review.
-2. Par 8 meri vreme, pa na sporom računaru može da padne bez razloga. Razlika je dvostruka (300 prema 600 ms), a pragovi su 500 i 550 ms. Ako padne kod Gemini-ja, čekanja se produže na 600 ms.
-3. Kompajler kod Jane je druge verzije. To se beleži, a razlika u ishodu zadržava par.
-4. Kad se task 02 zatvori, mogu da se promene imena sličica ili granice. Tada se ponovo pokreće `check-pack.mjs`.
-5. Da li na Janinom računaru postoji Node, za `run.mjs` i `check-pack.mjs`: unknown. Pita se pre review-a, ako Gemini to ne može da vidi sam.
+2. ~~Par 8 meri vreme~~ — zatvoren (C4): par 8 proverava redosled ispisa.
+3. Kompajler kod Jane je druge verzije: 2.4.0, a kod lead-a 2.4.10. To se beleži, a razlika u ishodu zadržava par.
+4. ~~Promene u tasku 02~~ — zatvoren: task 02 je u `main` (`e9f4f8b`), imena sličica i granice su iste.
+5. ~~Node na Janinom računaru~~ — zatvoren (C2): Node v26.13.0.
 6. Kompajler u poruci za `sealed` sam predlaže `else`. Pravilo „`else` sakriva buduće slučajeve" je tvrdnja o dobroj praksi, a ne o kompajleru. Gemini proverava da li je `why` za `else` tačan.
 
 ---
@@ -337,7 +352,7 @@ Ishod:
 
 ```
 Granica rizika: paket Kotlin ide tasku 05 i pred ljude iz JetBrains-a.
-Šta mora da važi: svih 35 fajlova daje očekivan ishod i kod lead-a i kod Gemini-ja (Janin računar, drugi kompajler); check-pack.mjs prolazi; Gemini nije našao protivprimer po pravilu iz plana; nigde se ne pominje Java.
+Šta mora da važi: svih 35 fajlova daje očekivan ishod i kod lead-a (kotlinc 2.4.10) i kod Gemini-ja (Janin računar, kotlinc 2.4.0); check-pack.mjs prolazi; Gemini nije našao protivprimer po pravilu iz plana; nigde se ne pominje Java.
 Oracle / provera: run.mjs i REZULTAT.md (obe verzije kompajlera), check-pack.mjs, review faze 1.
 Uslov za stop ili rollback: par koji ne prođe ispada. Ako ostane manje od 8 parova, ulazi rezerva; ako ni ona ne prođe, pita se Jana.
 Ishod: —
@@ -367,10 +382,16 @@ Ishod: —
 
 ## Review
 
-Opseg: završni | faza N *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: faza 1 *(samo završni review zatvara task; krugovi se broje unutar opsega)*
 Review krug: 1
 Fokus:
-Prepravka materijalna: da | ne
+1. **Tačnost, protivprimeri.** Za svaku zamku i svaki pravi čip u `content/kotlin.json`, protivprimer po pravilu iz plana („Pravilo za protivprimer"). Posebno par 4, koji je posle C1 nov: `twins differ`, `data`, zamke `==` i `===`.
+2. **Ponovno pokretanje na Janinom računaru.** Grana `task/08-sadrzaj`, commit `1c4f6fc`. Iz korena repoa pokrenuti `node content/kotlin/proof/run.mjs --out <privremeni fajl van repoa>` (ne menja `REZULTAT.md` u repou), pa `node content/check-pack.mjs content/kotlin.json`. U `gemini-pass.md` upisati verziju kotlinc-a i Jave, zbir i svaki fajl koji se razlikuje od `REZULTAT.md` lead-a.
+3. **Da li fajl dokazuje tvrdnju sa ekrana.** Za svaki `why`: da li fajl zamke pokazuje baš to što `why` kaže, i da li se kod zamke od koda neprijatelja razlikuje samo za čip.
+4. **Granice iz ugovora i dizajna.** `docs/ugovor.md`, odeljak 9; `docs/dizajn.md`, odeljci 3 i 9. Da li `check-pack.mjs` proverava ono što tvrdi.
+
+Van opsega: paket „agenti i Air" (faza 2) i učitavanje u igri (kriterijum 5, završni review). Čitljivost u igri meri task 05.
+Prepravka materijalna: —
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
