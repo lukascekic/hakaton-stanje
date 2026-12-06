@@ -108,3 +108,35 @@ REVIEW_READY 06 krug 1
 `npm test -w server -w client` prošao je na Node-u 22.23.2 (113 server, 91 klijent). Probe iz nalaza izvedene su lokalno. Prednost za `apply 06` imaju usklađivanje regrutskog izveštaja i proveren povratak verzije sa zapisima v4. Nalazi A ostaju predmet zasebnog `confirm 06`.
 
 REVIEW_READY 06 krug 1
+
+## Confirm 06 — krug 2
+
+**Opseg** — završni. **Fokus** — nalazi iz poziva A i B i neposredne posledice izmena. Početak 6. decembra 2026. oko 08:19, do roka 11:15 oko 2 h 56 min. Zahtevi `ebbd279`, lokalni indeks `ff627ba`, kod `5c1612a`. Sandbox je blokirao `git pull` repoa stanja.
+
+| Nalaz | Ishod i dokaz |
+|---|---|
+| A1 — prepis sačuvane runde | **Zatvoren.** `submitRun` čuva prvo telo, a obnova preskače zamrznutu rundu koja već čeka slanje. Prošle su obe provere u `client/test/review06.test.ts`. |
+| A2 — promena paketa između pada i osvežavanja | **Otvoren, prosleđen tasku 05.** `frozenRun()` vraća stari paket, ali `client/src/main.ts:174–196` i dalje briše rundu zbog različitog heša tekućeg paketa. Ograničenje demoa na jedan paket uklanja taj konkretan okidač u demou. Za konačnu isporuku proveriti promenu paketa i osvežavanje posle spajanja popravke iz 05. |
+| A3 — redosled prve kasne runde | **Zatvoren.** Test prve runde tačno na granici prolazi. Događaj `hour_final` prethodi rundi, ima `winner: null` i ostaje jedini posle restarta. |
+| A4 — osvežavanje pre otvaranja poziva | **Zatvoren.** Proba obnove sa 404 ponavlja otvaranje pod istim ID-jem i nastavlja čekanje. |
+| A5 — sačuvani ishod izmene podešavanja | **Zatvoren za objavu i povratak između revizija sa `requested`.** Isti zahtev prihvaćen na `5c1612a` na istom volumenu vratio je originalno telo na `6b7cfd8`. Za stariji zapis bez `requested` normalizovano telo i dalje ne pokazuje koji je prekidač prvobitno tražen. To ograničenje treba evidentirati za stare zapise. |
+| A6 — odbijena brava | **Zatvoren.** Testovi pokrivaju dobijenu bravu, odbijanje, odsustvo brave i neuspešan trajni upis. |
+| A7 — ime i sakrivanje igrača samo sa kule | **Delimično; deo osporen.** HTTP putanja za sakrivanje prihvata igrača sa kule kad dobije njegov ID. `GET /api/op/players` i dalje nudi samo igrače sa rundom (`server/src/routes/op.ts:124–152`), pa operater takvog igrača kroz panel još ne može da izabere. Prolazan položaj može ostati van baze, a ugovor ipak može posebno odrediti kada se pamti prvo ime. Sadašnji §2 i dalje navodi prvi položaj; tu odluku treba uskladiti. |
+| B1 — izveštaj regruta sa više od 900 poteza | **Zatvoren na trenutnoj verziji.** Lokalno ponovljeni izveštaj od 901 poteza vratio je 200, kao i test sa 990 poteza. Povratak na prethodni image ima užu granicu, C1. |
+| B2 — odbijanje i brisanje runde posle povratka | **Delimično zatvoren.** Klijentski test potvrđuje da 400 od starijeg ugovora ostavlja rundu za ponovno slanje. Lokalno sam prihvatio rundu sa 7.000 poteza na `5c1612a`, pokrenuo `6b7cfd8` na istom volumenu i dobio prvobitni odgovor 200. Sačuvana podešavanja takođe se vraćaju. Putanja `ready` i dalje odbija zapis prihvaćen u novoj verziji, C1. |
+| B3 — pad primene posle COMMIT-a | **Delimično zatvoren.** Novi test potvrđuje poziv obrade greške iz `applyEvent` / `applyHallEvent`. Prvobitna proba sa izuzetkom iz skladišta odmah posle COMMIT-a i dalje daje 503, zatim sačuvani 200 uz zastarelo čitanje do restarta, C2. |
+| B4 — ključevi u startup dnevniku | **Zatvoren za podešene tajne.** `startupLines` prikazuje samo poznate probne vrednosti. Prosleđene probne tajne nisu u ispisu koji test sastavlja. Produkcijsko pokretanje taj blok preskače. |
+
+### Nalazi za primenu
+
+1. **C1 · medium · nastalo prepravkom: da.** Predviđeni cilj povratka `6b7cfd8` i nova verzija obe šalju oznaku ugovora 4. Posle 200 na `5c1612a` za izveštaj regruta od 901 poteza, isti zahtev na `6b7cfd8` nad istim SQLite volumenom dobio je 400 `invalid`. Stara schema važi pre čitanja sačuvanog ishoda. Proba vraćanja tabele, runde i podešavanja zato pokazuje kompatibilnost samo tih putanja. **Akcija.** Za potvrdu povratka izabrati image koji prihvata isti regrutski zapis ili upisati da pri ovom povratku gusti regrutski izveštaji ne prolaze i predvideti postupak za prekinut tok. Ponoviti probu sa prvim slanjem i već prihvaćenim `ready`.
+
+2. **C2 · medium · nastalo prepravkom: ne.** `server/src/app.ts:59–68` poziva `store.append(e)` pre zaštite koja gasi proces. `EventStore.append` ima korak posle trajnog upisa a pre vraćanja događaja. Originalni lokalni test sa jednim izuzetkom na tom mestu opet je pokazao 503, potom 200 na ponovljenu komandu za promenu imena, `nick: null` pre restarta i novo ime tek posle restarta. **Akcija.** Obuhvatiti celu putanju od upisa do primene. Kada se utvrdi da je događaj već trajno zapisan, prekinuti rad ili obnoviti stanje pre narednog odgovora. Zadržati postojeću proveru greške primene i dodati prvobitnu grešku iz skladišta kao drugi slučaj.
+
+**Provere.** Na `5c1612a` prošlo je 116 serverskih i 92 klijentska testa, kao i `npm run check`. Probe sa dve verzije i kontrolisanim izuzetkom izvršene su lokalno nad privremenim SQLite bazama. Ovo potvrđivanje ne daje ishod javne objave ili K-2 na dva telefona. Krug ostaje otvoren zbog A2, C1 i C2.
+
+**Dopuna na ponovljeni `confirm 06`, oko 08:26.** Udaljeni repo stanja na `acdaa48` ima istu karticu 06 i isti krug 2. Udaljena grana 06 je i dalje na `5c1612a`. Ponovljene probe na tom kodu daju isti rezultat: `ready` sa 901 potezom pri vraćanju na `6b7cfd8` dobija 400 (C1); izuzetak posle COMMIT-a daje 503, posle kog sačuvani 200 i zastarelo čitanje ostaju neusaglašeni do restarta (C2).
+
+**A2 je popravljen u kodu taska 05.** U udaljenoj reviziji `845e899`, `client/src/main.ts:175–200` koristi `frozen.pack` i pri nastavku i pri završnom replay-u. Ako sačuvani paket nedostaje, koristi trenutni samo kad mu se heš poklapa. To zatvara stari uslov odbacivanja pri promeni paketa na istoj verziji simulacije. Popravka još nije na grani 06, a ponašanje posle spajanja nije provereno u browseru. Krug 2 zato ostaje otvoren; sledeća obrada je `apply 06`.
+
+CONFIRM_READY 06 krug 2
