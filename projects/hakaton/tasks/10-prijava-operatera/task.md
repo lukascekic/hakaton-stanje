@@ -1,25 +1,17 @@
-## Za Luku — 2026-12-06 10:10 (task vodi kaludev)
+## Za Luku — 2026-12-06 10:22 (task vodi kaludev)
 
-**Odlučio lead (lako se vraća; detalji u `claude-pass.md`, „obrada `challenge 10`"):** GPT je dao 5 high i 2 medium nalaza i sve je primenjeno, osim granice prijava po adresi: server ne vidi pravu adresu klijenta, pa ostaje jedna zajednička granica. Najvažnije izmene:
-- iPad prima samo linkove napravljene u panelu;
-- pre objave se u `.env` upisuje svež `DISPLAY_KEY`;
-- vlasnik se upisuje jednom, a ako se `OWNER_EMAIL` kasnije promeni, server ne startuje.
+**Odlučio lead (lako se vraća):** server, alati i dokumentacija su jedan commit, `337c95f` na grani `task/10-prijava-operatera`, poslat na GitHub. Test-vrednosti za Google tajnu počinju sa `example`, pa ih sken tajni ne prijavljuje; zato je pet lokalnih commit-a, pre slanja, spojeno u jedan.
 
-Stanje: izrada je u toku na grani `task/10-prijava-operatera`.
-Od poslednjeg puta: tvoji odgovori, oko 10:05:
-- ključ alata sme samo da čita;
-- admini moraju da imaju Gmail ili Workspace adresu;
-- K1: server vidi Google (400);
-- K2 je gotov.
+Stanje: izrada. Server je gotov: 145/145 testova, među njima 25 novih za prijavu. Panel i tablet su u izradi.
+Od poslednjeg puta: K4, lokalni deo, je prošao. `tools/rollback.mjs`: v4 (`bda9d47`) → v5 (podešavanja, sakrivanje i nadimak, sve 200, uz razvojnu prijavu) → v4 opet startuje i vidi iste runde, tabelu i podešavanja.
 
 Pitanja (doslovno): nema.
-**Za tebe:**
-- Ne menjaj granu u folderu `hakaton-jetbrains-2026` dok izrada traje.
-- Javi da li je Google klijent u statusu „Testing" ili „In production". U „Testing" svakog admina moraš da dodaš i kao test korisnika u Google Console.
-- Kad server i panel budu gotovi, zvaću te za K3: pravu prijavu lokalno, sa tvojim Google nalogom i nalogom drugog člana.
+**Za tebe, kad javim da je panel gotov (K3):** u folderu `hakaton-jetbrains-2026`, na grani `task/10-prijava-operatera`, sa Google vrednostima u ljusci:
+`DATA_DIR=./data-k3 GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… OWNER_EMAIL=tvoja@gmail.com npm start`
+Zatim `http://localhost:8080/operator/` → Sign in with Google; dodaj drugog člana; on se prijavi; probaj i nalog koji nije na spisku.
 Odluke: —
 Posle tvog odgovora: —
-Sledeća kapija: još nema. Kad izrada i K3–K4 budu gotovi: `review 10` → GPT (Sol).
+Sledeća kapija: još nema. Posle K3: `review 10` → GPT (Sol).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -330,7 +322,7 @@ Granica rizika: K4 — vraćanje verzije na kopiji pravih podataka
 Šta mora da važi: v4 → v5 → v4 nad kopijom iz `node deploy/pull-backup.mjs`: v5 startuje i čita sve događaje; posle povratka v4 startuje sa istim .env (OPERATOR_KEY je tu) i panel v4 radi sa ključem; izvoz je isti na obe verzije; sa svežim DISPLAY_KEY stari link ne važi
 Oracle / provera: lokalno pokretanje oba commit-a nad istim DATA_DIR, poređenje `GET /api/op/export`
 Uslov za stop ili rollback: v4 ne startuje ili izvoz nije isti → nema objave
-Ishod:
+Ishod: lokalni deo prošao 10:20 (`tools/rollback.mjs --old` sa izgradnjom `bda9d47`: upisi u v5 200, v4 opet startuje, iste runde, tabela i podešavanja, `pass: true`). Ostaje na serveru: automatski i ručni povratak sa svežim `DISPLAY_KEY` (K5).
 ```
 
 ```
