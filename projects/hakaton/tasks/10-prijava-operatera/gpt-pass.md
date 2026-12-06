@@ -106,3 +106,17 @@ Provera plana iz `53f93a4`, prema odobrenom okviru i kodu `origin/main` `bda9d47
 **Za sintezu lead-a.** N1 prihvatljiv uz jednu opozivu putanju u v5 i proveru oba povratka. N2 prihvatljiv kao inicijalni unos trajnog vlasnika. N3 traži uži odgovor i eksplicitnu odluku o izuzetku ako Bearer ostaje na putanjama panela. Otvoreni high nalazi traže izmenu plana pre izrade relevantnog dela.
 
 CHALLENGE_READY 10
+
+## Review 10 — krug 1
+
+**Poziv A, opseg završni.** Fokus: ugovor v5, odeljci 7, 8 i 8a, pristup pre sačuvanog ishoda, samo čitanje za mašinski ključ i linkovi samo za admine. Zahtev `2bf8eb6`, kod `a788f34`. Do predaje u 11:15 ostalo je oko 39 min na početku pregleda (10:36 CET).
+
+**A1 · Medium · Mašinske GET putanje upisuju događaj u bazu po isteku sata.** Odeljak 8 i odluka člana ograničavaju `OPERATOR_KEY` na čitanje. I `GET /api/op/state` i `GET /api/op/export` posle autentikacije pozivaju `closeHours` (`server/src/routes/opState.ts:17`, `server/src/routes/op.ts:160`), koji upisuje `hour_final` (`server/src/table.ts:62–68`). Dve nezavisne provere sa jednim prihvaćenim rezultatom i satom postavljenim na `hourBoundary` potvrđuju da mašinski GET vraća 200 i kao prvi poziv dodaje `hour_final`. Klijent ne bira vreme ni pobednika, pa je uticaj kršenje obećanja o čitanju, a ne pravo na operatersku komandu. **Predložena akcija.** Razdvojiti mašinsko čitanje od trajnog zatvaranja sata ili sa članom eksplicitno ugovoriti da ova čitanja smeju da materijalizuju dospeli događaj. U prvom slučaju sačuvati invarijantu odeljka 12 da `hour_final` prethodi sledećem upisu i uskladiti prikaz pobednika sa stvarnim stanjem. U drugom slučaju dokumentovati izuzetak i prilagoditi test odobrenom ugovoru.
+
+**A2 · Medium · Opšti redosled obrade i odeljak o izvozu još opisuju v4 pristup.** `docs/ugovor.md:57` kaže da se pristup operaterskoj komandi proverava ključem. `docs/ugovor.md:692` za izvoz navodi samo ključ operatera. Odeljak 8 i kod traže sesiju za komande i prihvataju sesiju ili mašinski ključ za izvoz. Implementer koji prati opšti redosled bi zato pogrešno autentikovao komandu. **Predložena akcija.** Na oba mesta uputiti na §8 i izričito reći da se provera važeće admin sesije obavlja pre traženja sačuvanog ishoda, uz dva važeća načina pristupa izvozu.
+
+**Provereno u ovom pozivu.** Sačuvani ishod komande ostaje iza provere pristupa. Mašinski odgovor za stanje ima `tabletUrl: null` i izostavlja `tabletLinks` i `me`. Postojeći testovi proveravaju da mašinski ključ ne prolazi na komandama i da obrisani admin ne može da pročita sačuvan ishod. Ugovor o opozivu linka odgovara proveri aktivnog linka na serveru i tome da tablet briše snimak na 401.
+
+**Adversarial testovi.** Dve parametrizovane provere su u lokalnoj izmeni `server/test/access.api.test.ts:417` u repou koda. `npm test --workspace @hakaton/server -- access.api.test.ts` daje 25 prolaza i dva očekivana pada na A1. Testove preuzima lead uz odluku za A1. Poziv B za podatke i bezbednost je zasebna provera istog kruga.
+
+REVIEW_READY 10 krug 1
