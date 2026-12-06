@@ -1,26 +1,33 @@
-## Za Luku — 2026-12-06 01:07 (task vodi Luka)
+## Za Luku — 2026-12-06 01:22 (task vodi Luka)
 
-**Do roka: 10 h 53 min.** Granica ovog taska je 02:00; ako falsifier i dva pregleda idu bez zastoja, task se završava oko 02:00 do 02:15.
+**Do roka: 10 h 38 min.** Granica ovog taska je 02:00; uz dva pregleda bez zastoja task se završava oko 02:00 do 02:15.
 
 **Odlučio Luka: stack je TypeScript** („Biram typescript", 00:50, chat). Za task 03 to znači Node u Docker kontejneru.
 
 **Odlučio lead (lako se vraća):**
 
 - Prema tasku 03: jedan proces, jedan HTTP port, jedan folder podataka, podešavanje kroz promenljive okruženja, TLS ostaje proxy-ju, Docker kontejner koji se sam vraća posle pada.
-- Čuvanje stanja: jedna SQLite tabela događaja u koju se samo dodaje. Promenio sam stav sa dnevnika u fajlu, zbog GPT-ove izvršene probe; razlog je u sintezi.
-- Stare verzije: paket i podešavanja server čuva sve; rundu sa drugom verzijom koda simulacije odbija sa razlogom.
+- Čuvanje stanja: jedna SQLite tabela događaja u koju se samo dodaje.
+- Runda sa starom verzijom simulacije, od pre reseta ili zakasnela se ne odbija: potvrđuje se, ali ne ulazi na tabelu. Ovo je izmena posle falsifier-a; ranije se odbijala.
+- Rezervni režim provere: dok traje, na tabeli su svi rezultati, uz oznaku da tabela nije proverena. Tu odstupam od GPT-ove preporuke; razlog je u `claude-pass.md`.
 
-Stanje: `building` — oba nacrta su gotova: `docs/arhitektura.md` i `docs/ugovor.md`. Čeka se falsifier nad arhitekturom.
-Od poslednjeg puta: Sinteza dve preporuke je u `claude-pass.md`, „Sinteza — 01"; materijalnog neslaganja posle nje nema. · Ciljana provera dokumentacije za Safari, sa datumima, je u arhitekturi. · Napisan je ugovor: sve putanje sa primerima, greške, prelazi stanja, format paketa. · Četiri zapisa u `decisions.md`. · Grana `task/01-arhitektura`, commit `a88d27a`.
+Stanje: `review` — falsifier je obrađen, oba dokumenta su spremna za pregled.
+Od poslednjeg puta: GPT-ov falsifier je dao šest nalaza. Svi su primenjeni, šesti uz jednu izmenu (`claude-pass.md`, „Odgovor na falsifier — 01"). · Najkrupnije: runda se posle objave više ne gubi; svaka komanda ima svoj ključ na telefonu; granice poteza i veličine zahteva su usklađene. · Grana `task/01-arhitektura`, commit `387b262`.
 
-Pitanja (doslovno): nema.
+Pitanja (doslovno):
 
-Odluke: nema novih za tebe. Ako želiš GPT-ov odgovor na promenu stava o čuvanju stanja pre pregleda, to je jedan kratak poziv; inače je vidi u falsifier-u i u pregledu.
+10. [GPT] **Odluka za Luku:** da li je „jednom po sačuvanom profilu browsera“ prihvatljiva zamena za „jednom po uređaju“? Preporučujem užu tvrdnju. Njeno prihvatanje još nije zabeleženo.
 
-Za demo (pravilo 4): dva stvarna primera poređenja dva agenta, oba u `claude-pass.md`. U framing diff-u deo „Odluke koje je video samo GPT". U sintezi lead menja stav o čuvanju stanja, jer je GPT izvršio probu, a lead nije. Ako ova sesija teče u Air-u, sačuvaj slike.
+Slažem se sa preporukom. Browser ne može da dokaže koji je uređaj, pa jača garancija nije izvodljiva bez prepoznavanja uređaja. Dokumenti već nose užu tvrdnju. Odgovor ne zadržava pregled.
 
-Posle tvog odgovora: —
-Sledeća kapija: `falsify 01` → GPT (Astra); šta čita piše u odeljku „Plan". Kad `gpt-pass.md` završi sa `FALSIFY_READY 01`: `continue 01` → Claude (Fable). Posle toga idu dva pregleda kod GPT-a. Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research.
+Odluke: nema drugih.
+
+**Treba od tebe, uporedo sa pregledom (kriterijum 6):** pošalji Jani i kaludev-u ugovor: `https://github.com/lukascekic/hakaton-jetbrains-2026/blob/task/01-arhitektura/docs/ugovor.md`. Tabela na vrhu kaže šta ko čita. Svako potvrđuje jednom rečenicom da po njemu može da radi svoj deo; odgovore mi prenesi doslovno.
+
+Za demo (pravilo 4): tri stvarna primera poređenja dva agenta, sva u `claude-pass.md`. Framing diff, deo „Odluke koje je video samo GPT". Sinteza, gde lead menja stav jer je GPT izvršio probu. Odgovor na falsifier, nalaz 5: GPT je izmerio da granice koje je lead napisao ne staju jedna u drugu. Ako ova sesija teče u Air-u, sačuvaj slike.
+
+Posle tvog odgovora: upisujem odgovor na pitanje 10 i potvrde članova u `apply 01`.
+Sledeća kapija: `review 01, poziv A` → GPT (Astra), pa `review 01, poziv B` → GPT (Astra), jedan za drugim; šta koji čita piše u odeljku „Review". Zatim `apply 01` → Claude (Fable). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -29,7 +36,7 @@ Sledeća kapija: `falsify 01` → GPT (Astra); šta čita piše u odeljku „Pla
 # Task: 01-arhitektura
 
 **Tip:** research/decision
-**Status:** building
+**Status:** review
 **Oznaka:** Deep — okidači: više razumnih alternativa (stack sa proverom rezultata, čuvanje stanja; oba pass-a) · istovremeni zahtevi i stanje koje mora da preživi restart (oba) · ugovor koji koriste svi taskovi izrade, veliki domet (oba) · sveže spoljno znanje o Safari-ju na iPhone-u i iPad-u (oba) · bezbednost: pravila poverenja za javni unos rezultata i oživljavanje, ključ operatera (GPT; Claude u uskom obliku) · slab oracle i kasni signal: nemamo iPhone ni iPad (Claude; GPT traži prvi prolaz na uređaju). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -40,7 +47,7 @@ Sledeća kapija: `falsify 01` → GPT (Astra); šta čita piše u odeljku „Pla
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** oba nacrta su na grani `task/01-arhitektura` (`a88d27a`), odluke su zapisane. `falsify 01` → GPT (Astra). Zatim `continue 01` → Claude (Fable): nalazi falsifier-a se primenjuju ili osporavaju, pa `review 01` → GPT, dva poziva: ugovor i invarijante; bezbednost i ispravnost podataka. Stack je TypeScript (Lukina odluka, 00:50).
+**Next step:** falsifier je obrađen (`387b262`). `review 01, poziv A`, pa `review 01, poziv B` → GPT (Astra); opseg i fokusi su u odeljku „Review". Zatim `apply 01` → Claude (Fable). Otvoreno: Lukin odgovor na pitanje 10 i potvrde Jane i kaludev-a (kriterijum 6). Stack je TypeScript (Lukina odluka, 00:50).
 
 ### Aktivirani elementi
 
@@ -53,7 +60,7 @@ Sledeća kapija: `falsify 01` → GPT (Astra); šta čita piše u odeljku „Pla
 | `recommend 01`: nezavisne preporuke oba modela, pa sinteza lead-a. Obim: provera rezultata zajedno sa stack-om; čuvanje stanja | okidač: više razumnih alternativa (oba pass-a) | da — 2026-12-06 00:54; sinteza u `claude-pass.md` |
 | Unakrsno ispitivanje, samo o tački neslaganja | događaj: materijalno neslaganje u sintezi | n/a — uslov nije aktiviran: lead je promenio stav o čuvanju stanja, pa materijalnog neslaganja nema (sinteza, tačke 1 i 2) |
 | Ciljana provera zvanične dokumentacije, sa datumom stranice: service worker, Wake Lock i čuvanje podataka u Safari-ju na iPhone-u i iPad-u; ugrađeni SQLite, ako se bira | okidač: sveže spoljno znanje (oba pass-a); kriterijum 4 | da — 2026-12-06; tabela sa datumima u `docs/arhitektura.md`. `node:sqlite`: „release candidate" u Node-u 24 |
-| Falsifier u zasebnom pozivu, `falsify 01` → GPT. Predmet: nacrt `docs/arhitektura.md`, jer je on plan za taskove 04 do 08. Teče dok lead piše ugovor (Lukina odluka B, opcija 2) | okidači: bezbednost (GPT; Claude u uskom obliku) i istovremeni zahtevi (oba) | |
+| Falsifier u zasebnom pozivu, `falsify 01` → GPT. Predmet: nacrt `docs/arhitektura.md`, jer je on plan za taskove 04 do 08. Teče dok lead piše ugovor (Lukina odluka B, opcija 2) | okidači: bezbednost (GPT; Claude u uskom obliku) i istovremeni zahtevi (oba) | da — 2026-12-06 01:15; šest nalaza, svi primenjeni, šesti uz izmenu; `claude-pass.md`, „Odgovor na falsifier — 01"; commit koda `387b262` |
 | Pregled sa fokusom na ugovor i invarijante, uz probu „lažni server i lažni klijent samo iz ugovora" | okidač: ugovor u upotrebi, veliki domet (oba pass-a); kriterijum 2 | |
 | Pregled sa fokusom na bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba), bezbednost (GPT) | |
 | Kapija puštanja: ugovor se zaključava i javlja taskovima izrade tek posle čistog završnog pregleda | okidači: ugovor u upotrebi, istovremeni zahtevi, bezbednost | |
@@ -167,10 +174,29 @@ Ishod:
 
 ## Review
 
-Opseg: završni | faza N *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: završni
 Review krug: 1
-Fokus:
-Prepravka materijalna: da | ne
+Fokus: dva fokusa u dva zasebna poziva, jedan za drugim. Oba pišu u `gpt-pass.md`, pa ne idu uporedo. Lukina poruka imenuje poziv.
+Prepravka materijalna: n/a — prvi krug
+
+**Šta se čita.** Repo `hakaton`, grana `task/01-arhitektura`, commit `387b262`: `docs/ugovor.md` i `docs/arhitektura.md`. Na Lukinom laptopu: `C:\Users\Luka\hakaton-wt\01-arhitektura\docs\`. Sa drugog računara: `git fetch origin`, pa `git show origin/task/01-arhitektura:docs/ugovor.md`. Uz to `task.md`: acceptance kriterijumi, `Deferred`, `Relayed human input`. Odgovor lead-a na falsifier je u `claude-pass.md`, „Odgovor na falsifier — 01".
+
+**Poziv A — ugovor i invarijante.** Zaglavlje u pass fajlu: `## Review 01 — krug 1, poziv A`.
+
+1. Proba iz kriterijuma 2. Samo iz `docs/ugovor.md`, bez arhitekture, skiciraj lažni server i lažnog klijenta. Zapiši svako mesto gde ti nešto fali ili si morao da pretpostaviš. Kriterijum traži da ta lista bude prazna.
+2. Invarijante I1 do I10 iz arhitekture protiv ugovora: postoji li putanja, odgovor ili redosled koji neku od njih krši.
+3. Kriterijumi 1, 3, 4 i 5 iz intake-a.
+
+**Poziv B — bezbednost i ispravnost podataka.** Zaglavlje: `## Review 01 — krug 1, poziv B`.
+
+1. Prelazi stanja i dozvole: odeljak 6 ugovora, tabela „Šta se kada troši".
+2. Istovremeni zahtevi, ponovljena isporuka i restart: odeljak 3 arhitekture, odeljak 1 ugovora.
+3. Zloupotreba, ključevi i nadimak: odeljak 8 arhitekture; odeljci 7 i 8 ugovora.
+4. Odstupanje lead-a od preporuke u nalazu 6 falsifier-a: da li pravilo za tabelu u rezervnom režimu drži.
+
+**Nije predmet pregleda:** kod, jer ga ovaj task nema · pravila igre i izgled (task 02) · podešavanje servera (task 03). Kriterijum 6, potvrda Jane i kaludev-a, ide uporedo i van pregleda.
+
+Svaki poziv završava redom `REVIEW_READY 01 krug 1`.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 

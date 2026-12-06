@@ -413,3 +413,26 @@ Posle tačaka 1 i 2 materijalnog neslaganja nema, pa unakrsno ispitivanje nije a
 | Koliko traje trajni upis na kaludev-ovom disku | merenje u skripti opterećenja | task 06 |
 | Koliko traje ponavljanje najduže runde pod opterećenjem | ista skripta | task 06 |
 | Ponašanje na iPhone-u | nema uređaja; zvanična dokumentacija sa datumom (kriterijum 4) i Safari na Mac mini-ju | ovaj task i task 04 |
+
+---
+
+## Odgovor na falsifier — 01
+
+*`continue 01`, 2026-12-06 01:15. Do roka je ostalo 10 h 45 min. Verzija zahteva: `67bc64c`. `gpt-pass.md` ima `FALSIFY_READY 01`. Nalazi su primenjeni na oba dokumenta; commit koda `387b262`, grana `task/01-arhitektura`.*
+
+Svih šest nalaza ima osnova. Pet primenjujem u celini, a šesti uz jednu izmenu koju obrazlažem.
+
+| # | Nalaz (težina po GPT-u) | Odluka | Šta je promenjeno |
+|---|---|---|---|
+| 1 | Runda bez mreže prelazi preko objave ili reseta (visok) | **Primenjeno** | Sačuvan ishod se vraća pre svake provere po trenutnim pravilima. Runda sa starom verzijom simulacije, od pre reseta ili zakasnela se više ne odbija: potvrđuje se i zapisuje, a polje `why` kaže zašto nije na tabeli. Opis runde nosi broj događaja `epoch`, pod potpisom. Nova invarijanta I10: potvrda i mesto na tabeli su odvojeni. Nova provera P7 |
+| 2 | Dve različite komande potroše istu dozvolu (visok) | **Primenjeno** | Zapisano je koji prelaz troši koje pravo, i da prihvatanje runde i potrošnja dozvole stoje u jednom događaju. P2 dobija dva regruta za isti poziv i dve runde sa istom dozvolom. P3 dobija kontrolisano gašenje posle upisa, a pre izmene memorije (`FAULT_EXIT_AFTER_COMMIT`). Zamena mesta čuvanja mora da prenese događaje i prođe P2 i P3 |
+| 3 | „Isti uređaj" je više nego što server zna (visok) | **Primenjeno u tekstu; odluka je Lukina** | Oba dokumenta sada kažu „jednom po sačuvanom identitetu, to jest po profilu browsera". Lukino prihvatanje uže tvrdnje nije zabeleženo, pa je to pitanje 10 na kartici. Mehanizam se ne menja kako god odgovorio: jače od toga browser ne može bez prepoznavanja uređaja |
+| 4 | Telefon izgubi završenu rundu pre potvrde (visok) | **Primenjeno** | Svaka komanda ima svoj ključ u čuvanju telefona; zajedničke liste nema. 408 se ponavlja. Dodao sam i srodan slučaj koji nalaz ne navodi: odgovor bez našeg zaglavlja, na primer sa stranice za prijavu na Wi-Fi, telefon tretira kao grešku mreže, i kad je status 200. P4 dobija dve kartice i 408 |
+| 5 | Duga runda ne staje u zahtev (srednji) | **Primenjeno** | GPT je izmerio 70.148 bajtova za 6.000 poteza, a granica je bila 64 KB uz dozvoljenih 20.000 poteza. Moje granice su bile nespojive. Sada: najviše 6.000 poteza, zahtev do 128 KB, najgori slučaj 96 KB. Snimač poteza završava rundu na granici, pa ne postoji završena runda koja ne može da se pošalje. P1 dobija najdužu rundu sa najgušćim potezima |
+| 6 | Rezervni režim menja značenje rezultata (visok za tabelu sa nagradama) | **Primenjeno, uz izmenu** | Način provere (`replay` ili `bounds`) se pamti uz svaki rezultat i preživljava restart. U režimu `replay` na tabeli su samo ponovljene runde, pa rezultati iz rezervnog režima silaze sa tabele čim se režim vrati. P6 dobija rundu pre, tokom i posle promene režima |
+
+**Gde odstupam od preporuke u nalazu 6.** GPT preporučuje da rezultati iz rezervnog režima ostanu van tabele dok ih server ponovo ne proveri. To ne primenjujem za vreme dok rezervni režim traje. Razlog: taj režim postoji samo za slučaj da se simulacija razilazi i da je ne možemo popraviti pre demoa. Ako tada na tabelu ne ulazi ništa, tabela je prazna i rezerva ne služi ničemu. Umesto toga pravilo je jedno i zapisano: u režimu `lenient` na tabeli su svi rezultati, a stranica za iPad i panel operatera pokazuju da tabela nije proverena. Mešanje bez oznake, na koje nalaz upozorava, time je isključeno. Ako pregled ovo ne prihvati, alternativa je prazna tabela u rezervnom režimu.
+
+**Šta nisam primenio iz nalaza 1.** GPT nudi i čuvanje prethodne verzije simulacije tokom dogovorenog roka. Ne uvodim ga: runda se sada ne gubi ni bez toga, a jedino što gubi je mesto na tabeli, i to samo oko objave.
+
+**Za demo (pravilo 4).** Nalaz 5 je čist primer: jedan agent je napisao granice, drugi ih je izmerio i pokazao da ne staju jedna u drugu.
