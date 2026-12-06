@@ -106,3 +106,97 @@ Zajedničke pretpostavke koje nijedan nije dokazao:
 2. **Da ovlašćena osoba postoji i može da se pozove tokom smene.** Za demo je to kaludev. Za pravi štand JetBrains-a: `unknown`.
 3. **Da više osoba radi na panelu.** Za demo je to proverljivo: na demou je jedan uređaj, MacBook (`decisions.md`, task 07, tačka 4). Ni nalozi po osobi ni oduzimanje pristupa jednoj osobi zato ne menjaju ništa što se u demou vidi. Za pravi štand: `unknown`.
 4. **Da netehnički član na čistom uređaju završi svoj deo za manje od 2 minuta** (Janina granica za panel, task 07). Ne može da se izračuna pre izrade, nego samo izmeriti; ide u checkpoint „prva stvarna upotreba".
+
+## Preporuka — 10
+
+*Claude (Opus 5.5), 2026-12-06 09:39, nad intake-om koji je kaludev odobrio oko 09:25. GPT-ova preporuka nije otvorena. Kod: `origin/main` `bda9d47`.*
+
+**Ukratko:** najmanje izmena uz pun okvir. Prijava ide serverskim Google tokom sa kodom. Prvi admin je imejl iz `.env`. Admini su događaji. Prijava je potpisan žeton koji panel šalje kao i danas, kao `Authorization: Bearer`. Link za iPad se izvodi iz `EVENT_SECRET` i ID-ja linka. `OPERATOR_KEY` ostaje samo za alate i za vraćanje verzije. Detalji su po odlukama ispod.
+
+### D1. Prvi admin
+
+| Alternativa | Za | Protiv |
+|---|---|---|
+| **A1 — `OWNER_EMAIL` u `/srv/hakaton/.env` (preporuka)** | Nije tajna. kaludev je upiše jednom; on je jedini sa pristupom serveru. Vlasnik dolazi iz podešavanja, pa ga panel po konstrukciji ne može obrisati (kriterijum 3). Ostaje i posle reseta ili vraćanja podataka iz kopije | Imejl je lični podatak, ali je u `.env`, a ne u repou. Pogrešno upisan imejl znači da niko ne ulazi, a ispravka je ssh i restart (oko 1 min) |
+| A2 — komanda preko ssh-a koja upiše događaj „vlasnik" | Vlasnik je u tabeli događaja, kao i ostali admini | Treba nova komanda; „ne briše se" postaje posebno pravilo nad događajem |
+| A3 — jednokratni kod u dnevniku servera | Rešava i (b) | Član je izabrao (a). Više koda, plus stanje „kod iskorišćen" |
+
+### D2. Google tok
+
+| Alternativa | Za | Protiv |
+|---|---|---|
+| **B1 — serverski tok sa kodom (OIDC authorization code, sa `state`, PKCE i `nonce`) (preporuka)** | Radi kroz obična preusmeravanja u svakom browseru, pa i u Safari-ju na MacBook-u, jedinom uređaju na demou (`decisions.md`, task 07, tačka 4). U panelu nema Google skripte. ID token stiže direktno od Google-a preko TLS-a; po OIDC Core 1.0, §3.1.3.7, potpis tada sme da zameni TLS (nivo A, ali iz pamćenja: proverava `continue 10`). Server proverava `iss`, `aud`, `exp`, `nonce`, `email_verified` i imejl na spisku | Tajna klijenta u `.env` (tajna servera, dozvoljena po (a)). Adresa za povratak se upisuje u Google Console. Server mora da ima izlaz ka Google-u |
+| B2 — Google Identity Services (dugme u panelu, ID token iz browsera) | Nema tajne klijenta ni adrese za povratak | Google skripta u panelu. Ponašanje popup-a i FedCM-a u Safari-ju se menjalo (sveže znanje, nivo 5). Potpis proveravamo sami, preko Google-ovih javnih ključeva (keš), ili uz novu zavisnost; i za to treba izlaz ka Google-u |
+| B3 — biblioteka (`openid-client`, `google-auth-library`) za B1 ili B2 | Manje našeg koda za proveru | Nova zavisnost, a server je do sada sve radio ugrađenim modulima. Može da bude izbor plana, ne menja preporuku |
+
+**Izlaz ka internetu:** mreža `hakaton-edge` je napravljena bez `--internal` (`03-server/task.md`, red 269), pa kontejner verovatno vidi Google. Na serveru to nije provereno (nivo 5) i ide u prvi checkpoint, `fetch` iz kontejnera. Bez izlaza padaju i B1 i B2.
+
+### D3. Gde stoje admini i prijava
+
+| Alternativa | Za | Protiv |
+|---|---|---|
+| **C1 — admini kao događaji `admin_added` / `admin_removed` (samo imejl); prijava je potpisan žeton bez stanja (preporuka)** | Važi I4. Stara verzija nepoznate događaje preskače (`server/src/state.ts`, `default: break`; provereno u kodu), pa vraćanje ne puca. Žeton: HMAC sa ključem izvedenim iz `EVENT_SECRET`, kao danas ključ prikaza; nosi imejl i rok, na primer 12 h. Server uz potpis proverava i da je imejl **i dalje** na spisku, pa brisanje admina važi odmah, i za ponovljenu komandu (kriterijumi 3 i 5, GPT-ov test). Restart ne odjavljuje (kriterijum 6). Od prijave ništa nije u bazi ni u izvozu (kriterijum 7) | Imejlovi ostaju u tabeli zauvek i idu u izvoz (iza prijave admina) i u kopije na kaludev-ovom laptopu. Pojedinačan žeton ne može da se opozove dok je admin na spisku, nego samo istekom ili brisanjem admina |
+| C2 — posebna tabela `admins` u istoj bazi, iz koje može da se briše | Imejl stvarno može da se obriše | Odstupa od I4 i od ostatka sistema; `tools/verify` i izvoz je ne vide |
+| C3 — svaka prijava kao događaj | Pojedinačan opoziv | Red u bazi po prijavi, više koda, a niko to nije tražio |
+
+`EVENT_SECRET` se ne menja dok događaj traje (`decisions.md`, task 01), pa žetoni i linkovi važe ceo događaj.
+
+### D4. Prijava u browseru i panel
+
+| Alternativa | Za | Protiv |
+|---|---|---|
+| **E1 — povratak na `/operator/#s=<žeton>`; panel ga skida iz adrese (`history.replaceState`), čuva gde danas čuva ključ i šalje ga kao `Authorization: Bearer` (preporuka)** | Put panela ostaje isti (`operator/src/main.ts`, `logic.ts`, `command.ts`): polje za ključ postaje dugme „Sign in with Google". Isti obrazac kao `#k=` za iPad. Ugovor, odeljak 8, menja samo šta je u `Bearer` | Žeton je u istoriji browsera dok ga `replaceState` ne skloni, a posle u `localStorage`, izložen XSS-u. To je isto kao današnji ključ, s tim što žeton ima rok i vezan je za admina |
+| E2 — kolačić `HttpOnly; Secure; SameSite` | Bolje protiv XSS-a | Menja svaku putanju panela. Traži razmišljanje o CSRF-u i o `SameSite` pri povratku sa Google-a. Više koda i testova |
+
+### D5. Alati i stari ključ
+
+| Alternativa | Za | Protiv |
+|---|---|---|
+| **F1 — server i dalje prima `OPERATOR_KEY` na `/api/op/*`, kao mašinski ključ; panel više nema polje za njega (preporuka)** | Alati, testovi i vraćanje na `bda9d47` rade bez izmene (kriterijumi 9 i 10). Ključ više ne dobija nijedan čovek | Ključ i dalje otvara panel ako procuri. **Uslov za gašenje** (GPT, sealed, odluka 4): posle događaja, ili kad vraćanje na `bda9d47` više nije potrebno, `OPERATOR_KEY` postaje opcion i briše se iz produkcije |
+| F2 — alati koriste žeton koji admin generiše | Nema stare tajne | Menja pet alata i testove, a vraćanje na `bda9d47` traži da ključ ionako ostane |
+
+### D6. Link za iPad
+
+| Alternativa | Za | Protiv |
+|---|---|---|
+| **G1 — ključ prikaza = HMAC(`EVENT_SECRET`, „display-key:" + ID linka); događaji `display_key_issued {id, label}` i `display_key_revoked {id}` (preporuka)** | Isto kao danas: današnji ključ je ID „v1" (`server/src/env.ts`, `deriveDisplayKey`), pa i njega admin opoziva kao svaki drugi. U bazi nema tajne. Panel uvek može ponovo da pokaže link i QR (`tabletUrl`, task 07). Opoziv važi odmah i preživljava restart i reset. `DISPLAY_KEY` iz `.env` ostaje hitna zamena | Otvoren ekran posle opoziva dobija 401 i piše „Display key not valid" (`tablet/src/view.ts`, red 317), ali zadržava poslednju sliku (`tablet/src/logic.ts`, red 84). Ako kriterijum 4 traži da slika nestane, treba mala izmena u `tablet/` |
+| G2 — nasumičan ključ, u bazi samo njegov heš | Ni izvod iz tajne | Link se vidi samo jednom, pa panel gubi stalni link i QR (task 07) |
+| G3 — nasumičan ključ, u bazi otvoreno | Jednostavno | Živi ključevi u izvozu i u kopijama |
+
+### D7. Lokalno, testovi, produkcija
+
+**H1 (preporuka).** Van produkcije, bez `GOOGLE_CLIENT_ID`, server pri startu ispiše razvojni link `http://localhost:8080/operator/#s=<žeton za dev@localhost>`, kao što danas ispiše link za iPad. `OWNER_EMAIL` je tada `dev@localhost`. Žeton potpisan razvojnim `EVENT_SECRET` u produkciji ne važi, jer je tajna druga. Produkcija ne startuje bez `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` i `OWNER_EMAIL`; objava tada sama vraća prethodnu verziju (`deploy/README.md`, „Svakodnevno"). Google tok se u testovima proverava lažnim Google serverom na `localhost`, bez mreže (kriterijum 8).
+
+**Rizici preporuke, ukupno.**
+1. Nema izlaza ka Google-u (D2).
+2. Google OAuth ekran za saglasnost u režimu „Testing" pušta samo test korisnike upisane u Console. Admin dodat u našem panelu se tada ne bi mogao prijaviti dok ga kaludev ne doda i tamo, ili dok aplikacija ne pređe u „In production". Za opsege `openid email` Google verifikacija, koliko znam, nije potrebna (nivo 5, iz pamćenja; proverava `continue 10`).
+3. Objava usred demoa menja panel: posle nje zapamćen ključ u panelu više ne postoji kao put, pa se admin prijavljuje preko Google-a. Objava zato ide van demoa, i to tek kad su sve tri vrednosti u `.env`.
+
+**Dokaz i nivo.** Tvrdnje o našem kodu su provereno čitanje `origin/main`. Tvrdnje o Google-u i OIDC-u su iz pamćenja, nivo 5 tamo gde ih nisam označio kao A, i sve idu u ciljanu proveru dokumentacije. Procena obima je nivo 5:
+
+| Deo | Procena |
+|---|---|
+| server: prijava, žeton, admini, linkovi, `env.ts` | 250–350 linija |
+| panel: dugme, `#s=`, lista admina, lista linkova | 100–150 linija |
+| ugovor v5, dokumentacija, testovi | — |
+| C2, E2 ili F2, umesto preporuke | +20–40 min po izboru |
+
+**Pretpostavke.**
+- Kontejner ima izlaz ka Google-u.
+- kaludev može da napravi OAuth klijent za `hakaton.autoservisx.rs` i `localhost:8080`.
+- Dovoljno je da se pristup jednom adminu oduzima brisanjem, bez odjave pojedinačnog uređaja.
+- Imejlovi admina u izvozu iza prijave i u kaludev-ovim kopijama su prihvatljivi.
+
+**Sigurnost:**
+- med za celinu;
+- high za F1, G1 i C1 (oslanjaju se na kod);
+- low do med za B1 naspram B2 (sveže znanje).
+
+**Šta bi promenilo preporuku.**
+- Kontejner nema izlaz ka internetu: Google prijava ne radi ni na jedan način. Tada član bira između pravila za izlaz na serveru i prijave bez Google-a.
+- Kriterijum 7 strogo traži da imejlovi ne idu u izvoz ni u kopije: C2.
+- Traži se odjava jednog uređaja dok admin ostaje: žeton dobija ID, plus događaj opoziva (C3).
+- Član ipak želi ključ kojim član štanda bez Google-a ulazi u panel: mehanizam iz G1 se proširuje na „ključ panela".
+- Dokumentacija pokaže da GIS pouzdano radi u Safari-ju i štedi vreme: B2.
+
+RECOMMEND_READY 10
