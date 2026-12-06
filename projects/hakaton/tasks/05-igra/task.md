@@ -1,6 +1,13 @@
-## Za Luku — 2026-12-06 07:28 (task vodi Luka)
+## Za Luku — 2026-12-06 07:56 (task vodi Luka)
 
-**Do roka (11:15): 3 h 47 min.** **Faza 1 je izgrađena i spojena** na grani `task/05-igra`, commit `e0a5d4c`: sva tri naloga, 05-1 (simulacija), 05-2 (igra na ekranu) i 05-3 (ekrani i sala). To je pre roka od 08:30.
+**Do roka (11:15): 3 h 19 min.** **Novo (07:55): popravljeno kašnjenje palca, po tvojoj odluci.** Uzrok je provereno pravilo iz ugovora v2 (tvoja odluka B u tasku 04): telefon je upisivao najviše jedan MOVE na 6 koraka, to jest jednom na 100 ms, da bi runda stala u 6000 poteza. Promena (ugovor v4, `63dd201` na `task/05-igra`):
+- MOVE se upisuje u svakom koraku, a granica je 36000 poteza;
+- telo runde sme da ima do 640 KB, a regrutov izveštaj do 32 KB (bilo je 16 KB, računato na „jedan MOVE na 6 koraka");
+- `SIM_VERSION` se ne menja.
+
+Svi testovi (273), lint, tipovi, build i poklapanje 12/12 prolaze. **Da bi stiglo na server:** grana `task/05-igra` sada sadrži celu granu taska 06 (`1d894e4`) plus ovu promenu, pa je za njih to premotavanje unapred. Lead taska 06 ili kaludev objavljuje `63dd201`. Telefon i server moraju da idu zajedno: stari server odbija runde duže od 6000 poteza.
+
+Ranije (07:28): **Faza 1 je izgrađena i spojena**. **Faza 1 je izgrađena i spojena** na grani `task/05-igra`, commit `e0a5d4c`: sva tri naloga, 05-1 (simulacija), 05-2 (igra na ekranu) i 05-3 (ekrani i sala). To je pre roka od 08:30.
 
 Provere na spojenoj grani prolaze: lint, `tsc`, svi testovi (simulacija 40/40, klijent 67/67) i build. Telefon i server daju isti rezultat i na rundama sa Air-om, nastavkom posle pada i najdužom rundom, u Chromium-u i WebKit-u (12/12). Bot koji pamti pogađa 47%, pa se kapije ne mogu proći napamet. Igrač koji ništa ne dira gubi rundu zbog roja za oko 19 s. Detalji su u checkpoint-u K-S.
 
@@ -399,7 +406,7 @@ Ishod:
 Opseg: faza 1 *(samo završni review zatvara task; krugovi se broje unutar opsega)*
 Review krug: 1
 Reviewer: Gemini (Neon), zamena za GPT
-Šta se pregleda: grana `task/05-igra`, commit `e0a5d4c`, u odnosu na `origin/main` `97ea51e`. To su nalozi 05-1, 05-2 i 05-3 i spajanje lead-a.
+Šta se pregleda: grana `task/05-igra`, commit `e0a5d4c`, u odnosu na `origin/main` `97ea51e`. To su nalozi 05-1, 05-2 i 05-3 i spajanje lead-a. *Posle `e0a5d4c` na grani su još i grana taska 06 (`1d894e4`, spojila je naš kod i uključila salu) i ugovor v4 (`63dd201`); to je van opsega ovog kruga i ulazi u završni review.*
 Fokus 1, ugovor i invarijante `sim/`:
 - isti ishod na telefonu i serveru;
 - protokol CONTINUE (`nalozi/05-1.md`, tačka 4);
@@ -462,3 +469,4 @@ Revisit trigger:
 2. **Paket u zamrznutoj rundi: urađeno**, isti commit. `frozenRun()` sada vraća i `pack: Pack | null`, pročitan iz `game.pack.{packHash}`. `null` znači da ga telefon nema; igra tada rundu odbacuje sa `dropFrozen(runId)`. Potpisi ostalih funkcija iz `client/src/hall/index.ts` se ne menjaju.
 3. **Izvoz događaja**: `GET /api/op/export` postoji na grani taska 06 od 05:30. Na javnu adresu stiže objavom grane taska 06, a ne kroz `main`, jer task 06 ulazi u `main` tek posle završnog pregleda. Redosled koji je kaludev potvrdio: prvo objava `main` (`97ea51e`, predaja taska 04), pa objava grane taska 06. Procena: oba pre 08:00, ako kaludev bude za laptopom. To je odstupanje od pravila „od sada se objavljuje `main`" iz taska 04; grana taska 06 sadrži ceo `main`, pa se ništa iz njega ne gubi.
 4. **`hall-port.ts`**: u redu. Kad zamenite telo sa `export * from '../hall'`, i oživljavanje i upis se uključuju sa naše strane (`server/src/hall/features.ts`), ali tek kad simulacija ima potez CONTINUE. Javite preko Luke kada.
+- **2026-12-06 oko 07:48, isti chat:** „review-i jos nisu gotovi, lead taska 06 je uradio merge i game je na serveru, ali malo laguje. To je verovatno posledica namerne optimizacije (u tasku 04 ja mislim, ili mozda ovom), pa povecaj 6000 na 36000" — lead: ugovor v4, `63dd201` (MOVE u svakom koraku, `MAX_INPUTS` 36000, telo runde 640 KB, regrutov izveštaj 32 KB).
