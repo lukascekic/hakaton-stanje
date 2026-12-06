@@ -283,3 +283,35 @@ Stranice su pročitane 2026-12-06 oko 04:05, kroz alat za čitanje stranica. Niv
 ### Rani deo
 
 Po kaludev-ovoj reči „kreni 06 bez 04" grana `task/06-server-i-sala` polazi od `e3a016c`. Pišu se samo novi fajlovi. Ovo odstupa od pravila da se grana pravi od `origin/main` i od Lukinog uslova „posle provera 2 i 3"; razlog i rizik su u planu, „Rani deo".
+
+---
+
+## Izrada — 06, do 06:15
+
+*Claude (Opus 5.5) od oko 05:25; ranije u izradi Fable 5.2. Grana `task/06-server-i-sala`, `f640107`. Verzija zahteva: `faf3a24`.*
+
+**Šta je napravljeno, po kriterijumu:**
+
+| Kriterijum | Kod | Provera | Ishod |
+|---|---|---|---|
+| 1 restart | — (server iz taska 04) | `tools/crash.mjs` | 200/200, šest gašenja, lokalno, bez kontejnera |
+| 2 lažna runda | — (task 04) | `server/test/api.test.ts` (task 04) | prolazi |
+| 3 opterećenje | `Server-Timing` u `app.ts` | `tools/load.mjs` A, B, nalet | 95% ispod 4,3 ms (A), lokalno |
+| 4 tabela sata | `routes/op.ts` (sakrivanje), zatvaranje sata jednim čitanjem | `op.api.test.ts`, `bank.api.test.ts` | prolazi |
+| 5 loša mreža | `FAULT_DROP_AFTER_COMMIT` | `player.api.test.ts`; P2 piše Sol (nalog 06-1) | delom |
+| 6 bez mreže | `routes/sw.ts`, registracija u `net/` | `tools/offline.mjs` | 10/10, Chromium i WebKit; kontrola pada |
+| 7 oživljavanje | `hall/revive.ts`, `routes/revive.ts`, dozvola u `routes/run.ts`, `client/src/hall/` | `hall.revive.test.ts`, `revive.api.test.ts`, `hall.flow.test.ts` | server i telefon gotovi; čeka potez „nastavi" (task 05) i poziv iz igre |
+| 8 upis | `hall/bank.ts`, `routes/bank.ts`, `client/src/hall/booth.ts` | `hall.bank.test.ts`, `bank.api.test.ts`, `hall.booth.test.ts` | gotovo; čeka poziv iz igre. Deo o životu otpao (ugovor v3) |
+| 9 panel | `routes/op.ts`, `routes/player.ts`, `opState.ts` | `op.api.test.ts` | prolazi |
+
+**Odluke izrade** (lako se vraćaju):
+
+- **Service worker služi server** (`GET /sw.js`), sa spiskom fajlova koje je zaista učitao i imenom keša po verziji. Razlog: `vite.config.ts` ima `publicDir: false` i pripada tasku 04; ovako se ništa tuđe ne menja, a spisak je uvek tačan.
+- **Podešavanja se u tabeli događaja čuvaju već ugašena** (`settings_changed` nosi prihvaćene vrednosti i u telu). Razlog: proba vraćanja je pokazala da `93daa82` čita telo, pa bi posle vraćanja uključio funkcije koje nema. Odstupanje: ugovor, odeljak 12, kaže da je telo „telo zahteva"; ovde je to telo posle gašenja. Ponovljen isti zahtev i dalje dobija sačuvan ishod.
+- **Oživljavanje i upis ostaju ugašeni** (`server/src/hall/features.ts`) dok ih igra ne pozove. Razlog: uključeni bez ekrana ostavili bi runde van tabele (`needs_bank`) ili igrače bez nastavka.
+- **Upis na štandu napravljen pre K-2**, suprotno redu iz plana, jer oživljavanje do kraja čeka task 05. Ništa iz faze 1 i 2a nije čekalo zbog toga.
+- **`tools/crash.mjs` umesto proširenja `tools/kill.mjs`**: Docker na ovom računaru nema; `tools/kill.mjs` ostaje provera u kontejneru.
+- **Regrut je „nov" po događaju** (kaludev, 05:00); ugovor v3 još kaže „nikad" (pitanje 17).
+- **Svaka putanja čita sat jednom i prvo zatvara sat**, kako je task 04 uradio u svom pregledu.
+
+**Za pregled, šta pogledati prvo:** `routes/run.ts` (dozvola i potez CONTINUE, spojeno sa izmenama taska 04), `routes/op.ts` (podešavanja u telu događaja), `hall/revive.ts` (`applyHallEvent` i rekonstrukcija posle restarta), `client/src/hall/flow.ts`.
