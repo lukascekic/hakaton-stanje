@@ -539,3 +539,22 @@ Stavka o ponovnoj proveri rundi iz rezervnog režima imala je okidač „krug 2 
 | Krug 2 | 0 | 8 | 2 |
 
 Od deset nalaza kruga 2, šest je nastalo prepravkom. Svi su u retkim slučajevima: rezervni režim, reset usred oživljavanja, druga verzija simulacije, dve kartice u istom trenutku. Putanje koje koristi najtanji put (opis runde, runda, položaj, stranica za iPad) nemaju otvoren nalaz od kruga 1, osim dodatih polja.
+
+---
+
+## Apply — 01, krug 3
+
+*`apply 01`, 2026-12-06 02:29. Do roka je ostalo 9 h 31 min. Verzija zahteva: `dbd9867`. Oba poziva imaju `CONFIRM_READY 01 krug 3`. Opseg: završni. Commit koda posle prepravke: `0b82a61`; prema `8fab0e2` dodata su 32 reda, a uklonjeno 20.*
+
+Krug 3 je zatvorio svih šest nalaza poziva A iz kruga 2 i dva od četiri iz poziva B. Otvorena su ostala dva visoka i dva srednja. Nijedan ne osporavam; svaki je primenjen po predlogu iz samog nalaza.
+
+| Nalaz | Težina | Nastalo prepravkom | Odluka | Šta je promenjeno |
+|---|---|---|---|---|
+| Granica od 120 s: ishod zavisi od redosleda obrade (poziv A, nalaz 1; poziv B, B6) | high | da | Primenjeno | Jedna granica sata za rundu, upis i dobitnika. Na vreme je samo radnja čije je vreme strogo pre granice. Server upisuje `hour_final` pre prve radnje na granici ili posle nje, i pri pokretanju. Najviše jedan po događaju i satu |
+| Sakrivanje posle zatvaranja; objašnjenje razlike između dobitnika i prvog reda (poziv B, B6 srednji; poziv A, nalaz 2, drugi deo) | medium | da | Primenjeno | Sakrivanje posle granice menja prikaz, a zapisanog dobitnika ne. Poreklo prvog reda se čita iz njegovog `verify`. Netačna rečenica je zamenjena |
+| Koja runda daje `verify` za `me` bez ranga i za `best` (poziv A, nalaz 2) | medium | da | Primenjeno | Isto pravilo kao za tabelu: viša runda, a pri istoj visini manji redni broj događaja |
+| Dve kartice bez brave browsera (poziv B) | high | ne | Primenjeno po prvom predlogu | Telefon bez brave igra normalno, ali se ne javlja kao regrut. Pravilo „jednom po sačuvanom browseru" tako važi bez izuzetka, pa Lukino prihvatanje izuzetka nije potrebno |
+
+Dodao sam i jedan red koji nalazi ne traže: rezervni režim provere je sada na spisku onoga što sme da se iseče, i ne pravi se dok provera P5 prolazi. To smanjuje posao taska 06 i ne menja nijednu poruku.
+
+Ovo je treći krug, a izmene posle njega niko nezavisan nije potvrdio. Zato je izveštaj o konvergenciji u `task.md`, pod „Odluka za krug 3", i odluka je Lukina.

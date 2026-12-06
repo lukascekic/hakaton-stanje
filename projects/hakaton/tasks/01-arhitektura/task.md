@@ -1,32 +1,36 @@
-## Za Luku — 2026-12-06 02:08 (task vodi Luka)
+## Za Luku — 2026-12-06 02:33 (task vodi Luka)
 
-**Do roka: 9 h 52 min.** Task 01 kasni: granica je bila 02:00, a sledi krug 3. Ako prođe čisto, kraj je oko 02:40.
+**Do roka: 9 h 27 min.** Task 01 kasni oko 35 minuta. `sealed 04` teče uporedo po tvojoj odluci.
 
-**Odlučio Luka:** stack je TypeScript (00:50) · javna adresa je poddomen, nikad goli domen (oko 01:40) · oživljavanje: „jednom po sacuvanom browseru" (oko 02:00).
+**Odlučio Luka:** stack je TypeScript (00:50) · javna adresa je poddomen, nikad goli domen (oko 01:40) · oživljavanje: „jednom po sacuvanom browseru" (oko 02:00) · `sealed 04` kreće uporedo sa krugom 3 (oko 02:28).
 
 **Odlučio lead (lako se vraća):**
 
 - Prema tasku 03: jedan proces, jedan HTTP port, jedan folder podataka, podešavanje kroz promenljive okruženja, TLS ostaje proxy-ju, Docker kontejner koji se sam vraća posle pada. Tajna servera se ne menja dok događaj traje.
 - Čuvanje stanja: jedna SQLite tabela događaja u koju se samo dodaje.
 - Nijedna ispravno poslata runda se ne odbija.
-- Dobitnik sata se bira samo među rundama koje je server sam ponovio, i pamti se 120 s posle kraja sata. Ovo je predlog pregleda; svoj raniji izbor, da odlučuje operater, povukao sam.
+- Dobitnik sata se bira samo među rundama koje je server sam ponovio. Jedna granica sata važi za rundu, upis i dobitnika.
+- Telefon čiji browser nema bravu za čuvanje igra normalno, ali se ne javlja kao regrut.
+- Rezervni režim provere se ne pravi dok provera P5 prolazi.
 
-Stanje: `confirm` — drugi krug pregleda je obrađen (nacrt 4). Čeka se krug 3.
-Od poslednjeg puta: Krug 2 je zatvorio oba blokirajuća nalaza. Ostalo je 8 visokih i 2 srednja; svi su primenjeni, nijedan osporen (`claude-pass.md`, „Apply — 01, krug 2"). · Svi su u retkim slučajevima: rezervni režim, reset usred oživljavanja, druga verzija simulacije, dve kartice u istom trenutku. · Upisani su tvoj odgovor na pitanje 10 i tvoja reč da Jana i kaludev prihvataju ugovor. · Grana `task/01-arhitektura`, commit `8fab0e2`.
+Stanje: `confirm` — treći krug pregleda je obrađen (nacrt 5). **Čeka se tvoja odluka za krug 3.**
+Od poslednjeg puta: Krug 3 je zatvorio sve nalaze kruga 2 osim dva. Ostala su 2 visoka i 2 srednja; svi su primenjeni po predlogu iz nalaza, nijedan osporen (`claude-pass.md`, „Apply — 01, krug 3"). · Izmena je mala: 32 reda dodata, 20 uklonjeno. · Grana `task/01-arhitektura`, commit `0b82a61`.
 
 Pitanja (doslovno): nema.
 
 Odluke:
 
-- **E. Tempo (tvoja provera u 02:00).** Task 01 blokira task 04, a krug 3 traje još oko 25 minuta. Opcije: (1) `sealed 04` na oba modela odmah, uporedo sa krugom 3 · (2) čekati da se 01 zatvori. Preporuka: 1. Putanje koje najtanji put koristi (opis runde, runda, položaj, stranica za iPad) nemaju otvoren nalaz od kruga 1, a sealed pass je okvir, a ne kod.
-- **Ako ni krug 3 ne bude čist,** po pravilima stajem i pišem ti poređenje krugova, a ti odlučuješ: `krug 3: nastavi`, `promeni pristup` ili `stani`.
+- **F. Krug 3.** Izmene posle kruga 3 niko nezavisan nije potvrdio, a u ovom tasku je svaka prepravka donela nove nalaze baš u prepravljenim delovima. Poređenje krugova je u odeljku „Review". Odgovori jednim redom:
+  - `krug 3: stani`: zatvaram task sa nacrtom 5 i spajam granu u `main`. Prihvataš da četiri poslednje ispravke nisu nezavisno potvrđene. **Preporuka.**
+  - `krug 3: nastavi`: još jedan `confirm` kod GPT-a, oko 20 minuta.
+  - `krug 3: promeni pristup`: izbacujem rezervni režim i dobitnika sata iz ugovora, pa `confirm`; oko 30 minuta.
 
-Jana i kaludev su čitali nacrt 3. Nacrt 4 dodaje polja i pravila, a ne menja oblik onoga što su čitali; ako želiš, javi im da pogledaju dnevnik izmena na dnu ugovora.
+Zašto preporučujem `stani`: sve četiri ispravke su u retkim slučajevima van najtanjeg puta i van demoa (sekunda na granici sata; stari browser bez brave), svaka ima imenovanu proveru u taskovima 04 i 06, i svaka sledi predlog iz samog nalaza.
 
 Za demo (pravilo 4): četiri stvarna primera poređenja dva agenta, sva u `claude-pass.md`: framing diff · sinteza · odgovor na falsifier, nalaz 5 · „Apply — 01, krug 1": GPT je samo iz ugovora pisao lažni server i dobio 200, 200, 409 na redovnom toku oživljavanja. Ako ova sesija teče u Air-u, sačuvaj slike.
 
-Posle tvog odgovora: —
-Sledeća kapija: `confirm 01, poziv A` → GPT (Astra), pa `confirm 01, poziv B` → GPT (Astra), jedan za drugim; šta koji čita piše u odeljku „Review". Zatim `apply 01` → Claude (Fable). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research.
+Posle tvog odgovora: po odluci. Uz `stani`: zatvaranje, spajanje u `main`, `outcome.md`.
+Sledeća kapija: `apply 01` → Claude (Fable), posle tvoje odluke, sa odlukom u istoj poruci. Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -46,7 +50,7 @@ Sledeća kapija: `confirm 01, poziv A` → GPT (Astra), pa `confirm 01, poziv B`
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** krug 2 pregleda je obrađen (`8fab0e2`), prepravka je materijalna, sledi krug 3. `confirm 01, poziv A`, pa `confirm 01, poziv B` → GPT (Astra); šta čitaju piše u odeljku „Review". Zatim `apply 01` → Claude (Fable). Pitanje 10 i kriterijum 6 su rešeni Lukinom rečju (02:00). Ako krug 3 nije čist: izveštaj o konvergenciji i Lukina odluka. Pri zatvaranju lead spaja granu u `main` po pravilima iz `CLAUDE.md`. Stack je TypeScript (Lukina odluka, 00:50).
+**Next step:** krug 3 pregleda je obrađen (`0b82a61`). Čeka se Lukina odluka `krug 3: stani | nastavi | promeni pristup`; izveštaj o konvergenciji je u odeljku „Review". Zatim `apply 01` → Claude (Fable). Uz `stani`: prihvaćen rizik u `Deferred`, spajanje grane u `main` po pravilima iz `CLAUDE.md`, `outcome.md`, registar eksperimenata, `TASKS.md` → `closed`. Uz `nastavi`: `Review krug: 4`, `confirm 01` → GPT (Astra). Stack je TypeScript (Lukina odluka, 00:50).
 
 ### Aktivirani elementi
 
@@ -176,7 +180,7 @@ Ishod:
 Opseg: završni
 Review krug: 3
 Fokus: dva fokusa u dva zasebna poziva, jedan za drugim. Oba pišu u `gpt-pass.md`, pa ne idu uporedo. Lukina poruka imenuje poziv.
-Prepravka materijalna: da — posle kruga 2 menjani su odeljci 1, 2, 3, 4, 6, 8, 11 i 12 ugovora i odeljci 2, 3, 4, 7 i 8 arhitekture (nacrt 4).
+Prepravka materijalna: posle kruga 3 mala po obimu (32 reda dodata, 20 uklonjeno, commit `0b82a61`), ali menja pravilo visoke težine: granicu sata i trenutak upisa dobitnika. Lead je zato ne proglašava nematerijalnom sam; vidi izveštaj niže. Posle kruga 2: da (nacrt 4).
 
 **Krug 3 je `confirm`.** Čita se commit `8fab0e2` grane `task/01-arhitektura`. Odgovor lead-a na svaki nalaz kruga 2 je u `claude-pass.md`, „Apply — 01, krug 2".
 
@@ -184,7 +188,26 @@ Prepravka materijalna: da — posle kruga 2 menjani su odeljci 1, 2, 3, 4, 6, 8,
 - **`confirm 01, poziv B`:** nalazi B6, B7, B8 i dve kartice. Zaglavlje: `## Confirm 01 — krug 3, poziv B`.
 - Svaki poziv završava redom `CONFIRM_READY 01 krug 3`.
 
-Odluka za krug 3 (završni): *(prazno. Ako posle kruga 3 treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku.)*
+Odluka za krug 3 (završni): *(čeka Lukin odgovor `krug 3: nastavi | promeni pristup | stani`)*
+
+**Izveštaj o konvergenciji, 2026-12-06 02:33.** Krug 3 je čitao commit `8fab0e2`; nalazi su primenjeni u `0b82a61`.
+
+| | blocker | high | medium |
+|---|---|---|---|
+| Krug 1 | 2 | 11 | 7 |
+| Krug 2 | 0 | 8 | 2 |
+| Krug 3 | 0 | 2 | 2 |
+
+*Krug 3 broji različite nalaze; isti nalaz o granici sata dala su oba poziva.*
+
+- **Novi nalazi ili ista klasa uzroka.** Tri od četiri su iste klase kao većina kruga 2: pravilo koje je dodato prepravkom ima neodređenu ivicu. U krugu 2 to je bilo cela tabela i nagrada; u krugu 3 jedan trenutak, granica sata, i dva izjednačenja. Četvrti nalaz, identitet u dve kartice, vuče se od kruga 1 i nije nastao prepravkom.
+- **Nastalo prethodnom prepravkom:** tri od četiri. U krugu 2 šest od deset.
+- **Nov dokaz ili samo nova formulacija:** nov dokaz. Pregled je izračunao model sa dva igrača na granici i pokazao da ishod zavisi od redosleda obrade; za izjednačenje je pokazao dva redosleda čitanja sa različitim odgovorom.
+- **Šta je urađeno posle kruga 3:** sva četiri primenjena po predlogu iz nalaza. Ništa nije osporeno.
+- **Šta nije poznato:** da li poslednje ispravke imaju novu ivicu. Niko nezavisan ih nije čitao. Po dosadašnjem toku, broj nalaza se svakim krugom otprilike prepolovio.
+- **Preporuka: stati i prihvatiti rizik.** Rizik: četiri poslednje ispravke nisu nezavisno potvrđene. Zašto je prihvatljiv: tiču se sekunde na granici sata i browsera bez brave, van najtanjeg puta i van demoa · svaka ima imenovanu proveru (P4, P6) koju izvršavaju taskovi 04 i 06 · ugovor ima postupak izmene. Do roka je 9 h 27 min, a taskovi izrade čekaju.
+- **Ako se nastavi:** jedan `confirm` nad četiri ispravke, oko 20 minuta.
+- **Ako se menja pristup:** izbaciti rezervni režim i dobitnika sata iz ugovora. To uklanja izvor ove klase nalaza, ali je nova prepravka i traži svoj `confirm`.
 
 **Krug 2 (završen 2026-12-06 02:03):** 0 blocker, 8 high, 2 medium; šest je nastalo prepravkom iz kruga 1. Svi su primenjeni, nijedan osporen. Čitan je commit `80df707`.
 
@@ -283,3 +306,11 @@ Odgovor na pitanje 10 i na kriterijum 6 sa kartice od 01:51. Verzija zahteva: `d
 > 1. prihvatam predlog, jednom po sacuvanom browseru; 2. prihvataju ugovor; apply fable 01;
 
 Kako je lead to pročitao: tačka 1 je odgovor na pitanje 10; uža tvrdnja je prihvaćena. Tačka 2 je Lukina reč da Jana i kaludev prihvataju ugovor. Tražene su po jedna rečenica od svakog; stigla je Lukina prenesena potvrda, i kao takva se vodi za kriterijum 6. U trenutku potvrde na grani je bio nacrt 3 (`80df707`).
+
+### 2026-12-06 oko 02:28 — chat (sesija lead-a), uz kapiju `apply 01`
+
+Odgovor na odluku E sa kartice od 02:08. Verzija zahteva: `dbd9867`. Doslovno:
+
+> apply 01; pokrenuo sam sealed 04 paralelno
+
+Kako je lead to pročitao: odluka E, opcija 1. Task 04 je krenuo pre zatvaranja taska 01, Lukinom odlukom.
