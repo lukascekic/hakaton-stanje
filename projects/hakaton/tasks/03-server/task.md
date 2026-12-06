@@ -1,30 +1,31 @@
-## Za Luku — 2026-12-06 02:10 (task vodi kaludev)
+## Za Luku — 2026-12-06 02:30 (task vodi kaludev)
 
-**Do roka: 9 h 50 min.** Granica od 02:00 je probijena. **Za proveru tempa (C0):** K0 je prošao, probni kontejner radi na serveru, tvoji servisi su netaknuti. Ostaje K1: DNS, blok u Caddy-ju, telefon, kill test; oko 02:35 ako koraci krenu odmah. Faza 2 i review: kraj oko 04:00. Preporuka za Luku: task 04 kreće na K1.
+**Do roka: 9 h 30 min.** `https://hakaton.autoservisx.rs` radi preko HTTPS-a, i iz sale. Za K1 fale tri stvari, sve tvoje: zamena žetona, merenje preko mobilnih podataka, kill test. Kraj taska oko 04:15 (procena).
 
-Odlučio lead (lako se vraća; razlozi u dnevniku izrade): ime je `hakaton.autoservisx.rs`, po tvojoj reči · naš blok u Caddy-ju je istog oblika kao tvoja tri, pa sertifikat dobija isto kao oni; rezerva je `tls internal`, jer je Cloudflare u režimu Full · Caddy se na našu mrežu priključuje sa najnižim prioritetom, da mu se ne promeni izlazna mreža · kill test otvara jednu ssh vezu unapred, zbog lozinke na tvom ključu.
+Odlučio lead (lako se vraća; razlozi u dnevniku izrade): pretraga tajni sada traži i žeton u adresi, pregleda i repo stanja, i razlikuje zamenjenu vrednost od žive · žeton se menja iako otvara samo probni upis, jer je tako upisano u K1.
 
-Stanje: `izrada, faza 1` — koraci (a) i (b) su prošli: image `hakaton-game:c4d260b`, kontejner `healthy`, `/health` iznutra vraća `c4d260b`, tri provere tvog sajta prolaze. Sledi prva izmena tuđeg (K0b): koraci (c), (d), (e) niže u odeljku „K0b".
-Od poslednjeg puta: Stigli izlaz koraka (a) i (b), struktura Caddyfile-a, režim Cloudflare-a (Full) i ime. · Task 01 je javio: TypeScript, SQLite, obični zahtevi bez stalne veze. Time su rešena pitanja o podacima i o dugim vezama. · Pretraga tajni ponovljena posle tvojih poruka: bez nalaza.
+Stanje: `izrada, faza 1` — K0b je prošao: Caddy je na našoj mreži, naš blok je učitan, svih pet tvojih kontejnera ima isto vreme pokretanja kao pre, i tri provere tvog sajta prolaze. **Žeton probe je nalepljen u chat (02:19), pa K1 stoji dok ga ne zameniš.**
+Od poslednjeg puta: Stigli izlazi koraka (c), (d), (e) i merenje sa Wi-Fi mreže sale: medijana 48 ms, 95. percentil 87 ms, bez grešaka. · Lead proverio spolja: `/health` vraća `c4d260b` uz `no-store`; upis bez žetona 401; 200 zahteva za 20 s iz sale bez ijedne provere za botove. · Broj sa telefona još nije upisan.
 
 Pitanja (doslovno):
 
-1. [Claude] Pročitaj korake (c), (d), (e) u odeljku „K0b" i kucaj ih redom. Posle svake provere piše šta treba da vidiš; ako ne vidiš to, stani i javi. Izlaze nalepi uz `continue 03`. Adresu sa žetonom ne lepi ovde.
-2. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Preporuka: samo pročitaj i javi.
-3. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije.
-4. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
+1. [Claude] Zameni žeton na serveru: tri komande iz odeljka „K1, ostalo" niže. Novu adresu sa žetonom ne lepi u chat.
+2. [Claude] Telefon: otvori novu adresu, upiši broj. Zatim pređi na mobilne podatke, otvori je ponovo i meri sa oznakom `mobilni`. Pošalji red sa rezultatom.
+3. [Claude] Laptop: `node deploy/kill-test.mjs`, posle upisa broja. Nalepi izlaz.
+4. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Proba sa 200 zahteva je prošla, pa ovo više ne blokira; samo pročitaj i javi.
+5. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije.
+6. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
 
-Na 3 i 4 možeš reći „po preporuci".
+Na 5 i 6 možeš reći „po preporuci".
 
 Odluke:
 
-- **Spisak postojećih servisa:** izričito „da" nisi napisao; pokrenuo si korake (a) i (b), za koje je uslov bio taj odgovor. Čitam to kao potvrdu. Ako hostuješ još nešto, reci.
-- **D** (odlučuje Luka): otvoreno. Prenesi mu i odeljak „Za task 01" iz Plana.
-- **Dok igra radi, ne objavljuj AutoServisX** (razlog je u dnevniku izrade).
+- **D** (odlučuje Luka): adresa već radi i može da se koristi za probu; zvanično se predaje tasku 04 kad K1 prođe. Preporuka: 04 kreće na K1.
+- **Dok igra radi, ne objavljuj AutoServisX.** U `/root/AutoServisX` fajl `infra/Caddyfile` sada ima naš blok i `git status` ga prikazuje kao izmenjen.
 - **Luka traži od tebe** jednu rečenicu potvrde da po ugovoru možeš da radiš svoj deo (kartica taska 01, kriterijum 6).
 
-Posle tvog odgovora: upisujem K0b i K1, javljam adresu, i krećem fazu 2 (objava i vraćanje jednom komandom, kopije, README).
-Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazima koraka (c), (d), (e).
+Posle tvog odgovora: upisujem K1, javljam adresu, i krećem fazu 2 (objava i vraćanje jednom komandom, kopije, README).
+Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa redom merenja i izlazom kill testa.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -45,7 +46,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazima korak
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** kaludev kuca korake (c), (d), (e) iz odeljka „K0b" i šalje izlaze; zatim `continue 03` → Claude (Fable): ishodi K0b i K1, adresa za task 04, pa faza 2.
+**Next step:** kaludev menja žeton, upisuje broj sa telefona, meri preko mobilnih podataka i pokreće `node deploy/kill-test.mjs`; zatim `continue 03` → Claude (Fable): K1, adresa za task 04, pa faza 2.
 
 ### Aktivirani elementi
 
@@ -311,6 +312,32 @@ Očekivano: `hakaton-game Up … (healthy)`, zatim JSON sa `version` jednakim `$
 - `deploy/local.env` na kaludev-ovom laptopu je upisao lead (adresa servera, ime, folder). Nije u gitu.
 - Adresa servera je u chatu i u `deploy/local.env`; u ovaj fajl se ne prepisuje, jer je Cloudflare skriva od javnosti.
 
+**2026-12-06 02:30 · koraci (c), (d), (e) · K0b prošao · commit koda `21cb741`**
+
+Kucao kaludev, 02:12 do 02:19; izlazi su stigli u chat. Šta pokazuju (nivo 1):
+
+- **(c) Mreža.** `docker network connect --gw-priority=-1` prošao bez greške. Caddy iznutra čita `/health` probe (`"version":"c4d260b"`). Proba ne vidi ništa tuđe: četiri reda `blocked … ENOTFOUND`, za postgres, redis, api i web.
+- **(d1) DNS.** `hakaton.autoservisx.rs` kod autoritativnog servera vraća dve Cloudflare adrese.
+- **(d2) Caddy.** Kopija je u `/srv/hakaton/Caddyfile.pre-hakaton`. Zbir fajla je isti na hostu i u kontejneru (`5c2123d1…`), pa je dopisivanje na mestu uspelo. `Valid configuration`. `caddy reload` bez greške; jedino upozorenje je da fajl nije formatiran (red 35, naš blok), i ne utiče na rad. Red „servers shutting down with eternal grace period" pripada procesu `caddy validate`, ne Caddy-ju koji radi: vreme pokretanja Caddy kontejnera je ostalo isto.
+- **Sertifikat.** `curl https://hakaton.autoservisx.rs/health` je odmah vratio JSON, pa je Caddy dobio sertifikat bez rezerve `tls internal`.
+- **(e) I1.** Svih pet postojećih kontejnera: `started=2026-10-18T11:46:15`, `restarts=0`, isto kao u K0. Na `hakaton-edge` su samo `hakaton-game` i `autoservisx-prod-caddy-1`. Jedini mount probe je volumen `hakaton-data`.
+
+Proverio lead, sa laptopa u sali, 02:21 do 02:25 (nivo 1):
+
+- `node deploy/check-existing.mjs`: sve tri provere i sva tri sertifikata prolaze, poređeno sa polaznim stanjem iz 01:25. Ovo je provera posle priključenja mreže i posle učitavanja Caddy-ja zajedno; kaludev je nije pokrenuo između ta dva koraka.
+- `/health` spolja: 200, `cache-control: no-store`, `cf-cache-status: DYNAMIC`, `via: 1.1 Caddy`, Cloudflare Beograd.
+- Upis bez žetona: 401. `http://` vraća 301 na `https://`.
+- 200 zahteva za 20 s: 200 puta 204, nijedan `cf-mitigated`. Rizik R1 za ovaj obim nije potvrđen; veći obim nije meren.
+- `/number`: još `null`. Broj sa telefona nije upisan.
+
+**Tajna u zapisu sesije, 02:19.** kaludev je uz izlaz nalepio adresu sa žetonom probe. Šta je urađeno:
+
+- Vrednost nije prepisana ni u jedan fajl; na kartici stoji zahtev za zamenu.
+- Pretraga je do tada javljala „no findings": tražila je `PROBE_TOKEN=vrednost`, a žeton je stigao kao deo adrese. Dodat je obrazac za žeton u adresi i podmetnuta vrednost za njega u samoproveri. Sada nalazi tačno to mesto: `session/…jsonl:1010 token-in-url`.
+- Pretraga sada pregleda i repo stanja: 126 fajlova i 117 commit-a, bez nalaza. Repo sa kodom: bez nalaza.
+- Vrednost koju vlasnik zameni upisuje se kao SHA-256 u `deploy/revoked.sha256`. Pretraga je tada i dalje prijavljuje, ali ne pada na njoj. Upisuje se tek kad zahtev sa starim žetonom vrati 401.
+- Domet: žeton dozvoljava samo upis probnog broja, i nestaje sa probnim image-om u fazi 2. Kriterijum 5 za zapis sesije ostaje otvoren do zamene; i posle nje u zapisu ostaje mrtva vrednost, što ide reviewer-u na ocenu.
+
 ---
 
 ## Checkpoints
@@ -424,7 +451,7 @@ Granica rizika: Caddy dobija novu mrežu i naš blok.
 Šta mora da važi: lead je iz K0 ispisao tačne komande i tačan blok, i kako se svaka vraća; kaludev ih je pročitao i potvrdio; postoji kopija podešavanja Caddy-ja; iznutra je provereno da Caddy vidi `/health` probe.
 Oracle / provera: kaludev-ova potvrda u chatu, doslovno preneta; `caddy validate` prolazi pre `caddy reload`.
 Uslov za stop ili rollback: `caddy validate` ne prolazi → ništa se ne učitava. Posle učitavanja bilo koji red iz `existing.txt` pada → vraćanje kopije i ponovno učitavanje.
-Ishod:
+Ishod: prošao, 2026-12-06 02:21. Potvrda je data činom: kaludev je pročitao i otkucao korake (c), (d), (e); izlazi su u dnevniku izrade.
 ```
 
 Šta je K0 pokazao o Caddy-ju (struktura fajla, kaludev, 02:00): opšti blok sa `email` u redu 7; tri bloka, `autoservisx.rs` → `web:3000`, `www` → preusmerenje, `api.autoservisx.rs` → `api:3001`; nema `tls`, nema `import`. Znači: Caddy sam traži javni sertifikat za svako ime. Cloudflare je u režimu Full, pa prihvata i sertifikat koji nije javan.
@@ -506,8 +533,27 @@ Granica rizika: javna adresa se daje tasku 04.
 Šta mora da važi: `/health` odgovara sa telefona preko Wi-Fi mreže sale i preko mobilnih podataka; kill test prolazi pet puta ispod 5 s, sa brojem upisanim sa telefona; postojeći servisi su nepromenjeni; proba ne vidi bazu ni keš; pretraga tajni je čista i dokazana na podmetnutim vrednostima; brojevi kašnjenja su na kartici.
 Oracle / provera: telefon u sali; `deploy/kill-test.sh`; `deploy/check-existing.sh`; vremena pokretanja iz K0; `deploy/scan-secrets.sh`.
 Uslov za stop ili rollback: postojeći servis je promenjen → vraćanje Caddy bloka i gašenje našeg kontejnera. Wi-Fi sale ne propušta → adresa se ne daje tasku 04 dok se ne zna zašto. Nađena prava tajna → stop dok je kaludev ne zameni.
-Ishod:
+Ishod: **nije prošao, 02:30 — čeka tri stvari.** Prošlo: `/health` preko HTTPS-a sa telefona na Wi-Fi mreži sale; postojeći servisi nepromenjeni; proba ne vidi bazu ni keš; brojevi za Wi-Fi. Fali: zamena žetona koji je nalepljen u chat · merenje preko mobilnih podataka · kill test sa brojem upisanim sa telefona.
 ```
+
+**K1, ostalo.** Zamena žetona, na serveru; ponovo se pravi samo naš kontejner:
+
+```bash
+cd /srv/hakaton
+( umask 077; printf 'PROBE_TOKEN=%s\n' "$(openssl rand -hex 16)" > .env )
+TAG=c4d260b docker compose up -d --force-recreate
+. /srv/hakaton/.env; echo "https://hakaton.autoservisx.rs/#t=$PROBE_TOKEN"
+```
+
+Poslednji red ispisuje novu adresu za telefon. Ne lepi je u chat. Lead proverava zamenu spolja: zahtev sa starim žetonom mora da vrati 401.
+
+Brojevi kašnjenja (kriterijum 6), do sada:
+
+| Odakle | Mreža | n | medijana | 95. percentil | najviše | greške | Vreme |
+|---|---|---|---|---|---|---|---|
+| telefon, stranica probe | Wi-Fi sale | 50 | 48 ms | 87 ms | 104 ms | 0 | 02:17 |
+| telefon, stranica probe | mobilni podaci | — | — | — | — | — | čeka |
+| laptop, 200 zahteva za 20 s | Wi-Fi sale | 200 | 35 ms | 46 ms | 99 ms | 0 | 02:24 |
 
 ```
 K2 — slanje i vraćanje verzije na pravom stack-u
@@ -598,3 +644,10 @@ Struktura Caddyfile-a, izlaz komande iz K0b, doslovno:
 28:api.autoservisx.rs {
 30:    reverse_proxy api:3001
 ```
+
+**2026-12-06 02:19 · chat u sesiji Claude Code (Air), uz kapiju `continue 03` · kaludev**
+
+Uz izlaze koraka (c), (d), (e) (u dnevniku izrade; adresa sa žetonom je izostavljena):
+
+> wifi: n=50 failed=0 median=48 ms p95=87 ms max=104 ms
+> 2026-12-06T01:17:29.313Z
