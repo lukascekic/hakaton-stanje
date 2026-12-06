@@ -1,28 +1,17 @@
-## Za Luku — 2026-12-06 10:34 (task vodi kaludev)
+## Za Luku — 2026-12-06 10:41 (task vodi kaludev)
 
-**Odlučio lead (lako se vraća):**
-- K3 i `review 10` idu u isto vreme, a ne jedno posle drugog. Ako K3 nađe grešku, popravka ide u `apply 10` i u `confirm`.
-- Panel i tablet je pisao pomoćni agent (Claude), a lead ih je pregledao i pustio sve testove.
-- `main` (task 07, sim v5) je spojen u granu bez konflikta.
+**Odlučio lead (lako se vraća):** oba nalaza iz GPT-ovog poziva A su primenjena (`5e064f3`):
+- čitanje ključem alata sada stvarno ništa ne upisuje;
+- dva mesta u ugovoru koja su još opisivala stari ključ su ispravljena.
 
-Stanje: izrada je gotova. Grana `task/10-prijava-operatera`, `a788f34`, na GitHub-u.
-Od poslednjeg puta:
-- testovi u celom repou prolaze, `npm test`: 425/425 (server 145, od toga 25 novih);
-- `tsc` i gradnja prolaze;
-- e2e za panel i tablet prolazi u WebKit-u i Chromium-u; Firefox nije pokrenut, jer njegov Playwright browser nije instaliran;
-- sken tajni nema nalaza za Google.
+Stanje: review, krug 1. Poziv A je obrađen; poziv B (podaci, lični podaci, bezbednost) još nije urađen.
+Od poslednjeg puta: `npm test` 433/433, `tsc` prolazi, sken tajni bez nalaza za Google.
 
 Pitanja (doslovno): nema.
-**Za tebe — K3** (`## Checkpoints`): u folderu `hakaton-jetbrains-2026`, na ovoj grani, `DATA_DIR=./data-k3 GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… OWNER_EMAIL=tvoja@gmail.com npm start`, pa `http://localhost:8080/operator/`:
-1. ti uđeš;
-2. dodaš člana, i on uđe;
-3. nalog van spiska ne ulazi;
-4. posle Remove član je napolju.
-
-Javi šta je prošlo. Ako nešto padne, pošalji red `admin sign-in refused: …` iz terminala.
+**Za tebe:** K3 (prava Google prijava lokalno) još nije javljen. Komanda i četiri koraka su u prethodnoj poruci i pod `## Checkpoints`; sada je na grani `5e064f3`. Pre K3 povuci granu: `git pull`.
 Odluke: —
-Posle tvog odgovora: lead upisuje ishod K3; posle review-a sledi `apply 10`.
-Sledeća kapija: `review 10` → GPT (Sol), dva poziva: A ugovor, B podaci i lični podaci, sa odeljkom bezbednosti. Može odmah, u isto vreme kad i K3.
+Posle tvog odgovora: lead upisuje ishod K3.
+Sledeća kapija: `review 10` → GPT (Sol), poziv B istog kruga. Isti poziv potvrđuje A1 i A2 nad `5e064f3`. Zatim `apply 10` → Claude (Opus).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -31,7 +20,7 @@ Sledeća kapija: `review 10` → GPT (Sol), dva poziva: A ugovor, B podaci i li�
 # Task: 10-prijava-operatera
 
 **Tip:** software
-**Status:** review — izrada gotova 10:33 (`a788f34`); K3 kod kaludev-a, `review 10` kod GPT-a
+**Status:** review, krug 1 — poziv A obrađen (`5e064f3`), poziv B čeka; K3 kod kaludev-a
 **Oznaka:** Deep (`reveal 10`, 09:17; dopunjeno u 09:32). Okidači:
 - tajne i bezbednost: prijava, admini, ključevi prikaza, pristup panelu na javnoj adresi (oba pass-a);
 - ugovor u upotrebi: odeljak 8 koriste panel, alati i testovi, a pravilo „pristup pre sačuvanog ishoda" već postoji (oba);
@@ -50,7 +39,7 @@ Sledeća kapija: `review 10` → GPT (Sol), dva poziva: A ugovor, B podaci i li�
 **Otvoren:** 2026-12-06 08:55
 **Dira:** `server/src/` (prijava, admini, putanje `/api/op/*`, ključ prikaza, `env.ts`, događaji) · `operator/src/` (admin panel) · `tablet/`, samo ako opoziv linka traži izmenu ekrana · `contract/` i `docs/ugovor.md`, odeljak 8 · `docs/arhitektura.md`, odeljak 9 · `deploy/README.md`, `deploy/.env.example` · `README.md` · alati u `tools/` koji koriste `OPERATOR_KEY` · testovi u `server/test/`, `operator/test/` i `tablet/test/`
 **Zavisi od:** task 07 je otvoren, ali je spojen u `origin/main` (`442debe`) i izrada polazi odatle; kaludev je rekao da se pitanje o Jani zanemari · ugovor v4 · Google OAuth klijent, koji pravi kaludev
-**Next step:** `review 10` → GPT (Sol): poziv A (ugovor v5 i invarijante, pristup pre sačuvanog ishoda) i poziv B (ispravnost podataka i lični podaci, sa odeljkom bezbednosnih provera iz `Aktivirani elementi`); GPT piše i adversarial testove, a lead ih commit-uje. Paralelno K3 kod kaludev-a. Zatim `apply 10`, pa K5 (objava, prva stvarna upotreba).
+**Next step:** `review 10` → GPT (Sol), poziv B (ispravnost podataka i lični podaci, sa odeljkom bezbednosti) nad `5e064f3`, uz potvrdu A1 i A2. Zatim `apply 10`: ako ništa ne blokira, zatvaranje i spajanje u `main` po `CLAUDE.md`. K3 kod kaludev-a.
 
 ### Aktivirani elementi
 
@@ -352,7 +341,7 @@ Opseg: završni
 Review krug: 1
 Fokus: poziv A — ugovor v5 (odeljci 7, 8 i 8a) prema kodu, i invarijante: pristup pre sačuvanog ishoda, mašinski ključ samo za čitanje, `tabletUrl` i linkovi samo za admina. Poziv B — ispravnost podataka i lični podaci (tabele pristupa, transakcije, vlasnik, vraćanje na v4), sa odeljkom bezbednosti: prijava na svakoj putanji panela · obrisan admin · opoziv linka i tablet bez slike · ništa od prijave u dnevniku, adresi i izvozu · imejlovi van repoa · Google tok (state, PKCE, nonce, iss, aud, exp, Gmail/Workspace). Adversarial testove piše GPT (implementer: Claude).
 Šta se pregleda: grana `task/10-prijava-operatera`, od `bda9d47` do `a788f34` (spajanje `origin/main` u `33f9c8f` nije deo izmene).
-Prepravka materijalna:
+Prepravka materijalna: ne (poziv A: dve putanje, jedan uslov, tekst ugovora; `5e064f3`)
 
 Odluka za krug N (opseg):
 

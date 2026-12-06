@@ -268,3 +268,14 @@ RECOMMEND_READY 10
 **Falsifier.** Sva četiri reda pokrivaju nalazi 2, 3, 4 i 6 i njihovi testovi, plus K1, K3 i K4. Kopije baze sa ličnim podacima su prihvaćen rizik iz plana. Na serveru su u `/srv/hakaton/backups/`, pod root-om, a na laptopu kod kaludev-a.
 
 **Neslaganja N1–N3 su zatvorena:** N1 i N2 je GPT prihvatio uz izmene, koje su gore primenjene; N3 je odlučio član.
+
+## Apply — 10, krug 1, poziv A (GPT Sol)
+
+*Claude (Opus 5.5), lead, 2026-12-06 10:41. Kod: `5e064f3` na grani `task/10-prijava-operatera`.*
+
+**A1 · Medium — primenjeno.** Mašinsko čitanje (`Bearer OPERATOR_KEY` na `GET /api/op/state` i `GET /api/op/export`) više ne poziva `closeHours`, pa ništa ne upisuje. Dospeo `hour_final` upisuje prvi sledeći zahtev koji nije mašinsko čitanje (odeljak 12 ostaje: `hour_final` je pre svakog sledećeg upisa). Postojeće pravilo iz taska 06 („`GET /api/op/state` nikad ne pokazuje `final: true` uz `winner: null` kad pobednik postoji", `server/test/review-b.test.ts`) ostaje: za dospeo sat mašinski pogled pokazuje dobitnika izračunatog sa `winnerOf`. Isti je kao onaj koji će `hour_final` upisati, jer svaki upis prvo zatvara dospele sate. GPT-ova dva adversarial testa su preuzeta (`server/test/access.api.test.ts`, „review 10 A"), a dodat je i test da je dobitnik pre i posle upisa isti. `tools/verify` ne smeta: proverava samo da upisana radnja posle granice ima raniji `hour_final`.
+**A2 · Medium — primenjeno.** `docs/ugovor.md`, redosled obrade, korak 2: prijava admina, plus dva puta za čitanje mašinskim ključem, uz proveru pristupa pre sačuvanog ishoda. Izvoz traži prijavu admina ili mašinski ključ. Odeljak 8 opisuje A1.
+
+Provera: `npm test` 433/433 (server 148), `tsc` prolazi, sken tajni bez nalaza za Google. Nije materijalna prepravka: dve putanje, jedan uslov, tekst ugovora.
+
+**Krug 1 nije gotov:** poziv B (ispravnost podataka i lični podaci, sa bezbednošću) još nije urađen. Isti GPT-ov poziv neka potvrdi i A1 i A2 nad `5e064f3`.
