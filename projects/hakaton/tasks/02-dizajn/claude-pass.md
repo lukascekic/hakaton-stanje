@@ -285,3 +285,38 @@ Igra je Kotlin fajl otvoren u JetBrains IDE-u. Visina je broj linije. Najava pro
 ### Šta sledi posle izbora
 
 Izabrani izgled se prenosi na šest preostalih ekrana, `tokens.css`, pravilo o kapijama i `tuning.json`. To je druga materijalna prepravka, pa `confirm 02` čita sve odjednom.
+
+---
+
+## Continue — 02, prenos izgleda (2026-12-06, 03:11 do 03:24)
+
+*Luka: „prihvatam sve preporuke". Preporuke su bile: izgled JetBrains IDE-a; platforme kao komadi koda, uz prekidač za obične trake; kapije kroz koje se prolazi. Na četvrto pitanje, šta još menja, nije dodao ništa.*
+
+### Šta je urađeno
+
+- **Zajednički stil:** nov `design/tokens.css`, sa bojama tamne teme IDE-a, prelivom iz logoa i delovima koje dele svi ekrani (gornja traka, ivica sa brojevima linija, traka stanja, dugmad, panel, prozorčić inspekcije, taster). Stari je sačuvan kao `design/proba-tokens.css`, samo za stranicu probe.
+- **Skice, 15 slika u `design/ekrani/`:** ulaz i igra u šest stanja (`ekrani-igra.html`, crtao lead); pad, oživljavanje, kraj runde i upis (`ekrani-telefon.html`, fork); ekran štanda, povezivanje i panel operatera (`ekrani-stand.html`, drugi fork). Stari `ekrani.html` je obrisan.
+- **Pravilo o kapijama** u `docs/dizajn.md`, odeljak 1, i u `tuning.json`: traka umesto platforme.
+- **Dokument:** odeljci 1, 2, 3, 4, 5, 6, 7a i 11.
+
+### Odluke lead-a, lako se vraćaju
+
+| Odluka | Razlog |
+|---|---|
+| Linija okidanja je na sredini trake; bira ploča u kojoj je Kodee-jev centar kad je prvi put pređe naviše | jedno jasno mesto odluke, isto za dve i tri ploče |
+| Prilazna platforma je jedna, na sredini, 60 px ispod trake | sa nje se do linije okidanja stiže za 0,19 s, uz 175 px dohvata u stranu; najdalja ploča je 118 px od sredine, pa se stiže do svake |
+| Pogrešna ploča daje običan skok sa linije okidanja | bez toga igrač posle greške pada nazad ispod trake i nema kuda |
+| Po jedna izlazna platforma iznad svake ploče | da posle pogrešne ploče ima na šta da sleti, gde god da je prošao |
+| Tekst na platformama je ukras, do 8 znakova, i ništa ne znači za igru | da se ne takmiči sa čipovima na pločama |
+| Prekidač `display.platformCode` | rezerva koju je Luka prihvatio: obične trake ako kod smeta |
+| Najmanji natpis 13 px i u gornjoj traci i u panelima | oba forka su našla 11 i 12 px u zajedničkom stilu |
+
+### Provera
+
+- `node design/check-tuning.mjs`: 26 provera, sve prolaze. Četiri su nove, za traku kapije: linija okidanja se dohvata, do svake ploče se stiže, izlazna platforma se dohvata posle pogrešne ploče, i na zidu je Kodee u krajnjoj ploči.
+- Svih 15 slika je renderovano iz istog stila posle poslednje izmene. Gledao ih je onaj ko ih je crtao; lead je pregledao igru, kraj runde, pad i ekran štanda.
+- Nije provereno: isto što piše u `docs/dizajn.md`, odeljak 11. Novo na tom spisku: pravila za logo, boje teme iz znanja, kod na platformama u pokretu, i prolazak kroz ploču u igri.
+
+### Za drugi krug pregleda
+
+Ovo je druga materijalna prepravka posle kruga 1. Krug 2 čita sve odjednom: nalaze kruga 1 i novi izgled sa pravilom o kapijama.
