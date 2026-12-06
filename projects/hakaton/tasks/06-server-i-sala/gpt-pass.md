@@ -36,3 +36,49 @@ Lokalna skica sa vremenom `granica − 1 ms` i `granica + 1 ms` pokazala je slu�
 Preporuka za `continue 06` je da prvo usaglasi povratak verzije, granicu sata i klijentski interfejs. Zatim neka veže K-1 i javni K-2 za stvarni obim, tako da se svaka tvrdnja može proveriti na verziji koja će se pokazati.
 
 CHALLENGE_READY 06
+
+## Review 06 — krug 1, poziv A
+
+**Opseg** — završni. **Fokus** — ugovor i invarijante I1, I2, I3, I4, I9 i I10. Pregledano 6. decembra 2026. od oko 07:52, kad je do roka 11:15 ostalo 3 h 23 min. Zahtevi `47845f8`, lokalni indeks `44e0755`, kod `1d894e4`, ugovor v3. Sandbox je blokirao `git pull` repoa stanja. Nalog 06-1 pregledao je lead. Provere ispravnosti podataka i četiri bezbednosne provere pripadaju zasebnom pozivu B.
+
+1. **High · I10 · ponovno otvaranje može da zameni rezultat koji je telefon već sačuvao.** Posle oživljavanja `game.frozen.{runId}` ostaje do konačnog ishoda slanja (`client/src/hall/index.ts:58–62`). Ako je završena runda već u redu slanja i korisnik osveži stranicu dok odgovor još čeka, `boot` pokreće i red slanja i `resumeFrozen` (`client/src/main.ts:174–213`). Zato se ista runda može vratiti na pad ili ponovo nastaviti, pa `submitRun` pregazi telo pod istim ključem (`client/src/net/index.ts:374–391`). U lokalnoj probi sa nedostupnim odgovorom oba poziva su vratila `saved`, a zapis od 300 koraka sa dozvolom zamenjen je zapisom od 101 koraka bez dozvole. **Akcija.** Čim završena komanda postoji, preskočiti obnovu te zamrznute runde i sačuvati prvobitno telo komande. Dodati probu pad → nastavak → zapis bez potvrde → osvežavanje → povratak veze, pa uporediti poslato telo i broj događaja.
+
+2. **High · kriterijum 7 · obnova i dalje odbacuje sačuvan paket.** `frozenRun()` vraća paket zamrznute runde (`client/src/hall/index.ts:201–211`), ali `resumeFrozen` briše zapis kad se njegov heš razlikuje od upravo učitanog paketa (`client/src/main.ts:174–196`). Promena sadržaja između pada i osvežavanja tako ukida nastavak i gubi nezavršenu rundu, iako telefon još ima sve što je potrebno. **Akcija.** Pri obnovi koristiti `frozen.pack` i konfiguraciju iz izvornog zapisa. Pokriti slučaj iz challenge-a 2 sa različitim heševima, restartom servera i istim `reviveId`.
+
+3. **High · I4 i §4/§12 · prva prihvaćena runda za zatvoren sat prethodi finalizaciji.** `run.ts:33–36` jednom očita sat, ali `closeHours` u `server/src/table.ts:62–68` obilazi samo sate sa već upisanom rundom. Na pravom `buildApp` sa SQLite-om izdao sam opis pre granice, pa prvu rundu tog sata poslao tačno na granici. Odgovor je bio `200 late`, a nakon čitanja tabele redosled u dnevniku bio je `run_accepted`, pa `hour_final`. Ovo ponavlja nalaz iz primopredaje 06-1 i pada na proveri 6. **Akcija.** Zadržati potvrdu zakasnele runde, a obezbediti jedan `hour_final` sa `winner: null` pre njenog događaja. Ako vlasnik ugovora želi da finalizacija prvog zakasnelog zapisa ide posle njega, to mora postati izričit izuzetak u ugovoru i proveri. Postojeći test već ima raniju rundu, pa mu dodati slučaj bez nje, uključujući restart.
+
+4. **Medium · kriterijum 7 i I2 · osvežavanje između čuvanja i slanja poziva gasi oživljavanje.** `flow.ts:59–102` čuva `reviveId` pre POST-a. Pri obnovi preskače POST i prvi GET koji dobije 404 završava tok i briše zapis. Lokalna proba sa zapisom na telefonu i serverom koji još nema poziv dala je `end` posle jedinog GET-a. **Akcija.** Za obnovljeni poziv ponoviti originalnu komandu sa istim ID-jem i istim telom kad poziv još ne postoji. Pokriti osvežavanje pre slanja i posle trajnog otvaranja sa izgubljenim odgovorom. Poziv na ponavljanje mora da važi samo dok ekran ostaje otvoren.
+
+5. **Medium · I2 preko objave · normalizovana podešavanja brišu osnov za poređenje ponovljene komande.** U `server/src/routes/op.ts:60–76` isti ključ se poredi sa telom nakon primene zastavica te verzije. U reviziji `69ef457` obe zastavice sposobnosti su isključene, u `1d894e4` uključene. Komanda sa traženim `reviveEnabled: true` prihvaćena u prvoj verziji ostavlja `false` u telu događaja. Isti zahtev u novoj verziji upoređuje `true` sa `false` i daje 409 umesto ranijeg 200. Poznat i odobren oblik prihvaćenih podešavanja u dnevniku može da ostane. **Akcija.** Dogovoriti gde se čuva originalni kanonski zahtev uz prihvaćene vrednosti, i kako se tretiraju stariji zapisi kojima original nedostaje. Dve provere preko objave su identično telo sa istim ključem i različito telo sa istim ključem.
+
+6. **Medium · §6/§11 · neuspešna brava se ipak računa kao uspešna pri prijavi regruta.** `playerUnderLock` ima opravdan povratak na identitet bez brave posle odbijenog `locks.request` (`client/src/net/index.ts:142–151`). `recruitMission` potom proverava samo da li metoda postoji (`client/src/hall/index.ts:224–231`). Sa lažnim browserom u kom `request` odbija, proba je zabeležila POST na `/claim`. Uz neuspešan trajni upis i uspešnu bravu različite kartice takođe mogu dobiti različite identitete u memoriji. **Akcija.** Vratiti iz inicijalizacije činjenicu da je trajni identitet pročitan ili stvoren pod stvarno dobijenom bravom. Samo taj ishod dozvoljava prijavu. Obična igra i dalje treba da radi.
+
+7. **Medium · §2/§5 · prvi položaj ne uspostavlja ime igrača.** U `server/src/routes/player.ts:43–48` nadimak ide samo u kulu dok igrač nije u `state.nicks`. Lokalna proba je poslala prvi položaj sa imenom `First`, dobila `nick: null` na `GET /api/round`, pa mogla da uspostavi drugo ime prvom rundom. Igrač sa samo položajem ne može da se sakrije na panelu (`server/src/routes/op.ts:106,118–127`). **Akcija.** Sa vlasnikom ugovora razrešiti kako se pamti prvi identitet uz postojeću odluku da se sami položaji ne čuvaju. Ako samo prva runda uspostavlja ime, uskladiti §2 i definisati kako operater sakriva igrača koji je već na kuli.
+
+### Četiri ranije odložene provere
+
+| Provera | Ishod na `1d894e4` |
+|---|---|
+| Granica sata i redosled upisa | Test sa ranijom rundom prolazi. Prva runda poslata na granici reprodukuje A3. |
+| Sakrivanje posle granice | Lokalno sam prvo zaključao sat, pa sakrio dobitnika kroz panel. `top` se ispraznio, `winner` je ostao isti, jedan `hour_final`. |
+| Izjednačenje za `me` i `best` | Sa dva jednaka prihvaćena rezultata različitog porekla, oba HTTP prikaza su vratila `verify: none` iz ranijeg zapisa. Upisi za ovu probu su bili zadati direktno. |
+| Browser bez brave | Potpuno odsutna metoda sprečava claim. Metoda koja postoji ali odbije zahtev za bravu reprodukuje A6. |
+
+### Obuhvat putanja
+
+Ugovor v3 nabraja 16 putanja pod `/api`. Sedamnaesta serverska putanja je `/healthz` iz §12. Fajlovi paketa su zasebno u §3 i §9. „Urađeno" označava da je putanja povezana, uz navedene nalaze.
+
+| Putanje | Status |
+|---|---|
+| `GET /api/round`, `POST /api/run`, `GET /api/table` | Urađeno. A1 i A3. |
+| `POST /api/player`, `POST /api/pos` | Urađeno. A7. |
+| `POST /api/revive`, `GET /api/revive/{reviveId}`, `POST /api/revive/{reviveId}/claim`, `POST /api/revive/{reviveId}/ready` | Urađeno. A1, A2, A4, A6. |
+| `POST /api/bank`, `GET /api/tablet` | Urađeno. Upis zavisi od podešavanja operatera. |
+| `GET /api/op/state`, `GET /api/op/players`, `PUT /api/op/settings`, `POST /api/op/reset`, `POST /api/op/hide`, `GET /api/op/export` | Urađeno. A5, A7. |
+| `GET /healthz`, `GET /content/{packId}.{packHash}.json` | Urađeno. |
+| Rezervni režim `lenient`, izazov i duh | Isečeno po §13. |
+| Terenska potvrda K-2/K-3 i opterećenje v2 u kontejneru | Još otvoreno po kartici. |
+
+**Dokaz iz ovog poziva.** `npm test -w server -w client` prošao je na Node-u 22.23.2 (110 server, 85 klijent). Zasebne lokalne probe iznad su pogodne za ponavljanje u uslovima koji nedostaju postojećim testovima. Javna adresa i dva fizička telefona nisu korišćeni u ovom pozivu. Prihvaćen obim oživljavanja po događaju, oblik `settings_changed` i podrška za POWER uzeti su sa kartice. A5 se odnosi na ponavljanje komande preko dve revizije, što sama odluka o obliku zapisa ne razrešava.
+
+REVIEW_READY 06 krug 1
