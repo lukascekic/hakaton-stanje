@@ -1,25 +1,35 @@
-## Za Luku — 2026-12-06 04:52 (task vodi Luka)
+## Za Luku — 2026-12-06 05:12 (task vodi Luka)
 
-**Do roka: 7 h 8 min.** Tri naloga rade kod tebe od 04:47. Taskovi 05, 06 i 07 i dalje kreću oko 06:05 (procena).
+**Do roka: 6 h 48 min.** Kod je gotov i spojen, 50 minuta pre procene. Lokalno prolaze kriterijum 2 (20 od 20 rundi u Chromium-u i WebKit-u) i kriterijum 3 (prava runda posle tri `kill -9` i dalje na stranici za iPad). Ostaje objava na javnu adresu, proba sa telefonima i pregled.
 
-**Odlučio Luka (oko 04:45):** sva tri naloga kod tebe · K-B ide kroz task 06 · blok taska 02 važi za ovu karticu · pretraga tajni se menja samo ako je izmena jedan red bez šanse za regresiju.
+**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Faza 1 i 2"):**
 
-**Odlučio lead (lako se vraća):**
+- Igrač koji ne vodi Kodee-ja odskače večno, pa runda ne mora da se završi. Kraj takve runde donose roj i brzina, a to je task 05: nalaz ide tebi kao lead-u taska 05, a `sim/` ostaje kakav je isporučen.
+- Dopune za task 06 (`permit`, `runId`, `reportPosition`) su dodate; ništa postojeće nije promenjeno.
 
-- Naloge izvršavaju tri pod-agenta, Claude (Opus), iz sesije lead-a. Svaki radi u svom worktree-u (`hakaton-wt/04-1`, `04-2`, `04-3`) i na svojoj grani (`task/04-najtanji-put-1`, `-2`, `-3`). Lead ih spaja; folderi se ne preklapaju. Gemini ostaje reviewer, pa ne pregleda svoj kod.
-- Ugovor je na verziji 3, po bloku iz taska 02: dodatnog života nema, a kod za upis su tri cifre.
-- Pretraga tajni nije menjana. Izmena jeste jedan red, ali bi razvojni ključ, koji lokalni server ispisuje u terminalu, postao lažan nalaz u zapisima sesija baš kad task 09 proverava sesije pred slanje. Zapis je u „Deferred", sa okidačem.
-- Dopune interfejsa telefona koje traži task 06 (opciona polja `permit` i `runId` u `FinishedRun`, funkcija `reportPosition`) ulaze pri spajanju u fazi 2. Samo dodaju, pa nalozima ništa ne menjaju.
+Stanje: `izrada, faza 2` — grana `task/04-najtanji-put`, commit `93daa82`. Sva tri naloga su spojena.
+Od poslednjeg puta:
 
-Stanje: `izrada, faza 1` — nalozi `04-1`, `04-2` i `04-3` teku uporedo. Grana taska je `6f76bec`, sa ugovorom, verzija 3.
-Od poslednjeg puta: Ugovor je na verziji 3. · K-B je kao blok na dnu `06-server-i-sala/task.md`; kaludev-ova sesija taska 06 tamo upisuje izlaz. · Task 06 piše samo nove fajlove (`server/src/hall/`, `client/src/hall/`, `tools/load`), pa se sa nalozima ne sudara.
+- Sva tri naloga su isporučena za 6 do 12 minuta; nijedan nije dirao tuđi folder. Posle spajanja prolaze 90 testova, lint, tip-provera i gradnja.
+- Lokalno, u kontejneru sa ograničenjima servera:
+  - kriterijum 2: 20 od 20 rundi, i obe kontrole koje moraju da padnu padaju;
+  - kriterijum 3: prava runda ostaje posle tri `kill -9`, a kad se server ugasi posle upisa, a pre odgovora, isti zahtev dobija isti ishod, uz jednu rundu u bazi.
+- Dva pada u mojim proverama bila su greške u samim proverama, ne u kodu; ispravljene su.
 
 Pitanja (doslovno): nema.
 
+**Šta radite sada, uporedo:**
+
+1. **kaludev:** K-B po bloku na dnu `06-server-i-sala/task.md`. Objavljuje se najnoviji commit grane taska; izlaz upisuje sesija taska 06.
+2. **Ti, kad K-B prođe:** pošalji mi „objavljeno". Tada pokrećem `tools/match` nad javnom adresom. Tabela tog sata dobija 24 probne runde sa imenima `match-…`; od sledećeg sata ih nema.
+3. **kaludev, posle toga, kriterijum 3 na serveru:** jedan od vas odigra rundu sa telefona; kaludev kuca `ssh SERVER docker exec hakaton-game pkill -KILL -x node`; posle 10 s runda je i dalje na stranici za iPad. Adresu za iPad sa ključem daje panel (`/operator/`, ključ operatera iz `.env`), i ne lepi se nigde.
+4. **C1:** vas troje igrate sa svojih telefona na javnoj adresi i svako kaže jednu rečenicu: šta je video i kako se vodi palcem. Uz to, ko stigne, otvori `/check` u Safari-ju na Mac mini-ju ili MacBook-u: mora da piše „isto".
+5. **Pregled, odmah:** `review 04, poziv A` → Gemini, pa `review 04, poziv B` → Gemini (dva zasebna poziva; šta koji gleda piše u odeljku „Review").
+
 Odluke: nema novih.
 
-Posle tvog odgovora: —
-Sledeća kapija: ništa od tebe dok nalozi rade; kaludev radi K-B iz bloka na kartici taska 06. Kad sva tri naloga završe, nastavljam sam u ovoj sesiji: spajanje, `tools/match`, provere 2 i 3 (faza 2). Ako se ova sesija prekine: `continue 04` → Claude (Opus), i nastavlja iz `Next step:`.
+Posle tvog odgovora: obrada nalaza, provere na javnoj adresi i ishod C1; zatim `apply 04`.
+Sledeća kapija: `review 04, poziv A` → Gemini i `review 04, poziv B` → Gemini, odmah. Uporedo K-B kod kaludev-a. Kad pregled stigne: `apply 04` → Claude (Opus), uz „objavljeno" i rečenice iz C1 ako ih imaš.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -28,7 +38,7 @@ Sledeća kapija: ništa od tebe dok nalozi rade; kaludev radi K-B iz bloka na ka
 # Task: 04-najtanji-put
 
 **Tip:** software
-**Status:** izrada, faza 1 — tri naloga teku kod Luke; K-B ide kroz task 06
+**Status:** izrada, faza 2 — kod spojen i lokalno proveren; čekaju se `review 04` (Gemini), K-B na javnoj adresi i C1
 **Oznaka:** Deep — okidači: ugovor u upotrebi, veliki domet: prvi kod koji sprovodi ugovor, a `contract/`, interfejs simulacije, tabelu događaja i koren repoa nasleđuju taskovi 05 do 08 (oba pass-a) · istovremeni zahtevi i stanje koje preživljava restart: `POST /api/run` drži I1 i I2, kriterijum 3 (oba) · slab oracle, kasni signal, zavisnost od korisnika: C1 je proba sa ljudima, iPhone nemamo (oba) · tajne i bezbednost, u uskom obliku: `EVENT_SECRET`, ključ prikaza, nadimak kao tekst na stranici za iPad (oba). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini; GPT (Astra) za jedan poziv završnog pregleda, ako ga limit dozvoli
 **Autor okvira i plana:** Claude (Fable), 2026-12-06. **Lead od 04:05:** Claude (Opus 5.5); Luka nema više reseta limita, sledeći automatski je u 08:40. **Autor isporuke:** lead (Opus) za kostur, `contract/`, ugovor i `tools/`; nalozi `04-1`, `04-2` i `04-3`: pod-agenti Claude (Opus) iz sesije lead-a, Lukinom odlukom (oko 04:45). Review zato radi Gemini, a GPT završni ako ima poziv. Model svakog izvršioca upisuje se iz primopredaje, da `review` ne radi autor.
@@ -42,7 +52,7 @@ Sledeća kapija: ništa od tebe dok nalozi rade; kaludev radi K-B iz bloka na ka
 **Zavisi od:** 01 (arhitektura i ugovor) i 03 (server), oba zatvorena · **Blokira:** izradu u 05, 06 i 07
 **Stanje zavisnosti (04:10):** 01 je zatvoren, ugovor je u `main` (`0b82a61`). 03 nije zatvoren: `review, krug 3`, kod `92b6cfd`; `deploy/` još nije u `main`, pa ga ova grana uzima spajanjem `origin/task/03-server`. Luka je odlučio da 04 ide uporedo.
 **Sesija za slanje:** ne kao celina — sesije po nalozima se ne šalju; lead-ova sesija je rezervni kandidat
-**Next step:** faza 1 teče od 04:47: nalozi `04-1`, `04-2` i `04-3` rade pod-agenti Claude (Opus), svaki u svom worktree-u (`C:\Users\Luka\hakaton-wt\04-1`, `04-2`, `04-3`) na granama `task/04-najtanji-put-1`, `-2`, `-3`, od `6f76bec` (ugovor, verzija 3). K-B radi kaludev po bloku na dnu `06-server-i-sala/task.md`. Zatim faza 2 (lead): primopredaje u `claude-pass.md`, spajanje tri grane u `task/04-najtanji-put`, dopune interfejsa za task 06, `tools/match`, provere 2 i 3 lokalno, pa objava i iste provere na javnoj adresi.
+**Next step:** kod je spojen (`93daa82`); kriterijumi 2 i 3 prolaze lokalno (K-C i K-A, ishodi u odeljku Checkpoints). Uporedo: `review 04, poziv A` i `poziv B` → Gemini (odeljak Review) · K-B kod kaludev-a (blok u `06-server-i-sala/task.md`) · posle objave lead pokreće `node tools/match.mjs --base https://hakaton.autoservisx.rs`, a kaludev `kill -9` na serveru · C1 sa tri telefona. Zatim `apply 04` → Claude (Opus): nalazi, ishodi javnih provera i C1, spajanje u `main` po `CLAUDE.md`.
 
 ### Aktivirani elementi
 
@@ -54,8 +64,8 @@ Sledeća kapija: ništa od tebe dok nalozi rade; kaludev radi K-B iz bloka na ka
 | Luka odobrava okvir | Deep, uvek | da — 2026-12-06 03:34, chat uz `continue 04`: „A - prihvatam, uz napomenu iz pitanja 6" (`Relayed human input`) |
 | Plan sa fazama (ugovori, invarijante, testovi, puštanje i vraćanje, checkpoint-i, rizici), pa `challenge 04` → model koji nije pisao plan | događaj: isporuka je softver i ima faze | da — plan 2026-12-06 03:40; `challenge 04` (Gemini) 03:56: devet nalaza, sedam high; svi primenjeni 04:10 |
 | Falsifier u zasebnom pozivu: `falsify 04`. Sme da teče dok lead pravi kostur | okidači: tajne i bezbednost, uski oblik (oba); istovremeni zahtevi (oba) | da — `falsify 04` (Gemini) 03:58: šest scenarija; primenjeni 04:10, dva dela osporena sa razlogom (`claude-pass.md`) |
-| Review, fokus ugovor i invarijante: I1, I2, I3, I8, vlasništvo foldera, i tabela „urađeno · isečeno · još nije urađeno" po odeljku ugovora | okidač: ugovor u upotrebi, veliki domet (oba) | GPT (Astra) ako ima poziv; inače Gemini |
-| Review, fokus bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba); tajne i bezbednost (oba) | Gemini |
+| Review, fokus ugovor i invarijante: I1, I2, I3, I8, vlasništvo foldera, i tabela „urađeno · isečeno · još nije urađeno" po odeljku ugovora | okidač: ugovor u upotrebi, veliki domet (oba) | krug 1 zadat 05:12: `review 04, poziv A` → Gemini |
+| Review, fokus bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba); tajne i bezbednost (oba) | krug 1 zadat 05:12: `review 04, poziv B` → Gemini |
 | Kapija puštanja: Luka odobrava prvu objavu pravog koda na javnu adresu, i trenutak od kog taskovi 05, 06 i 07 grade na ovom kodu | okidači: ugovor u upotrebi, istovremeni zahtevi, bezbednost | unapred odobreno, Lukini odgovori 5, 7 i 9: kostur sme na javnu adresu; 05, 06 i 07 kreću kad provere 2 i 3 prođu tamo. Objavu spojenog koda Luka potvrđuje u fazi 2 |
 | Checkpoint-i u pet polja na granicama rizika: kostur u kontejneru i na javnoj adresi · poklapanje simulacije · C1 | okidač: slab oracle, kasni signal (oba) | upisani K-A, K-B, K-C i C1; ishodi čekaju |
 | Rani prototip: vođenje palcem na telefonu, samo klijent, pre spajanja | okidač: kasni signal (Claude; Gemini traži rani prototip sa Lukom) | ne radi se — Lukina odluka, 2026-12-06 03:34, odgovor 6: bez formalnog merenja; nas troje dajemo povratnu reč kad probamo |
@@ -269,7 +279,7 @@ Granica rizika: telefon i server računaju različito.
 Šta mora da važi: `tools/match` prolazi u Chromium-u i WebKit-u, u oba ritma; obe kontrole padaju; brojač `mismatches` je 0 posle rundi sa telefona i iz Safari-ja.
 Oracle / provera: izlaz `tools/match` i `GET /api/op/state`.
 Uslov za stop ili rollback: neslaganje se popravlja pre objave. Rezervni režim ne postoji, pa bez poklapanja nema tvrdnje „server sam računa rezultat".
-Ishod:
+Ishod: lokalno PROŠAO — 2026-12-06 05:00, `node tools/match.mjs` nad image-om `2de3392` u kontejneru sa ograničenjima servera: 20 od 20 rundi (10 Chromium, 10 WebKit; jedna od 36.000 koraka i 6000 poteza) sa `verify: "replay"`, `mismatch: false`, `onTable: true`; Node daje isti otisak kao browser; obe kontrole padaju. Kriterijum 3 lokalno: `node tools/kill.mjs --local` nad `bb99d10`, prava runda na stranici za iPad posle tri `kill -9`, i proba sa `FAULT_EXIT_AFTER_COMMIT` (jedna runda, isti ishod). Na javnoj adresi i u Safari-ju: čeka se.
 ```
 
 ```
@@ -285,14 +295,15 @@ Ishod:
 
 ## Review
 
-Opseg: završni | faza N *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: završni
 Review krug: 1
-Fokus:
-Prepravka materijalna: da | ne
-
-*(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
-
-Odluka za krug N (opseg): *(nastavi · promeni pristup · stani — prihvata rizik samo za ovaj opseg · stani ceo task — lead doslovno prepisuje Lukin odgovor `krug N: …` iz `luka.md` ili `Relayed human input`, sa izvorom i vremenom)*
+Reviewer: Gemini (zamena za GPT, Lukina odluka 03:34). Autor isporuke je Claude (Opus): lead i tri pod-agenta.
+Predmet: grana `task/04-najtanji-put`, commit `93daa82`, razlika prema `main` (`0b82a61`). `deploy/` je kod taska 03 spojen sa njegove grane; od toga je predmet samo `deploy/Dockerfile`, `deploy/deploy.config.json` i `deploy/.env.example`. Primopredaje i ishodi provera: `claude-pass.md`, odeljak „Faza 1 i 2". Ponavljanje: `npm ci`, `npm test`, `npm run check`, `npm run lint`; `node tools/kill.mjs --local` (traži Docker); `node tools/match.mjs --base <adresa servera>`.
+Fokus, poziv A — ugovor i invarijante: I1, I2, I3, I6, I8, I10 prema `docs/arhitektura.md`; da li kod sprovodi `docs/ugovor.md`, verzija 3, i tabelu „Rez po odeljku ugovora" iz plana; vlasništvo foldera; interfejs `client/src/net/` prema `client/src/game/` i `ui/`; poklapanje telefona i servera, sa snimačem poteza.
+Fokus, poziv B — bezbednost i ispravnost podataka: ključ operatera i ključ prikaza (poređenje, izvođenje, gde se pojavljuju); granice ulaza i redosled obrade komande; isti ključ najviše jednom, i pri istovremenim zahtevima; stanje samo kroz `applyEvent`; trajni upis; odbijanje starta u produkciji; nadimak kao tekst; `#k=` na stranici za iPad.
+Provere otkaza: reviewer sme da doda testove otkaza (`server/test/review-*.test.ts`, `client/test/review-*.test.ts`). Ne commit-uje ih; to radi lead.
+Van opsega ovog kruga: provere na javnoj adresi (kriterijum 1, kriterijum 3 na serveru, kriterijum 6) i C1. Teku uporedo, a ishod upisuje lead.
+Prepravka materijalna: —
 
 ---
 

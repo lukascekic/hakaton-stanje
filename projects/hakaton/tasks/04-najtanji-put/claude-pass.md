@@ -171,3 +171,26 @@ Sve primenjeno, osim dva dela koja osporavam (niže). Plan u `task.md` je isprav
 **Šta sam promenio sam, mimo nalaza.** Plan je imao dve baze, jednu za kostur i jednu za igru. Falsifier je pokazao da druga baza zauvek ostaje u svakoj kopiji. Kostur zato od početka piše u isti fajl i istu šemu kao prava igra (`events.sqlite`, odeljak 12 ugovora). Njegov jedini događaj je `server_started`, koji ugovor već poznaje.
 
 **Za task 03, ne radi se ovde:** pretraga tajni (`deploy/scan-secrets.mjs`) ne hvata `#k=` ni `X-Display-Key`. Fajl pripada tasku 03; lead taska 03 to dobija kao zahtev preko kaludev-a.
+---
+
+## Faza 1 i 2 — primopredaje, spajanje, provere (04)
+
+*Claude (Opus 5.5), lead · 2026-12-06 05:10 · grana `task/04-najtanji-put`, `93daa82`.*
+
+**Primopredaje** (izvršioci: tri pod-agenta Claude Opus 5.5 iz sesije lead-a, Lukinom odlukom oko 04:45; svaki u svom worktree-u, bez push-a):
+
+| Nalog | Commit | Provera iz naloga | Šta nije urađeno | Odluke izvršioca (izbor) |
+|---|---|---|---|---|
+| `04-3` iPad i panel | `45feb85` | tablet 24/24, operator 7/7, `check` i `build` prolaze | stranica nije viđena u browseru; kula, regruti i kod upisa su task 07 | logika odvojena od prikaza, lažni DOM u testu baca grešku na upis HTML-a; 404 i 5xx sa našim zaglavljem = „nema veze", 401 = „Ključ prikaza ne važi"; veza ka iPad-u samo za http/https |
+| `04-2` server i veza | `2deda49` | server 19/19, client 6/6, `check` i `build` prolaze | `npm start` i ručna proba; položaj, štand, oživljavanje (po ugovoru prazno) | ključevi kroz SHA-256 pa `timingSafeEqual`; učestalost iz `ts` poslednje runde (preživljava restart); `hour_final` urađen; nepoznat `configHash` daje 422; `run_accepted` nosi `epoch` iz runde; UUID iz `getRandomValues` (radi i na http adresi u lokalnoj mreži) |
+| `04-1` igra | `30494cd` | sim 12/12, client 15/15, lint, `check` i `build` prolaze | `npm start` i proba na telefonu; Safari; `eslint.config.js` nije pooštren | zlatna runda sa otiscima na 600 koraka i oko prvog doskoka; MOVE se piše kad se cilj promeni i prošlo je ≥ 6 koraka; dodir na kraju runde se ignoriše 700 ms; `/check` uvozi `sim/test/golden.*` (nije deo API-ja `sim/`) |
+
+**Spajanje.** Sve tri grane su spojene bez konflikta; nijedna nije dirala tuđi folder (provereno spiskom izmenjenih fajlova). Posle spajanja: 90 testova, lint, `check`, `build` prolaze.
+
+**K-C, poklapanje (kriterijum 2), lokalno.** `node tools/match.mjs` nad image-om iz `HEAD` u kontejneru sa ograničenjima servera: 20 od 20 rundi (10 Chromium, 10 WebKit; svaka sa svojim igračem; jedna od 36.000 koraka i 6000 poteza, `alive: true`) dobija `verify: "replay"`, `mismatch: false`, `onTable: true`, i Node-ovo ponavljanje daje otisak browsera. Obe kontrole padaju kako treba. Prvi prolaz je pao na kontroli „jedan promenjen potez": simulacija posle jedne izmene često sama vrati Kodee-ja na istu putanju, pa je ishod isti. Kontrola sada bira potez čija izmena menja ishod po Node-ovom ponavljanju. Greška je bila u proveri, ne u serveru.
+
+**K-A ponovljen, sa kriterijumom 3.** `node tools/kill.mjs --local` nad `bb99d10`: prava runda je na stranici za iPad posle svakog od tri `kill -9`; uz `FAULT_EXIT_AFTER_COMMIT=1` prvi zahtev ostaje bez odgovora, isti zahtev posle povratka dobija sačuvan ishod, treći isto, od reči do reči, i u tabeli je tačno jedna runda; kopija i `inspect.js` prolaze; `replay` najduže runde na pola jezgra: medijana 4,9 ms, najviše 178 ms. Dva pada u međukoracima su bila u proveri (volumen za kopije bez prava; broj događaja čitan pre slanja runde).
+
+**Nalaz za task 05, ne rešava se ovde.** Igrač koji ne vodi Kodee-ja odskače večno, sa poda ili sa prve platforme na koju slučajno doskoči, pa runda ne mora da se završi. Probao sam da pod nestane posle 10 s ili prvog doskoka: test je pokazao da igrač tada večno odskače sa platforme. Kraj takve runde donosi roj koji se penje i brzina koja raste, a to su pravila taska 05. Izmena je vraćena; `SIM_VERSION` ostaje 1.
+
+**Dopuna za task 06.** U `client/src/net/` su dodata opciona polja `permit` i `runId` u `FinishedRun` i prazna funkcija `reportPosition`; ništa postojeće nije promenjeno (`93daa82`).
