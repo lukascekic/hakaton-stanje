@@ -1,22 +1,18 @@
-## Za Luku — 2026-12-06 09:35 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 10:20 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka: 1 h 40 min.** Posle 08:15 nema nove izrade (odgovor F). Rotacija 7 s / 3 s je izuzetak, po tvom izričitom zahtevu.
+Nema akcije za Luku.
 
-**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Apply — 07, krug 1, dodatak"):**
-- tabela koju produžava isticanje novog reda traje najduže 6 s: svoje 3 s i još jedno isticanje od 3 s. Do sada je granica bila 8 s.
-
-Stanje: `review` krug 1 je obrađen, a dodata je i nova rotacija; čeka `confirm 07`. Kod je na grani `task/07-ipad-i-operater`, commit `60648b4`.
+Stanje: `closed`, 10:20. Kod taska 07 je u `main`: poslednja izmena, `60648b4` (rotacija 7 s / 3 s), ušla je kaludev-ovim spajanjem `18699cd` u 10:11.
 Od poslednjeg puta:
-- na ekranu štanda kula stoji 7 s, a tabela 3 s (tvoj izbor, Jana se slaže);
-- posle tabele koju je otvorio nov red, kula ostaje punih 7 s. Zato u gužvi upis stiže za najviše 8 s, a ne za 6 s. Kriterijum 3 i odluka su ispravljeni;
-- testovi rotacije su prepravljeni na 7 s i 3 s. Padaju ako se zaštita kule vrati na 5 s ili granica tabele na 8 s;
-- prolaze `npm test`, `npm run check` i e2e ekrana štanda u WebKit-u, Chromium-u i Firefox-u;
-- task 06 je u `main` već uneo kod taska 07 do `442debe` (odluka u `decisions.md`). Pri zatvaranju 07 u `main` ulazi samo ono što je posle toga.
+- `confirm 07` (Gemini) je čist: svih sedam nalaza iz kruga 1 je zatvoreno, nova rotacija je proverena, novih nalaza nema;
+- prolaze `npm test`, `npm run check`, build i e2e ekrana štanda i panela u tri browsera, na stanju istom kao `main` posle spajanja `18699cd`;
+- moj push u `main` nije bio potreban: dok je provera trajala, kaludev je granu 07 i task 05 već spojio u `main`;
+- nije urađeno: checkpoint 2 nad pravim serverom. Tvoj uslov, da su 06 i 05 u `main`, sada je ispunjen. Za zatvaranje nije potreban; kako se radi, piše u „Primopredaja — zatvaranje".
 
 Pitanja: nema.
 Odluke: nema novih.
 Posle tvog odgovora: —
-Sledeća kapija: `confirm 07` → Gemini (Neon); kapiju šalje Jana. Gemini proverava popravke iz kruga 1 (`442debe`) i novu rotaciju (`60648b4`). Zatim `apply 07` → Claude (Opus): zatvaranje i spajanje u `main`.
+Sledeća kapija: nema, task je zatvoren.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -25,7 +21,7 @@ Sledeća kapija: `confirm 07` → Gemini (Neon); kapiju šalje Jana. Gemini prov
 # Task: 07-ipad-i-operater
 
 **Tip:** software
-**Status:** review, krug 2 — nalazi kruga 1 obrađeni, rotacija 7 s / 3 s dodata; čeka `confirm 07` (Gemini)
+**Status:** closed — 2026-12-06 10:20, posle čistog `confirm 07` (krug 2, `Opseg: završni`); kod u `main` (`60648b4`, spoj `18699cd`)
 **Oznaka:** Deep. Okidači:
 1. slab oracle i jaka zavisnost od korisnika: kriterijume 2 i 6 meri čovek koji ekran nije pravio (oba pass-a). Jana je odbila te provere (odluke A i D). Kriterijumi 2 i 6 zato ostaju nepotvrđeni;
 2. tajne i bezbednost: panel drži `OPERATOR_KEY` u browseru i prikazuje nadimke koje piše bilo ko (oba). Sužen odlukom E;
@@ -44,7 +40,7 @@ Sledeća kapija: `confirm 07` → Gemini (Neon); kapiju šalje Jana. Gemini prov
 **Dira:** `tablet/`, `operator/`
 **Zavisi od:** 01 (ugovor) i 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · podatke daje server iz 06; do tada primeri iz `docs/ugovor.md`
 **Sesija za slanje:** kandidat — operater koji igru nije pravio izvodi start, promenu paketa i reset
-**Next step:** `confirm 07` → Gemini (Neon), kod `60648b4` na grani `task/07-ipad-i-operater` (krug 1 `442debe`, rotacija `60648b4`). Zatim `apply 07` → Claude (Opus): zatvaranje i spajanje u `main` po `CLAUDE.md`. Checkpoint 2 nad pravim serverom ide posle spajanja taskova 06 i 05 (Luka, 07:44).
+**Next step:** — (zatvoren). Neobavezno: checkpoint 2 nad pravim serverom, Luka; uslov (06 i 05 u `main`) je ispunjen u 10:11.
 
 ### Aktivirani elementi
 
@@ -328,8 +324,8 @@ Koraci idu obrnutim redom seče.
 - [x] `#k=` nestaje iz adrese posle učitavanja (`tablet/test/e2e.mjs`).
 - [x] Statički test za `innerHTML` i srodne prolazi.
 - [x] CSP je u oba `index.html`, a u konzoli nema CSP grešaka, u tri engine-a.
-- [ ] `npm test`, `npm run check` i Playwright prolaze — ponavlja se na commit-u koji se spaja.
-- [ ] Spajanje ide po `CLAUDE.md`, „Ulazak u `main`".
+- [x] `npm test`, `npm run check` i Playwright prolaze — ponavlja se na commit-u koji se spaja. Urađeno 10:15 na `6b1f475` (grana 07 posle `git merge origin/main`), čije je stablo isto kao `main` na `18699cd`: `npm test` (svi paketi), `npm run check`, build, `tablet/test/e2e.mjs` (60 provera) i `operator/test/e2e.mjs` (51 provera) u tri engine-a.
+- [x] Spajanje ide po `CLAUDE.md`, „Ulazak u `main`". Prvi pokušaj (`8c8c920`, provere prošle) GitHub je odbio jer se `main` pomerio: kaludev je u 10:11 spojio granu 07 na `60648b4` i task 05 (`18699cd`). Ponovljeno od koraka 2: posle spajanja grana je ista kao `main`, provere prolaze, pa push nije potreban. `git merge-base --is-ancestor 60648b4 origin/main`: da. Posle toga je u `main` ušao samo `README.md` (task 09); `tablet/` i `operator/` su isti kao u `60648b4`.
 
 ### Review
 
@@ -413,6 +409,25 @@ Kartica i demo ih vode kao nepotvrđene. Ako neko usput skenira QR telefonom, is
 - Za WebKit je otkriveno da Playwright, dok snima ekran, ubacuje svoj stil, i naš CSP ga odbija. Greške nastale tokom snimanja se zato ne broje. Bez snimanja WebKit nema nijednu CSP grešku.
 - Pravi Safari na MacBook-u nije proban; WebKit iz Playwright-a jeste.
 
+## Primopredaja — zatvaranje, 2026-12-06 10:20
+
+**Kod:** u `main`. Poslednja izmena taska 07 je `60648b4`, a u `main` je ušla kaludev-ovim spajanjem `18699cd` (10:11). Grana `task/07-ipad-i-operater` je na `6b1f475`, sa istim stablom kao `18699cd`.
+
+**Šta je urađeno posle prve primopredaje:**
+- popravke R1–R4, R5 (deo 1) i R7 iz kruga 1 review-a (`442debe`);
+- rotacija: kula 7 s, tabela 3 s (`60648b4`).
+
+**Kako se pokreće** (i za checkpoint 2, ako ga Luka radi): u PowerShell-u, u `C:\Users\Luka\hakaton`:
+1. `git pull`, pa `npm ci`;
+2. `npm start`: gradi stranice i pokreće server na `http://localhost:8080`;
+3. panel je na `http://localhost:8080/operator/`, a ključ operatera je `dev-operator-key`. Ekran štanda se otvara dugmetom „Open booth screen" na panelu.
+
+**Šta nije urađeno:**
+- checkpoint 2 nad pravim serverom (vidi „Checkpoints");
+- čitljivost sa 3 m, skeniranje QR-a i vreme panela (odluke A i D);
+- pravi Safari na MacBook-u nije proban, samo WebKit iz Playwright-a;
+- R6 je u „Deferred".
+
 ## Checkpoints
 
 *Aktivirani okidačem „slab oracle". Ishod upisuje lead kad checkpoint prođe ili padne.*
@@ -450,6 +465,7 @@ Oracle / provera:
   - Playwright protiv localhost-a, i Luka jednom pogleda ekran u Safari-ju
 Uslov za stop ili rollback: oblik odgovora se razlikuje od ugovora → stop. To je nalaz za task 06; ugovor važi
 Ishod: pomeren. Luka, 07:44: test se radi kad se spoje 06 i 05, da se vidi i igra. Spoj 07 i 06 (`7a310fd`) je u `C:\Users\Luka\hakaton-wt\07-proba-06`: izgrađen, a 63 testa `tablet/` i `operator/` prolaze. Provera 401 je urađena testovima servera; vidi spisak pre spajanja.
+  Do zatvaranja (10:20) nije urađen. Uslov je ispunjen u 10:11: 06 i 05 su u `main`. Ostaje Luki, neobavezno. Ako nađe grešku, ona se upisuje u `outcome.md` kao escaped defect.
 ```
 
 **Checkpoint 3 — kraj faze 2**
@@ -469,7 +485,7 @@ Ishod: prošao nad lažnim API-jem, 2026-12-06 07:25 (`node operator/test/e2e.mj
   - 401 vraća na ključ i krije komande;
   - Hide šalje jednu komandu za igrača nađenog pretragom.
 
-  Nad pravim serverom: čeka checkpoint 2.
+  Nad pravim serverom: čeka checkpoint 2 (posle zatvaranja, neobavezno).
 ```
 
 ---
@@ -491,6 +507,7 @@ Fokus:
    - Hide.
 3. Adversarial testovi (Gemini): oporavak posle pada servera, I8, kriterijum 3.
 Krug 1: Gemini, `REVIEW_READY 07 krug 1`. Obrada je u `claude-pass.md`, „Apply — 07, krug 1": 4 medium primenjena, R5 delom osporen, R6 u „Deferred".
+Krug 2: Gemini, `CONFIRM_READY 07 krug 2` nad `8e0002e..60648b4`: svih sedam nalaza zatvoreno, rotacija 7 s / 3 s proverena, novih nalaza nema. Čist krug sa `Opseg: završni` zatvara task.
 Posle kruga 1, pre `confirm 07`: rotacija kula 7 s / tabela 3 s (Luka i Jana, 09:23), commit `60648b4`. Obrada je u `claude-pass.md`, „Apply — 07, krug 1, dodatak". `confirm 07` proverava `8e0002e..60648b4`.
 Prepravka materijalna: ne
 

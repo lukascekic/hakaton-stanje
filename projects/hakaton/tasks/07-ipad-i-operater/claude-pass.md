@@ -242,3 +242,14 @@ Prepravka materijalna: ne. Izmene su ciljane, oko 60 redova koda i testovi.
 Prepravka materijalna: ne. Izmena je oko 15 redova koda, a ostalo su testovi.
 
 **Za `confirm 07`:** opseg je `8e0002e..60648b4`: popravke R1–R7 i nova rotacija. Kriterijum 3 sad traži upis za najviše 3 s u mirnoj sali, a za najviše 8 s u gužvi.
+
+## Zatvaranje — 07
+
+*Claude (Opus), 2026-12-06 10:20, uz Lukin `apply 07`.*
+
+- `confirm 07` (Gemini, krug 2, `Opseg: završni`): `CONFIRM_READY 07 krug 2`, bez novih nalaza. Čist završni krug zatvara task.
+- Spajanje po `CLAUDE.md`:
+  · prvi prolaz: `git merge origin/main` daje `8c8c920`, a sve provere prolaze. Push u `main` je odbijen, jer je kaludev u 10:11 spojio granu 07 (`60648b4`) i task 05 u `main` (`18699cd`);
+  · drugi prolaz, od koraka 2: posle spajanja grana (`6b1f475`) ima isto stablo kao `18699cd`. Ponovo prolaze `npm test`, `npm run check`, build i oba e2e u tri engine-a, a commit se tokom provere nije menjao. Push nije potreban;
+  · `60648b4` je u `origin/main`. Posle toga je u `main` ušao samo `README.md` (task 09).
+- Checkpoint 2 nad pravim serverom nije urađen. Luka ga je pomerio u 07:44, a njegov uslov je ispunjen tek u 10:11. Ostaje Luki, neobavezno.
