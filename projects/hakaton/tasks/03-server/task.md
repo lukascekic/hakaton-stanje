@@ -1,13 +1,15 @@
-## Za Luku — 2026-12-06 03:06 (task vodi kaludev)
+## Za Luku — 2026-12-06 03:16 (task vodi kaludev)
 
-**Do roka: 9 h.** Izrada je gotova i ide na review kod GPT-a. Objava i vraćanje verzije rade na serveru, sa obe vežbe pada. Kraj taska oko 04:00 ako review prođe čisto (procena).
+**Do roka: 8 h 45 min.** Oba poziva review-a su gotova. Sledi `apply 03`. Kraj taska oko 04:00 ako nalazi ne traže veću prepravku (procena; nalaze još nisam čitao).
 
-Stanje: `review, krug 1` — na serveru radi `4dfbf65`, isti commit koji se pregleda. Broj 234543 je preživeo pet zamena verzije. Tvoji servisi prolaze sve tri provere (03:00).
-Od poslednjeg puta: Stiglo merenje preko mobilnih podataka: medijana 49 ms, 95. percentil 56 ms, bez grešaka. Time su kriterijumi 1 i 6 ispunjeni, i K1 je prošao ceo. · K2 prošao na serveru: objava, pokvarena verzija se sama vratila, verzija sa padom provere tvog sajta se sama vratila, vraćanje, ponovna objava. · K3 delom: kopija postoji, čita se na serveru i na laptopu; druga kopija zaredom još nije viđena. · Upisan je odeljak „Review" sa dva poziva.
+**Proveri odmah:** vežba zaključavanja je prošla, ali ne vidim da si posle nje otključao. Dok je zaključano, nijedna objava ne prolazi, ni tvoja ni za task 04. Na serveru: `HAKATON_DIR=/srv/hakaton sh /srv/hakaton/remote.sh unlock`.
+
+Stanje: `review, krug 1 gotov` — GPT je završio poziv A (03:03) i poziv B (oko 03:12). Na serveru radi `4dfbf65`.
+Od poslednjeg puta: Kopije: četiri zaredom na pet minuta (02:52, 02:57, 03:02, 03:07). · Dve objave u isto vreme na serveru: druga je stala, kako treba. · Dnevnik igre se čita. · Tvoje čitanje README-a je našlo prvu rupu: `SERVER` u komandama nigde nije objašnjen. Ispravlja se u `apply 03`.
 
 Pitanja (doslovno):
 
-1. [Claude] Pet kratkih komandi iz odeljka „Pre zatvaranja" niže, i nalepi izlaze: druga kopija, vremena pokretanja tvojih kontejnera, dnevnik, i vežba dve objave u isto vreme.
+1. [Claude] Otključaj na serveru (komanda gore) i nalepi izlaz ove, da zatvorim kriterijum 4: `docker ps -q | xargs docker inspect --format '{{.Name}} started={{.State.StartedAt}} restarts={{.RestartCount}}'`
 2. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Ne blokira; samo pročitaj i javi.
 3. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: 5 GB diska i 1,5 GB memorije; to je sada upisano u alat.
 4. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
@@ -16,12 +18,12 @@ Na 3 i 4 možeš reći „po preporuci".
 
 Odluke:
 
-- **D** (odlučuje Luka): adresa radi, task 04 može da krene. Za njega su i predlog o polju sa verzijom u `/healthz` i odeljak „Kad stigne prava igra" u `deploy/README.md`.
+- **D** (odlučuje Luka): adresa radi, task 04 može da krene.
 - **Dok igra radi, ne objavljuj AutoServisX.**
 - **Luka traži od tebe** jednu rečenicu potvrde da po ugovoru možeš da radiš svoj deo (kartica taska 01, kriterijum 6).
 
-Posle tvog odgovora: upisujem merenje i izlaze. Nalaze GPT-a obrađuje `apply 03`.
-Sledeća kapija: `review 03, poziv A` → GPT (Sol), u folderu `hakaton-jetbrains-2026` na grani `task/03-server`. Kad završi, `review 03, poziv B` → GPT (Sol), kao nov poziv; ne u isto vreme, jer oba pišu u `gpt-pass.md`. Zatim `apply 03` → Claude (Fable, ova sesija).
+Posle tvog odgovora: `apply 03` obrađuje nalaze oba poziva i tvoj nalaz o README-u.
+Sledeća kapija: `apply 03` → Claude (Fable, ova sesija).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -42,7 +44,7 @@ Sledeća kapija: `review 03, poziv A` → GPT (Sol), u folderu `hakaton-jetbrain
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** `review 03, poziv A` → GPT (Sol), pa `review 03, poziv B` → GPT (Sol), kao nov poziv; zatim `apply 03` → Claude (Fable). Uporedo kaludev: komande iz „Pre zatvaranja".
+**Next step:** `apply 03` → Claude (Fable): nalazi oba poziva review-a, kaludev-ov nalaz o README-u i leadov o poruci zaključavanja. Od kaludev-a: otključavanje posle vežbe i vremena pokretanja postojećih kontejnera.
 
 ### Aktivirani elementi
 
@@ -54,14 +56,14 @@ Sledeća kapija: `review 03, poziv A` → GPT (Sol), u folderu `hakaton-jetbrain
 | kaludev odobrava okvir | Deep, uvek | da — 2026-12-06 00:38: uz `continue 03` dao je svoj okvir (Docker kontejner, postojeći proxy, komande kuca on). Reč „odobravam" nije napisao; lead to čita kao odobrenje i tako piše na kartici |
 | Plan sa fazama, pa `challenge 03` → GPT | događaj: deliverable je softver i ima faze | da — plan 2026-12-06 00:46; `challenge 03` 00:46, sedam nalaza (četiri high, tri medium), svi primenjeni u reviziji 2 |
 | Falsifier u zasebnom pozivu: `falsify 03` → GPT | okidač: tajne i bezbednost (oba) | da — 2026-12-06 00:51, pet scenarija; primenjeni, osim probe gašenja pre puštanja (osporeno, razlog u `claude-pass.md`) |
-| Review, fokus bezbednost i tajne, u zasebnom pozivu | okidač: tajne i bezbednost (oba) | čeka: `review 03, poziv A` |
-| Review, fokus ugovori (sa 04 i 06) i invarijanta „ništa postojeće nije promenjeno" | okidač: veliki domet greške (oba) | čeka: `review 03, poziv B` |
+| Review, fokus bezbednost i tajne, u zasebnom pozivu | okidač: tajne i bezbednost (oba) | krug 1: 2026-12-06 03:03, GPT; nalazi čekaju `apply 03` |
+| Review, fokus ugovori (sa 04 i 06) i invarijanta „ništa postojeće nije promenjeno" | okidač: veliki domet greške (oba) | krug 1: 2026-12-06 oko 03:12, GPT; nalazi čekaju `apply 03` |
 | Kapija pre puštanja (odluka C na kartici) | okidači: tajne i bezbednost; veliki domet greške | da — K0 01:49 i K0b 02:21; svaku komandu na serveru kucao je kaludev |
-| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | K0, K0b, K1 prošli · K2 prošao osim vežbe zaključavanja na serveru · K3 delom |
+| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | K0, K0b, K1, K2 prošli · K3 prošao za ono što proba može da pokaže |
 | Checkpoint sa kaludev-om pre prve izmene na serveru | okidač: zavisnost od korisnika (Claude) | da — K0, 2026-12-06 01:49 |
 | Checkpoint „prva stvarna upotreba": telefon u sali, obe mreže | okidač: kasni signal iz sale (GPT) | da — Wi-Fi sale 02:17; mobilni podaci 03:03 |
-| Provera da član može doslovno da izvrši `deploy/README.md` | događaj: deliverable sadrži uputstvo za osobu (kriterijum 8) | delom — kaludev je otkucao objavu, vraćanje, stanje, kopiju, probu vraćanja, kill test; dnevnik i gašenje su u „Pre zatvaranja". Drugi čitalac: GPT, poziv B |
-| Provere otkaza piše model koji nije pisao skripte, u `review 03`, bez posebne kapije | događaj: izrada sa čvrstom proverom (kriterijumi 2 i 3) | čeka: `review 03, poziv B` |
+| Provera da član može doslovno da izvrši `deploy/README.md` | događaj: deliverable sadrži uputstvo za osobu (kriterijum 8) | da, sa jednim nalazom — kaludev je otkucao objavu, vraćanje, stanje, kopiju, probu vraćanja, kill test i dnevnik. Prvo pitanje koje je morao da postavi: šta je `SERVER` (03:10). Ispravka u `apply 03`. Drugi čitalac: GPT, poziv B |
+| Provere otkaza piše model koji nije pisao skripte, u `review 03`, bez posebne kapije | događaj: izrada sa čvrstom proverom (kriterijumi 2 i 3) | u pozivu B; čita se u `apply 03` |
 
 *Falsifier: `zaseban poziv` (okidač bezbednost).*
 
@@ -431,6 +433,25 @@ node deploy/deploy.mjs --drill-existing
 HAKATON_DIR=/srv/hakaton sh /srv/hakaton/remote.sh unlock
 ```
 
+**2026-12-06 03:16 · komande „Pre zatvaranja" · kaludev, 03:09 do 03:12**
+
+Izlaz, ključni redovi, doslovno (nivo 1):
+
+```
+backups:   4 kept, newest 20261206T020739Z
+ssh: Could not resolve hostname server: nodename nor servname provided, or not known
+probe 4dfbf65 instance aea6c6deb18c listening on 8080, data in /data, writes enabled
+FAIL: another deploy or rollback holds the lock.
+  BUSY: vezba, kaludev
+  If that run is dead, look at "node deploy/status.mjs", then run "node deploy/rollback.mjs --take-lock".
+```
+
+- **Kopije:** četiri za 15 minuta, pa razmak od pet minuta drži.
+- **Zaključavanje na serveru:** druga objava je stala sa izlaznim kodom za zauzeto. Izlaz komande `unlock` nije stigao, pa lead ne zna da li je otključano; pitanje je na vrhu kartice.
+- **Vremena pokretanja postojećih kontejnera:** izlaz nije stigao; kriterijum 4 se završno zatvara kad stigne.
+- **Nalaz iz doslovnog čitanja README-a (kaludev):** otkucao je `ssh SERVER docker logs …` kako piše, i ssh je tražio računar po imenu `server`. README nigde ne kaže šta je `SERVER`. Za `apply 03`.
+- **Nalaz lead-a iz iste vežbe:** poruka pri zauzetom zaključavanju upućuje na `rollback.mjs --take-lock`, a to i vraća verziju. Za mrtvo zaključavanje bez vraćanja verzije alat nema komandu sa laptopa. Za `apply 03`.
+
 ---
 
 ## Checkpoints
@@ -689,7 +710,7 @@ Granica rizika: `deploy.sh` postaje komanda kojom se objavljuje `main`.
 Šta mora da važi: nova verzija se vidi na `/health`; vraćanje vraća tačan prethodni SHA; podatak upisan pre slanja postoji posle slanja i posle vraćanja; verzija koja pada pri pokretanju se sama vraća; verzija sa dobrim SHA uz pad provere postojećih servisa se sama vraća; dve objave u isto vreme: druga staje. Na kopiji podataka: stara verzija upiše, nova upiše, stari image čita i piše.
 Oracle / provera: `deploy.sh`, `rollback.sh`, `status.sh`, čitanje `/health` i upisanog podatka.
 Uslov za stop ili rollback: podatak nestane, ili `/health` ostane na pogrešnoj verziji → objave staju dok se ne popravi. Format nije kompatibilan unazad → zapis u primopredaji tasku 06.
-Ishod: **prošao na serveru 2026-12-06 02:52 do 02:55, uz dve stavke koje nisu izvedene tamo.** Izvedeno: objava `4dfbf65` · verzija koja pada pri pokretanju odbijena i `4dfbf65` vraćen · verzija sa dobrim SHA uz pad provere postojećih servisa odbijena i `4dfbf65` vraćen · vraćanje na tačan prethodni SHA `c4d260b` · ponovna objava · broj 234543 isti posle svega. Nije izvedeno na serveru: dve objave u isto vreme (samo u probi na suvo; koraci su u „Pre zatvaranja") · stari image nad podacima nove verzije (proba ima jedan format; ide tasku 06).
+Ishod: **prošao na serveru 2026-12-06 02:52 do 02:55; vežba dve objave u isto vreme izvedena u 03:11 i prošla.** Ostaje jedna stavka koja ide tasku 06 (stari image nad podacima nove verzije). Stanje od 02:55: Izvedeno: objava `4dfbf65` · verzija koja pada pri pokretanju odbijena i `4dfbf65` vraćen · verzija sa dobrim SHA uz pad provere postojećih servisa odbijena i `4dfbf65` vraćen · vraćanje na tačan prethodni SHA `c4d260b` · ponovna objava · broj 234543 isti posle svega. Nije izvedeno na serveru: dve objave u isto vreme (samo u probi na suvo; koraci su u „Pre zatvaranja") · stari image nad podacima nove verzije (proba ima jedan format; ide tasku 06).
 ```
 
 ```
@@ -698,7 +719,7 @@ Granica rizika: task 06 počinje da upisuje prave rezultate.
 Šta mora da važi: dve uzastopne kopije na 5 minuta; kopija nastala dok aplikacija piše vraća se na probno mesto i sadrži upisani podatak; kopija povučena na laptop se čita; kad nema mesta, prethodna kopija ostaje čitljiva i greška se vidi.
 Oracle / provera: proba vraćanja na probnom volumenu; `deploy/pull-backup.sh`; `deploy/status.sh`.
 Uslov za stop ili rollback: kopija se ne može vratiti → task 06 dobija lokaciju podataka tek kad proba prođe.
-Ishod: **delom, 2026-12-06 02:56.** Prošlo: pomoćni kontejner radi i `healthy`; kopija `20261206T015239Z` se čita na serveru u odvojenom kontejneru bez mreže i sadrži broj 234543; ista kopija je povučena na laptop i čita se. Nije pokazano na serveru: druga kopija zaredom (stanje je čitano tri minuta posle prve) · kopija baze dok aplikacija piše (proba nema bazu; lokalno provereno) · ponašanje kad nema mesta.
+Ishod: **prošao za ono što proba može da pokaže, 2026-12-06 03:12:** četiri kopije zaredom na pet minuta (`…015239Z`, `…015739Z` po razmaku, `…020239Z`, `…020739Z`; viđen je broj i najnovija). I dalje nije pokazano na serveru: kopija baze dok aplikacija piše, i ponašanje kad nema mesta. Stanje od 02:56: Prošlo: pomoćni kontejner radi i `healthy`; kopija `20261206T015239Z` se čita na serveru u odvojenom kontejneru bez mreže i sadrži broj 234543; ista kopija je povučena na laptop i čita se. Nije pokazano na serveru: druga kopija zaredom (stanje je čitano tri minuta posle prve) · kopija baze dok aplikacija piše (proba nema bazu; lokalno provereno) · ponašanje kad nema mesta.
 ```
 
 ---
@@ -738,7 +759,7 @@ Traži se:
 | 4 | Postojeći servisi rade; spisak i provera pre i posle | ispunjen do 03:00; završno čitanje vremena pokretanja je u „Pre zatvaranja" | `existing.txt`; polazno stanje 01:25; K0, K1 |
 | 5 | Tajne nisu u repou ni u zapisu; pretraga; sesija se ne šalje | **sporno:** kod i stanje čisti; u zapisu sesije ostaje zamenjeni žeton na četiri mesta | dnevnik izrade, 02:30 i 02:40 |
 | 6 | Kašnjenje izmereno na obe mreže, brojevi na kartici | ispunjen (03:03): Wi-Fi 48 ms, mobilni 49 ms medijana | tabela kašnjenja |
-| 7 | Podaci van foldera verzije; kopije u pravilnim razmacima | delom: volumen da; jedna kopija viđena, druga zaredom nije | K3 |
+| 7 | Podaci van foldera verzije; kopije u pravilnim razmacima | ispunjen (03:12): volumen; četiri kopije zaredom na pet minuta | K3 |
 | 8 | `deploy/README.md`, najviše jedna strana | ispunjen: 71 red | repo |
 
 **Poznata ograničenja, da se ne prijavljuju kao novi nalazi:** proba celog gašenja nije rađena (osporeno u odgovoru na falsifier, tačka 5; reviewer sme da ospori nazad) · kopija baze na serveru i pun disk nisu izvedeni · stari image nad podacima nove verzije ide tasku 06 · objava verziju prave igre potvrđuje spolja samo ako ugovor dobije polje sa verzijom.
@@ -835,3 +856,7 @@ Izlaz šest komandi K2 i tri komande K3, bez drugog teksta; ključni redovi su d
 
 > mobilni: n=50 failed=0 median=49 ms p95=56 ms max=182 ms
 > 2026-12-06T02:03:03.763Z
+
+**2026-12-06 03:13 · chat u sesiji Claude Code (Air), bez reči kapije · kaludev**
+
+Izlaz komandi iz „Pre zatvaranja", bez drugog teksta; ključni redovi su doslovno u dnevniku izrade (adresa servera je izostavljena).
