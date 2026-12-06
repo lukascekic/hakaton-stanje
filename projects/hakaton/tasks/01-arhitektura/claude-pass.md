@@ -436,3 +436,59 @@ Svih šest nalaza ima osnova. Pet primenjujem u celini, a šesti uz jednu izmenu
 **Šta nisam primenio iz nalaza 1.** GPT nudi i čuvanje prethodne verzije simulacije tokom dogovorenog roka. Ne uvodim ga: runda se sada ne gubi ni bez toga, a jedino što gubi je mesto na tabeli, i to samo oko objave.
 
 **Za demo (pravilo 4).** Nalaz 5 je čist primer: jedan agent je napisao granice, drugi ih je izmerio i pokazao da ne staju jedna u drugu.
+
+---
+
+## Apply — 01, krug 1
+
+*`apply 01`, 2026-12-06 01:42. Do roka je ostalo 10 h 18 min. Verzija zahteva: `17302ca`. Oba poziva pregleda imaju `REVIEW_READY 01 krug 1`. Opseg: završni. Commit koda posle prepravke: `80df707`, grana `task/01-arhitektura`.*
+
+Pregled je bio u pravu: ugovor u nacrtu 2 nije mogao da se zaključa. Nijedan nalaz ne osporavam. Jedan primenjujem uz izbor koji treba da potvrdi krug 2 (B6, nagrada).
+
+### Poziv A
+
+| Nalaz | Težina | Odluka | Šta je promenjeno |
+|---|---|---|---|
+| A1. Običan tok oživljavanja završava konfliktom | blocker | Primenjeno | Ključ radnje je vrsta komande i ID. Tabela ključeva u odeljku 1 ugovora, sa primerom tri prelaza istog oživljavanja. Isti ključ koriste telefon i tabela događaja |
+| A2. Promena nadimka nema identitet radnje | high | Primenjeno | `POST /api/player` nosi `changeId`. Runde i položaji više ne menjaju nadimak postojećeg igrača. Samo runda se šalje i posle zatvaranja stranice; ostale komande samo dok im je ekran otvoren. Važeći nadimak se čita iz `GET /api/round` |
+| A3. Interfejs simulacije ne kaže kako se zamrznuta igra nastavlja | high | Primenjeno | `restore` vraća `Run`. Dodati `shapeOf`, tačan `PackShape`, `SimConfig` i najmanji `View`. Ostala polja za crtanje su između dva foldera istog vlasnika, i to piše |
+| A4. Izvoz ne može da se protumači jednoznačno | high | Primenjeno | `application/x-ndjson`, primer sa dva događaja, prazan izvoz, oblik polja `outcome`. Izuzetak od pravila o JSON telu je naveden u odeljku 1 |
+| A5. Dva servera mogu da proglase različitog dobitnika | medium | Primenjeno | Šest pravila za tabelu sata: izjednačenje rešava redni broj događaja, rang se ne deli, rekord je prvi red |
+| A6. Primer paketa i vlasništvo ne prolaze doslovnu proveru | medium | Primenjeno | Paket ima 1 do 20 parova, pa je primer ispravan; koliko ih treba kaže dizajn. Tabela na vrhu ugovora ima `contract/` i `client/public/sw.js` |
+| I3, I9, I10 protiv ugovora | high | Primenjeno | Jedna tabela „Šta server radi sa rundom": verzija, režim i dozvola, sa `height`, `verify`, `permitUsed`, `onTable` i `why` u svakoj ćeliji. I3 je preformulisan da obuhvati oba porekla rezultata |
+| I4. Šta se obnavlja iz događaja | medium | Primenjeno | Tabela porekla za svako polje statistike. `rejected` je postalo `rejectedSinceStart` |
+| I5. Prvo čitanje bez slike | — | Primenjeno | Stanje „Povezivanje" za iPad |
+| I7. P4 koristi osvežavanje | — | Primenjeno | P4 dobija osnovni put bez čuvanja i bez service worker-a |
+| Kriterijum 1: odeljci 6, 7 i 9 nemaju odbačeno i nivo dokaza | medium | Primenjeno | Sva tri odeljka sada imaju odluku, razlog, odbačeno i dokaz |
+| Kriterijum 3: N, K i prag za P1 | — | Primenjeno | 100 igrača, 10 rundi, 95% odgovora ispod 500 ms; prag je polazni |
+| Kriterijum 4: `WKWebView` i kvota | medium | Primenjeno | Obe formulacije ispravljene. Tri izvora koja je naveo pregled su upisana kao njegova; nisam ih sam čitao, i to piše u tabeli |
+
+### Poziv B
+
+| Nalaz | Težina | Odluka | Šta je promenjeno |
+|---|---|---|---|
+| B1. Otvaranje i `ready` imaju isti ključ | blocker | Primenjeno | Isto kao A1 |
+| B2. Pristup mora da važi i za ponovljenu komandu | high | Primenjeno | Redosled obrade: oblik, pristup, pa sačuvan ishod. `ready` traži stanje `claimed` i isti `playerId` koji se javio; nove greške `not_claimed` i `not_your_revive` |
+| B3. Odobren nastavak ističe dok rezultat čeka mrežu | high | Primenjeno | Rok od 600 s važi samo do `ready`. Posle toga dozvola čeka prvo prihvatanje svoje runde |
+| B4. Jedna upisana runda može ponovo da donese život | high | Primenjeno | Runda se upisuje jednom i donosi najviše jedan život; kasniji upis iste runde dobija 200 bez života |
+| B5. `bounds` ne daje visinu na mestu pada | high | Primenjeno | Kad server rundu ne ponavlja, a dozvola ne važi, runda se potvrđuje i ne ulazi na tabelu: `why: "permit_invalid"` |
+| B6. Stara verzija i nagrada u rezervnom režimu | high | Primenjeno, uz izbor | Vidi niže |
+| B7. Otvaranje oživljavanja nema događaj | high | Primenjeno | `POST /api/revive` nosi potpisan opis runde. Svaki događaj u tabeli ima `epoch`. Zapisano je šta biva sa pozivima i dozvolama pri resetu |
+| B8. Nova verzija može da odbije ispravnu staru rundu | high | Primenjeno | Runda druge verzije se prima bez provere visine (`verify: "none"`). `maxHeight` važi samo za rundu iste verzije |
+| B9. Operater ne može da sakrije jednog igrača | medium | Primenjeno | Sakrivanje po `playerId`; nova putanja `GET /api/op/players` |
+| B10. Ponovno slanje promene nadimka vraća staro ime | medium | Primenjeno | Isto kao A2 |
+| Napomena: prvo otvaranje u dve kartice | — | Primenjeno | Kartica posle upisa pročita `game.player` ponovo i sluša događaj `storage` |
+
+### B6: šta sam izabrao
+
+Primenio sam redosled uslova koji pregled traži: događaj, sat, podržana verzija, pa tek onda režim. Runda druge verzije zato nikad nije na tabeli. Režim se vidi na sva tri prikaza, a svaki red nosi svoj način provere.
+
+Za nagradu pregled nudi dva puta: sačuvati provereni poredak, ili odložiti dodelu do provere. Izabrao sam prvi, u ovom obliku: da li je runda na tabeli odlučuje se pri prihvatanju i ne menja se, pa promena režima ne može da promeni tabelu sata koji je prošao. Kad na tabeli istog sata stoje i ponovljene i samo primljene runde, red je označen, a ko dobija nagradu odlučuje operater. Ponovnu proveru primljenih rundi posle povratka režima nisam uveo; ide u `Deferred`.
+
+Razlog: rezervni režim se uključuje samo ako se simulacija razilazi pred demo. Tada je bolje imati označenu tabelu nego praznu.
+
+### Lukina tri pitanja uz kapiju
+
+- **Domen.** Primeri više ne koriste goli domen. U ugovoru stoji `https://hakaton.autoservisx.rs` kao primer, a prava adresa dolazi kroz `PUBLIC_URL` iz taska 03. Pravilo „nikad goli domen" je upisano u arhitekturu, odeljak 9.
+- **Zašto ne WebSocket** (kaludev). Odgovor je u arhitekturi, odeljak 5.
+- **Koliko bi koštalo prepoznavanje uređaja.** Odgovor je u arhitekturi, odeljak 8, i u chatu. Ukratko: dodavanje je oko 45 minuta, ali bi odbijalo poštene regrute sa istim modelom telefona, a ne bi zaustavilo onog ko otvori privatni prozor.
