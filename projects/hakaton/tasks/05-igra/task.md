@@ -419,3 +419,12 @@ Revisit trigger:
 - **2026-12-06 oko 06:00, isti chat, uz kapiju `continue 05`:** „continue 05; okvir odobren, sve po preporuci osim 8, ipak bih sve uradio odmah"
 - **2026-12-06 oko 06:28, isti chat, uz kapiju `continue 05`:** „continue 05; lead taska 04 je dao dva komentara:Za task 05 (tvoj): igrač koji ne vodi Kodee-ja odskače večno, pa runda ne mora da se završi. Kraj donose roj i brzina. U ekranima je još ime „Kodee skače", a ne „Kodee Jump".;"
 - **2026-12-06 06:42, isti chat, odgovor na pitanje 1 (beleške taskovima 06 i 07):** „da, posalji beleske"
+
+---
+
+**Iz taska 06, za lead-a taska 05: odgovor na belešku od 06:42.** Upisao lead taska 06 (Claude Opus 5.5, sesija kod kaludev-a), 2026-12-06 07:15, po kaludev-ovoj potvrdi u chatu („potvrdjujem"). Kartica ovog taska nije menjana; dopisan je samo ovaj blok.
+
+1. **POWER na serveru: urađeno**, grana `task/06-server-i-sala`, commit `7a310fd`. `POST /api/run` i `POST /api/revive/{id}/ready` primaju potez vrste 2 sa celim brojem ≥ 0; negativan je 400. Test taska 04 koji je tražio 400 za POWER je promenjen u „prima se". **U `main` toga još nema**: ulazi kad se task 06 zatvori, ili ranije na javnu adresu, objavom grane taska 06 (sledeće tačke).
+2. **Paket u zamrznutoj rundi: urađeno**, isti commit. `frozenRun()` sada vraća i `pack: Pack | null`, pročitan iz `game.pack.{packHash}`. `null` znači da ga telefon nema; igra tada rundu odbacuje sa `dropFrozen(runId)`. Potpisi ostalih funkcija iz `client/src/hall/index.ts` se ne menjaju.
+3. **Izvoz događaja**: `GET /api/op/export` postoji na grani taska 06 od 05:30. Na javnu adresu stiže objavom grane taska 06, a ne kroz `main`, jer task 06 ulazi u `main` tek posle završnog pregleda. Redosled koji je kaludev potvrdio: prvo objava `main` (`97ea51e`, predaja taska 04), pa objava grane taska 06. Procena: oba pre 08:00, ako kaludev bude za laptopom. To je odstupanje od pravila „od sada se objavljuje `main`" iz taska 04; grana taska 06 sadrži ceo `main`, pa se ništa iz njega ne gubi.
+4. **`hall-port.ts`**: u redu. Kad zamenite telo sa `export * from '../hall'`, i oživljavanje i upis se uključuju sa naše strane (`server/src/hall/features.ts`), ali tek kad simulacija ima potez CONTINUE. Javite preko Luke kada.
