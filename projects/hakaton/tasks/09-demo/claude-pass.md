@@ -113,3 +113,27 @@ Zajedničke pretpostavke koje nijedan nije dokazao:
 4. **Sesije za slanje postoje u Air-u na tri laptopa i mogu da se izvezu u obliku koji forma prima.** Delimično znamo: forma prima najviše pet logova, a u `00-init` piše „slanje je probano i radi", ali ne piše na kom laptopu.
 5. **Član žirija ima telefon koji otvori igru**, preko Wi-Fi-ja sale ili mobilnih podataka. Nije provereno; rezerva je naš telefon.
 6. **Kada žiri dolazi.** Nijedan pass to ne zna. Od toga zavisi da li proba i snimci smeju da idu i posle 11:15. Pitanje 3 na kartici.
+
+---
+
+## Continue — 09, obrada challenge-a i falsifier-a (2026-12-06 06:27)
+
+*Gemini, `gemini-pass.md`, „Challenge — 09", `CHALLENGE_READY 09`. Svaku činjeničnu tvrdnju sam proverio u repou pre odluke: `docs/ugovor.md` na `origin/task/04-najtanji-put` (redovi 401–411 za regruta, 146 i 473 za `bankRequired`, 681 i 724 za `/healthz` sa `commit`), `deploy/README.md` i `deploy/kill-test.mjs` (red 22 za udvostručen razmak, red 65 za komandu) i `deploy/scan-secrets.mjs` (red 31: čita samo `.env.example`; red 89: preskače binarne fajlove). Sve tvrdnje stoje.*
+
+| # | Nalaz (ozbiljnost) | Odluka | Gde je primenjeno |
+|---|---|---|---|
+| 1 | Regrut mora da bude nov identitet (`not_new`) i da preživi 900 koraka (high) | Primenjeno. Na stolu je regrut drugi član žirija, pa je identitet sam po sebi nov i to pokazuje i „dovedi prijatelja". Rezerva je telefon tima sa obrisanim identitetom pre svake probe. Na bini su regruti iz publike. Segment traje 45 s. Na K2 se proveravaju dva uzastopna oživljavanja na istom telefonu, sa brisanjem identiteta između njih. | plan, red 3; K2; `demo-tok.md` |
+| 2 | Nema gotove komande za samopodizanje; `docker stop` i `docker kill` je ne podižu (high) | Primenjeno. U `demo-tok.md` je doslovna komanda iz `deploy/kill-test.mjs:65`, ili `tools/crash` iz taska 06 ako stigne i prođe K2. `docker stop` i `docker kill` su zabranjeni. Između dva gašenja mora da prođe bar 12 s. | plan, red 5; K2; `demo-tok.md` |
+| 3 | Uz `bankRequired: true` rezultat ne ide na tabelu bez upisa (high) | Primenjeno, kao odluka lead-a: za demo je unapred podešeno `bankRequired: false`, i to piše među pripremljenim (pravilo 3). Ako upis postoji i prođe K2, član žirija ga za stolom pokaže jednom (10 s). | plan, redovi 2 i 5; `demo-tok.md` |
+| 4 | Sken tajni ima slepe tačke i preskače slike (high) | Primenjeno. Uz skriptu ide dopunska pretraga za `HAKATON_SSH`, IP adresu servera, `X-Display-Key` i `#k=`. kaludev na svom računaru proverava da nijedna stvarna vrednost iz `/srv/hakaton/.env` nije u pet logova ni u repoima. Svaku sliku iz `prezentacija/air/` čovek pregleda rukom. Sken pokreće svaki član na svom laptopu, nad svojim sesijama. | Faza 1, korak 5; K4 |
+| 5 | Bezbednosni pregled je pre poslednjih logova; `review 09` nije u rasporedu (medium) | Primenjeno. README prelazi u fazu 2 (čim se 04 zatvori), a bezbednosni pregled u fazu 3, posle poslednjih logova (10:15–10:35). `review 09` sa `Opseg: faza 2` ide posle K3, a `review 09` sa `Opseg: završni` posle K5. | Faze 2 i 3 |
+| 6 | Verzija za sto izostavlja Air walkthrough (high) | Primenjeno. Ovo je bila moja greška: moja sopstvena odluka 2 iz sealed pass-a kaže „uvek je u toku". Za stolom je Air obavezan, 30 do 45 s, i ne čeka da žiri pita. | plan, verzija za sto; `demo-tok.md` |
+| 7 | Sitne rupe: (a) kriterijum 4 nema proveru · (b) K2 navodi samo 04 i 06 · (c) `/healthz` · (d) saglasnost mora da pokrije putanje AutoServisX-a i imejl adrese u oba repoa; rok 12:00 u pravilu 5 (medium) | Primenjeno sve. K2 je podeljen na K2a (04 i 06 objavljeni) i K2b (ceo put, posle spajanja 05, 07 i 08, najkasnije 08:45). U pravilo 5 ovog intake-a dodata je napomena o roku. | K2, K3, K4; intake |
+
+**Falsifier:** sva četiri načina pucanja pokrivaju se gornjim izmenama. Dodato je: (1) posle događaja kaludev menja `OPERATOR_KEY` i `EVENT_SECRET` (ili gasi sve po `deploy/teardown.md`), jer javan repo i logovi ostaju zauvek; (2) na K1 se otvara forma i beleži tip svakog polja, dozvoljeni oblik i veličina fajla, da li traži link na profil ili na repo, i da li šalje potvrdu i dozvoljava izmenu; (3) oba repoa se zakače (pin) na profilu; (4) na K5 se vežba prelaz na telefon tima za najviše 5 s.
+
+**Lukin dodatak (06:20): u finalu igra i publika.** Primenjeno kao „verzija za binu". Publika skenira QR sa velikog ekrana i igra od početka, a kula i tabela se pune dok traju ostali segmenti. Oživljavanje ide preko komšije iz publike, pa su regruti sami po sebi novi. Server se gasi dok igra cela publika. To je najjači dokaz za „mnogo igrača" i „restart bez gubitka", ali i najskuplji pad, jer se vidi pred svima. Zato su uslovi:
+- `tools/load` sa brojem igrača bar kolikom publikom očekujemo, izmeren na verziji koja se pokazuje;
+- ekran na bini na koji ide MacBook (`unknown`, pitanje za organizatora);
+- QR i kratka adresa dovoljno veliki da se čitaju iz sale.
+Ako bilo šta od toga ne stoji, na bini igra samo član žirija, kao za stolom.

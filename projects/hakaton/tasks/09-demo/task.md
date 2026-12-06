@@ -1,22 +1,24 @@
-## Za Luku — 2026-12-06 05:50 (task vodi Luka)
+## Za Luku — 2026-12-06 06:30 (task vodi Luka)
 
-**Do roka (11:15): 5 h 25 min.** Žiri kreće posle predaje, pa proba naglas može i posle 11:15.
+**Do roka (11:15): 4 h 45 min.**
 
-**Odlučio lead (lako se vraća; detalji su u planu):**
-- Redosled demoa: igra, pa oživljavanje, pa operater, pa gašenje servera, pa Air, pa reset na kraju. Reset briše tabelu, a gašenju servera treba puna tabela.
-- Za sto (prvi krug) ide kraća verzija istog toka, od 3 do 4 minuta.
-- Postavka uređaja je po Gemini-jevoj preporuci: tvoj laptop drži Air i panel operatera, MacBook je ekran štanda, a dva telefona tima su regrut i rezerva.
-- Sken tajni radi postojeća skripta `deploy/scan-secrets.mjs` (iz taska 03). Ona čita istoriju oba repoa i logove sesija.
+**Odlučio lead (lako se vraća; razlozi su u `claude-pass.md`, „Continue — 09"):**
+- Svih sedam nalaza challenge-a je primenjeno. Za stolom Air ide uvek (30 do 45 s). Za demo je `bankRequired: false`. Regrut mora da bude nov identitet. Server se gasi tačnom komandom (`kill -9` u kontejneru; nikad `docker stop` ni `docker kill`).
+- Tvoja ideja sa publikom je posebna verzija toka za binu. Ulazi ako važe tri uslova: `tools/load` je izmeren, na bini postoji veliki ekran, i QR se čita iz sale.
 
-Stanje: plan je gotov i čeka `challenge` (Gemini, sa falsifier-om u istom pozivu).
-Od poslednjeg puta: odobrio si okvir (1) i predaju dva javna repoa (2). Kriterijum 8 je promenjen: proba ide na Mac-u, a ne na iPhone-u. Uloge su odložene (Deferred).
-**Može odmah, ne čeka challenge:** (a) svako od troje do 06:30 popiše svoje Air sesije i izveze jednu; (b) pitaj Janu i kaludev-a da li njihove reči, imena i imejl adrese iz commit-a smeju da budu javni u repou stanja.
-Pitanja (doslovno):
-6. *(Ponovo, jasnije.)* U demou gasimo naš server, da žiri vidi da se igra vrati bez gubitka. `hakaton-game` je ime kontejnera na kaludev-ovom serveru u kome radi samo naša igra; na istom računaru radi i njegov AutoServisX, pa gasimo samo naš kontejner. „Pre Air-a" znači da je gašenje poslednji deo igre u demou, a odmah posle njega ide deo o Air-u, koji ne zavisi od servera, pa se demo završi i ako se server ne vrati. **Može ovako?** *Preporuka: da.*
-7. *(Ponovo, jasnije.)* Kriterijum 2 traži trenutak „operater menja paket": na panelu se prebaci sa paketa Kotlin na drugi paket, „agenti i Air". Taj drugi paket je četvrti na listi za sečenje. Ako bude isečen, nema na šta da se prebaci. **Da li tada operater umesto toga menja težinu i ime događaja, a „menja paket" otpada iz kriterijuma?** *Preporuka: da.*
-Odluke: nema novih (1 i 2 su upisani u `decisions.md`).
-Posle tvog odgovora: 6 i 7 idu u tok, a ne blokiraju challenge.
-Sledeća kapija: `challenge 09` → Gemini (Neon), jednim redom: „Read .workflow/prompts/challenge.md and execute it for task 09." Zatim `continue 09` → Claude (Opus): nalazi challenge-a, pa faza 1.
+Stanje: faza 1. Napravljeni su `prezentacija/demo-tok.md`, `sesije.md` i `air/opis.md`, a prvi sken je pokrenut na tvom laptopu.
+Od poslednjeg puta: obrađeni su challenge i falsifier (Gemini) i plan je prepravljen. Tvoji odgovori na 6 i 7 su upisani.
+**Sken, tvoj laptop, 06:28:** repo stanja i 44 Claude sesije su čisti. U repou koda, na grani taska 06, ima 5 pogodaka: četiri su imena promenljivih (lažna uzbuna), a jedan je probni ključ za localhost u `nalozi/06-1.md`. Samoprovera skripte na Windows-u pada na jednoj stavci.
+**Treba od tima, do 08:00:**
+1. **Najvažnije:** na kartici taska 05 piše da su provere rađene u Claude Code-u i Gemini CLI-ju, a ne u Air-u. Svako upiše u `sesije.md` koje su njegove sesije stvarno u Air-u, i izveze jednu (K1). Pet logova može da dođe samo iz Air sesija.
+2. Ti otvori formu i prepiši polja u `sesije.md`: traži li link na profil ili na repo, koji oblik i koliku veličinu fajla prima, i šalje li potvrdu.
+3. kaludev potvrđuje da ključ iz `nalozi/06-1.md` nije pravi `OPERATOR_KEY` sa servera, i gleda zašto samoprovera skripte pada na Windows-u.
+4. Jana i kaludev daju saglasnost po spisku u K4.
+5. Slike trenutaka idu u `prezentacija/air/`, iz sačuvane istorije sesija.
+Pitanja (doslovno): nema.
+Odluke: nema.
+Posle tvog odgovora: `continue 09` upisuje ishod K1 i počinje fazu 2. K2a ide čim se objave 04 i 06.
+Sledeća kapija: `continue 09` → Claude (Opus), kad je K1 gotov, a najkasnije u 08:00.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -61,7 +63,7 @@ Sledeća kapija: `challenge 09` → Gemini (Neon), jednim redom: „Read .workfl
 # Task: 09-demo
 
 **Tip:** other
-**Status:** challenge — plan čeka Gemini
+**Status:** izrada, faza 1 — čeka tim (K1)
 **Oznaka:** Deep. Okidači: (1) slab oracle, kasni signal i jaka zavisnost od korisnika (žiri, organizator) — oba pass-a · (2) nepovratno i tajne (predaja, slanje pet logova, javni repoi) — oba pass-a · (3) sveže spoljno znanje (izvoz Air sesija, način predaje) — Gemini. Kanonski dokument je verzija 0.4.0, ista kao bootstrap.
 **Lead:** Claude (Opus) · **Reviewer:** Gemini (Neon)
 **Zamena:** Claude Opus umesto Fable-a i Gemini umesto GPT-a — sealed i dalje. Razlog: tokeni. Rekao Luka, 2026-12-06 05:17.
@@ -74,7 +76,7 @@ Sledeća kapija: `challenge 09` → Gemini (Neon), jednim redom: „Read .workfl
 **Dira:** `<state>/prezentacija/` · pri predaji još: odeljak u `README.md` repoa koda (posle zatvaranja taska 04, na grani `task/09-demo`) i vidljivost oba repoa
 **Zavisi od:** ničega za skupljanje; proba demoa traži 05, 06 i 07
 **Sesija za slanje:** ne — ovaj task bira pet sesija iz ostalih
-**Next step:** `challenge 09` → Gemini (Neon), sa falsifier-om u istom pozivu. Zatim `continue 09` → Claude (Opus): nalazi challenge-a, pa faza 1 plana. Uporedo, bez čekanja: K1 (članovi izvoze po jednu sesiju) i Lukino pitanje Jani i kaludev-u o javnom repou stanja.
+**Next step:** faza 1 kod tima: K1 (koje su sesije stvarno u Air-u, izvoz po jedne, polja forme), saglasnost Jane i kaludev-a, kaludev-ova potvrda za ključ iz `nalozi/06-1.md`, slike u `prezentacija/air/`. Zatim `continue 09` → Claude (Opus), kad je K1 gotov, a najkasnije u 08:00: faza 2, K2a čim se objave 04 i 06.
 
 ### Aktivirani elementi
 
@@ -88,8 +90,8 @@ Sledeća kapija: `challenge 09` → Gemini (Neon), jednim redom: „Read .workfl
 | Ciljana provera: svako izveze jednu Air sesiju, polja forme | sveže spoljno znanje (Gemini) | ne — K1 |
 | Zapis odluka | rok 11:15 i predaja kroz formu (spoljni uslov), objava repoa (nepovratno), suženje okidača | da — dva zapisa u `decisions.md`, 05:30 i 05:50 |
 | Plan po fazama | događaj: deliverable ima više faza | da — `continue 09`, 05:50 |
-| `challenge` plana, drugi model | događaj: deliverable ima više faza | ne — `challenge 09` → Gemini |
-| Falsifier | nepovratno, tajne | ne — `isti poziv`, sa `challenge 09` (Lukina odluka, 05:37) |
+| `challenge` plana, drugi model | događaj: deliverable ima više faza | da — Gemini, 06:16; svih 7 nalaza primenjeno (`claude-pass.md`, „Continue — 09") |
+| Falsifier | nepovratno, tajne | da — `isti poziv`, sa `challenge 09`; sva 4 načina pucanja pokrivena |
 | Bezbednosni pregled u zasebnom pozivu: pet logova, istorija oba repoa, komanda za gašenje | tajne, nepovratno | ne |
 | Rollout kapija: Luka odobrava pre objave repoa i pre slanja forme | nepovratno, tajne | ne — K4 |
 | Checkpoint-i sa pet polja: K1 izvoz sesija (06:30) · K2 proba puta na javnoj adresi (najkasnije 08:30, sa Lukom) · K3 suva proba na zamrznutom commit-u (09:00) · K4 rollout (najkasnije 10:45) | slab oracle; zavisnost od korisnika | ne |
@@ -147,6 +149,8 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 3. **Dokaz.** Uz ono što tvrdimo piše šta je dokaz. „Radi na primeru" nije „izmereno". U demou sme da bude pripremljeno ono što je sporo ili nepouzdano, ali ne ono što tvrdimo; na kartici piše šta je pripremljeno.
 4. **Demo i Air.** Demo je cela prezentacija: problem, pa rešenje koje radi u prvih 90 sekundi, pa kako smo koristili Air. Za deo o Air-u treba stvarna sesija jednog zadatka: zahtev, izmena, provera. Kad u tvom tasku nastane takav trenutak, na primer greška koju ste ti ili član uhvatili pri pregledu izmena, reci članu da sačuva sliku i zabeleži to na kartici. Ništa ne izvodi ponovo samo radi demoa, i tačno navedi šta je rađeno u Air-u, a šta drugim alatom.
 5. **Vreme.** Radni rok: nedelja, 2026-12-06 12:00 · potvrdio organizator. Kad se rok promeni, onaj ko vodi prvi task ispravlja ga ovde, u `decisions.md` i u intake-u svakog otvorenog taska. Na početku svake kapije proveri koliko je ostalo do roka i reci to: na vrhu kartice ako vodiš task, a u svom pass fajlu ako ga ne vodiš. Ako je manje od tri sata, a kapija traži novu izradu: reci da je vreme za novu izradu prošlo, predloži umesto nje popravku na putu koji se pokazuje, dovršavanje provere te verzije ili sužavanje tvrdnje na dokazano, i pitaj člana da li ipak želi da nastavi. Ako želi, nastavi bez odbijanja; zapiši da je tako rekao, i u tom tasku ne pitaj ponovo. Ako je manje od dva sata: podseti da rezerva za demo, slike ili snimak, treba da postoji, da se prezentacija jednom izgovori naglas, i da neko preda rad i proveri da je primljen.
+
+*(Napomena lead-a, `continue 09`: radni rok je pomeren na 11:15. Vidi `Noseći ulazi` i `decisions.md`. Gornji tekst je doslovan prepis i nije menjan.)*
 6. **Kratko za ljude.** Kartica staje na jedan ekran. Pitanje postavi tako da se na njega može odgovoriti jednom rečenicom, i uvek daj preporuku. Tehničku odluku koja se lako vraća donesi sam. Svaku takvu odluku zapiši, sa razlogom. Ako vodiš task: jedan red na vrhu kartice, šta si odlučio, a niže u fajlu detalje i zašto. Ako ga ne vodiš: u svom pass fajlu. Ako radiš po nalogu: u primopredaji. Onaj ko vodi task prenosi tuđe odluke na vrh kartice. To čita član kad hoće, i model koji radi review.
 7. **Deep research.** Predlaži ga slobodno, kad god bi odluka bila bolja uz znanje koje nije u kodu ni u zvaničnoj dokumentaciji; do sada nam je bio vrlo koristan, a tokena ima dovoljno. Prompt piši po meta-promptu. Temu koja blokira Luka šalje na GPT; za važnu odluku Gemini u isto vreme dobija isti problem sa nalogom da obori ono što se sprema. Traži izlaz koji vodi odluci. Dva ista prompta se ne šalju. Dok izveštaj ne stigne, rad koji od njega ne zavisi teče dalje.
 8. **Šta se seče prvo.** Drugi primer u demou, pa funkcije koje nisu na putu koji pokazujemo, pa doterivanje izgleda. Put koji pokazujemo seče se poslednji.
@@ -191,6 +195,8 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 - **Kriterijumi 5 i 9:** „ekran za iPad" je ekran štanda na MacBook-u.
 - **Kriterijum 6:** proba naglas sme posle 11:15, jer žiri kreće posle predaje (Luka).
 - **Kriterijum 1:** „ko govori" se upisuje kad tim podeli uloge. Luka je to odložio „kad sve ostalo uradimo" (vidi `Deferred`).
+- **Kriterijum 2 (Luka, oko 06:20, pitanja 6 i 7 po preporuci):** gasi se samo kontejner `hakaton-game`, kao poslednji deo igre pre Air-a. Ako paket „agenti i Air" bude isečen, stavku „operater menja paket" zamenjuje promena težine i imena događaja.
+- **Kriterijum 2, finale (Luka, oko 06:20):** u nastupu pred svima igra i publika, da se vide tabela i kula. Uslovi su u „Kostur toka".
 
 ### Postavka uređaja
 
@@ -199,68 +205,81 @@ Usvojena je Gemini-jeva preporuka iz sealed pass-a (pitanje 3). Uloge ljudi su o
 - **Lukin laptop:** Air (za walkthrough) i panel operatera.
 - **MacBook:** ekran štanda (`tablet/`), sa QR kodom za ulaz.
 - **Dva telefona tima:** jedan je regrut za oživljavanje, drugi je rezerva za člana žirija čiji telefon ne otvori igru.
-- **Mreža:** hotspot sa telefona kao rezerva, probano jednom na K2.
+- **Mreža:** hotspot sa telefona kao rezerva, probano jednom na K2a.
 
-### Kostur toka (u fazi 1 postaje `demo-tok.md`)
+### Kostur toka
 
-| # | Segment | ~s | Merilo | Šta se vidi | Dokaz, a ne tvrdnja | Pripremljeno | Ako ne radi | Zavisi od |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Problem štanda | 20 | 6, 5 | Jedna rečenica: igra sa prošlog štanda ne radi, a ljudi prolaze | — | — | — | — |
-| 2 | Član žirija skenira QR sa ekrana štanda i igra | 90 | 2, 5 | Prvi potez bez objašnjenja; Kotlin kapije; njegov Kodee na kuli | Štoperica od skeniranja do prvog poteza; njegov nadimak na ekranu štanda | MacBook otvoren na ekranu štanda | Telefon tima; snimak runde | 04, 05, 07, 08 |
-| 3 | Pad i oživljavanje | 30 | 2 | Drugi telefon skenira QR sa ekrana igrača koji je pao, i taj igrač nastavlja | „… te je oživeo" i ista visina | Drugi telefon je već u igri | Snimak sa K3, ili sečenje po R5 | 05 (potez „nastavi" u `sim/`), 06 |
-| 4 | Operater | 30 | 4 | Netehnička osoba na panelu menja paket (ili težinu i ime događaja, pitanje 7) i vidi igrače i rezultate | Promena se vidi na ekranu štanda i u sledećoj rundi | Panel je otvoren | Snimak | 07; drugi paket iz 08 |
-| 5 | Gašenje i restart usred runde | 60 | 1 | Gasi se samo kontejner `hakaton-game`; telefon igra dalje; server se vraća | Na panelu `restarts` poraste za jedan, a `startedSecAgo` je blizu nule; tabela je ista pre i posle; runda iz vremena gašenja stigne na tabelu | Igra je na telefonu učitana pre gašenja | Snimak sa K3, uz tvrdnju suženu na ono što je izmereno | 06; komanda iz taska 03 |
-| 6 | Kako smo koristili Air | 75 | 3 | Stvarna sesija na Lukinom laptopu: zahtev, izmena, nalaz pregleda koji smo uhvatili, provera; plus jedna sesija u kojoj se porede dva modela | Sama sesija; link na repo stanja sa karticama | Sesija je otvorena unapred | Slike u `prezentacija/air/` | K1 |
-| 7 | Kraj i reset | 30 | 6, 4 | Jedna rečenica; izmeren broj (na primer iz `tools/load`); operater jednim dodirom resetuje za sledeći dan | Broj je sa verzije koja se pokazuje | — | Bez broja, ako nije izmeren | 06 (`tools/load`) |
+*Posle challenge-a (06:27) tok živi u `prezentacija/demo-tok.md`: segmenti, dokaz po merilu, šta je pripremljeno, rezerva i polja za commit i ishod. Ovde su samo odluke koje ga oblikuju.*
 
-- **Trajanje:** oko 5 min 35 s (335 s), pa do 10 minuta ostaje oko 4 minuta za kašnjenje.
-- **Redosled:** reset počinje nov događaj i briše tabelu (ugovor, `POST /api/op/reset`), a segmentu 5 treba puna tabela. Zato je reset poslednji. Segment 5 ide pre Air-a, jer Air ne zavisi od servera: ako se server ne vrati, demo se svejedno završi.
-- **Verzija za sto (prvi krug):** segmenti 2, 3 i 5, a 6 kad ga žiri traži. Oko 3 do 4 minuta.
-- **Offline bonus:** segment „režim aviona usred runde" ulazi samo ako ga task 06 isporuči i ako prođe na K2. U kriterijumu 2 ga nema.
+- **Tri verzije, jedan kostur.** *Za stolom* (prvi krug, oko 4 minuta): član žirija igra, oživljavanje, gašenje, i **obavezno Air, 30 do 45 s** (challenge 6). *Pred svima, bez publike* (finale, oko 6 minuta): svih sedam segmenata. *Pred svima, sa publikom* (finale, Lukina ideja iz 06:20): publika skenira QR i igra od početka, a kula i tabela se pune dok traju ostali segmenti.
+- **Redosled:** igra → oživljavanje → operater → gašenje → Air → reset. Reset počinje nov događaj i briše tabelu (`POST /api/op/reset`), a gašenju treba puna tabela. Gašenje ide pre Air-a, jer Air ne zavisi od servera.
+- **`bankRequired: false` za demo** (odluka lead-a, challenge 3). Pripremljeno je unapred i to piše u toku. Ako upis postoji i prođe K2b, član žirija ga za stolom pokaže jednom.
+- **Regrut je nov identitet** (challenge 1). Za stolom je to drugi član žirija, a na bini neko iz publike. Rezerva je telefon tima sa obrisanim identitetom (podaci sajta), proveren na K2b. Segment traje 45 s, jer regrut mora da preživi 15 s.
+- **Gašenje** (challenge 2): `ssh <server> "docker exec hakaton-game sh -c 'kill -9 $(pidof node)'"` (`deploy/kill-test.mjs:65`), ili `tools/crash` iz taska 06 ako prođe K2b. Nikad `docker stop` ni `docker kill`, jer ga Docker tada ne podiže sam. Između dva gašenja mora da prođe bar 12 s.
+- **Verzija sa publikom ulazi samo ako važe sva tri uslova:**
+  - `tools/load` je izmeren na verziji koja se pokazuje, sa brojem igrača bar kolikom publikom očekujemo;
+  - MacBook ide na veliki ekran na bini (`unknown`, pitanje za organizatora);
+  - QR i kratka adresa se čitaju iz sale.
+  Ako bilo koji uslov ne važi, igra samo član žirija.
+- **Offline bonus:** segment „režim aviona usred runde" ulazi samo ako ga task 06 isporuči i ako prođe K2b.
 
 ### Faze
 
 **Faza 1 — sada do 08:00**
 
-1. `prezentacija/demo-tok.md`: kostur iz tabele, sa poljima `commit`, `proveren` i `ishod` za svaki segment. Radi lead.
-2. `prezentacija/sesije.md`: kandidati 00, 01, 02, 05, 06 i 08, i 04 i 07 ako imaju šta da pokažu. Uz svakog: na kom je laptopu, pravilo izbora (a)–(f) iz framing diff-a i šta žiri u njemu vidi. Lead piše, a članovi dopisuju laptop i izvoz.
-3. **K1:** svako od troje izveze jednu Air sesiju. Slike ključnih trenutaka iz sačuvane istorije idu u `prezentacija/air/`, svaka sa jednom rečenicom. Rade članovi.
-4. Spisak „šta je rađeno u Air-u, a šta drugim alatom" (pravilo 4), iz kartica. Lead ga pravi, članovi potvrđuju.
-5. Prvi sken tajni: `node deploy/scan-secrets.mjs --repo <repo stanja> <folder sesija>` nad istorijom oba repoa i nad sesijama na Lukinom laptopu. Skripta je iz taska 03 i nikad ne ispisuje pronađenu vrednost. Istorija do sada se više ne menja, pa se na kraju skenira samo ono što je dodato posle.
-6. Luka pita Janu i kaludev-a da li njihove reči, imena i imejl adrese iz commit-a smeju da budu javni.
+1. `prezentacija/demo-tok.md`: lead. *(Urađeno 06:30.)*
+2. `prezentacija/sesije.md`: kandidati, pravilo izbora i šta žiri u kojoj sesiji vidi. Uz svaku sesiju-kandidata ide broj i citat poruka u kojima čovek usmerava agenta. Lead piše, a članovi dopisuju laptop i izvoz. *(Kostur je urađen u 06:30.)*
+3. `prezentacija/air/opis.md`: jedan red po slici. Slike prave članovi iz sačuvane istorije sesija, a ne ponovnim izvođenjem.
+4. Spisak „šta je rađeno u Air-u, a šta drugim alatom" (pravilo 4) je u `sesije.md`. Lead piše, članovi potvrđuju.
+5. **K1** (rok je bio 06:30): svako izveze jednu sesiju. Luka otvori formu i zapiše polja (vidi K1).
+6. **Sken tajni, prvi krug.** Svako na svom laptopu pokreće `node deploy/scan-secrets.mjs --repo <repo stanja> <folder sa sesijama>`, plus dopunsku pretragu za `HAKATON_SSH`, IP adresu servera, `X-Display-Key` i `#k=`. Skripta ne ispisuje pronađene vrednosti. Istorija do sada se više ne menja, pa se kasnije skenira samo ono što je dodato posle. *(Lukin laptop je urađen u 06:28. Ishod je u „Sken tajni — ishodi".)*
+7. Luka traži saglasnost od Jane i kaludev-a, po spisku u K4.
 
 **Faza 2 — 08:00 do 10:00**
 
-1. U 08:00 Luka odlučuje o sečenju (njegova reč iz 05:17).
-2. **K2, sa Lukom:** proba celog puta na javnoj adresi, čim se objave 04 i 06, a najkasnije u 08:30.
-3. Izbor pet sesija u `sesije.md` i izvoz onih koje su zatvorene.
-4. **K3, u 09:00:** suva proba na zamrznutom objavljenom commit-u, uz snimke rezerve.
-5. Bezbednosni pregled, Gemini, zaseban poziv: izvezeni logovi, rezultat skena istorije i komanda za gašenje.
+1. U 08:00 Luka odlučuje o sečenju.
+2. **K2a:** proba kad su 04 i 06 objavljeni. **K2b:** ceo put, posle spajanja 05, 07 i 08, najkasnije u 08:45.
+3. Čim se 04 zatvori: odeljak u `README.md` repoa koda, sa linkom na repo stanja, na grani `task/09-demo`, a u `main` ulazi po pravilima repoa (koren pripada tasku 04).
+4. Izbor pet sesija i izvoz onih koje su zatvorene.
+5. **K3, u 09:00:** suva proba na zamrznutom commit-u, uz snimke rezerve.
+6. `review 09`, `Opseg: faza 2` → Gemini: da li za svako merilo u `demo-tok.md` stoji dokaz, a ne tvrdnja; `sesije.md`; `prezentacija/air/`. Oko 09:15 do 09:40.
 
 **Faza 3 — 10:00 do 11:15 (predaja), pa do dolaska žirija**
 
-1. Poslednje sesije se izvoze i skeniraju.
-2. Odeljak u `README.md` repoa koda, sa linkom na repo stanja. Koren repoa pripada tasku 04, pa izmena ide posle njegovog zatvaranja, na grani `task/09-demo`, i u `main` ulazi po pravilima repoa.
-3. **K4, rollout, najkasnije u 10:45:** Luka odobrava; oba repoa postaju javna; oba dobijaju tag `predaja`.
-4. Forma je poslata do 11:00, a potvrda je sačuvana kao slika i upisana (kriterijumi 3 i 7).
-5. Posle 11:15, pre dolaska žirija: podela uloga (`Deferred`), **K5** (proba naglas sa štopericom, kriterijum 6), i odgovori na pitanja 2, 3, 7 i 11 iz `pitanja-ziri.md`.
+1. Poslednje sesije se izvoze i skeniraju, svaka na svom laptopu.
+2. **Bezbednosni pregled** (Gemini, zaseban poziv), od 10:15 do 10:35: pet konačnih logova, rezultati skena, README i komanda za gašenje.
+3. **K4, rollout, najkasnije u 10:45:** Luka odobrava; oba repoa postaju javna; tag `predaja` na oba; pin na profilu.
+4. Forma je poslata do 11:00, a potvrda je sačuvana kao slika (kriterijumi 3 i 7).
+5. Posle 11:15: podela uloga (`Deferred`), K5, i pitanja 2, 3, 7 i 11 iz `pitanja-ziri.md`. Zatim `review 09`, `Opseg: završni` → Gemini.
 
-*Račun za fazu 3 do 11:15 (procena, nije mereno):* poslednje sesije sa skenom oko 15 minuta, README oko 10, rollout oko 10, forma oko 5. Ukupno oko 40 od 75 minuta. Ostatak je rezerva, jer proba naglas prelazi posle predaje.
+*Račun za vreme do 11:15 (procena, nije mereno):* poslednje sesije sa skenom oko 15 min, bezbednosni pregled oko 20, rollout oko 10, forma oko 5. Ukupno oko 50 od 75 minuta. README je prebačen u fazu 2.
 
 ### Rizici koji ostaju otvoreni
 
-- **Oživljavanje zavisi od taska 05.** Treba mu potez „nastavi" u `sim/`, a task 06 ga do tada drži ugašenim (`TASKS.md`, 05:35).
-- **Drugi paket je četvrti na listi za sečenje.** To je pitanje 7.
+- **Oživljavanje zavisi od taska 05.** Treba mu potez „nastavi" u `sim/`, a task 06 ga do tada drži ugašenim.
+- **Drugi paket je četvrti na listi za sečenje.** Ako ga isečemo, operater menja težinu i ime događaja (Luka, 06:20).
 - **iPhone člana žirija nije proveren.** Rizik je prihvaćen (kriterijum 8).
-- **Oporavak iza Cloudflare-a nije izmeren.** Meri se na K2.
-- **Oblik loga koji forma prima** vidi se tek na K1.
-- **Kada žiri dolazi posle 11:15, ne znamo.** Ako dođe brzo, K5 je kratak; K3 je tada jedina proba celog toka.
+- **Oporavak iza Cloudflare-a nije izmeren.** Meri se na K2a.
+- **Oblik loga i polja forme** vide se tek na K1.
+- **Kada žiri dolazi posle 11:15, ne znamo.** Ako dođe brzo, K3 je jedina proba celog toka.
+- **Verzija sa publikom** zavisi od opreme na bini i od izmerenog opterećenja.
 
 ### Rollout i rollback
 
-- **Objava repoa:** repo može da se vrati na privatno, ali ono što je u međuvremenu kopirano ostaje. To je jednosmerno, pa sken ide pre objave i Luka odobrava (K4).
-- **Forma:** da li može da se izmeni posle slanja, proverava se na samoj formi. Ako ne može, šalje se jednom, posle K4.
-- **Gašenje servera:** gasi se samo `hakaton-game`. Ako se ne vrati za vreme izmereno na K2, uvećano za rezervu, kaludev ga podiže komandom iz taska 03, a demo prelazi na segment 6.
+- **Objava repoa je jednosmerna.** Repo može da se vrati na privatno, ali kopije koje su u međuvremenu napravljene ostaju. Zato sken i saglasnost idu pre objave, a Luka odobrava (K4).
+- **Forma:** na K1 se vidi da li može da se izmeni posle slanja. Ako ne može, šalje se jednom, posle K4.
+- **Gašenje servera:** ako se server ne vrati za vreme izmereno na K2a, uvećano za rezervu, kaludev ga podiže sa `ssh <server> docker start hakaton-game`, a demo prelazi na Air.
+- **Posle događaja:** kaludev menja `OPERATOR_KEY` i `EVENT_SECRET`, ili gasi sve po `deploy/teardown.md` (falsifier 1). Ide u `outcome.md` kao preporuka.
+
+### Sken tajni — ishodi
+
+**Prvi krug, Lukin laptop, 2026-12-06 06:28.** `deploy/scan-secrets.mjs` sa `origin/main`, pokrenut iz privremenog worktree-a (posle toga obrisan). Pročitano: repo koda (190 fajlova i 90 commit-a, sve grane) · `hakaton-stanje` (133 fajla i 249 commit-a) · 44 fajla u `~/.claude/projects/C--Users-Luka-hakaton`.
+- **Izlazni kod 1, pet pogodaka, svi u repou koda, na grani `origin/task/06-server-i-sala`:**
+  - `88201d6` (`tools/rollback.mjs`) i `2f5c38b` (`tools/crash.mjs`), po dva pogotka: u oba posle `OPERATOR_KEY:` stoji identifikator `operatorKey`, a posle `EVENT_SECRET:` stoji `randomBytes`. To su imena u kodu, ne vrednosti, pa je lažna uzbuna.
+  - `78257bd` (`nalozi/06-1.md`), jedan pogodak: vrednost od tri reči sa crticama, uz `localhost`. Liči na probni ključ, ali **kaludev mora da potvrdi da to nije pravi `OPERATOR_KEY` sa servera.** Vrednosti nisu ispisane ni ovde ni u terminalu.
+- **Repo stanja i sesije na ovom laptopu:** nema pogodaka.
+- **Samoprovera skripte:** pada na stavci „prazan folder sesija vraća 5", jer vrati 1. Ostale stavke prolaze. Dok kaludev to ne pogleda, izlazni kod 0 važi samo uz dopunsku pretragu iz K4.
+- **Nije skenirano:** sesije na Janinom i kaludev-ovom laptopu; logovi Air-a, ako su na drugom mestu; slike.
 
 ---
 
@@ -269,28 +288,37 @@ Usvojena je Gemini-jeva preporuka iz sealed pass-a (pitanje 3). Uloge ljudi su o
 *Samo kad je aktiviran (okidač slab oracle, ili plan ima granice rizika).*
 
 ```
-K1 — Izvoz sesija (do 06:30)
-Granica rizika: Air sesije postoje i mogu da se predaju.
-Šta mora da važi: svako od troje je izvezao bar jednu sesiju u obliku koji forma prima; spisak sesija po laptopu je u `sesije.md`.
-Oracle / provera: izvezen fajl postoji i otvara se; polje forme ga prima (fajl ili link, proveriti na formi).
+K1 — Izvoz sesija i polja forme (rok je bio 06:30)
+Granica rizika: Air sesije postoje i mogu da se predaju; forma prima to što imamo.
+Šta mora da važi: svako od troje je izvezao bar jednu sesiju; u `sesije.md` je spisak sesija po laptopu; za formu je zapisano: tip svakog polja, dozvoljeni oblik i veličina fajla, da li traži link na profil ili na repo, i da li šalje potvrdu i dozvoljava izmenu.
+Oracle / provera: izvezen fajl postoji i otvara se; Luka je otvorio formu i prepisao polja u `sesije.md`.
 Uslov za stop ili rollback: neko ne može da izveze → odmah Luki; sesije sa tog laptopa ne ulaze u pet dok se to ne reši.
 Ishod:
 ```
 
 ```
-K2 — Put na javnoj adresi, sa Lukom (čim se objave 04 i 06, najkasnije 08:30)
-Granica rizika: prvi put kad ceo put radi na objavljenoj verziji.
-Šta mora da važi: segmenti 2 do 5 prođu jednom na javnoj adresi; izmeren je oporavak posle gašenja `hakaton-game`; runda je odigrana u Safari-ju na Mac-u (kriterijum 8); hotspot je proban.
-Oracle / provera: štoperica; `GET /api/op/state` pre i posle gašenja; ekran štanda.
-Uslov za stop ili rollback: segment ne radi → vlasnik taska odmah dobija nalaz; ako popravka ne stigne do 09:00, Luka bira snimak ili sečenje.
+K2a — Objavljeni 04 i 06, sa Lukom
+Granica rizika: osnovni put i gašenje na pravoj javnoj adresi.
+Šta mora da važi: runda telefonom prolazi; gašenje doslovnom komandom iz `demo-tok.md` daje `restarts` +1 i `startedSecAgo` blizu nule, a tabela je ista; izmereno je vreme oporavka; `node deploy/check-existing.mjs` ne pokazuje restart tuđih servisa; runda u Safari-ju na Mac-u (kriterijum 8); hotspot je proban. Ako je task 04 već izmerio `kill -9` na serveru, ovde se preuzima njegov broj, a ne meri se ponovo.
+Oracle / provera: štoperica; `GET /api/op/state` pre i posle; ekran štanda.
+Uslov za stop ili rollback: server se ne vrati sam → segment gašenja ide na snimak, a nalaz ide kaludev-u.
+Ishod:
+```
+
+```
+K2b — Ceo put, posle spajanja 05, 07 i 08 (najkasnije 08:45)
+Granica rizika: svi segmenti na jednoj objavljenoj verziji.
+Šta mora da važi: segmenti 2 do 5 prođu jednom, sa `bankRequired: false`; dva uzastopna oživljavanja na istom telefonu tima, uz brisanje identiteta između njih; promena paketa ili težine se vidi na ekranu štanda.
+Oracle / provera: štoperica; ekran štanda; panel.
+Uslov za stop ili rollback: segment ne radi → vlasnik taska odmah dobija nalaz; ako popravka ne stigne do 09:00, Luka bira snimak ili sečenje (po odluci iz 08:00).
 Ishod:
 ```
 
 ```
 K3 — Suva proba na zamrznutom commit-u (09:00)
 Granica rizika: posle ovoga nema nove izrade.
-Šta mora da važi: svaki segment ima ishod i commit u `demo-tok.md`; QR otvara taj commit (kriterijum 9); snimak cele runde i oživljavanja i slika ekrana štanda su na Lukinom laptopu (kriterijum 5).
-Oracle / provera: commit iz `deploy/status` je isti kao u toku; snimci postoje i puštaju se.
+Šta mora da važi: svaki segment ima ishod i commit u `demo-tok.md`; QR otvara taj commit (kriterijum 9); snimak cele runde i oživljavanja i slika ekrana štanda su na Lukinom laptopu (kriterijum 5); u `prezentacija/air/` su slike, svaka sa jednom rečenicom (kriterijum 4).
+Oracle / provera: `GET https://hakaton.autoservisx.rs/healthz` daje `commit` isti kao u toku (uz `node deploy/status.mjs` kod kaludev-a); snimci postoje i puštaju se.
 Uslov za stop ili rollback: segment čiji ishod nije `radi` ide na rezervu ili se seče Lukinom odlukom.
 Ishod:
 ```
@@ -298,8 +326,8 @@ Ishod:
 ```
 K4 — Rollout (najkasnije 10:45)
 Granica rizika: objava repoa i slanje forme su jednosmerni.
-Šta mora da važi: sken tajni nad istorijom oba repoa i nad pet logova nema nalaz (izlazni kod 0); Gemini-jev bezbednosni pregled nema otvoren nalaz; Jana i kaludev su pristali; Luka je odobrio.
-Oracle / provera: izlaz `deploy/scan-secrets.mjs`; nalaz pregleda; Lukina reč na kartici.
+Šta mora da važi: (1) `scan-secrets.mjs` daje izlazni kod 0 na sva tri laptopa, nad istorijom oba repoa i nad pet logova; (2) dopunska pretraga (`HAKATON_SSH`, IP servera, `X-Display-Key`, `#k=`) nema pogodak; (3) kaludev je kod sebe proverio da nijedna stvarna vrednost iz `/srv/hakaton/.env` nije u logovima ni u repoima, a da vrednost nigde nije upisao; (4) svaku sliku u `prezentacija/air/` je čovek pregledao rukom; (5) Gemini-jev bezbednosni pregled nema otvoren nalaz; (6) Jana i kaludev su pristali na spisak: imejl adrese iz commit-a u oba repoa, tekst kartica i `luka.md`, putanje i imena AutoServisX-a u `deploy/` i `decisions.md`, i `workflow.md`; (7) Luka je odobrio.
+Oracle / provera: izlazi skripte i pretrage; nalaz pregleda; reč Jane i kaludev-a, i Lukina, na kartici.
 Uslov za stop ili rollback: log sa nalazom se menja drugim; ako je nalaz u repou stanja ili neko ne pristane, repo stanja ostaje privatan i predaje se samo repo koda.
 Ishod:
 ```
@@ -307,7 +335,7 @@ Ishod:
 ```
 K5 — Proba naglas, prva stvarna upotreba (posle 11:15, pre žirija)
 Granica rizika: ljudi koji stvarno govore izvode tok doslovno.
-Šta mora da važi: ceo tok je jednom izgovoren; trajanje je do 10 minuta, a cilj je oko 6.
+Šta mora da važi: ceo tok je jednom izgovoren; trajanje je do 10 minuta, a cilj je oko 6; vežban je prelaz na telefon tima za najviše 5 s.
 Oracle / provera: štoperica; trajanje upisano na kartici.
 Uslov za stop ili rollback: duže od 10 minuta → seče se po pravilu 8; segment koji niko ne može doslovno da izvede → tekst se prepravlja.
 Ishod:
@@ -343,6 +371,10 @@ Revisit trigger: posle K4 (predaja), pre K5.
 ## Relayed human input
 
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
+
+**2026-12-06 oko 06:20, chat (Claude Code, uz kapiju `continue 09`), odgovor na pitanja 6 i 7:**
+
+> continue 09; prihvatam preporuke za 6 i 7, a za tok demoa, sto ne bismo pustili i publiku da igra, taman da se vidi leaderboard i kula. To ako prodjemo u finale, kada budemo radili pred svima.
 
 **2026-12-06 oko 05:37, chat (Claude Code, uz kapiju `continue 09`), odgovori na pitanja 1–8 sa kartice `reveal 09`:**
 
