@@ -492,3 +492,50 @@ Razlog: rezervni režim se uključuje samo ako se simulacija razilazi pred demo.
 - **Domen.** Primeri više ne koriste goli domen. U ugovoru stoji `https://hakaton.autoservisx.rs` kao primer, a prava adresa dolazi kroz `PUBLIC_URL` iz taska 03. Pravilo „nikad goli domen" je upisano u arhitekturu, odeljak 9.
 - **Zašto ne WebSocket** (kaludev). Odgovor je u arhitekturi, odeljak 5.
 - **Koliko bi koštalo prepoznavanje uređaja.** Odgovor je u arhitekturi, odeljak 8, i u chatu. Ukratko: dodavanje je oko 45 minuta, ali bi odbijalo poštene regrute sa istim modelom telefona, a ne bi zaustavilo onog ko otvori privatni prozor.
+
+---
+
+## Apply — 01, krug 2
+
+*`apply 01`, 2026-12-06 02:03. Do roka je ostalo 9 h 57 min. Verzija zahteva: `d8c771e`. Oba poziva imaju `CONFIRM_READY 01 krug 2`. Opseg: završni. Commit koda posle prepravke: `8fab0e2`.*
+
+Krug 2 je zatvorio oba blokirajuća nalaza i većinu ostalih. Ostalo je osam visokih i dva srednja. Nijedan ne osporavam. Dva su posledica mojih formulacija iz kruga 1 koje su obećavale više nego što ugovor daje.
+
+### Poziv A
+
+| Nalaz | Težina | Nastalo prepravkom | Odluka | Šta je promenjeno |
+|---|---|---|---|---|
+| A2.1. `config_issued` i `pack_seen` nemaju sadržaj | high | da | Primenjeno | Tabela događaja bez komande, sa sadržajem svakog; primeri u izvozu. Opis runde se izdaje tek kad su oba događaja upisana |
+| A2.2. „Zaključava se pri prihvatanju" protivreči upisu na štandu | high | da | Primenjeno | Moja formulacija je bila netačna. Ocena runde se određuje jednom i ne menja se; mesto na tabeli zavisi od nje i od dva kasnija događaja, upisa na štandu i sakrivanja |
+| A2.3. Nepoznata vrsta poteza; prekoračenje u desnoj ćeliji | high | delom | Primenjeno | Vrsta poteza se tumači samo za rundu iste verzije. Za drugu verziju se proverava samo oblik. Desna ćelija za isti režim ima istu proveru i isti 422 |
+| A2.4. Način provere nije dostupan panelu ni uz `me` | high | da | Primenjeno | `verify` uz `me`; u panelu `best` sa načinom provere i `bestReplay`; `hours` sa dobitnikom i prvim redom tabele |
+| A2.5. Vreme u primeru izvoza daje `late` | medium | da | Primenjeno | Vreme usklađeno sa satom iz primera, i to piše iznad primera |
+| A2.6. Obećanje o redosledu imena je jače od ugovora | medium | da | Primenjeno | Obećanje suženo: zakasnela runda ne vraća staro ime; dve promene važe redom prijema |
+| Kriterijum 4: datumi za dva W3C izvora | — | ne | Primenjeno | Upisani datumi koje je pregled proverio, sa napomenom da ih je on naveo |
+
+### Poziv B
+
+| Nalaz | Težina | Nastalo prepravkom | Odluka | Šta je promenjeno |
+|---|---|---|---|---|
+| B6. Mešovita tabela ne daje proveren poredak za nagradu | high | da | Primenjeno po predlogu | Dobitnik sata se bira samo među ponovljenim rundama. Tabela je konačna 120 s posle kraja sata; tada se dobitnik upisuje kao događaj `hour_final` i više se ne menja. Panel pokazuje dobitnika i prvi red tabele za svaki sat. Moj izbor iz kruga 1, da odlučuje operater, povlačim |
+| B7. Reset između javljanja i odobrenja | high | ne | Primenjeno | Reset završava oživljavanja u stanjima `open` i `claimed`. Prvi prelaz u `ready` traži da poziv i regrutova runda pripadaju tekućem događaju |
+| B8. Nepoznata vrsta poteza briše ispravnu rundu | high | ne | Primenjeno | Isto kao A2.3 |
+| Dve kartice: dva identiteta iz jednog profila | high | ne | Primenjeno | Identitet se pravi pod bravom browsera, pre prvog zahteva. Bez brave ostaje stari postupak, a preostali slučaj se prihvata kao dva uređaja |
+
+### Šta se zatvara iz `Deferred`
+
+Stavka o ponovnoj proveri rundi iz rezervnog režima imala je okidač „krug 2 ne prihvati izbor lead-a u B6". Okinuo je. Rešena je drugim putem iz istog nalaza: dobitnik se bira samo među ponovljenim rundama, pa ponovna provera više nije potrebna za nagradu.
+
+### Lukini odgovori uz kapiju
+
+- Pitanje 10: prihvaćena uža tvrdnja, „jednom po sacuvanom browseru". Upisano u arhitekturu, odeljak 8.
+- Kriterijum 6: Luka prenosi da Jana i kaludev prihvataju ugovor. To je Lukina reč o njihovoj potvrdi, ne njihove dve rečenice; tako je i zapisano. Čitali su nacrt 3. Nacrt 4 dodaje polja i pravila, a ne menja oblik onoga što su čitali.
+
+### Stanje konvergencije, radi sledećeg kruga
+
+| | blocker | high | medium |
+|---|---|---|---|
+| Krug 1 | 2 | 11 | 7 |
+| Krug 2 | 0 | 8 | 2 |
+
+Od deset nalaza kruga 2, šest je nastalo prepravkom. Svi su u retkim slučajevima: rezervni režim, reset usred oživljavanja, druga verzija simulacije, dve kartice u istom trenutku. Putanje koje koristi najtanji put (opis runde, runda, položaj, stranica za iPad) nemaju otvoren nalaz od kruga 1, osim dodatih polja.
