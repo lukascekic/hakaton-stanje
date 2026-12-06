@@ -15,7 +15,7 @@ Od poslednjeg puta:
 - čitljivost sa 3 m, skeniranje QR-a i vreme panela nisu provereni (A, D).
 
 **Uporedo sa pregledom, Luka (oko 5 min, checkpoint 2 nad pravim serverom):** kod 07 i servera iz taska 06 je spojen u `C:\Users\Luka\hakaton-wt\07-proba-06`. Spoj je izgrađen i ne šalje se na GitHub.
-1. U Claude sesiji ukucaj `! cd C:\Users\Luka\hakaton-wt\07-proba-06; npm run serve`.
+1. Otvori nov PowerShell i ukucaj `cd C:\Users\Luka\hakaton-wt\07-proba-06`, pa `npm run serve`. Ne kroz `!` u Claude sesiji: tamo bash gubi `\` iz putanje.
 2. U Safari-ju otvori `http://localhost:8080/operator/`, ključ je `dev-operator-key`, pa Connect i Open booth screen.
 3. Ugasi server (Ctrl+C), sačekaj 5 s, pa ga ponovo pokreni.
 4. Reci mi jednu rečenicu: šta je pisalo na ekranu štanda dok server nije radio, i da li se ekran vratio sam.
