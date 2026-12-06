@@ -100,3 +100,9 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 **Odluka:** Problem i rešenja se prikazuju po varijanti C: traka pri vrhu ekrana najavljuje problem i nosi malu kopiju čipova, istim redom kao kapije. Čim red kapija uđe u kadar, traka se skupi na jedan red sa problemom. · **Zašto:** izbor tima; Luka, 2026-12-06 oko 02:25: „Najviše nam se sviđa C". Odluka pada ranije nego kod druge dve varijante, jer se čipovi vide pre kapija. · **Alternative i zašto ne:** A, samo problem u traci: odluka tek kad se vide kapije. B, problem na pločici ispod kapija (uslovna preporuka lead-a): tim je izabrao C.
 **Osnov:** H — Luka u ime tima, chat uz `apply 02` · 5 — utisak tima da se sve tri varijante vide jasno, bez merenja.
 **Nedokazano:** da se C čita pri tempu sa kraja runde, oko 1 do 1,5 s. Proba čitanja to nije merila: po Lukinoj odluci trajala je 4 s i duže, a pitala je posle nestanka slike, pa je merila pamćenje. Meri igriva verzija u tasku 05. Ko je od tima osim Luke gledao varijante nije zapisano. · **Confidence:** med · **Reverzibilnost:** trivijalna do izrade kapija u tasku 05, posle toga skupa
+
+## 2026-12-06 — Ime je potvrđeno, tim se slaže (task 02-dizajn)
+
+**Odluka:** Ime igre ostaje „Kodee Jump". Jana i kaludev su videli varijantu C i ime, i slažu se. · **Zašto:** Lukina reč, pošto je na kartici video da ime zvuči kao „Doodle Jump". · **Alternative i zašto ne:** „Kodee Climb" i slična imena (predlog lead-a): Luka je zadržao „Kodee Jump".
+**Osnov:** H — Luka, 2026-12-06 oko 02:55, odgovori 2 i 3 uz `continue 02`. Saglasnost Jane i kaludev-a prenosi Luka; nije stigla od njih.
+**Nedokazano:** kako će žiri pročitati ime. · **Confidence:** high da je to odluka tima · **Reverzibilnost:** trivijalna do predaje
