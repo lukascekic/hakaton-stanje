@@ -1,8 +1,20 @@
-## Za Luku — 2026-12-06 02:33 (task vodi Luka)
+## Za Luku — 2026-12-06 02:40 (task vodi Luka)
 
-**Do roka: 9 h 27 min.** Task 01 kasni oko 35 minuta. `sealed 04` teče uporedo po tvojoj odluci.
+**Do roka: 9 h 20 min.**
 
-**Odlučio Luka:** stack je TypeScript (00:50) · javna adresa je poddomen, nikad goli domen (oko 01:40) · oživljavanje: „jednom po sacuvanom browseru" (oko 02:00) · `sealed 04` kreće uporedo sa krugom 3 (oko 02:28).
+Stanje: `closed` — task 01 je zatvoren tvojom odlukom `krug 3: stani`. `docs/arhitektura.md` i `docs/ugovor.md` (nacrt 5) su u `main` repoa `hakaton`, commit `0b82a61`.
+Od poslednjeg puta: Upisana je tvoja odluka za krug 3. · Provera pre spajanja je prošla: svih 28 JSON primera iz ugovora se čita, a primer izvoza je dosledan. · Grana je spojena u `main` i potvrđena u `origin/main`. · Popunjen je `outcome.md`.
+Pitanja (doslovno): nema.
+Odluke: nema.
+Prihvaćen rizik, tvojom odlukom: četiri ispravke posle kruga 3 nisu nezavisno potvrđene, pa kriterijum 2 nije potvrđen do kraja. Stoji u `Deferred`, sa okidačem.
+Posle tvog odgovora: —
+Sledeća kapija: za task 01 nema. Dalje: `sealed 06` → oba modela može da krene, jer je čekao samo task 01 (vodi kaludev) · task 04 već teče · taskovi 05, 07 i 08 čekaju još task 02. Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research; izveštaj još nije stigao.
+
+Nema akcije za Luku.
+
+*Ispod je stanje pre zatvaranja, radi istorije.*
+
+**Odlučio Luka:** stack je TypeScript (00:50) · javna adresa je poddomen, nikad goli domen (oko 01:40) · oživljavanje: „jednom po sacuvanom browseru" (oko 02:00) · `sealed 04` kreće uporedo sa krugom 3 (oko 02:28) · `krug 3: stani` (oko 02:36).
 
 **Odlučio lead (lako se vraća):**
 
@@ -13,24 +25,7 @@
 - Telefon čiji browser nema bravu za čuvanje igra normalno, ali se ne javlja kao regrut.
 - Rezervni režim provere se ne pravi dok provera P5 prolazi.
 
-Stanje: `confirm` — treći krug pregleda je obrađen (nacrt 5). **Čeka se tvoja odluka za krug 3.**
-Od poslednjeg puta: Krug 3 je zatvorio sve nalaze kruga 2 osim dva. Ostala su 2 visoka i 2 srednja; svi su primenjeni po predlogu iz nalaza, nijedan osporen (`claude-pass.md`, „Apply — 01, krug 3"). · Izmena je mala: 32 reda dodata, 20 uklonjeno. · Grana `task/01-arhitektura`, commit `0b82a61`.
-
-Pitanja (doslovno): nema.
-
-Odluke:
-
-- **F. Krug 3.** Izmene posle kruga 3 niko nezavisan nije potvrdio, a u ovom tasku je svaka prepravka donela nove nalaze baš u prepravljenim delovima. Poređenje krugova je u odeljku „Review". Odgovori jednim redom:
-  - `krug 3: stani`: zatvaram task sa nacrtom 5 i spajam granu u `main`. Prihvataš da četiri poslednje ispravke nisu nezavisno potvrđene. **Preporuka.**
-  - `krug 3: nastavi`: još jedan `confirm` kod GPT-a, oko 20 minuta.
-  - `krug 3: promeni pristup`: izbacujem rezervni režim i dobitnika sata iz ugovora, pa `confirm`; oko 30 minuta.
-
-Zašto preporučujem `stani`: sve četiri ispravke su u retkim slučajevima van najtanjeg puta i van demoa (sekunda na granici sata; stari browser bez brave), svaka ima imenovanu proveru u taskovima 04 i 06, i svaka sledi predlog iz samog nalaza.
-
 Za demo (pravilo 4): četiri stvarna primera poređenja dva agenta, sva u `claude-pass.md`: framing diff · sinteza · odgovor na falsifier, nalaz 5 · „Apply — 01, krug 1": GPT je samo iz ugovora pisao lažni server i dobio 200, 200, 409 na redovnom toku oživljavanja. Ako ova sesija teče u Air-u, sačuvaj slike.
-
-Posle tvog odgovora: po odluci. Uz `stani`: zatvaranje, spajanje u `main`, `outcome.md`.
-Sledeća kapija: `apply 01` → Claude (Fable), posle tvoje odluke, sa odlukom u istoj poruci. Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -39,7 +34,7 @@ Sledeća kapija: `apply 01` → Claude (Fable), posle tvoje odluke, sa odlukom u
 # Task: 01-arhitektura
 
 **Tip:** research/decision
-**Status:** confirm
+**Status:** closed — 2026-12-06 02:40, Lukinom odlukom `krug 3: stani`. Commit u `main` repoa `hakaton`: `0b82a61`.
 **Oznaka:** Deep — okidači: više razumnih alternativa (stack sa proverom rezultata, čuvanje stanja; oba pass-a) · istovremeni zahtevi i stanje koje mora da preživi restart (oba) · ugovor koji koriste svi taskovi izrade, veliki domet (oba) · sveže spoljno znanje o Safari-ju na iPhone-u i iPad-u (oba) · bezbednost: pravila poverenja za javni unos rezultata i oživljavanje, ključ operatera (GPT; Claude u uskom obliku) · slab oracle i kasni signal: nemamo iPhone ni iPad (Claude; GPT traži prvi prolaz na uređaju). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Astra)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
@@ -50,7 +45,7 @@ Sledeća kapija: `apply 01` → Claude (Fable), posle tvoje odluke, sa odlukom u
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** krug 3 pregleda je obrađen (`0b82a61`). Čeka se Lukina odluka `krug 3: stani | nastavi | promeni pristup`; izveštaj o konvergenciji je u odeljku „Review". Zatim `apply 01` → Claude (Fable). Uz `stani`: prihvaćen rizik u `Deferred`, spajanje grane u `main` po pravilima iz `CLAUDE.md`, `outcome.md`, registar eksperimenata, `TASKS.md` → `closed`. Uz `nastavi`: `Review krug: 4`, `confirm 01` → GPT (Astra). Stack je TypeScript (Lukina odluka, 00:50).
+**Next step:** task je zatvoren. Izmena ugovora od sada ide po postupku iz `docs/arhitektura.md`, odeljak 6: prvo Luka, pa nov red u dnevniku izmena ugovora. Dva checkpoint-a iz odeljka „Checkpoints" izvršava task 04. Stack je TypeScript (Lukina odluka, 00:50).
 
 ### Aktivirani elementi
 
@@ -64,13 +59,13 @@ Sledeća kapija: `apply 01` → Claude (Fable), posle tvoje odluke, sa odlukom u
 | Unakrsno ispitivanje, samo o tački neslaganja | događaj: materijalno neslaganje u sintezi | n/a — uslov nije aktiviran: lead je promenio stav o čuvanju stanja, pa materijalnog neslaganja nema (sinteza, tačke 1 i 2) |
 | Ciljana provera zvanične dokumentacije, sa datumom stranice: service worker, Wake Lock i čuvanje podataka u Safari-ju na iPhone-u i iPad-u; ugrađeni SQLite, ako se bira | okidač: sveže spoljno znanje (oba pass-a); kriterijum 4 | da — 2026-12-06; tabela sa datumima u `docs/arhitektura.md`. `node:sqlite`: „release candidate" u Node-u 24 |
 | Falsifier u zasebnom pozivu, `falsify 01` → GPT. Predmet: nacrt `docs/arhitektura.md`, jer je on plan za taskove 04 do 08. Teče dok lead piše ugovor (Lukina odluka B, opcija 2) | okidači: bezbednost (GPT; Claude u uskom obliku) i istovremeni zahtevi (oba) | da — 2026-12-06 01:15; šest nalaza, svi primenjeni, šesti uz izmenu; `claude-pass.md`, „Odgovor na falsifier — 01"; commit koda `387b262` |
-| Pregled sa fokusom na ugovor i invarijante, uz probu „lažni server i lažni klijent samo iz ugovora" | okidač: ugovor u upotrebi, veliki domet (oba pass-a); kriterijum 2 | krug 1: 2026-12-06 01:29, kriterijum 2 nije ispunjen; nalazi primenjeni. Krug 2: 01:57, blokirajući nalaz zatvoren, kriterijum 2 još otvoren; nalazi primenjeni. Krug 3 (`confirm`) se čeka |
-| Pregled sa fokusom na bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba), bezbednost (GPT) | krug 1: 2026-12-06 01:30, deset nalaza; svi primenjeni. Krug 2: 01:57, sedam od deset zatvoreno, četiri otvorena; primenjeni. Krug 3 (`confirm`) se čeka |
-| Kapija puštanja: ugovor se zaključava i javlja taskovima izrade tek posle čistog završnog pregleda | okidači: ugovor u upotrebi, istovremeni zahtevi, bezbednost | |
-| Checkpoint-i sa pet polja · checkpoint „prva stvarna upotreba" u Safari-ju na Lukinom Mac mini-ju · test jednakosti simulacije kao prvi korak taska 04. Proba na pozajmljenom iPhone-u otpada Lukinom rečju (2026-12-06 00:38): iPhone i iPad nemamo | okidač: slab oracle i kasni signal (Claude; GPT traži prvi prolaz na uređaju) | |
-| Deep research DR-10: šta se na telefonima lomi, a proba na računaru ne pokaže. Ne blokira | Lukina odluka D (2026-12-06 00:38); pravilo 7 | prompt napisan: `research/dr-10-prompt.md`; izveštaj se čeka |
-| Provera da čitalac može doslovno da radi po ugovoru: kriterijum 2 (drugi model) i kriterijum 6 (Jana i kaludev) | događaj: deliverable je uputstvo za ljude | kriterijum 6: Lukina reč da oboje prihvataju ugovor, 2026-12-06 oko 02:00 (`Relayed human input`); čitali su nacrt 3. Kriterijum 2: otvoren do čistog kruga pregleda |
-| Zapis u `decisions.md` za svaku odluku koja se skupo vraća | odluka ispunjava kriterijum za zapis; kriterijum 5 | da — 2026-12-06 01:07, četiri zapisa, označena kao nacrt. Ako falsifier ili pregled promene odluku, dopisuje se nov zapis |
+| Pregled sa fokusom na ugovor i invarijante, uz probu „lažni server i lažni klijent samo iz ugovora" | okidač: ugovor u upotrebi, veliki domet (oba pass-a); kriterijum 2 | krug 1: 2026-12-06 01:29, kriterijum 2 nije ispunjen; nalazi primenjeni. Krug 2: 01:57, blokirajući nalaz zatvoren, kriterijum 2 još otvoren; nalazi primenjeni. Krug 3: 02:10, svi prethodni zatvoreni, dva nova mesta u pravilima tabele; primenjena, nisu ponovo proverena. Završeno Lukinom odlukom `krug 3: stani` |
+| Pregled sa fokusom na bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba), bezbednost (GPT) | krug 1: 2026-12-06 01:30, deset nalaza; svi primenjeni. Krug 2: 01:57, sedam od deset zatvoreno, četiri otvorena; primenjeni. Krug 3: 02:10, dva zatvorena, dva visoka otvorena (granica sata; dve kartice bez brave); primenjena, nisu ponovo proverena. Završeno Lukinom odlukom `krug 3: stani` |
+| Kapija puštanja: ugovor se zaključava i javlja taskovima izrade tek posle čistog završnog pregleda | okidači: ugovor u upotrebi, istovremeni zahtevi, bezbednost | ugovor je zaključan 2026-12-06 02:38, spajanjem u `main` (`0b82a61`). Završni pregled nije bio čist: zaključan je Lukinom odlukom `krug 3: stani`, uz prihvaćen rizik iz `Deferred` |
+| Checkpoint-i sa pet polja · checkpoint „prva stvarna upotreba" u Safari-ju na Lukinom Mac mini-ju · test jednakosti simulacije kao prvi korak taska 04. Proba na pozajmljenom iPhone-u otpada Lukinom rečju (2026-12-06 00:38): iPhone i iPad nemamo | okidač: slab oracle i kasni signal (Claude; GPT traži prvi prolaz na uređaju) | upisana dva checkpoint-a u odeljku „Checkpoints"; nijedan nije izvršen, jer ovaj task nema kod. Izvršava ih task 04 |
+| Deep research DR-10: šta se na telefonima lomi, a proba na računaru ne pokaže. Ne blokira | Lukina odluka D (2026-12-06 00:38); pravilo 7 | prompt napisan: `research/dr-10-prompt.md`. Izveštaja pri zatvaranju nema u `research/`; lead ne zna da li je prompt poslat |
+| Provera da čitalac može doslovno da radi po ugovoru: kriterijum 2 (drugi model) i kriterijum 6 (Jana i kaludev) | događaj: deliverable je uputstvo za ljude | kriterijum 6: Lukina reč da oboje prihvataju ugovor, 2026-12-06 oko 02:00 (`Relayed human input`); čitali su nacrt 3. Kriterijum 2: nije potvrđen. Proba je rađena tri puta; u trećoj su ostala dva mesta, ispravljena su, a četvrta proba nije rađena, Lukinom odlukom |
+| Zapis u `decisions.md` za svaku odluku koja se skupo vraća | odluka ispunjava kriterijum za zapis; kriterijum 5 | da — sedam zapisa taska 01, 2026-12-06: četiri početna i po jedan posle falsifier-a, kruga 1 i kruga 2. Pregled je kriterijum 5 potvrdio u krugu 2 |
 
 *Falsifier: `zaseban poziv` (okidač bezbednost).*
 
@@ -173,6 +168,26 @@ Uslov za stop ili rollback:
 Ishod:
 ```
 
+**C1 — ista simulacija u pravom Safari-ju („prva stvarna upotreba").**
+
+```
+Granica rizika: prvi put kad se na simulaciju osloni bilo šta drugo (provera na serveru, nastavak runde).
+Šta mora da važi: stranica /check u Safari-ju na Lukinom Mac mini-ju odigra snimljenu rundu i javi isti otisak kao server; isto u Chromium-u i WebKit-u kroz Playwright, uz dva ritma crtanja; jedan promenjen potez menja ishod.
+Oracle / provera: P5 iz docs/arhitektura.md, prvi korak taska 04. Zabeležiti verziju Safari-ja i macOS-a.
+Uslov za stop ili rollback: otisci se razlikuju. Tada se na simulaciju ništa ne oslanja dok se uzrok ne nađe; ako se ne nađe za pola sata, pravi se rezervni režim (ugovor, odeljak 13).
+Ishod: nije izvršeno; task 01 nema kod. Izvršava task 04.
+```
+
+**C2 — čuvanje u pravom kontejneru.**
+
+```
+Granica rizika: prvi put kad server potvrdi rundu igraču.
+Šta mora da važi: proces ubijen pre trajnog upisa ne ostavlja ništa; ubijen posle ostavlja tačno jedan događaj; ponovljen ključ ne dodaje događaj. U kontejneru na javnoj adresi, sa volumenom i fiksiranom verzijom Node-a.
+Oracle / provera: P3 iz docs/arhitektura.md, prvi korak taska 04. Ponavlja probu drugog modela sa Node 22.23.4, sada u pravom okruženju.
+Uslov za stop ili rollback: node:sqlite zakaže ili se ponaša drugačije. Tada se mesto čuvanja menja dnevnikom u fajlu, iza iste tri operacije.
+Ishod: nije izvršeno; task 01 nema kod. Izvršava task 04.
+```
+
 ---
 
 ## Review
@@ -188,7 +203,9 @@ Prepravka materijalna: posle kruga 3 mala po obimu (32 reda dodata, 20 uklonjeno
 - **`confirm 01, poziv B`:** nalazi B6, B7, B8 i dve kartice. Zaglavlje: `## Confirm 01 — krug 3, poziv B`.
 - Svaki poziv završava redom `CONFIRM_READY 01 krug 3`.
 
-Odluka za krug 3 (završni): *(čeka Lukin odgovor `krug 3: nastavi | promeni pristup | stani`)*
+Odluka za krug 3 (završni): „krug 3: stani; apply 01" — Luka, chat (sesija lead-a), 2026-12-06 oko 02:36, uz kapiju `apply 01`. Verzija zahteva: `8ab4e5a`. Stati i prihvatiti rizik za završni opseg: četiri ispravke posle kruga 3 nisu nezavisno potvrđene. Rizik je upisan u `Deferred`.
+
+**Zatvaranje, 2026-12-06 02:38.** Pre spajanja: radni folder čist · `origin/main` već sadržan u grani · provera primera nad commit-om `0b82a61` je prošla (28 JSON primera se čita; primer izvoza ima rastuće brojeve, sat izveden iz vremena jednak je satu u opisu runde, 42 s posle početka sata; nijedan primer ne koristi goli domen; svih deset invarijanti na koje ugovor upućuje postoji u arhitekturi) · commit i radni folder isti pre i posle provere. Poslat je baš taj commit u `main`, i potvrđeno je da je u `origin/main`.
 
 **Izveštaj o konvergenciji, 2026-12-06 02:33.** Krug 3 je čitao commit `8fab0e2`; nalazi su primenjeni u `0b82a61`.
 
@@ -257,6 +274,10 @@ Revisit trigger:
 **Nalaz:** Runde primljene u rezervnom režimu (`verify: "bounds"`) server ne proverava ponovo kad se režim vrati na `replay`, iako ima njihove poteze. Pregled (B6) je kao jedan od dva puta ponudio da se nagrada odloži do takve provere.
 **Zašto sada ne blokira:** izabran je drugi put iz istog nalaza: tabela sata koji je prošao se ne menja, a svaki red nosi svoj način provere. Rezervni režim se uključuje samo ako se simulacija razilazi pred demo.
 **Revisit trigger:** `VERIFY_MODE=lenient` se stvarno uključi na javnoj adresi, ili krug 2 pregleda ne prihvati izbor lead-a u B6.
+**Nalaz (prihvaćen rizik):** Četiri ispravke posle kruga 3 pregleda niko nezavisan nije potvrdio: jedna granica sata i trenutak upisa dobitnika · sakrivanje posle granice · izjednačenje za `me` i `best` · telefon bez brave browsera se ne javlja kao regrut. Zbog toga ni kriterijum 2 nije potvrđen do kraja. Commit `0b82a61`.
+**Zašto sada ne blokira:** Lukina odluka `krug 3: stani`, 2026-12-06 oko 02:36. Sve četiri su u retkim slučajevima van najtanjeg puta i van demoa, i svaka sledi predlog iz samog nalaza.
+**Revisit trigger:** provera P4 ili P6 padne na granici sata, na izjednačenju ili na identitetu · task 04 ili 06 pri izradi naiđe na mesto u odeljcima 4, 6 ili 11 ugovora koje mora da pretpostavi · rezervni režim se stvarno pravi.
+
 **Ishod, 2026-12-06 02:05:** okidač je okinuo, jer krug 2 nije prihvatio izbor lead-a. Rešeno drugim putem iz istog nalaza: dobitnik sata se bira samo među ponovljenim rundama i pamti se. Ponovna provera primljenih rundi zato više nije potrebna za nagradu i ostaje odložena bez okidača.
 
 ---
@@ -314,3 +335,11 @@ Odgovor na odluku E sa kartice od 02:08. Verzija zahteva: `dbd9867`. Doslovno:
 > apply 01; pokrenuo sam sealed 04 paralelno
 
 Kako je lead to pročitao: odluka E, opcija 1. Task 04 je krenuo pre zatvaranja taska 01, Lukinom odlukom.
+
+### 2026-12-06 oko 02:36 — chat (sesija lead-a), uz kapiju `apply 01`
+
+Odluka F sa kartice od 02:33. Verzija zahteva: `8ab4e5a`. Doslovno:
+
+> krug 3: stani; apply 01
+
+Kako je lead to pročitao: odluka imenuje krug, pa važi za krug 3 završnog opsega. Stati i prihvatiti rizik; task se zatvara.
