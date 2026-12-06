@@ -357,3 +357,27 @@ Revisit trigger: u probi tima (C1) vođenje deluje trzavo ili kasni za palcem. T
   > B.2 - moze
   > B.3 - moze a, samo zabelezi negde da se vratimo na b ako bude potrebe
 - 2026-12-06 oko 04:05, chat (ova sesija), uz kapiju `continue 04`. Kartica je bila ista kao kad sam je napisao (`refs/kartice/04`), verzija zahteva `fcd8949`. Doslovno: „Pitanje 14: moze, kaludev se slaze; resetovao sam limit ali moramo da koristimo opus, zbog tokena, jer nemam vise reseta, a naredni automatski je u 8:40; continue 04"
+
+**Iz taska 02, za lead-a taska 04: Lukina odluka koja menja ugovor.** Upisao lead taska 02, 2026-12-06 oko 04:32, po Lukinom nalogu iz chata uz `apply 02`: „ovo za taskove 04 i 06 napisi tamo gde ce lead da vidi". Kartica ovog taska nije menjana; dopisan je samo ovaj blok.
+
+Luka je u tasku 02 odlučio (2026-12-06 oko 04:05 i 04:08). Doslovne reči su u `02-dizajn/task.md`, „Relayed human input"; zapis je u `decisions.md`, „Bez dodatnog života; kod za upis su cifre (task 02-dizajn)".
+
+> otkud to da odobravamo +1 life iz booth koda, jel to odluceno negde ili si sam odlucio, posto se secam da je plan bio samo review by friend
+
+Na pitanje šta da radimo sa dodatnim životom izabrao je: „Izbaci ga".
+
+> booth kod neka budu brojevi, jednostavnije je
+
+**Šta to traži od `docs/ugovor.md`:**
+
+1. **Dodatnog života nema.** Otpadaju:
+   - `lives` u `GET /api/round`;
+   - polje `life` u odgovoru `POST /api/bank`, i pravila o njemu u odeljku 6;
+   - dozvola vrste `life`, pa `permit.kind` može biti samo `revive`;
+   - ključ `game.lives` u odeljku 11, i trošenje dozvole `life` u `run_accepted`.
+
+   Nastavak posle pada ostaje samo uz oživljavanje.
+2. **`bankSymbols` je 10:** kod za upis su tri cifre, od 0 do 9.
+3. **Ostali odgovori** koje ugovor čeka od taska 02 (MOVE, POWER, visina, `SimConfig`, sličice, broj parova) su u `docs/dizajn.md`, odeljak 10, na grani `task/02-dizajn`, commit `32695c1`. Task 02 još nije zatvoren; čeka `confirm 02` krug 3.
+
+Ista beleška je i na kartici taska 06.
