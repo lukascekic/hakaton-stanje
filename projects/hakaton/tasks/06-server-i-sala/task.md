@@ -1,11 +1,13 @@
-## Za Luku — 2026-12-05 23:38 (task vodi kaludev)
+## Za Luku — 2026-12-06 03:00 (task vodi kaludev)
 
-Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
-Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
-Pitanja (doslovno): nema.
+**Do roka: 9 h.**
+
+Stanje: `sealed` — oba pass-a su u repou stanja i čekaju `reveal 06`. Task 01 je zatvoren (02:40).
+Od poslednjeg puta: Sealed pass-ovi nisu pisani kod kaludev-a. Claude-ov je Luka greškom pokrenuo na svom računaru (Fable 5.2, `claude-pass.md`, commit stanja `2af5825`). Drugi je pokrenula Jana u Antigravity-ju (Gemini, `gemini-pass.md`, commit stanja `30231d9`); `gpt-pass.md` je prazan. · Lukina reč je doslovno u `Relayed human input`: task ipak radi kaludev, kod sebe, sa Opus-om i Sol-om.
+Pitanja (doslovno): nema. Pitanja iz oba pass-a spaja `reveal 06`.
 Odluke: nema.
 Posle tvog odgovora: —
-Sledeća kapija: kad je task 01 zatvoren (sealed pass i `reveal` idu dok traje task 04; izrada čeka da se 04 zatvori): `sealed 06` → Claude (Opus) i GPT (Sol).
+Sledeća kapija: `reveal 06` → Claude (Opus), na kaludev-ovom računaru. Za `reveal` su „oba pass fajla" `claude-pass.md` i `gemini-pass.md`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -14,9 +16,11 @@ Sledeća kapija: kad je task 01 zatvoren (sealed pass i `reveal` idu dok traje t
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** intake
+**Status:** sealed
 **Oznaka:** *(upisuje `reveal 06`)* — očekivani okidači: istovremeni zahtevi i stanje koje mora da preživi restart
 **Lead:** Claude (Opus) · **Reviewer:** GPT (Sol)
+**Zamena:** Gemini za GPT — sealed, pass je pokrenut u Antigravity-ju umesto kod kaludev-a (Lukina reč, `Relayed human input`), 2026-12-06. Važi samo za sealed; nastavak rade Opus i Sol.
+**Autor sealed pass-a u `claude-pass.md`:** Claude Fable 5.2, na Lukinom računaru; lead od `reveal 06` je Claude (Opus) kod kaludev-a.
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** sam
@@ -25,7 +29,7 @@ Sledeća kapija: kad je task 01 zatvoren (sealed pass i `reveal` idu dok traje t
 **Dira:** `server/`, `client/src/hall/`, `client/src/net/`, `client/public/sw.js`
 **Zavisi od:** 01 (ugovor) za sealed pass; 04 (najtanji put) za izradu
 **Sesija za slanje:** kandidat — proba gašenja servera usred slanja rundi
-**Next step:** graf je odobren; `sealed 06` → oba modela, kad su ispunjene zavisnosti.
+**Next step:** `reveal 06` → Claude (Opus), na kaludev-ovom računaru; čita `claude-pass.md` i `gemini-pass.md`.
 
 ### Aktivirani elementi
 
@@ -149,3 +153,9 @@ Revisit trigger:
 ## Relayed human input
 
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
+
+**Luka, 2026-12-06 03:00, chat u Claude Code sesiji na Lukinom laptopu, posle `sealed 06`:**
+
+> Ja sam greskom pokrenuo task ovde, a Jana u antigravity drugi sealed. Ipak ce kaludev da ga radi. Zapisi ovo negde, pa ce kaludev da pokrene reveal 06 kod sebe, a nastavak rade opus i sol kod njega.
+
+*Šta je preneto na karticu (čitanje modela koji je zapisao, nije Lukina reč):* sealed pass-ovi ostaju kakvi jesu, `claude-pass.md` (Fable 5.2) i `gemini-pass.md` (Gemini); `reveal 06` pokreće kaludev na svom računaru; lead je od tada Claude (Opus), reviewer GPT (Sol).
