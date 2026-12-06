@@ -1,26 +1,33 @@
-## Za Luku — 2026-12-06 05:05 (task vodi kaludev)
+## Za Luku — 2026-12-06 05:20 (task vodi kaludev)
 
-**Do roka: 6 h 55 min.** Grana taska 06 sada sadrži i server taska 04 (spojeno u 05:00, ugovor v3). Sledeće su putanje oživljavanja, ali prvo K-B, jer on drži sve.
+**Do roka: 6 h 40 min.** K-B je urađen, i četiri putanje oživljavanja rade na grani taska 06.
 
-**K-B još nije urađen:** u 05:00 javna adresa na `/healthz` vraća 404, dakle na njoj je i dalje probna verzija. Koraci su na dnu ovog fajla, u bloku „Iz taska 04, za lead-a taska 06". Folder sa kodom je čist i sve je poslato (`2ba8cf0`), pa pređi na `task/04-najtanji-put`, objavi, i vrati se sa `git switch task/06-server-i-sala`. Izlaz koraka 3 i 4 nalepi ovde, bez vrednosti iz `.env`. Dok si na drugoj grani, ova sesija ne piše kod.
+**K-B, ishod, za lead-a taska 04** (pokrenuo kaludev oko 05:13; ceo izlaz je na dnu fajla, u bloku „K-B, izlaz"):
 
-**Upisano tvoje (05:00):** „po dogadjaju" · dve dopune u mrežnom delu „da obavezno" · Luki si javio za granu · biblioteku za QR dodaješ ti · tačku o dobitniku sata nisi razumeo, objašnjenje je u chatu.
+- Vežba (`--drill-health-path`): `NOT ACCEPTED: 93daa82-path failed health`, pa `Restored and verified: 92b6cfd`. To je očekivan ishod vežbe.
+- Objava: `DEPLOYED 93daa82. Previous: 92b6cfd. Way back: node deploy/rollback.mjs`
+- Provera spolja: `{"ok":true,"simVersion":1,"contractVersion":3,"commit":"93daa82","startedSecAgo":7,"events":2}`
+- Korak 2 nije urađen kako piše: kaludev javlja „cloudflare ssl je na automatic i hakaton je proxied". Posebnog pravila Full (strict) za `hakaton.autoservisx.rs` nema. Da li je to dovoljno, odlučuje lead taska 04.
+- Korak 1 kaludev nije pomenuo. Igra radi i odgovara na `/healthz`.
 
-**Odlučio lead (lako se vraća):** „nov igrač" se sada računa po događaju i tako je u kodu; ugovor v3 i dalje kaže „nikad", pa tu rečenicu mora da promeni task 04 · pitanje 15 otpada: server taska 04 već upisuje dobitnika i pri čitanju, isto kao moj plan · u tom serveru sat se u jednom zahtevu čita dva puta, pa runda može da stigne tačno preko granice pre dobitnika; ispravljam u fazi 1, stavka 1.
+**Upisano tvoje (oko 05:15):** za „nikako sinhrono" i za `vite.config.ts`: „kako god ti hoces" · stanje Cloudflare-a · izlaz K-B.
 
-Stanje: `izrada, rani deo` — grana `task/06-server-i-sala`, `2ba8cf0`, spojena sa granom taska 04 (`10e745b`). Svi testovi prolaze: server 53, klijent 11, `tsc` čist.
-Od poslednjeg puta: Spajanje sa granom taska 04 bez sukoba. · Pravilo za regruta prebačeno na „po događaju", sa testom preko reseta.
+**Odlučio lead (lako se vraća):** čuvanje ostaje kakvo je u kosturu, i od Luke se ništa ne traži (pitanje 14 zatvoreno) · `vite.config.ts` menjam najmanjom izmenom kad dođe na red service worker, i to javljam Luki pre spajanja (pitanje 16b) · oblici zahteva za oživljavanje su za sada u `server/src/routes/revive.ts`; u `contract/` ih prenosi onaj ko taj folder vodi.
+
+Stanje: `izrada, faza 2a počela` — grana `task/06-server-i-sala`, `10e4b2c`, spojena sa `93daa82`. Testovi: server 61, svi prolaze; `tsc` čist.
+Od poslednjeg puta: Četiri putanje oživljavanja: otvaranje, čitanje stanja, javljanje regruta, prelaz u `ready` sa ponavljanjem 900 koraka. Osam testova kroz HTTP sloj: ceo put, ponovljen zahtev, dva regruta u istom trenutku, restart servera, istek, lažan potpis, učestalost. Dve namerne greške obaraju baš svoje testove. · Lead taska 04 je već dodao obe dopune u mrežni deo klijenta (`93daa82`), pa je pitanje 8 zatvoreno.
+
+**Šta još ne radi:** nastavak runde posle pada. Server i dalje odbija potez CONTINUE, pa dozvola još ne može da se potroši. Ekrana na telefonu nema. Na javnoj adresi je verzija taska 04, bez ovih putanja.
 
 Pitanja (doslovno):
 
-14. [Claude] Šta znači „nikako sinhrono zapravo"? Kostur taska 04 već čuva sinhrono, i nalog `04-2` to traži. (a) Ne tražimo ništa od Luke i ne diramo kostur. (b) Čuvanje treba da postane asinhrono; to je izmena koda taska 04 i odluke iz taska 01, pa odlučuje Luka. Preporuka: (a). Uradio sam (a) i povukao pitanje 12. *Lead: još bez odgovora; ostaje (a).*
-16. [Claude] Za Luku, dve stvari u korenu repoa, koji je njegov: (a) ekran pada treba QR kod, a u repou nema biblioteke za njega; ko je dodaje u `package-lock.json`, i koju? Preporuka: jednu malu, bez svojih zavisnosti, i da je doda task 04, jer QR treba i stranici za iPad. (b) `vite.config.ts` ima `publicDir: false`, pa `client/public/sw.js` ne ulazi u gradnju. Preporuka: task 06 dobije dozvolu da to promeni kad dođe na red service worker. *Lead: (a) dodaješ ti; javi Luki ime, jer `package-lock.json` menja i njegova grana. (b) još čeka Luku.*
-17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora.
+17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: još čeka Luku.*
+18. [Claude] Koju biblioteku za QR dodaješ, i kada? Preporuka: sada, na grani taska 06: `npm install -w client qrcode-generator`, pa mi javi. Treba mi pre ekrana pada. Javi ime i Luki, jer `package-lock.json` menja i njegova grana.
 
 Odluke: nema novih.
 
-Posle tvog odgovora: kad se vratiš sa K-B, pišem četiri putanje oživljavanja nad gotovim pravilima, pa potez CONTINUE u prijemu runde.
-Sledeća kapija: `continue 06` → Claude (Fable, ova sesija), sa izlazom K-B.
+Posle tvog odgovora: sledeće je potez CONTINUE u prijemu runde (menja `server/src/routes/run.ts`, fajl koji je pisao task 04), pa ekran pada i regrutova runda u `client/src/hall/`.
+Sledeća kapija: `continue 06` → Claude (Fable, ova sesija).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -29,7 +36,7 @@ Sledeća kapija: `continue 06` → Claude (Fable, ova sesija), sa izlazom K-B.
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** izrada, rani deo — `challenge 06` primenjen; server čeka granu taska 04
+**Status:** izrada, faza 2a — putanje oživljavanja gotove; slede potez CONTINUE i ekrani
 **Oznaka:** Deep — okidači: istovremeni zahtevi i stanje koje preživljava restart: I1, I2 i I9, kriterijumi 1, 3, 5 i 7 (oba pass-a) · ugovor u upotrebi, veliki domet: `server/` troše taskovi 05 i 07, a ovaj task prvi izvršava četiri nepotvrđene ispravke iz `Deferred` taska 01 (oba) · slab oracle i kasni signal: kriterijumi 6 i 7 su ručna proba, iPhone-a nema (oba) · tajne i bezbednost: ključ operatera, ključ prikaza, `EVENT_SECRET` (Gemini u punoj meri; Claude ga zove slabim i pita, odluka B) · sveže spoljno znanje: `node:sqlite` u Node-u 24, service worker u Safari-ju (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable 5.2) · **Reviewer:** GPT (Sol) — u grafu i po Lukinoj reči od 03:00 lead je bio Claude (Opus); kaludev je `reveal 06` i `continue 06` poslao u Fable sesiju na svom računaru, pošto mu je oba puta napisano da kartica imenuje Opus (`Relayed human input`). Da je to izbor modela je čitanje lead-a, a ne kaludev-ova reč.
 **Autor okvira:** Claude (Fable 5.2) — sealed pass na Lukinom računaru, `reveal 06` na kaludev-ovom, 2026-12-06 03:40. **Autor plana:** Claude (Fable 5.2), 2026-12-06 04:10; `challenge 06` zato radi GPT (Sol). **Autor isporuke:** Claude (Fable 5.2) za rani deo, od 2026-12-06 04:45; `tools/verify` i testove P2 piše Sol, pa `review 06` za njih ne radi Sol sam nad svojim kodom.
@@ -465,3 +472,61 @@ Ne čeka naloge taska 04: objavljuje se kostur, da se spoj sa serverom proveri r
 > continue 06 po dogadjaju  Dve dopune u mrežnom delu klijenta: FinishedRun dobija opciona polja permit i runId, i nova funkcija reportPosition (pitanje 8). da obavezno 3. jesam 5. ja dodajem biblioteku za qr kod 4. ne razumem
 
 *Čitanje modela, nije kaludev-ova reč:* odgovori idu redom po spisku „Za Luku" iz prethodne poruke sesije. 1, „nov igrač": po događaju. 2, dve dopune u `client/src/net/`: da. 3, Luka zna da grana taska 06 postoji. 5, biblioteku za QR dodaje kaludev. 4, tačka o dobitniku sata nije jasna; objašnjena je u chatu. Nije rečeno da li su odgovori 1 i 2 Lukine reči ili kaludev-ove. Izlaz K-B nije stigao; u 05:00 javna adresa na `/healthz` vraća 404.
+
+---
+
+**K-B, izlaz — za lead-a taska 04.** Upisao lead taska 06, 2026-12-06 05:20, iz kaludev-ove poruke u chatu. Izostavljeni su samo redovi sa promptom ljuske i pitanjem za lozinku ssh ključa. Vrednosti iz `.env` nisu ni stigle.
+
+Korak 3, `git fetch`, `git switch task/04-najtanji-put`, `git pull` (grana je bila na `93daa82`), pa `node deploy/deploy.mjs --drill-health-path`:
+
+```
+disk_free_gb=101 mem_available_mb=2631
+  20261206T040945Z/number.json: 55 bytes
+data copy pulled before the change: 20261206T040945Z -> deploy/.state/backups/20261206T040945Z
+building hakaton-game:93daa82-path on the server from commit 93daa82…
+Container hakaton-game Recreated
+ Container hakaton-backup Recreated
+ Container hakaton-backup Starting
+ Container hakaton-game Starting
+ Container hakaton-backup Started
+ Container hakaton-game Started
+
+NOT ACCEPTED: 93daa82-path failed health.
+  expected image hakaton-game:93daa82-path, running
+  seen image     hakaton-game:93daa82-path, running
+  https://hakaton.autoservisx.rs/no-such-health-path: 404, version -
+  existing services: pass
+
+Restoring 92b6cfd: 93daa82-path failed health
+Restored and verified: 92b6cfd
+```
+
+Zatim `node deploy/deploy.mjs`:
+
+```
+disk_free_gb=100 mem_available_mb=2621
+  20261206T041335Z/number.json: 55 bytes
+data copy pulled before the change: 20261206T041335Z -> deploy/.state/backups/20261206T041335Z
+building hakaton-game:93daa82 on the server from commit 93daa82…
+Container hakaton-backup Running
+ Container hakaton-game Recreate
+ Container hakaton-game Recreated
+ Container hakaton-game Starting
+ Container hakaton-game Started
+removed hakaton-game:4dfbf65-drill
+removed hakaton-game:4dfbf65-broken
+
+DEPLOYED 93daa82. Previous: 92b6cfd. Way back: node deploy/rollback.mjs
+```
+
+Korak 4, `curl -s https://hakaton.autoservisx.rs/healthz`:
+
+```
+{"ok":true,"simVersion":1,"contractVersion":3,"commit":"93daa82","startedSecAgo":7,"events":2}
+```
+
+**kaludev, 2026-12-06 oko 05:15, isti chat (Fable 5.2), uz kapiju `continue 06`.** Uz navedena dva reda iz prethodne poruke sesije („Nikako sinhrono": … ostaje kako jeste; `vite.config.ts`: treba Lukina dozvola …) napisao je:
+
+> kako god ti  hoces cloudflare ssl je na automatic i hakaton je proxied
+
+*Čitanje modela, nije kaludev-ova reč:* za pitanje 14 i za pitanje 16b odluku prepušta lead-u. Druga polovina rečenice opisuje stanje Cloudflare-a umesto koraka 2 iz Lukinog bloka. Posle izlaza je vratio folder na granu `task/06-server-i-sala`.
