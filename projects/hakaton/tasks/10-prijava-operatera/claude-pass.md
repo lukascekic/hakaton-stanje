@@ -61,3 +61,48 @@ Pitanja za Luku:
 3. [Claude] Ako radimo, da li važi isto suženje okidača „tajne i bezbednost" kao u taskovima 06 i 07: falsifier u istom pozivu sa `challenge`, bezbednost kao odeljak review-a? Preporuka: ne. Ovaj task je baš kod za pristup, pa bezbednosni pregled dobija svoj poziv.
 
 SEALED_READY 10
+
+## Framing diff — 10
+
+*Claude (Opus 5.5), lead, 2026-12-06 09:16. Napisano posle oba sealed pass-a: `claude-pass.md` (09:10) i `gpt-pass.md` (GPT Sol, 09:13).*
+
+Odluke koje smo videli obojica:
+1. **Sada ili posle predaje, ko vodi task i da li se Jana slaže** (moje odluke 1 i 2; GPT, „Van opsega" i pitanje 1). Oba pass-a vezuju izradu pre predaje za saglasnost vlasnika panela.
+2. **Jedan nalog za štand ili nalog po osobi** (pitanje 3 sa kartice; GPT, odluka 1). GPT dodaje i posledicu: samo nalog po osobi dozvoljava da se pristup oduzme jednoj osobi, a da ostali ostanu prijavljeni.
+3. **Prvi nalog pravi samo ovlašćena osoba** (moja odluka 3; GPT, odluka 2 i najvažnija pretpostavka). Oba pass-a polaze od toga da poverenje mora jednom da uspostavi neko ko ima pravo više od člana štanda.
+4. **Koliko prijava traje: restart, reset događaja, promena lozinke** (moja odluka 5; GPT, odluka 3 i kriterijum uspeha).
+5. **Alati i redosled prelaza servera, panela i alata; stari pristup sme da ostane samo uz uslov za gašenje** (moje odluke 7 i 8; GPT, odluka 4).
+6. **Deep:** tajne i bezbednost · ugovor u upotrebi · više razumnih alternativa (oba pass-a).
+
+Odluke koje sam video samo ja:
+1. **Tabela događaja je samo za dopisivanje,** pa heš svake lozinke ostaje u njoj zauvek. `/api/op/export` danas iznosi svaki događaj sirov, a kopije na 5 minuta idu na laptop. To je izbor između I4 i čistog izvoza (moja odluka 4). GPT traži da izvoz ne otkriva podatke za prijavu, ali ne i da ih tabela zadržava zauvek.
+2. **Ograničenje pogađanja ne zna pravu adresu klijenta.** U `server/src` nema `trustProxy`, pa server za svakog klijenta vidi adresu Caddy-ja. Globalno ograničenje omogućava napadaču da zaključa operatera (moja odluka 6).
+3. **Vraćanje verzije:** `bda9d47` u produkciji ne startuje bez `OPERATOR_KEY`, a nepoznate događaje preskače (`server/src/state.ts`, `default: break`). Kriterijum za vraćanje je u mom predlogu intake-a.
+4. **Šta za člana znači „rešeno":** smeta li samo trajna zajednička tajna, ili i jednokratan korak na serveru (moja odluka 3, pitanje 2).
+5. **Prelaz usred demoa:** posle objave panel sa zapamćenim ključem dobija 401 (moja odluka 8). GPT ima redosled prelaza, ali ne i trenutak objave u odnosu na demo.
+6. **Račun vremena** (moj pass, gore; ponovljen niže).
+
+Odluke koje je video samo drugi model:
+1. **Ko vraća pristup kad operater zaboravi lozinku usred smene** (GPT, odluka 2 i pitanje 3). Ja to nisam video. Uz jedan nalog i prvi nalog preko servera, vraćanje pristupa takođe traži nekog sa pristupom serveru. Na štandu bez takve osobe panel je zaključan do kraja smene.
+2. **Oduzimanje pristupa jednoj osobi** (GPT, pitanje 2), kao zahtev koji odlučuje između jednog naloga i naloga po osobi.
+3. **Najverovatniji kvar:** stara prijava posle promene lozinke i restarta dobije sačuvan ishod ranije prihvaćene komande. Proveru pristupa pre sačuvanog ishoda nameće pravilo iz taska 01, a lako se preskoči ako se testira samo nova komanda iz panela. GPT predlaže i test: dva operatera, promena lozinke, restart, stara prijava dobija 401 i za ponovljenu i za novu komandu, a nova prijava za ponovljenu dobija isti ishod bez drugog upisa. Prihvatam ga kao kriterijum, uz kriterijum 3.
+4. **Okidač migracija:** pristup postojećem događaju se menja dok događaj traje. Prihvatam ga. Elementi koje dodaje (falsifier, fokus na ispravnost podataka, rollout) već dolaze sa okidačem „tajne i bezbednost", i to u jačem obliku.
+5. **Okidač jaka zavisnost od korisnika:** prvu upotrebu radi član koji ima samo prava iz uputstva, na čistom uređaju. Prihvatam ga. Dodaje checkpoint-e i checkpoint „prva stvarna upotreba"; kod mene je to bila samo provera izvršivosti uputstva.
+
+Zajedničke pretpostavke koje nijedan nije dokazao:
+1. **Da task staje u vreme koje ostaje.** GPT ga ne računa, ja sam ga računao u pass-u. Ponovo, u 09:16, za korake koji ostaju:
+
+   | Korak | Procena |
+   |---|---|
+   | odgovori i odobrenje okvira | 5–10 min |
+   | `recommend 10` (oba) i sinteza | 15–20 min |
+   | plan, `challenge`, falsifier u zasebnom pozivu | 25–30 min |
+   | izrada | 45–60 min |
+   | review (bezbednost u svom pozivu, plus ugovor) i `apply` | 30–35 min |
+   | objava i provera | 10 min |
+   | **ukupno** | **130–165 min** |
+
+   Kraj bi bio između 11:25 i 12:00, a rok je u 11:15. Najuži put je bez `recommend` i sa suženjem kao u taskovima 06 i 07: 20 + 45 + 25 + 10 = 100 min, kraj oko 11:00. To je posle 10:15, kad rad staje, i posle 10:45, kad repo postaje javan. Procena je nivo 5, iz trajanja taskova 06 i 07.
+2. **Da ovlašćena osoba postoji i može da se pozove tokom smene.** Za demo je to kaludev. Za pravi štand JetBrains-a: `unknown`.
+3. **Da više osoba radi na panelu.** Za demo je to proverljivo: na demou je jedan uređaj, MacBook (`decisions.md`, task 07, tačka 4). Ni nalozi po osobi ni oduzimanje pristupa jednoj osobi zato ne menjaju ništa što se u demou vidi. Za pravi štand: `unknown`.
+4. **Da netehnički član na čistom uređaju završi svoj deo za manje od 2 minuta** (Janina granica za panel, task 07). Ne može da se izračuna pre izrade, nego samo izmeriti; ide u checkpoint „prva stvarna upotreba".

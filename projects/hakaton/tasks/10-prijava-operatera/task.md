@@ -1,19 +1,26 @@
-## Za Luku — 2026-12-06 08:55 (task vodi kaludev; vidi pitanje 2)
+## Za Luku — 2026-12-06 09:17 (task vodi kaludev)
 
-**Do roka (11:15): 2 h 20 min. Pravilo 5:** vreme za novu izradu je prošlo (ostalo je manje od tri sata). Ovo bi bila nova izrada na putu koji se pokazuje: panel je u demou, a K3 (suva proba na zamrznutom commit-u) počinje u 09:00.
+**Do roka (11:15): 1 h 58 min.** Ostalo je manje od dva sata. Proveri da postoji rezerva za demo (slike ili snimak), da je prezentacija bar jednom izgovorena naglas i da se zna ko predaje rad i proverava da je primljen.
 
-**Odlučio lead (lako se vraća):** task je `10-prijava-operatera`; `Sealed: da`, jer task nije u grafu `00-init`.
+**Odlučio lead (lako se vraća):** oznaka je Deep, po oba pass-a. GPT-ove okidače „migracija" i „zavisnost od korisnika" prihvatam (razlog je u framing diff-u u `claude-pass.md`).
 
-Stanje: `intake`. Tvoj braindump je prepisan doslovno, a ispod je formalizovan: kako je sada, cilj, kriterijumi i šta nije cilj. Dok ne odgovoriš na pitanje 1, ništa se ne gradi.
-Od poslednjeg puta: task je otvoren u 08:55, iz chata.
+Stanje: `revealed`. Oba sealed pass-a su gotova i framing diff je napisan. Task čeka tvoj odgovor na pitanja 1 i 2 i odobrenje okvira. Dok toga nema, ništa se ne gradi.
+Od poslednjeg puta: GPT (Sol) je napisao svoj pass u 09:13. Oba pass-a se slažu oko oznake Deep i oko glavnih odluka. GPT je video dve stvari koje ja nisam: ko vraća pristup kad operater zaboravi lozinku usred smene, i da stara prijava posle promene lozinke ne sme da dobije sačuvan ishod komande.
 
-Pitanja (doslovno):
-  1. [Claude] Radimo li ovo sada (do 10:15) ili posle predaje? Preporuka: posle predaje. Za demo ključ niko ne dobija preko chata: ti ga jednom ukucaš u panel na MacBook-u, a panel ga zapamti. U README-u piše tačno šta je: „pristup panelu je ključ iz podešavanja servera; sledeći korak je nalog operatera u bazi".
-  2. [Claude] Samo ako je odgovor „sada": task menja `operator/`, Janin folder iz taska 07 (tamo posle 08:15 nema nove izrade, odgovor F), i ugovor, odeljak 8. Po `config.md` je zato zajednički, a zajednički task vodi Luka. Ko ga vodi, i slaže li se Jana? Preporuka: vodiš ti, ako Luka to kaže u chatu; Jana potvrđuje izmenu panela.
+Pitanja (doslovno). Prvo 1 i 2; ostala važe ako je odgovor „sada", ili kad se task nastavi posle predaje:
+  1. [Claude] Kapija `sealed 10` je stigla bez odgovora na pitanja 1 do 3 sa kartice. Da li to znači „radimo sada, do 10:15", uprkos računu od 105 do 140 min? Preporuka: posle predaje. Do tada ključ jednom ukucaš u panel na MacBook-u, a README kaže „sledeći korak: nalog operatera u bazi".
+  2. [GPT] Može li se sačekati predaja? Ako se radi pre predaje, ko preuzima zadatak i da li je Jana potvrdila izmenu panela posle taska 07?
   3. [Claude] Jedna lozinka za ceo štand ili nalog po osobi? Preporuka: jedna lozinka, koja se menja iz panela.
-Odluke: pitanje 1 određuje sve ostalo. Ako je odgovor „posle", task čeka predaju, a na pitanja 2 i 3 se odgovara tada. Ako je „sada", pre `sealed 10` treba odgovor na pitanje 2.
-Posle tvog odgovora: lead tvoj odgovor prepiše u `Relayed human input`. Ako je „sada", šalje se `sealed 10`.
-Sledeća kapija: tvoj odgovor na pitanja 1 do 3 (u `luka.md` ili u chatu) → Claude (Opus). Ako je odgovor „sada", posle njega `sealed 10` → Claude i GPT (Sol), u isto vreme.
+  4. [GPT] Da li moraš da možeš da ukineš pristup jednoj osobi dok ostatak ekipe ostaje prijavljen?
+  5. [Claude] Šta ti tačno smeta: (a) što svi dele jednu trajnu vrednost iz `.env`, koja se prosleđuje i ne ističe, ili (b) i to što neko sa pristupom serveru mora jednom da napravi prvi nalog? Preporuka: rešavamo (a). (b) se na javnoj adresi ne može izbeći bez rizika da nalog napravi neko drugi.
+  6. [GPT] Ko ima pristup serveru pri prvom postavljanju i može li ta osoba da vrati operateru pristup tokom smene?
+  7. [Claude] Ako radimo, da li važi isto suženje okidača „tajne i bezbednost" kao u taskovima 06 i 07: falsifier u istom pozivu sa `challenge`, bezbednost kao odeljak review-a? Preporuka: ne. Ovaj task je baš kod za pristup, pa bezbednosni pregled dobija svoj poziv.
+Odluke:
+- **Sada ili posle (1 i 2).** Preporuka: posle. Do roka je 1 h 58 min, a ostatak toka traje 130 do 165 min; i najuži put, oko 100 min, završava posle 10:15 i posle 10:45. Od ovoga zavisi sve ostalo.
+- **Ko vodi (2).** Po `config.md` task koji menja Janin `operator/` i ugovor je zajednički i vodi ga Luka. Ako radimo sada, treba Lukina reč da ga vodiš ti, i Janina potvrda.
+- **Pitanja 3 do 7** ulaze u `recommend 10`; pitanje 7 bira koliko poziva sledi.
+Posle tvog odgovora: lead ga doslovno prepiše u `Relayed human input`. Ako je odgovor „posle", task ostaje `revealed` do posle predaje. Ako je „sada" (ili posle predaje), odgovaraš na 3 do 7 i odobravaš okvir.
+Sledeća kapija: ako je odgovor „posle", do predaje nema kapije. Ako je „sada", ili kad nastavljamo posle predaje: odgovori i odobrenje okvira (u chatu ili u `luka.md`), pa `recommend 10` → Claude i GPT (Sol), u isto vreme; zatim `continue 10` → Claude (Opus).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -22,8 +29,15 @@ Sledeća kapija: tvoj odgovor na pitanja 1 do 3 (u `luka.md` ili u chatu) → Cl
 # Task: 10-prijava-operatera
 
 **Tip:** software
-**Status:** intake
-**Oznaka:** Deep, očekivano. Okidači: tajne i bezbednost (pristup panelu, lozinke, prijave) · ugovor u upotrebi (odeljak 8 koriste panel, alati i testovi) · uputstvo za ljude na štandu (provera da ga netehnički član izvrši doslovno). Konačnu oznaku daje `reveal 10`. Luka je u taskovima 06 i 07 suzio okidač „tajne i bezbednost" (`decisions.md`); za ovaj task to nije odlučeno.
+**Status:** revealed — čeka odgovor na pitanja 1 i 2 i odobrenje okvira (2026-12-06 09:17)
+**Oznaka:** Deep (`reveal 10`, 09:17). Okidači:
+- tajne i bezbednost: lozinke, prijave, pristup panelu na javnoj adresi (oba pass-a);
+- ugovor u upotrebi: odeljak 8 koriste panel, alati i testovi, a pravilo „pristup pre sačuvanog ishoda" već postoji (oba);
+- više razumnih alternativa: jedan nalog ili nalog po osobi, kako nastaje prvi nalog, gde stoji tajna naloga (oba);
+- migracija: pristup postojećem događaju se menja dok događaj traje (GPT);
+- jaka zavisnost od korisnika: netehnički član, na čistom uređaju (GPT); kod Claude-a je to bio događaj „uputstvo za čoveka".
+
+`decisions.md` nema odbijanje za ovaj task. Suženje okidača „tajne i bezbednost", kakvo je bilo u taskovima 06 i 07, ovde nije odlučeno (pitanje 7).
 **Lead:** Claude (Opus 5.5), sesija kod kaludev-a · **Reviewer:** GPT (Sol); Gemini kao zamena, po `config.md`
 **Sealed:** da — task nije u grafu `00-init`, pa izuzetak D49 ne važi
 **Graf:** — (otvoren posle grafa, iz chata)
@@ -32,15 +46,29 @@ Sledeća kapija: tvoj odgovor na pitanja 1 do 3 (u `luka.md` ili u chatu) → Cl
 **Otvoren:** 2026-12-06 08:55
 **Dira:** `server/src/` (pristup panelu, putanje `/api/op/*`, `env.ts`, događaji) · `operator/src/` (prijava) · `contract/` i `docs/ugovor.md`, odeljak 8 · `docs/arhitektura.md`, odeljak 9 · `deploy/README.md`, `deploy/.env.example` · `README.md` · alati u `tools/` koji koriste `OPERATOR_KEY` · testovi u `server/test/` i `operator/test/`
 **Zavisi od:** 07, zbog istog foldera `operator/`; dok je 07 otvoren, ovaj task ne dira `operator/` · ugovor v4
-**Next step:** kaludev odgovara na pitanja 1 do 3 sa kartice. Pre toga se ništa ne gradi.
+**Next step:** kaludev odgovara na pitanja 1 i 2 sa kartice (sada ili posle predaje; ko vodi; Jana). Ako je odgovor „posle", task čeka predaju. Ako je „sada": pitanja 3 do 7, odobrenje okvira, pa `recommend 10` za oba modela. Pre toga se ništa ne gradi.
 
 ### Aktivirani elementi
 
-*Upisuje ih `reveal 10`, iz okidača koje imenuju sealed pass-ovi. Element koji nije ovde nije aktiviran.*
+*Upisao `reveal 10`, 2026-12-06 09:17, iz okidača i događaja koje imenuju sealed pass-ovi (Claude i GPT). Element koji nije ovde nije aktiviran.*
 
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
-| | | |
+| Sealed pass bez razrađenog rešenja | Deep, uvek | da — Claude 09:10, GPT 09:13 |
+| Član koji vodi task odobrava okvir | Deep, uvek | ne — čeka pitanja 1 i 2 |
+| `recommend 10` (oba modela), pa sinteza lead-a u `continue 10` | više razumnih alternativa (oba) | |
+| Zapis odluke u `decisions.md` | način pristupa panelu je odluka koju svi dele i koja se skupo vraća | |
+| Plan: ugovori, invarijante, testovi, prelaz, vraćanje verzije, checkpoint-i | događaj: isporuka je softver | |
+| `challenge 10`, model koji nije pisao plan | događaj: isporuka je softver | |
+| Falsifier, **zaseban poziv** (`falsify 10`) | tajne i bezbednost (oba); migracija (GPT) traži isti poziv, ali bezbednost traži zaseban | |
+| Review, fokus bezbednost i ispravnost podataka, **u svom pozivu** | tajne i bezbednost (oba); migracija (GPT) | |
+| Review, fokus ugovor i invarijante (odeljak 8, pristup pre sačuvanog ishoda) | ugovor u upotrebi (oba) | |
+| Rollout gate: objava i vraćanje verzije na javnoj adresi, van demoa | tajne i bezbednost · migracija · ugovor u upotrebi | |
+| Checkpoint-i sa pet polja, rana proba sa članom, checkpoint „prva stvarna upotreba" (netehnički član, čist uređaj) | jaka zavisnost od korisnika (GPT) | |
+| Provera da član doslovno izvrši uputstvo | događaj: uputstvo za čoveka (Claude) | |
+| Implementer i autor adversarial testova su različiti modeli | događaj: izrada sa jakim oracle-om (testovi pristupa) | |
+
+*Nije aktivirano:* provera zvanične dokumentacije i deep research (nijedan pass ne imenuje sveže ili sporno spoljno znanje) · teach-back (nijedan pass ne imenuje okidač „Luka ne bi prepoznao grešku").
 
 ---
 
@@ -152,3 +180,5 @@ Revisit trigger:
 ## Relayed human input
 
 *(Odgovori člana koji vodi task, preneti doslovno, sa vremenom i kanalom. `luka.md` piše samo on.)*
+
+- **2026-12-06, chat, ova sesija:** kapije bez odgovora na pitanja sa kartice: u 09:08 `sealed 10`, u 09:11 i 09:14 `reveal 10`. Lead u svom sealed pass-u kapiju čita kao „nastavi" samo za taj pass. To nije odgovor na pitanje 1 (sada ili posle) ni na pitanje 2 (ko vodi, Jana).
