@@ -1,42 +1,26 @@
-## Za Luku — 2026-12-06 07:56 (task vodi Luka)
+## Za Luku — 2026-12-06 08:06 (task vodi Luka)
 
-**Do roka (11:15): 3 h 19 min.** **Novo (07:55): popravljeno kašnjenje palca, po tvojoj odluci.** Uzrok je provereno pravilo iz ugovora v2 (tvoja odluka B u tasku 04): telefon je upisivao najviše jedan MOVE na 6 koraka, to jest jednom na 100 ms, da bi runda stala u 6000 poteza. Promena (ugovor v4, `63dd201` na `task/05-igra`):
-- MOVE se upisuje u svakom koraku, a granica je 36000 poteza;
-- telo runde sme da ima do 640 KB, a regrutov izveštaj do 32 KB (bilo je 16 KB, računato na „jedan MOVE na 6 koraka");
-- `SIM_VERSION` se ne menja.
+**Do roka (11:15): 3 h 09 min.** `apply 05`: review faze 1 (Gemini, krug 1) i adversarial testovi (05-4) se primenjuju.
 
-Svi testovi (273), lint, tipovi, build i poklapanje 12/12 prolaze. **Da bi stiglo na server:** grana `task/05-igra` sada sadrži celu granu taska 06 (`1d894e4`) plus ovu promenu, pa je za njih to premotavanje unapred. Lead taska 06 ili kaludev objavljuje `63dd201`. Telefon i server moraju da idu zajedno: stari server odbija runde duže od 6000 poteza.
+Stanje: `apply, krug 1` — dva high nalaza su u simulaciji, i oba imaju reprodukciju:
+- **Povratak u zaštiti posle reda kapija** baca Kodee-ja u prazan prostor, odakle ne može dalje.
+- **Nastavak posle pada ispod potrošenog reda kapija** stavlja platformu sa koje se ne stiže do izlaza, pa se jedino oživljavanje gubi.
 
-Ranije (07:28): **Faza 1 je izgrađena i spojena**. **Faza 1 je izgrađena i spojena** na grani `task/05-igra`, commit `e0a5d4c`: sva tri naloga, 05-1 (simulacija), 05-2 (igra na ekranu) i 05-3 (ekrani i sala). To je pre roka od 08:30.
+Od 33 adversarial testa padaju 4 (dva su ista greška). Popravke simulacije radi pod-agent (Opus) na grani `task/05-igra-5`, procena oko 08:50. Klijentski nalazi 5 i 6 su već popravljeni (`5f9d2d3`).
 
-Provere na spojenoj grani prolaze: lint, `tsc`, svi testovi (simulacija 40/40, klijent 67/67) i build. Telefon i server daju isti rezultat i na rundama sa Air-om, nastavkom posle pada i najdužom rundom, u Chromium-u i WebKit-u (12/12). Bot koji pamti pogađa 47%, pa se kapije ne mogu proći napamet. Igrač koji ništa ne dira gubi rundu zbog roja za oko 19 s. Detalji su u checkpoint-u K-S.
+**Posledica za objavu:** simulacija verzije 2 je već na serveru, pa popravka podiže verziju na **3**. Runde sa starim telefonima posle nove objave ne ulaze u tabelu (`old_version`). Zato je bolje objaviti pre nego što sala stvarno krene. Do tada na serveru važi verzija 2, sa ove dve greške; one se vide samo u retkim situacijama.
 
-**Još nije probano rukom:** igra sa pravim kapijama u pravom browseru, pad i nastavak.
-
-**Odlučio Luka:**
-- Oko 06:00: okvir i Deep su odobreni; pitanja 1–7 i 9 idu po preporuci; na pitanje 8 odgovor je „sve odmah".
-- 06:28: komentari lead-a taska 04, primenjeni.
-- 06:42: beleške taskovima 06 i 07, upisane.
-
-**Odlučio lead (lako se vraća):** prihvatio je odluke izvršioca 05-1 koje nalog nije propisao (spisak je u odeljku „Review"). Na ulaznom ekranu nema promene nadimka ni rekorda sata.
-
-Stanje: `izrada, faza 1, gotovo` — čeka se review faze 1 i objava.
 Od poslednjeg puta:
-- Task 06 je na svojoj grani (`7a310fd`) dodao prijem Air poteza, paket u zamrznutoj rundi i izvoz.
-- Probno spajanje grane taska 06 (`42a0160`) sa našom prolazi bez konflikta.
-- Prekid limitom u 06:55 je prebrođen: izradu su završili pod-agenti Opus.
+- Lead taska 06 je spojio našu granu i objavio igru (oko 07:45). Time su ranija pitanja 1 i 2 rešena događajima, bez tvog odgovora.
+- Ugovor v4 (MOVE u svakom koraku, protiv kašnjenja palca) je na `task/05-igra`, `63dd201` i kasnije. Javi kaludev-u da objavi; ako je već objavio, kašnjenje bi trebalo da nestane.
+- Gemini je radio u glavnom checkout-u (`C:\Users\Luka\hakaton`) na svojoj grani. Lead je checkout vratio na `main`.
 
-Pitanja (doslovno):
-1. [Claude] Objava. Oživljavanje, upis i prijem Air poteza postoje samo na grani taska 06. Predlog: spajam granu taska 06 u granu taska 05 (probno spajanje je bez konflikata), uključujem salu (`hall-port.ts` postaje `export * from '../hall'`) i pokrećem sve provere. Zatim kaludev objavljuje granu `task/05-igra` umesto grane taska 06; ona nosi i `main` i task 06. Može? Preporuka: da. Potrebna je i kaludev-ova saglasnost; ja mu je tražim preko beleške, na tvoju reč.
-2. [Claude] Da li igra ide na javnu adresu pre nego što se review faze 1 završi, da K-L i C2 počnu oko 08:00? Preporuka: da. Ako review nađe grešku u `sim/`, ide nova objava pre nego što sala počne da igra, a runde odigrane u međuvremenu dobijaju `old_version`.
+Pitanja (doslovno): nema.
 
-Odluke: pitanja 1 i 2.
-Posle tvog odgovora: na „da" za pitanje 1 spajam, proveravam i upisujem belešku tasku 06 za objavu. Na „da" za pitanje 2 objava ne čeka review.
-Sledeća kapija: odmah, ne čekajući odgovor, mogu uporedo:
-- `DIRECT nalog 05-4` → Gemini (Neon), u jednoj sesiji;
-- `review 05` → Gemini (Neon), u drugoj sesiji.
-
-Šalješ ti ili Jana. Grana je `task/05-igra`, `e0a5d4c`.
+Nema akcije za Luku dok traje popravka.
+Odluke: nema.
+Posle tvog odgovora: —
+Sledeća kapija: kad lead spoji popravke, `confirm 05` → Gemini (Neon) (krug 2, opseg faza 1), na commit-u koji lead upiše ovde. Uporedo sa tim objava verzije 3 (kaludev), uz tvoje „da" (R-2).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -421,7 +405,7 @@ Fokus 2, granica `client/src/ui` i `client/src/hall`:
 
 Kriterijumi: odeljak „Acceptance kriterijumi — važeća verzija".
 Pravilo za ovaj task (config): novi krug traže blocker, high, neispunjen kriterijum ili medium koji utiče na kriterijum; ostali medium nalazi idu u Deferred.
-Prepravka materijalna: —
+Prepravka materijalna: da — krug 1: 2 high, 2 medium, 2 low i 4 pala adversarial testa; svi se primenjuju (`claude-pass.md`, „Apply — 05, review krug 1"). Simulacija prelazi na verziju 3. Sledi `confirm 05` (krug 2).
 
 **Odluke izvršioca 05-1 koje lead prihvata** (lako se vraćaju; reviewer ih sme osporiti):
 - `View.bestY` je sidro kamere: najviša tačka posle povratka u zaštiti ili posle CONTINUE. Rezultat je i dalje `height`.

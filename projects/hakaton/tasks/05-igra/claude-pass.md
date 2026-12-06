@@ -189,3 +189,24 @@ Zahtev tasku 06 (pitanje 1): `pack` u `Fall` i `frozenRun()`, ili funkcija za č
 2. *Ime „Kodee skače".* Nalazi se u `client/index.html` (red 7) i u `client/src/ui/screens.ts` (red 44); oba prelaze na „Kodee Jump" u 05-3, a `client/index.html` ulazi u „Dira". Isto ime je i u `tablet/index.html` i `operator/index.html`, ali to su fajlovi taska 07. Javljam Luki.
 
 **Blokeri su rešeni u planu.** Nalaz 1 i delovi nalaza 5 i 6 zavise od taska 06. Zavisnost čuva R-1 (bez objave dok server ne prima POWER), pa izrada može da počne.
+
+---
+
+## Apply — 05, review krug 1 (opseg: faza 1)
+
+*Lead, `apply 05`, 2026-12-06 08:05. Gemini-jev review (`gemini-pass.md`, „Review 05 — krug 1", nad `e0a5d4c`) i adversarial testovi iz naloga 05-4 (Gemini, grana `task/05-igra-4`, `27f6ff9`, spojeni u `task/05-igra` kao `c49be2a`): od 33 testa 4 padaju. Nijedan nalaz ne osporavam.*
+
+| # | Težina | Ishod | Kako |
+|---|---|---|---|
+| R1 | high | primenjuje se | Povratak u zaštiti posle reda kapija vodi u prazan prostor. Reprodukciju reviewer-a pokriva i adversarial test „grace return after a gate launch…". Popravka je u `sim/`: pod-agent radi na grani `task/05-igra-5` |
+| R2 | high | primenjuje se | CONTINUE ispod potrošenog reda kapija daje platformu bez izlaza. Lead prihvata prigovor na svoju raniju odluku „platforma na visini nogu u koraku pada": izuzetak je mrtva zona reda. Popravka je u `sim/`, `task/05-igra-5` |
+| R3 | medium | primenjuje se | `report.ts` uzima prve tri runde i za tim; to utiče na kriterijum 3. Popravka je u `task/05-igra-5` |
+| R4 | low | primenjuje se | Kad su prava i izmišljena stepenica na istoj visini, prednost ima prava (isto traži i adversarial test „landing strictly over a real Air stair…"). Popravljen je i `nextStepIn` pre ubrzanja. Oba su u `task/05-igra-5` |
+| R5 | medium | primenjen | `5f9d2d3`: zamrznuta runda se vraća sa sopstvenim paketom (`frozen.pack`). Paket tekuće runde koristi se samo kad je isti, a inače se runda odbacuje |
+| R6 | low | primenjen | `5f9d2d3`: regrut koji je preživeo korak 900 javlja pre sopstvenog ekrana pada. Test pada bez popravke, a sa njom prolazi |
+| A1 | adversarial | primenjuje se | Air uključen odmah posle sletanja ne daje skok sa stepenice, jer ga zaklanja stara platforma. Popravka u `task/05-igra-5` |
+| A2 | adversarial | primenjuje se | Igrač koji ništa ne dira ne završava rundu za 30 s na svih 500 semena. Pod-agent traži semena i uzrok, u `task/05-igra-5` |
+
+**Posledica:** simulacija verzije 2 je već objavljena (task 06, objava posle `1d894e4`). Svaka popravka ponašanja zato podiže `SIM_VERSION` na 3, i zlatna runda se pravi ponovo. Runde koje telefoni sa verzijom 2 pošalju posle nove objave dobiju `old_version` i ne ulaze u tabelu. Zato nova objava ide pre nego što sala zaista počne da igra, a odobrava je Luka (R-2).
+
+**Prepravka materijalna:** da. Menjaju se pravila u `sim/` i `SIM_VERSION`, pa po bootstrap-u ide `confirm 05` (krug 2).
