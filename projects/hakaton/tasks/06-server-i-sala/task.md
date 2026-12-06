@@ -17,16 +17,17 @@
 Stanje: `izrada, faza 2a počela` — grana `task/06-server-i-sala`, `10e4b2c`, spojena sa `93daa82`. Testovi: server 61, svi prolaze; `tsc` čist.
 Od poslednjeg puta: Četiri putanje oživljavanja: otvaranje, čitanje stanja, javljanje regruta, prelaz u `ready` sa ponavljanjem 900 koraka. Osam testova kroz HTTP sloj: ceo put, ponovljen zahtev, dva regruta u istom trenutku, restart servera, istek, lažan potpis, učestalost. Dve namerne greške obaraju baš svoje testove. · Lead taska 04 je već dodao obe dopune u mrežni deo klijenta (`93daa82`), pa je pitanje 8 zatvoreno.
 
-**Šta još ne radi:** nastavak runde posle pada. Server i dalje odbija potez CONTINUE, pa dozvola još ne može da se potroši. Ekrana na telefonu nema. Na javnoj adresi je verzija taska 04, bez ovih putanja.
+**Šta još ne radi:** nastavak runde posle pada. Simulacija još nema potez CONTINUE (pitanje 19), a server ga zato odbija, pa dozvola još ne može da se potroši. Ekrana na telefonu nema. Na javnoj adresi je verzija taska 04, bez ovih putanja.
 
 Pitanja (doslovno):
 
 17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: još čeka Luku.*
 18. [Claude] Koju biblioteku za QR dodaješ, i kada? Preporuka: sada, na grani taska 06: `npm install -w client qrcode-generator`, pa mi javi. Treba mi pre ekrana pada. Javi ime i Luki, jer `package-lock.json` menja i njegova grana.
+19. [Claude] Za Luku: ko piše potez CONTINUE u simulaciji? `sim/src/index.ts` ga još nema („CONTINUE is task 06; until then canContinue changes nothing"), a `sim/` po arhitekturi pripada taskovima 04 i 05. Pravilo je u dizajnu taska 02: posle poteza CONTINUE Kodee stoji na novoj platformi širokoj 200 px, na visini sa koje je pao. Bez toga server ne može da ponovi nastavljenu rundu, pa oživljavanje ne radi do kraja. Preporuka: piše ga task 06, odmah, u golom skakaču, sa testom, a task 05 ga zadržava kad menja pravila. Treba i odluka da li se zbog toga povećava `SIM_VERSION`; preporuka: ne, jer nijedna do sada prihvaćena runda nema taj potez.
 
 Odluke: nema novih.
 
-Posle tvog odgovora: sledeće je potez CONTINUE u prijemu runde (menja `server/src/routes/run.ts`, fajl koji je pisao task 04), pa ekran pada i regrutova runda u `client/src/hall/`.
+Posle tvog odgovora: dok pitanje 19 čeka, radim ono što od njega ne zavisi: putanje panela (`PUT /api/op/settings`, `POST /api/op/reset`), izvoz događaja i ispravku dvostrukog čitanja sata. Kad stigne odgovor: CONTINUE u simulaciji i u prijemu runde, pa ekrani u `client/src/hall/`.
 Sledeća kapija: `continue 06` → Claude (Fable, ova sesija).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
