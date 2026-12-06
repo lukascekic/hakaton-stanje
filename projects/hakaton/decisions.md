@@ -40,3 +40,27 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 **Odluka:** Svaki task iz grafa ima sealed pass; može i Deep kad okidač okine. Tempo se proverava u 02:00; ako tada zaostajemo, Luka odlučuje o bržem pristupu. · **Zašto:** vremena ima, a kvalitet se ne žrtvuje, jer „Technical Execution" nosi 25%. · **Alternative i zašto ne:** `Sealed: ne` na svim taskovima izrade (predlog lead-a u verziji 1 grafa): Luka ga je odbio.
 **Osnov:** H — Luka, chat, 2026-12-05 oko 23:05 (`00-init/task.md`, `Relayed human input`).
 **Nedokazano:** koliko sealed pass i `reveal` stvarno traju po tasku; procena lead-a je 30 do 45 minuta. · **Confidence:** med · **Reverzibilnost:** trivijalna
+
+## 2026-12-06 — Stack: TypeScript svuda (task 01-arhitektura)
+
+**Odluka:** TypeScript na telefonu i na serveru; Node u Docker kontejneru; jedna deljena simulacija u `sim/`. Kotlin ne ulazi u kritični put. · **Zašto:** ponavljanje runde na serveru traži jednu simulaciju koja radi na oba mesta; sa jednim jezikom to je isti prevedeni kod, jedan build i najkraći put do prve verzije koja radi. · **Alternative i zašto ne:** Kotlin Multiplatform za simulaciju i server: na serveru jednako dobar, ali dva prevoda iste simulacije i teži alat na početku taska 04. Kotlin na telefonu: Kotlin/Wasm traži WasmGC, koji Safari ima tek od decembra 2024.
+**Osnov:** H — Luka, chat, 2026-12-06 00:50: „Biram typescript" (`01-arhitektura/task.md`, `Relayed human input`) · 4 — oba modela su nezavisno preporučila isto · 2 — dokumentacija JetBrains-a za tvrdnju o WasmGC · 5 — procena vremena.
+**Nedokazano:** koliko bi Kotlin stvarno koštao vremena; da li bi žiri više cenio Kotlin u kodu. · **Confidence:** med · **Reverzibilnost:** skupa (posle taska 04 jednosmerna do roka)
+
+## 2026-12-06 — Rezultat računa server, ponavljanjem runde (task 01-arhitektura)
+
+**Odluka:** Server iz semena, paketa, podešavanja i zapisa poteza sam ponovi rundu, i njegova visina je rezultat. Paket i podešavanja su podaci i server čuva svaku verziju koju je izdao. Runda sa drugom verzijom koda simulacije se odbija sa razlogom. `VERIFY_MODE=lenient` je rezerva, uz užu tvrdnju. Simulacija je čist TypeScript sa celim brojevima, bez sata i slučajnosti. · **Zašto:** ništa se ne veruje telefonu na reč, a ista simulacija daje i nastavak zamrznute runde iz zapisa. · **Alternative i zašto ne:** samo provera mogućeg: prolazi lažan zahtev sa najvećom mogućom visinom. Čuvanje starih verzija koda simulacije: nijedan slučaj koji se ocenjuje ga ne traži.
+**Osnov:** 4 — obe nezavisne preporuke · A — celobrojne operacije su određene standardom jezika · 5 — ostalo. Stanje: nacrt, pre falsifier-a i pregleda; ako ga oni promene, dopisuje se nov zapis.
+**Nedokazano:** da naš kod daje isto u Chrome-u, Safari-ju i Node-u; pokazuje provera P5, prvi korak taska 04. Na iPhone-u se ne proverava, jer uređaja nema. · **Confidence:** med · **Reverzibilnost:** skupa
+
+## 2026-12-06 — Stanje: jedna SQLite tabela događaja (task 01-arhitektura)
+
+**Odluka:** Server čuva jednu tabelu događaja u koju se samo dodaje, u trajnom Docker volumenu. Stanje u memoriji se pri startu izračuna iz nje. Potvrda ide tek posle `COMMIT`; ID radnje je jedinstven u tabeli. Položaji za kulu se ne čuvaju. Kod za upis se računa iz tajne i minuta. · **Zašto:** SQLite daje dokazano atomski upis i sam odbija dupli ID; oblik „samo dodaj" ne prepisuje istinu i ne traži izmene šeme dok taskovi rade uporedo. · **Alternative i zašto ne:** dnevnik u fajlu (prvi predlog lead-a): sami bismo pisali oporavak nedovršenog reda i prepoznavanje duplikata; ostaje kao rezerva iza iste tri operacije. Tabele stanja koje se menjaju na mestu (GPT-ov predlog): šema bi se menjala tokom izrade.
+**Osnov:** 1 — GPT-ova proba sa `node:sqlite` na Node 22.23.4: proces ubijen pre `COMMIT` ne ostavlja ništa, ubijen posle ostavlja jedan red, ponovljen ključ ne dodaje red (`01-arhitektura/gpt-pass.md`) · 2 — `node:sqlite` je u Node-u 24 „release candidate" · 5 — izbor oblika tabele. Lead je promenio stav sa dnevnika u fajlu; razlog je u `claude-pass.md`, „Sinteza — 01". Stanje: nacrt, pre falsifier-a i pregleda.
+**Nedokazano:** ista proba u pravom kontejneru sa volumenom (P3); brzina trajnog upisa na disku servera. Nestanak struje se ne tvrdi. · **Confidence:** med · **Reverzibilnost:** skupa posle taska 06; do tada laka, jer je mesto čuvanja iza tri operacije
+
+## 2026-12-06 — Isporuka poruka i granice tvrdnji (task 01-arhitektura)
+
+**Odluka:** Obični HTTP zahtevi i JSON, bez stalne veze, sve na jednoj adresi. Svaku komandu telefon čuva do odgovora i šalje ponovo pod istim ID-jem; server isti ID prima najviše jednom i vraća isti ishod. Tvrdimo: pad procesa i restart kontejnera bez gubitka potvrđenog; rad bez mreže za telefon koji je igru već otvorio. Ne tvrdimo: nestanak struje; ponašanje na iPhone-u i iPad-u van onoga što piše u zvaničnoj dokumentaciji. · **Zašto:** loš Wi-Fi, pad servera i rad bez mreže su za telefon isti događaj, pa ih pokriva jedan mehanizam. · **Alternative i zašto ne:** WebSocket ili SSE: stalna veza na telefonima puca pri zaključavanju i promeni mreže (DR-7, DR-8).
+**Osnov:** H — Luka, 2026-12-06 00:38: obim rada bez mreže, bez iPhone-a i iPad-a, proba u Safari-ju na Mac mini-ju · 3 — DR-7, DR-8 · 2 — zvanična dokumentacija za Safari, sa datumima, u `docs/arhitektura.md` · 5 — ostalo. Stanje: nacrt, pre falsifier-a i pregleda.
+**Nedokazano:** provere P1 do P4 još nisu izvršene. · **Confidence:** med · **Reverzibilnost:** skupa
