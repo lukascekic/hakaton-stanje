@@ -34,7 +34,7 @@
 | 3 | 1:50–2:35 | Pad i oživljavanje | — | „Kad padneš, nastavljaš ako neko iz sale skenira tvoj kod i odigra 15 sekundi." | Drugi član žirija (ili telefon A) skenira QR sa ekrana igrača koji je pao i igra 15 s; prvi igrač nastavlja | Na ekranu igrača koji je pao: „… te je oživeo"; ista visina | 2 | Snimak sa K3; ili sečenje po R5 (Luka) | · |
 | 4 | 2:35–3:05 | Operater | — | „Ovo radi čovek sa štanda, bez nas." | Panel: menja paket (ili težinu i ime događaja, ako drugog paketa nema); broj igrača i rezultati | Promena se vidi na ekranu štanda i u sledećoj rundi | 4 | Snimak | · |
 | 5 | 3:05–4:05 | Gašenje servera usred runde | — | „Sad gasimo server dok igrate." | Igrač igra dalje; ekran štanda na trenutak gubi vezu, pa se vraća | Panel: `restarts` +1, a `startedSecAgo` krene od nule; tabela je ista pre i posle; runda odigrana dok je server bio ugašen stiže na tabelu | 1 | Snimak sa K3, uz tvrdnju suženu na izmereno; ako se server ne vrati za vreme sa K2a: `docker start` (kaludev), pa prelazimo na Air | · |
-| 6 | 4:05–5:20 | Kako smo koristili Air | — | „Agenti su pisali kod, a mi smo ih pregledali i usmeravali; evo jednog zadatka od zahteva do provere." | Stvarna sesija na Lukinom laptopu: zahtev → izmena → nalaz pregleda koji smo uhvatili → provera koja prolazi; zatim sesija u kojoj se porede dva modela | Sama sesija; link na repo stanja sa karticama i pregledima | 3 | Slike iz `prezentacija/air/` | · |
+| 6 | 4:05–5:20 | Kako smo koristili Air | — | „Agenti su pisali kod, a mi smo ih pregledali i usmeravali; evo jednog zadatka od zahteva do provere." | Stvarna sesija na Lukinom laptopu: zahtev → izmena → nalaz pregleda koji smo uhvatili → provera koja prolazi; zatim sesija u kojoj se porede dva modela | Sama sesija; link na repo stanja sa karticama i pregledima | 3 | Sačuvan log iste sesije, otvoren u editoru; kartica taska u repou stanja | · |
 | 7 | 5:20–5:50 | Kraj i reset | — | Jedna rečenica: ko, čime, dobija šta. | Izmeren broj (na primer igrača iz `tools/load`); operater jednim dodirom resetuje „za sledeći dan" | Broj je izmeren na verziji koja se pokazuje | 6, 4 | Bez broja, ako nije izmeren | · |
 
 **Zašto ovim redom:** reset briše tabelu, a gašenju treba puna tabela, pa je reset poslednji. Gašenje ide pre Air-a, jer Air ne zavisi od servera: ako se server ne vrati, demo se svejedno završi.
@@ -47,12 +47,9 @@ Segmenti 1 (kraći, 15 s) → 2 → 3 → 5 → **Air, 30 do 45 s, uvek, ne ček
 
 Segment 2 postaje: **publika skenira QR sa velikog ekrana i igra**, a kula i tabela se pune dok traju ostali segmenti. Oživljavanje ide preko komšije iz publike. Server se gasi dok igra cela sala.
 
-**Ulazi samo ako važi sve troje:**
-- `tools/load` je izmeren na verziji koja se pokazuje, sa bar onoliko igrača koliko očekujemo u publici; broj: ·
-- MacBook ide na veliki ekran na bini (`unknown`, pitanje za organizatora);
-- QR i kratka adresa se čitaju iz sale.
+**Ulazi ako je ispunjen jedan uslov (Luka, 07:09):** `tools/load` je izmeren na verziji koja se pokazuje, sa bar onoliko igrača koliko očekujemo u publici. Broj: ·. Veliki ekran na bini i QR koji se čita iz sale su poželjni, ali nisu uslov.
 
-Inače igra samo član žirija, kao gore.
+Ako uslov nije ispunjen, igra samo član žirija, kao gore.
 
 ## Šest merila → dokaz
 
