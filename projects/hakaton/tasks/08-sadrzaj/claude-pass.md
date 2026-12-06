@@ -1,3 +1,79 @@
 # Claude — 08-sadrzaj
 
 Sealed pass, framing diff (ako je Claude lead), argumentacija i review krugovi.
+
+## Sealed pass — 08
+
+*Claude (Opus), 2026-12-06 03:20, na Lukinom računaru. Do radnog roka (12:00) ostalo je 8 h 40 min. Do roka faze 1 (05:30) ostalo je oko 2 h 10 min.*
+
+*Pročitao sam: `task.md` i `luka.md` ovog taska, u `00-init/task.md` tri odeljka na koje intake upućuje, `docs/ugovor.md` odeljke 9, 13 i 14 (`origin/main`, `0b82a61`), i `docs/dizajn.md` odeljke 2, 3, 9 i 11 (grana `task/02-dizajn`, `830c69a`). Tuđi pass fajl nisam otvorio.*
+
+### Šta sam proverio pre pass-a
+
+| Šta | Ishod | Osnov |
+|---|---|---|
+| Kotlin kompajler na Lukinom računaru | Postoji: kotlinc `2.4.10-release-377`, uz IntelliJ IDEA 2026.3.1 (`%LOCALAPPDATA%\Programs\IntelliJ IDEA\plugins\Kotlin\kotlinc\bin\kotlinc.bat`), uz JDK Temurin 25.0.4. U istom folderu je `kotlinx-coroutines-core-jvm.jar`. Jedan fajl se prevodi za oko 4,4 s | 1, pokrenuto lokalno |
+| Zamka `!!` protiv `null` | `val s: String? = null; s!!.length` baca `java.lang.NullPointerException`. To je proba alata; kriterijum 3 i dalje dokazuje skripta taska | 1, isto pokretanje |
+| Granice iz ugovora (odeljak 9) i dizajna (odeljak 9) | `enemy.label` najviše dve reči i 12 znakova · čip najviše 6 znakova · jedna ili dve zamke · `why` do 80 · `fixed` do 24 · `ask` do 60 · bar 4 para sa dve zamke · sličice: `ghost` `bomb` `clone` `lock` `maze` `mask` `leak` `robot` `clock` | A, ugovor; dizajn je nacrt |
+| Nacrt deset parova prema tim granicama | `suspend` ima 7 znakova, a `fun T.f()` 9. Oba ne staju na kapiju | prebrojano |
+
+### Okvir za odobrenje
+
+**Cilj (predlog):** paket Kotlin od bar 8 parova, gde je za svaku tvrdnju na ekranu zapisan dokaz pokretanjem; zatim paket „agenti i Air", gde je za svaku tvrdnju naveden izvor.
+
+**Kriterijum uspeha (predlog):** čovek iz JetBrains-a, za svaki par, ne može da nađe kratak primer u kome je zamka ispravno rešenje za neprijatelja kako piše na ekranu, ili u kome pravi čip ne rešava problem. Paket prolazi proveru granica iz ugovora.
+
+**Non-goals:** kao u intake-u. Takođe ne radimo merenje čitljivosti u brzini. Po Lukinoj odluci od 02:00 (dizajn, odeljak 2) to meri task 05 na igrivoj verziji.
+
+**Ograničenja:** iz intake-a. Kotlin se proverava ovim kompajlerom; ishod važi za verziju 2.4.10, i ta verzija piše u `REZULTAT.md`.
+
+### Odluke koje vidim
+
+1. **Šta je neprijatelj.** Neprijatelj je bug koji se vidi: izuzetak, pogrešan ispis ili greška pri prevođenju. Muka koja nije bug (šablonski kod, pomoćne klase tipa `StringUtils`, konstruktor u deset verzija) ili se preformuliše u bug, ili ne ulazi. Primer: šablonski kod postaje „dva jednaka objekta nisu jednaka, pa je u skupu duplikat", a konstruktor postaje „argumenti zamenjeni mestima".
+2. **Šta se dokazuje.** Kriterijum 2 dokazuje samo par „pre i posle". Na ekranu su, za svaki par, još dve tvrdnje: da je svaka zamka pogrešna. Pri 8 parova to je 16 tvrdnji bez dokaza, a kriterijum 3 pokriva jednu. Predlog: svaka zamka dobija svoj fajl, sa ishodom koji se očekuje. Cena je oko 4 s prevođenja po fajlu, ukupno oko 2 do 3 minuta. Pitanje 3.
+3. **Tvrdnje tipa „kompajler to hvata".** Za nullable tipove, iscrpan `when` nad `sealed` i `val`, glavna tvrdnja je da program ne prolazi prevođenje. Pokretanje fajla „posle" to ne dokazuje. Ovakav par treba i fajl koji **ne sme** da se prevede, a skripta tada beleži poruku kompajlera. Tehnička odluka, lako se vraća; donosim je ja, osim ako lead ne kaže drugačije.
+4. **Ono što je na ekranu je ono što je pokrenuto.** Skripta proverava da se `fixed` i pravi čip doslovno javljaju u fajlu „posle", a svaka zamka u svom fajlu. Tako tekst na ekranu ne može da se razlikuje od dokazanog koda.
+5. **Koji parovi.** Nacrt ima deset parova, a kod bar četiri vidim problem:
+   - `suspend` i `fun T.f()` ne staju u 6 znakova;
+   - neprijatelj iz para sa extension funkcijama nije bug;
+   - par `==`: u Kotlinu `==` nad klasom bez `equals` i dalje poredi reference, pa „posle" nije tačno bez `data`. Fajl „pre" bi morao da koristi `===`, a to je izmišljen primer. Uz to, par lako ispada kao „Java ovo ne ume" (kriterijum 4);
+   - `val`: zabranjuje novu dodelu, ali ne čini objekat nepromenljivim. `why` i `ask` moraju to tačno da kažu.
+
+   Za 8 parova treba zamena. Sličica neprijatelja ima devet, pa najviše osam različitih neprijatelja ostaje za Kotlin ako `robot` pripada Air-u. Izbor parova ima više razumnih rešenja; tu je okidač ispod.
+6. **Jezik tekstova.** U ugovoru primer paketa ima `lang: "sr"` i srpske `why`, a intake i dizajn kažu da je UI na engleskom. Odlučuje onaj ko vodi task. Pitanje 1.
+7. **Kriterijum 5 pre taska 05.** Igra koja učitava paket postoji tek posle taska 05 (oko 08:30), a faza 1 se zatvara u 05:30. Predlog: fazu 1 zatvara provera paketa prema granicama ugovora (mala skripta nad JSON-om). Učitavanje u igri proverava završni review, kad 05 postoji.
+8. **Ko ponovo pokreće proveru.** Autor ne zatvara svoju proveru. Ako Gemini kod Jane ne može da pokrene skriptu, review se oslanja na `REZULTAT.md` koji je napisao autor. Pitanje 4.
+
+### Noseći ulazi, stanje sada
+
+| Ulaz | Status |
+|---|---|
+| Format paketa | verified locally: `docs/ugovor.md`, odeljak 9, `0b82a61` u `main` |
+| Ograničenja prikaza | nacrt: `docs/dizajn.md`, odeljak 9, `830c69a` na grani `task/02-dizajn`. Task 02 nije zatvoren, a izgled se ponovo bira (odeljak 7a). Granice u ugovoru ipak važe, jer je ugovor u `main` |
+| Kompajler | verified locally (tabela gore) |
+| Jana ima IntelliJ IDEA | unknown; za izradu ne treba, jer kompajler je na Lukinom računaru. Za review treba (pitanje 4) |
+| Šta Air nudi, spisak agenata | kao u intake-u; za fazu 2 svaka tvrdnja traži zvaničan izvor |
+
+Najvažnija pretpostavka: svaka tvrdnja na ekranu (pravi čip rešava neprijatelja, svaka zamka ne rešava) može da se svede na mali Kotlin program čiji se ishod vidi pri prevođenju ili pokretanju. Ako to važi, kompajler je nezavisan izvor, a ne mišljenje modela. Za parove gde to ne važi, kao što su stil i šablonski kod, nema provere, pa ne ulaze ili se preformulišu.
+
+Najverovatniji način na koji ovo pukne: na bar jednom paru čovek koji zna Kotlin nađe primer u kome je zamka ispravno rešenje za neprijatelja kako piše na ekranu, ili u kome pravi čip ne rešava problem. Uzrok je to što naziv od 12 znakova ne sužava problem dovoljno. Na primer, protiv „null" i `?:` rešava `null`, a dizajn baš `?.` i `?:` navodi kao zamku. Provera „pre i posle" to ne hvata, jer dokazuje samo pravi čip, i to na primeru koji je autor sam izabrao.
+
+Jedan test ili provera koji bi to razlikovao: (a) za svaku zamku fajl koji primeni baš tu zamku na isti kod neprijatelja, sa očekivanim ishodom (izuzetak, pogrešan ispis ili greška prevođenja), koji skripta proverava; (b) u review-u Gemini dobija zadatak da za svaki par pokuša da napiše najviše pet linija Kotlina u kojima zamka rešava neprijatelja kako je napisan. Par za koji uspe se preformuliše ili ispada. Prolaz: (a) svi fajlovi zamki daju očekivan ishod, i (b) Gemini nije našao nijedan protivprimer koji se prevodi.
+
+Sigurnost (za prethodna dva reda): med
+
+Deep — okidač i razlog, ili "ne": **Deep.**
+- *Luka ne bi mogao da vidi da je odgovor pogrešan:* žiri i ljudi sa štanda su iz JetBrains-a, a netačnost kao „`val` znači nepromenljivo" ili „`==` rešava poređenje" tim ne bi primetio. Dodaje: teach-back pri izboru parova, i izvor koji nije model: kompajler za Kotlin, zvanična dokumentacija za Air.
+- *Slab oracle:* „čita se za jednu sekundu" nema merenje pre taska 05. Lukina odluka od 02:00 kaže da probu od jedne sekunde ne radimo. Dodaje: checkpoint sa pet polja posle faze 1, i proveru „prvo pravo korišćenje" kad 05 učita paket.
+- *Više razumnih alternativa:* koji parovi. Po bootstrapu to dodaje `recommend`, oko 20 do 30 minuta od 2 h 10 min do 05:30. Ovde parove ne bira ukus nego dokaz: par koji ne prođe ne ulazi. Zato predlažem da se umesto `recommend` u review stavi zadatak (b). Odbiti element može samo onaj ko vodi task. Pitanje 5.
+- *Sveže spoljno znanje (faza 2):* Air je nov proizvod. Svaka tvrdnja se proverava u zvaničnoj dokumentaciji, kao u kriterijumu 6.
+- Nisu okinuli: novac, tajne, lični podaci, migracija, istovremenost. Ugovor se ne menja, samo se koristi; to pokriva provera granica iz odluke 7.
+
+Pitanja za Luku: *(task vodi Jana; pitanja idu njoj)*
+1. Na kom su jeziku tekstovi u paketu (`label`, `why`, `fixed`, `ask`)? **Preporuka: engleski, `lang: "en"`,** jer je UI na engleskom i ekran onda ne meša jezike.
+2. Kriterijum 7 traži da se neprijatelj i čipovi čitaju „za jednu sekundu". Lukina odluka od 02:00 je da se čitanje u brzini meri u tasku 05, a ne ovde. Da li kriterijum 7 postaje „drugi model proverava tačnost i granice iz ugovora; čitljivost u brzini proverava task 05"? **Preporuka: da.**
+3. Da li i svaka zamka dobija fajl za proveru, a ne samo „pre" i „posle"? **Preporuka: da.** Inače 15 od 16 tvrdnji o zamkama ostaje bez dokaza, a cena je oko 2 do 3 minuta prevođenja.
+4. Da li Jana ima IntelliJ IDEA ili kotlinc na svom računaru, da Gemini u review-u sam ponovo pokrene skriptu? **Preporuka: ako ima, Gemini pokreće skriptu.** Ako nema, Gemini proverava fajlove i `REZULTAT.md`, a skriptu ponovo pokreće Luka i ceo ispis šalje Jani. To će pisati na kartici kao slabija nezavisnost.
+5. Da li se umesto posebnog `recommend` za izbor parova u review stavlja zadatak „nađi protivprimer za svaku zamku"? **Preporuka: da,** jer to štedi oko 20 do 30 minuta do 05:30, a izbor ionako odlučuje dokaz.
+
+SEALED_READY 08
