@@ -379,7 +379,7 @@ Fokus: dva poziva, po aktiviranim elementima.
 - **Poziv B — ispravnost podataka, uz četiri provere bezbednosti iz odluke B:** ključ operatera na svakoj putanji panela, i pre sačuvanog ishoda · potpis opisa runde na svakoj putanji koja ga prima · ključevi van adrese i van dnevnika · ista radnja dvaput, istovremeno, i preko restarta.
 - Šta je provereno i kako: `claude-pass.md`, „Izrada — 06" i kartica. `tools/verify.mjs` i `server/test/p2.test.ts` je pisao Sol; njih je proverio lead.
 Commit koda: `1d894e4`.
-Prepravka materijalna: —
+Prepravka materijalna: da — poziv A obrađen u `apply 06` (08:02), kod `6b7cfd8`; obrada je u `claude-pass.md`, „Apply — 06, krug 1, poziv A". Poziv B još nije stigao.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 

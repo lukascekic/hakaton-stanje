@@ -315,3 +315,23 @@ Po kaludev-ovoj reči „kreni 06 bez 04" grana `task/06-server-i-sala` polazi o
 - **Svaka putanja čita sat jednom i prvo zatvara sat**, kako je task 04 uradio u svom pregledu.
 
 **Za pregled, šta pogledati prvo:** `routes/run.ts` (dozvola i potez CONTINUE, spojeno sa izmenama taska 04), `routes/op.ts` (podešavanja u telu događaja), `hall/revive.ts` (`applyHallEvent` i rekonstrukcija posle restarta), `client/src/hall/flow.ts`.
+
+---
+
+## Apply — 06, krug 1, poziv A
+
+*`apply 06`, 2026-12-06 08:02. **Do roka je ostalo 3 h 13 min.** Verzija zahteva: `bebc614`. `gpt-pass.md` ima „Review 06 — krug 1, poziv A" i `REVIEW_READY 06 krug 1`. Opseg: završni. Poziv B (ispravnost podataka) još nije stigao. Kod posle obrade: `6b7cfd8`, spojen sa ugovorom v4 iz taska 05 (`63dd201`). Lead: Claude (Opus 5.5).*
+
+| # | Nalaz | Ishod | Dokaz |
+|---|---|---|---|
+| A1 high | posle osvežavanja ista runda se ponovo nastavlja i pregazi sačuvano telo | **primenjeno**, u dva sloja: `submitRun` nikad ne menja telo već sačuvano pod istim `runId`; `frozenRun()` i `onFall` preskaču i brišu zamrznutu rundu čija runda već čeka slanje | `client/test/review06.test.ts`, A1: drugo telo (101 korak, bez dozvole) ne menja prvo (300 koraka, sa dozvolom). Test pada bez ispravke |
+| A2 high | `resumeFrozen` u `client/src/main.ts` briše zamrznutu rundu kad se paket promenio | **prosleđeno tasku 05**: fajl je njegov (`main.ts`). Sa naše strane je sve spremno: `frozenRun()` vraća i paket i podešavanja te runde. Beleška sa tačnom izmenom je na dnu `05-igra/task.md`. Za demo: paket se menja samo iz panela, a demo ga ne menja | — |
+| A3 high | prva runda za već zatvoren sat stoji pre `hour_final` | **primenjeno**: `closeHourOf` u `table.ts`, poziva ga `run.ts` tik pre upisa runde koja se prima; odbijena runda ne ostavlja trag | `op.api.test.ts`: redosled `hour_final`, pa `run_accepted`, `winner: null`, jedan i posle restarta. Test pada bez ispravke |
+| A4 medium | osvežavanje između čuvanja poziva i slanja gasi oživljavanje | **primenjeno**: obnovljen poziv koji server nema (404) šalje se još jednom, istim `reviveId`, samo dok je ekran otvoren | `review06.test.ts`, A4 |
+| A5 medium | ponovljena izmena podešavanja posle objave dobija 409 | **primenjeno**: telo događaja nosi i `requested`; ponovljen zahtev se poredi sa njim. Stariji zapis bez `requested` poredi se kao do sada. `settings` ostaje prihvaćena vrednost, pa verzija taska 04 čita isto | `op.api.test.ts`, A5 |
+| A6 medium | odbijena brava se računa kao dobijena | **primenjeno**: `identityLocked()` iz `client/src/net/` je tačno samo uz dobijenu bravu i trajno sačuvan identitet; `recruitMission` koristi samo to | `review06.test.ts`, A6: dobijena · odbijena · bez brave · brava bez čuvanja |
+| A7 medium | prvi položaj ne uspostavlja ime; igrač samo sa kule ne može da se sakrije | **delom primenjeno, delom osporeno.** Sakrivanje igrača koga ima samo na kuli: primenjeno. Ime iz položaja: osporeno, jer se položaji namerno ne čuvaju (arhitektura, odeljak 3: „Položaji za kulu: ne, namerno"), pa ime ne sme da zavisi od njih; ime daje prva runda ili `POST /api/player` (odeljak 2) | `op.api.test.ts`, A7 |
+
+**Prepravka materijalna: da** — pet izmena u kodu servera i telefona, i spoj sa ugovorom v4. Po pravilu sledi `confirm 06`. Pre toga stiže poziv B.
+
+**Posle obrade, sve provere:** testovi: server 113, telefon 91, simulacija 40, iPad 24, panel 7, `tsc`. Oživljavanje od kraja do kraja preko pravog servera (`tools/revive.mjs`): pad na 1527, nastavak do 1534, isti broj na serveru, dozvola potrošena jednom. Za A1 i A3 test pada kad se ispravka ukloni.
