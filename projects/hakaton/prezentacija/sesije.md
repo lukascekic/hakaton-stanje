@@ -78,12 +78,18 @@ Zašto A: osnovica merila je „agenti su radili stvaran posao na igri, a mi smo
 
 ## Izabranih pet
 
-| # | Task | Fajl | Sken (izlazni kod) | Bezbednosni pregled | Poslato |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+**Izbor (Luka, pre 08:00):** „obavezno ide task 00 claude, task 01 claude i gpt (ovde se donose odluke vezane za arhitekturu i pokazuje se rad agenata zajedno) i ostaju nam jos dve sesije, tu moze jedan task." To menja preporuku A iz tabele iznad. Za preostala dva mesta lead predlaže task 05 (kartica, 10:25); 4 i 5 važe tek kad Luka potvrdi.
+
+Folder: `C:\Users\Luka\predaja-logovi\`, na Lukinom laptopu, van oba repoa. Fajl taska 05 se kopira ponovo neposredno pre slanja, jer sesija još raste.
+
+| # | Task | Fajl u folderu | Izvor | Veličina | Sken, 10:20 | Bezbednosni pregled | Poslato |
+|---|---|---|---|---|---|---|---|
+| 1 | 00, Claude lead | `00-claude-lead.jsonl` | `~/.claude/projects/C--Users-Luka-hakaton/3da8f899-….jsonl` | 12,0 MB | bez nalaza | · | |
+| 2 | 01, Claude lead | `01-claude-lead.jsonl` | `~/.claude/projects/C--Users-Luka-hakaton/681ddaee-….jsonl` | 7,8 MB | bez nalaza | · | |
+| 3 | 01, GPT (Codex) | `01-gpt-codex.jsonl` | `~/.codex/sessions/2026/12/06/rollout-2026-12-06T00-00-53-01a24870-….jsonl`: sealed, recommend, falsify, review A i confirm A | 2,8 MB | bez nalaza | · | |
+| 4 | 05, Claude lead *(predlog)* | `05-claude-lead.jsonl` | `~/.claude/projects/C--Users-Luka-hakaton/282da60e-….jsonl` | 10,5 MB (10:19) | bez nalaza | · | |
+| 5 | 05, Gemini `review 05` *(predlog)* | `05-gemini-review.jsonl` | `~/.gemini/antigravity-acp/brain/f8e6d443-…/.system_generated/logs/transcript_full.jsonl`, od 07:34 | 0,45 MB | bez nalaza | · | |
+
+Rezerva za mesto 5: Gemini `DIRECT nalog 05-4` (`brain/6e3ce9f7-…`, od 07:33).
 
 Potvrda prijema forme (slika ili mejl): ·
