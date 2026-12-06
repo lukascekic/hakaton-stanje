@@ -210,3 +210,41 @@ Materijalnog neslaganja nema, pa unakrsno ispitivanje nije aktivirano.
 - Rezervni režim provere se ne pravi. To nije moja odluka nego ugovor (odeljak 13), dok P5 prolazi.
 
 **Ko je radio reveal.** Kapija `reveal 06` je stigla u Fable 5.2 sesiju na kaludev-ovom računaru u 03:29. Sesija je neposredno pre toga napisala da kartica imenuje Opus. Lukina reč od 03:00 je da nastavak rade Opus i Sol, pa `Sledeća kapija` ostaje na Opus-u. Sve što nastavak treba je u fajlovima.
+
+---
+
+## Continue — 06, plan
+
+*`continue 06`, 2026-12-06 04:10. **Do roka je ostalo 7 h 50 min.** Verzija zahteva: `f0b5cd8`. Pisao Claude (Fable 5.2), u sesiji u koju je kapija stigla. kaludev-ov odgovor je doslovno u `task.md`, „Relayed human input": „sve po preporuki".*
+
+**Šta je urađeno u ovoj kapiji:** upisan odgovor · ciljana provera dokumentacije · plan i četiri checkpoint-a u `task.md` · zapis o odluci B u `decisions.md`. Sledeći element traži drugi model: `challenge 06`.
+
+### Provera dokumentacije
+
+Stranice su pročitane 2026-12-06 oko 04:05, kroz alat za čitanje stranica. Nivo dokaza je 2, osim gde piše drugačije.
+
+| Tvrdnja | Šta piše | Izvor | Posledica |
+|---|---|---|---|
+| `node:sqlite` je sinhron | „All APIs exposed by this class execute synchronously", za `DatabaseSync` i za `StatementSync` | nodejs.org, dokumentacija za Node v24.23.0, stranica „SQLite" | Čuvanje može da ostane bez `Promise`. Odluka 1 plana |
+| Stanje modula | „Stability: 1.2 - Release candidate"; zastavica nije potrebna | ista stranica | Isto što je task 01 pročitao. Nema pomoćne funkcije za transakcije; jedan `INSERT` je sam po sebi transakcija |
+| Upis preživljava pad procesa uz svako podešavanje | „Transactions are durable across application crashes regardless of the synchronous setting or journal mode" | sqlite.org/pragma.html, `synchronous`. Rečenica je stigla kroz sažetak alata, a ne doslovno; zato je za nju nivo 3 | `kill -9` ne razlikuje podešavanja; bira merenje. Odluka 5 |
+| WAL sa `synchronous=NORMAL` gubi samo pri nestanku struje | „transactions are no longer durable and might rollback following a power failure or hard reset" | sqlite.org/wal.html, odeljak 2.3, doslovno | Nestanak struje ne tvrdimo, pa je ovo dozvoljen izlaz ako upis obori prag |
+| Stranica pri prvoj poseti nije pod service worker-om | „Existing documents will have to be reloaded to actually be controlled"; `clients.claim()` to menja | MDN, „Using Service Workers" i „Clients: claim()" | Zahtevi prve posete ne prolaze kroz worker, pa on sam mora da preuzme fajlove |
+| `cache.addAll` sam preuzima fajlove, i pada ako jedan ne uspe | „takes an array of URLs, retrieves them, and adds the resulting response objects"; izuzetak kad status nije u opsegu 200 | MDN, „Cache: addAll()" | Spisak fajlova mora da bude tačan, pa nastaje pri gradnji. Jedan pogrešan red i rada bez mreže nema, bez ikakve poruke. Zato K-1 traži probu posle jedne jedine posete. Odluka 7 |
+
+**Nije nađeno:** ništa posebno o Safari-ju na ovim stranicama. Za iPhone važi tabela iz arhitekture.
+
+### Zašto ovako
+
+- **Sinhrona obrada (odluka 1).** Oba pass-a kao najverovatniji lom vide čekanje između provere i upisa. Jedinstven ključ u tabeli štiti samo isti zahtev poslat dvaput. Dve različite runde sa istom dozvolom i dva regruta za isti poziv imaju različite ključeve, pa ih štiti samo to što između provere i upisa ništa drugo ne može da uđe. Uz sinhrono čuvanje to važi samo po sebi. Cena: dok traje ponavljanje duge runde, ostali čekaju. Koliko, pokazuje K-1.
+- **Dobitnik sata (odluka 3).** Ugovor traži upis pre prve komande posle granice i pri pokretanju. Čitanje koje bi upisivalo bilo bi drugo mesto upisa. Pošto posle granice ništa ne ulazi u taj sat, dobitnik izračunat iz događaja pre granice je isti onaj koji će biti upisan.
+- **Sat spolja (odluka 4).** Task 04 već tako radi u testovima servera. Promenljiva okruženja za sat bila bi treći probni prekidač, a ugovor ih ima dva.
+- **Pravila sale kao čiste funkcije (odluka 8).** Mogu da se pišu i testiraju pre nego što kostur stigne, i testovi se prepisuju pravo iz tabela ugovora.
+- **Zaustavljanje na nepoznatom događaju.** Stara verzija koja ćutke preskoči `event_reset` prikazala bi stari događaj kao tekući. Glasan pad vidi alat za objavu, koji čeka `/healthz`.
+- **Vremena.** Tabela u planu nema rezervu, i to piše u planu. Poštenije je reći sada nego u 08:30.
+
+### Šta plan ne pokriva
+
+- Izazov i „duh", nalozi, podešavanje servera: van obima po intake-u.
+- Rezervni režim provere: ne pravi se, po ugovoru.
+- Izmena ugovora: nijedna. Pitanje 2 traži jednu rečenicu u ugovoru, i nju piše task 04 ako Luka odgovori.
