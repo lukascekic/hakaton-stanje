@@ -159,3 +159,33 @@ SEALED_READY 05
 6. **Da li se mesto kapije ponavlja.** Kostur ima jedan generator slučajnih brojeva za sve (`s.rng`, red 152). Da li se mesto prave kapije ponavlja zavisi od toga kako izrada uzima brojeve iz njega. Proverava se bot-testom (a) iz mog pass-a.
 
 **Materijalno neslaganje:** nema. Unakrsno ispitivanje nije potrebno.
+
+---
+
+## Odgovor na challenge — 05
+
+*Lead, `continue 05`, 2026-12-06 06:40. Gemini-jeve tvrdnje sam proverio u kodu (nivo 1): `origin/main` posle zatvaranja taska 04 (`97ea51e`) i `origin/task/06-server-i-sala` (`f640107`). Svih osam nalaza stoji. Primenjeni su na plan u `task.md`, a nijedan ne osporavam. Uz kapiju su stigla i dva komentara lead-a taska 04 (doslovno u `Relayed human input`); i oni su primenjeni.*
+
+| # | Težina | Ishod | Šta je promenjeno u planu |
+|---|---|---|---|
+| 1 | blocker | primenjen | Provereno: u `main` `server/src/routes/run.ts` (red 59) prima samo MOVE; na grani taska 06 `run.ts` (red 71) prima MOVE i CONTINUE, a `revive.ts` (red 136) samo MOVE. **K-S se deli na dva dela.** Runde sa Air-om i CONTINUE porede se pregledač prema Node-u, u `tools/match.mjs --local`, bez servera. Protiv servera idu runde samo sa MOVE, sve dok task 06 ne počne da prima POWER. **R-1:** simulacija verzije 2 ne ide na javnu adresu dok server u `main` ne prima POWER, u `run.ts` i u `revive.ts`. Inače svaka runda u kojoj je pritisnut AIR dobija 400 i gubi se. Zahtev tasku 06 ide preko Luke (pitanje 1 na kartici). **Rezerva:** ako task 06 to ne stigne do 08:30, 05 menja tu proveru uz odobrenje Luke i kaludev-a |
+| 2 | blocker | primenjen | Provereno: `eslint.config.js`, red 21. Uvoz glasi `import tuning from '../../design/tuning.json' with { type: 'json' }`. Lint dobija izuzetak samo za tu putanju, a `tsconfig.json` `resolveJsonModule`. Oba fajla ulaze u „Dira". **Prolaz:** `npm run lint`, `npm run check`, `npm test`, `npm run build` (vite i `server/build.mjs`) i `tools/match.mjs` (uvoz u Node-u i esbuild paket). Test proverava da je `configFor(1|2|3)` jednak izlazu `node design/check-tuning.mjs --config 1|2|3`. **Rezerva:** ako neki alat ne primi uvoz, `sim/src/tuning.gen.ts` se pravi skriptom iz JSON-a, a test pada kad je zastareo |
+| 3 | blocker | primenjen, po Gemini-jevom predlogu | Provereno: `sim/src/index.ts`, redovi 202 i 204 (`fellAtStep = s.step`, pa `s.step += 1`). **Protokol:** CONTINUE deluje samo u koraku `k` u kome je zabeležen pad, i to posle fizike tog koraka. Telefon na `continue` ne zove `step` nad starom rundom, nego dopiše `[k, 3, 0]` i zove `restore(…, inputs, k + 1)`. To je isti put kao posle osvežavanja stranice. Recorder čuva jedno mesto ispod `MAX_INPUTS` dok nastavak nije iskorišćen. Test: pad uživo, dopisivanje, `restore` i nastavak daju isti otisak kao `replay(…, true)`, a `replay(…, false)` se završava na padu |
+| 4 | high | primenjen | Provereno: `sim/test/bounds.test.ts`, redovi 24–27. Granice (36000 koraka, 6000 poteza) proveravaju se sa probnim podešavanjima bez roja. Uz to dolaze testovi na Normal: igrač koji ništa ne dira završava rundu zbog roja za najviše 30 s (pokriva i komentar lead-a taska 04), a bot koji ne greši za najviše 180 s. U `tools/match.mjs` kontrola menja samo MOVE, a najduža runda ide lokalno, sa probnim podešavanjima. `tools/match.mjs` ulazi u „Dira" |
+| 5 | high | primenjen | Provereno: na grani taska 06 `Fall` nema `pack` (`hall/flow.ts`, red 30), a `reportPosition` sama propušta pozive češće od jednom na 2 s. Nalog 05-3 prati stvarne potpise sa grane taska 06:
+- **`frozenRun()`:** prvo `onFall(frozen, host)`, a tek na `continue` ide `restore`.
+- **`recruitMission()`:** red „Play 15 s to revive …" na ulazu, i `mission.report(round, inputs, 900)` u koraku 900.
+- **`reportPosition(view.height)`:** zove se u svakoj sličici.
+- **`runId`:** isti od početka runde, kroz `Fall` i kroz `submitRun`.
+- **`offerBank`:** vraća Promise; po rezultatu se osvežava ekran kraja runde.
+
+Zahtev tasku 06 (pitanje 1): `pack` u `Fall` i `frozenRun()`, ili funkcija za čitanje sačuvanog paketa po `packHash`. Dok toga nema, obnavlja se samo runda čiji je `packHash` isti kao u tekućem opisu runde. Promena nadimka i rekord sata na ulazu se u ovom tasku ne rade, jer ih `net/` ne izvozi (odluka lead-a, lako se vraća) |
+| 6 | high | primenjen | **Ulaz u `sim/tools/report.ts`:** NDJSON iz `GET /api/op/export` (task 06). Iz njega se čitaju `config_issued`, `pack_seen` i `run_accepted`; `canContinue` je `outcome.body.permitUsed`. `--team <nadimci>` odvaja tim, a za ostale se uzimaju prve tri runde po `playerId`. `gateLog` dobija `announceStep` i `triggerStep`. Faza 2 zavisi od izvoza taska 06 u `main`, i to je upisano u otvorene rizike |
+| 7 | medium | primenjen | **05-2:** pojačanje prevlačenja 1,5 puta i cilj u granicama 20..340 px, bez mrtve zone uz ivicu; `display` iz `tuning.json`. **05-3:** `client/test/texts.test.ts` prelazi na engleske tekstove; `client/test/` ulazi u „Dira" |
+| 8 | medium | primenjen | **05-2:** slike i fontovi ne zadržavaju prvi potez; dok ne stignu, crtaju se zamenski oblici. Uz to ide Playwright provera za kriterijum 1: Chromium sa usporenom mrežom (RTT 150 ms, 1,6 Mbit/s, strože od „Fast 4G"), i WebKit sa visinom ekrana od 528 px sveta. **05-1:** mesto prave kapije se za svaki red posle prvog određuje kad se red zakazuje (prvo sletanje posle prethodnog reda) i meša korak i `x`. Prvi red određuje samo seme, ali on ionako ima sijalicu. `hashOf` pokriva sva polja stanja |
+
+**Komentari lead-a taska 04:**
+1. *Igrač koji ne vodi Kodee-ja odskače večno.* Rundu završava roj; test je u nalazu 4.
+2. *Ime „Kodee skače".* Nalazi se u `client/index.html` (red 7) i u `client/src/ui/screens.ts` (red 44); oba prelaze na „Kodee Jump" u 05-3, a `client/index.html` ulazi u „Dira". Isto ime je i u `tablet/index.html` i `operator/index.html`, ali to su fajlovi taska 07. Javljam Luki.
+
+**Blokeri su rešeni u planu.** Nalaz 1 i delovi nalaza 5 i 6 zavise od taska 06. Zavisnost čuva R-1 (bez objave dok server ne prima POWER), pa izrada može da počne.
