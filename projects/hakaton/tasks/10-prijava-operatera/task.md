@@ -1,28 +1,29 @@
-## Za Luku — 2026-12-06 09:32 (task vodi kaludev)
+## Za Luku — 2026-12-06 09:47 (task vodi kaludev)
 
-**Do roka (11:15): 1 h 43 min.** O vremenu se u ovom tasku više ne pita (tvoja reč, oko 09:20).
+**Odlučio lead (lako se vraća; detalji u `claude-pass.md`, „Continue — 10"):**
+- U šest tačaka prihvatam GPT-ovu preporuku:
+  - pristup stoji u posebnim tabelama, a ne u događajima;
+  - prijava je kolačić koji JavaScript ne može da pročita;
+  - admin se vezuje za Google `sub`;
+  - stari link za iPad u v5 ne važi, a pri vraćanju verzije postavlja se svež `DISPLAY_KEY`;
+  - admin se briše zajedno sa svojim prijavama;
+  - kod u adresi povratka se ne upisuje u dnevnik.
+- Ostaju tri tehnička neslaganja. GPT ih proverava u `challenge 10`, umesto u posebnom krugu:
+  - N1: link za iPad se izvodi iz tajne servera, pa panel može uvek ponovo da ga pokaže;
+  - N2: prvi admin je `OWNER_EMAIL` u `.env`;
+  - N3: `OPERATOR_KEY` važi samo za čitanje stanja i izvoza, za alate.
+- Kriterijumi 4, 5 i 7 su malo pomereni da odgovaraju tome (napomena ispod kriterijuma). Ako ti nešto od toga ne odgovara, reci.
 
-**Odlučio lead (lako se vraća):**
-- Sealed pass se ne ponavlja zbog izmene okvira. Google prijava i admini po imejlu su tvoj izbor, a ne otvoreno pitanje. Ono što je otvoreno (kako tačno) oba modela predlažu nezavisno, u `recommend 10`, nad novim intake-om.
-- Nov okidač „lični podaci" (imejlovi admina): review ide u dva poziva, kao u tasku 06. Poziv A: ugovor. Poziv B: ispravnost podataka i lični podaci, sa bezbednosnim proverama kao odeljkom (tvoje suženje).
-- Nov okidač „spoljni API" (Google prijava): ciljana provera zvanične dokumentacije u `continue 10`.
-- Odgovor „ključevi su link za iPad" čitam ovako: član štanda bez Google naloga ne ulazi u panel, a admin daje samo link za iPad. Ako treba i ključ za ulaz u panel bez Google-a, reci.
+Stanje: plan je napisan; izrada još nije počela. Sledi nezavisna provera plana.
+Od poslednjeg puta: GPT je nezavisno preporučio isti Google tok. Google dokumentacija je proverena: potpis tokena ne treba proveravati kad token stiže direktno od Google-a, a korisnika treba prepoznavati po `sub`, ne po imejlu.
 
-Stanje: okvir je odobren uz izmene (oko 09:25) i intake je prepisan. Sledi `recommend 10`.
-Od poslednjeg puta: tvoji odgovori:
-- radimo sada, a pitanje o vođenju i Jani se zanemaruje;
-- rešavamo (a);
-- admin panel sa Google prijavom: admini se dodaju po imejlu, svi su jednaki, osim što tebe, prvog, niko ne briše;
-- admini generišu link za iPad;
-- bezbednosna provera je skraćena, kao u taskovima 06 i 07.
-
-Sve je upisano u `Relayed human input` i u `decisions.md`.
-
-Pitanja (doslovno): nema otvorenih. Svih sedam ima odgovor.
-Za tebe, paralelno (ne blokira `recommend`): u Google Cloud Console napravi OAuth klijent tipa „Web application", sa adresama `https://hakaton.autoservisx.rs` i `http://localhost:8080`. ID i tajnu klijenta ne lepi u chat. Gde tačno idu, i adresu za povratak, daje plan posle provere dokumentacije.
+Pitanja (doslovno): nema.
+**Za tebe, dok GPT radi** (checkpoint-i K1 i K2 u `task.md`):
+- **K1:** `ssh SERVER docker exec hakaton-game node -e "fetch('https://oauth2.googleapis.com/token',{method:'POST'}).then(r=>console.log(r.status))"`. Treba da ispiše `400`, što znači da server vidi Google. Javi mi samo broj.
+- **K2:** u Google Cloud Console napravi OAuth klijent tipa „Web application" sa dve adrese za povratak, `https://hakaton.autoservisx.rs/api/op/callback` i `http://localhost:8080/api/op/callback`, i postavi status „In production". `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` i `OWNER_EMAIL` upiši u `/srv/hakaton/.env` i u ljusku na laptopu. Javi samo „K2 gotovo", bez vrednosti.
 Odluke: —
 Posle tvog odgovora: —
-Sledeća kapija: `recommend 10` → Claude i GPT (Sol), u isto vreme. Zatim `continue 10` → Claude (Opus).
+Sledeća kapija: `challenge 10` → GPT (Sol). Zatim `continue 10` → Claude (Opus).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -31,7 +32,7 @@ Sledeća kapija: `recommend 10` → Claude i GPT (Sol), u isto vreme. Zatim `con
 # Task: 10-prijava-operatera
 
 **Tip:** software
-**Status:** okvir odobren uz izmene (kaludev, oko 09:25); sledi `recommend 10`
+**Status:** plan napisan (09:47); sledi `challenge 10`, sa falsifier-om u istom pozivu
 **Oznaka:** Deep (`reveal 10`, 09:17; dopunjeno u 09:32). Okidači:
 - tajne i bezbednost: prijava, admini, ključevi prikaza, pristup panelu na javnoj adresi (oba pass-a);
 - ugovor u upotrebi: odeljak 8 koriste panel, alati i testovi, a pravilo „pristup pre sačuvanog ishoda" već postoji (oba);
@@ -50,7 +51,7 @@ Sledeća kapija: `recommend 10` → Claude i GPT (Sol), u isto vreme. Zatim `con
 **Otvoren:** 2026-12-06 08:55
 **Dira:** `server/src/` (prijava, admini, putanje `/api/op/*`, ključ prikaza, `env.ts`, događaji) · `operator/src/` (admin panel) · `tablet/`, samo ako opoziv linka traži izmenu ekrana · `contract/` i `docs/ugovor.md`, odeljak 8 · `docs/arhitektura.md`, odeljak 9 · `deploy/README.md`, `deploy/.env.example` · `README.md` · alati u `tools/` koji koriste `OPERATOR_KEY` · testovi u `server/test/`, `operator/test/` i `tablet/test/`
 **Zavisi od:** task 07 je otvoren, ali je spojen u `origin/main` (`442debe`) i izrada polazi odatle; kaludev je rekao da se pitanje o Jani zanemari · ugovor v4 · Google OAuth klijent, koji pravi kaludev
-**Next step:** `recommend 10` za Claude-a i GPT-a (Sol), u isto vreme; zatim `continue 10` (sinteza, provera Google dokumentacije, plan). kaludev u međuvremenu pravi Google OAuth klijent.
+**Next step:** `challenge 10` → GPT (Sol): plan i falsifier u istom pozivu, plus tri tačke N1–N3 iz sinteze. Zatim `continue 10`: obrada nalaza, zapis odluke, pa izrada na grani `task/10-prijava-operatera`. kaludev u međuvremenu radi K1 i K2.
 
 ### Aktivirani elementi
 
@@ -60,10 +61,10 @@ Sledeća kapija: `recommend 10` → Claude i GPT (Sol), u isto vreme. Zatim `con
 |---|---|---|
 | Sealed pass bez razrađenog rešenja | Deep, uvek | da — Claude 09:10, GPT 09:13 |
 | Član koji vodi task odobrava okvir | Deep, uvek | da — kaludev, oko 09:25, uz izmene |
-| `recommend 10` (oba modela), pa sinteza lead-a u `continue 10` | više razumnih alternativa (oba) | |
-| Ciljana provera zvanične dokumentacije: Google prijava, tok i provera tokena | nestabilan spoljni API i sveže znanje (lead) | |
-| Zapis odluke u `decisions.md` | način pristupa panelu je odluka koju svi dele i koja se skupo vraća | da — okvir, 09:32; tehnički izbor ide u `continue 10` |
-| Plan: ugovori, invarijante, testovi, prelaz, vraćanje verzije, checkpoint-i | događaj: isporuka je softver | |
+| `recommend 10` (oba modela), pa sinteza lead-a u `continue 10` | više razumnih alternativa (oba) | da — preporuke 09:39 i oko 09:40, sinteza 09:46; tri tehnička neslaganja (N1–N3) idu u `challenge 10` |
+| Ciljana provera zvanične dokumentacije: Google prijava, tok i provera tokena | nestabilan spoljni API i sveže znanje (lead) | da — 09:45, `claude-pass.md`; otvoreno: PKCE (K3), „In production" (K2) |
+| Zapis odluke u `decisions.md` | način pristupa panelu je odluka koju svi dele i koja se skupo vraća | okvir: da, 09:32 · tehnički izbor: posle obrade `challenge 10` |
+| Plan: ugovori, invarijante, testovi, prelaz, vraćanje verzije, checkpoint-i | događaj: isporuka je softver | da — 09:47, `## Plan` i `## Checkpoints` |
 | `challenge 10`, model koji nije pisao plan, sa falsifier-om **u istom pozivu** | događaj: isporuka je softver; falsifier: tajne i bezbednost, sužen (kaludev) · migracija · lični podaci | |
 | Review, poziv A: ugovor i invarijante (odeljak 8, pristup pre sačuvanog ishoda) | ugovor u upotrebi (oba) | |
 | Review, poziv B: ispravnost podataka i lični podaci, sa **odeljkom** bezbednosnih provera: prijava na svakoj putanji panela i pre sačuvanog ishoda · obrisan admin · opoziv linka za iPad · ništa od prijave u dnevniku, adresi i izvozu · imejlovi van repoa | lični podaci (lead) · migracija (GPT) · bezbednost sužena na odeljak (kaludev) | |
@@ -121,6 +122,8 @@ Panel (`/operator/`) postaje admin panel. U njega ulazi samo admin, i to svojim 
 11. Ugovor, odeljak 8, i `contract/` prelaze na verziju 5, zajedno sa kodom. `docs/arhitektura.md` (odeljak 9), `deploy/README.md`, `deploy/.env.example` i `README.md` opisuju nov tok. Uputstvo za kaludev-a (Google podešavanje, prvi admin, dodavanje admina, link za iPad) kaludev izvršava doslovno.
 12. Prva stvarna upotreba: drugi član, koga kaludev doda po imejlu, prijavi se na čistom uređaju i otvori link za iPad, za manje od 2 minuta.
 
+*Izmene kriterijuma u `continue 10` (lead, posle sinteze; kaludev može da ih vrati). Kriterijum 4: otvoren ekran sklanja sliku pri sledećem čitanju. Kriterijum 5: „svaka putanja `/api/op/*` koja menja stanje ili upravlja pristupom"; `Bearer OPERATOR_KEY` važi samo na `GET /api/op/state` i `GET /api/op/export` (N3). Kriterijum 7: kratkotrajan, jednokratni kod u adresi povratka je dozvoljen, ali se ne upisuje u dnevnik.*
+
 ### Non-goals
 
 - Lozinke. Prijava bez Google naloga. Uloge osim „admin" i zaštićenog prvog admina.
@@ -161,13 +164,177 @@ Panel (`/operator/`) postaje admin panel. U njega ulazi samo admin, i to svojim 
 
 ## Plan
 
-*Samo kad je deliverable softver ili ima više faza; inače se deliverable pravi direktno.*
+*Autor plana: Claude (Opus 5.5), lead, 2026-12-06 09:47, posle sinteze preporuka (`claude-pass.md`, „Continue — 10"). `challenge 10` radi GPT (Sol), sa falsifier-om u istom pozivu (suženje, `decisions.md`) i sa tri otvorene tačke N1–N3.*
+
+**Grana i polazište.** `task/10-prijava-operatera`, od svežeg `origin/main` (`bda9d47` ili noviji). Izrada počinje tek posle `challenge 10` i obrade nalaza. Bez faza; posle svakog koraka checkpoint gde je naveden. Review je jedan, `Opseg: završni`.
+
+### Ugovor v5 (odeljak 8 i nov odeljak „Prijava")
+
+| Putanja | Ko | Šta |
+|---|---|---|
+| `GET /api/op/login` | svako | Pravi zapis na čekanju (`state`, `nonce`, PKCE verifier, rok 10 min), postavlja kolačić `op_login` (`state`; `HttpOnly`, `SameSite=Lax`, `Path=/api/op/`) i vraća 302 ka Google-u (`scope=openid email`, `prompt=select_account`). Kad je zapisa na čekanju već 100, odgovor je 429 |
+| `GET /api/op/callback?code&state` | svako | `state` mora da bude jednak kolačiću i zapisu na čekanju; zapis se troši jednom. Kod se razmenjuje za tokene sa tajnom klijenta i PKCE verifier-om. Iz ID tokena se proveravaju `iss`, `aud`, `exp`, `nonce` i `email_verified === true`. Admin se nalazi po `sub`; ako `sub` još nije vezan, po imejlu, i tada se `sub` veže. Uspeh: nova prijava (32 nasumična bajta; u bazi SHA-256 i rok od 12 h), kolačić `op_session` (`HttpOnly; SameSite=Lax; Path=/api/op/`, uz `Secure` kad je `PUBLIC_URL` https) i 302 na `/operator/`. Neuspeh: 302 na `/operator/#login=denied`, bez razloga u adresi |
+| `POST /api/op/logout` | admin | briše prijavu i kolačić |
+| `GET /api/op/dev-login` | samo van produkcije i bez Google podešavanja | prijava za `OWNER_EMAIL` (podrazumevano `dev@localhost`). U produkciji putanja ne postoji (404) |
+| `GET /api/op/state` | admin **ili** `Bearer OPERATOR_KEY` | kao v4, plus `me: {email, owner}` (samo uz prijavu admina), `tabletLinks: [{id, label, url}]` i `tabletUrl` = najnoviji aktivan link ili `null` |
+| `GET /api/op/export` | admin **ili** `Bearer OPERATOR_KEY` | kao v4; i dalje samo tabela `events` |
+| `GET /api/op/players`, `PUT /api/op/settings`, `POST /api/op/reset`, `POST /api/op/hide` | admin | kao v4 |
+| `GET /api/op/admins` · `POST /api/op/admins {email}` · `POST /api/op/admins/remove {email}` | admin | spisak `[{email, owner, signedIn}]`; dodavanje je idempotentno; brisanje vlasnika je 409 `owner`; brisanje i prijave tog admina idu u istoj transakciji. Ovo nisu komande iz odeljka 1 i ne idu u tabelu događaja |
+| `POST /api/op/links {label}` · `POST /api/op/links/revoke {id}` | admin | nov link za iPad i njegov opoziv |
+
+**Pravila za sve `/api/op/*`:**
+- Bez važeće prijave i bez dozvoljenog `Bearer`-a odgovor je 401 `unauthorized`, i to pre sačuvanog ishoda (pravilo iz taska 01 ostaje).
+- Za POST i PUT sa kolačićem `Origin` mora biti jednak `PUBLIC_URL`; inače je odgovor 403 `origin`.
+- Admin se proverava pri svakom zahtevu: prijava postoji, nije istekla, a admin je i dalje na spisku.
+- Ključ prikaza na `/api/tablet` = HMAC-SHA256(`EVENT_SECRET`, „display-key:" + id), prva 32 hex znaka. Važi samo za ID iz `tablet_links` koji nije opozvan, ili kad je to `DISPLAY_KEY` iz `.env` (hitna zamena). Stari ključ izveden sa „display-key:v1" više ne važi (N1, tačka 4 sinteze).
+
+### Podaci
+
+Nove tabele u `events.sqlite`. Pravi ih v5, a v4 ih ne čita:
+- `admins(email PRIMARY KEY, sub UNIQUE NULL, added_by, added_ts)`;
+- `sessions(id_hash PRIMARY KEY, email, exp)`;
+- `login_pending(state PRIMARY KEY, nonce, verifier, exp)`;
+- `tablet_links(id PRIMARY KEY, label, created_ts, revoked_ts NULL)`.
+
+Pri startu se red vlasnika (`OWNER_EMAIL`) upiše ili potvrdi. Ako je `tablet_links` prazna, server napravi jedan link, „booth"; posle opoziva svih linkova novi se ne pravi. Reset događaja ne dira nove tabele. Imejlovi i `sub` su lični podaci: nalaze se samo u bazi i u kopijama baze, a ne u izvozu, dnevniku ni repou.
+
+### Podešavanje
+
+Produkcija ne startuje bez:
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` i `OWNER_EMAIL`;
+- `OPERATOR_KEY`, koji ostaje i dalje: za alate i za vraćanje na v4.
+
+U `deploy/.env.example` stoji samo `GOOGLE_CLIENT_SECRET=` kao red sa imenom. `GOOGLE_CLIENT_ID` i `OWNER_EMAIL` nisu tajne i ulaze kao komentar, kao `PUBLIC_URL`, jer sken tajni svaki red `IME=` tretira kao tajnu.
+
+Van produkcije, bez Google podešavanja, start ispiše `operator: http://localhost:8080/api/op/dev-login`. Dnevnik servera ne beleži kolačiće, `Authorization`, `X-Display-Key`, niti upit u adresama `/api/op/callback` i `/tablet/`.
+
+### Koraci izrade
+
+1. **Server** (`server/src/`):
+   - `env.ts`: nova podešavanja i pravila za produkciju;
+   - `store.ts`: tabele;
+   - nov modul za prijavu: prijave, prijave na čekanju, razmena koda; Google adrese se u testovima zamenjuju kroz `ctx`, ne kroz okruženje;
+   - zamena za `operatorOk`, uz `Bearer` samo na dve GET putanje i proveru `Origin`;
+   - putanje za admine i linkove, `routes/tablet.ts` za linkove;
+   - dnevnik;
+   - `contract/` → `CONTRACT_VERSION = 5`.
+
+   Testovi su opisani niže. Postojeći testovi koji koriste `DEV_OPERATOR_KEY` za komande dobijaju pomoćnu funkciju `adminSession(m)`.
+2. **Tablet** (`tablet/src/logic.ts`): na 401 slika se uklanja; test.
+3. **Panel** (`operator/src/`):
+   - bez polja za ključ i bez zaglavlja `Authorization`;
+   - na 401 dugme „Sign in with Google" (link na `/api/op/login`);
+   - ime prijavljenog admina i „Sign out";
+   - odeljak „Admins": spisak, dodavanje, brisanje; vlasnik nema dugme za brisanje;
+   - odeljak „iPad links": oznaka, link i QR, novi link, opoziv;
+   - `#login=denied` → poruka.
+
+   Testovi i e2e: lažni server sa kolačićem.
+4. **Alati:** `tools/revive` bez `PUT /api/op/settings`, uz poruku da se oživljavanje uključuje iz panela. Ostali alati se ne menjaju.
+5. **Dokumentacija:**
+   - `docs/ugovor.md`, v5, i dnevnik izmena;
+   - `docs/arhitektura.md`, odeljak 9 (tabela podešavanja; pristup kao poseban domen pored I4);
+   - `deploy/README.md`: Google Console korak po korak, `.env`, prvi ulazak, dodavanje admina, link za iPad, vraćanje sa svežim `DISPLAY_KEY`;
+   - `deploy/.env.example`, `README.md`.
+
+### Testovi (implementer: Claude; adversarial: GPT, u `review 10`)
+
+| Šta se proverava | Očekivano |
+|---|---|
+| Lažni Google na `localhost`: ispravan tok | prijava i kolačić |
+| Pogrešan `state` | odbijeno |
+| Potrošen `state` | odbijeno |
+| Pogrešan `aud` | odbijeno |
+| Pogrešan `iss` | odbijeno |
+| Istekao `exp` | odbijeno |
+| Pogrešan `nonce` | odbijeno |
+| `email_verified: false` | odbijeno |
+| Imejl van spiska | odbijeno |
+| Drugi `sub` za vezan imejl | odbijeno |
+| Kolačić obrisanog admina, ponovljena komanda | 401 |
+| Kolačić obrisanog admina, nova komanda | 401 |
+| Nova prijava admina koji je na spisku, ponovljena komanda | isti ishod, bez drugog upisa (GPT-ov test, kriterijum 5) |
+| Vlasnik se ne može obrisati preko API-ja | 409 |
+| Istekla prijava | 401 |
+| Restart | prijava i dalje važi |
+| Reset | admini i linkovi ostaju |
+| `Bearer OPERATOR_KEY` na komandi, adminima i linkovima | 401 |
+| `Bearer OPERATOR_KEY` na `state` i `export` | 200 |
+| POST sa kolačićem i stranim `Origin` | 403 |
+| `dev-login` u produkciji | 404 |
+| Produkcija bez `GOOGLE_*` ili `OWNER_EMAIL` | ne startuje |
+| Opozvan link | 401, i tablet sklanja sliku |
+| Stari ključ „v1" | 401 |
+| Izvoz | nema imejlova ni tajni |
+| Dnevnik | nema kolačića, koda ni ključeva |
+| 101. zapis na čekanju | 429 |
+
+Testovi rade bez mreže.
+
+### Vraćanje verzije i objava
+
+**Vraćanje:** `OPERATOR_KEY` ostaje u `.env`. Pre `node deploy/rollback.mjs` na v4 u `.env` se postavi svež `DISPLAY_KEY` (`openssl rand -hex 32`), pa iPad dobija nov link iz v4 panela. v4 ignoriše nove tabele.
+
+**Objava:**
+- samo van demoa;
+- tek posle K1–K4;
+- tek kad su `GOOGLE_*` i `OWNER_EMAIL` u `/srv/hakaton/.env`.
+
+Bez njih produkcija ne startuje, a alat za objavu sam vraća prethodnu verziju (`deploy/README.md`).
+
+### Prihvaćeni rizici (otvoreni)
+
+- Vlasništvo adrese koja nije Gmail ni Workspace: dokumentacija ne kaže ništa (sinteza, tačka 3). Ublaženo je vezivanjem za `sub` pri prvom ulasku i sa `email_verified`. Ostaje rizik da prvi ulazak obavi neko ko je preuzeo tuđu adresu.
+- Admin vidi sve linkove za iPad i sve admine. Za tim od nekoliko ljudi to je namerno; svi su jednaki.
+- Kopije baze (`hakaton-backup`, `pull-backup`) sadrže imejlove, `sub` i heševe prijava.
+
+### Odluke na koje se plan oslanja
+
+`decisions.md`: task 10 (okvir, suženje okidača) · task 01 (pristup pre sačuvanog ishoda; `EVENT_SECRET` se ne menja dok događaj traje) · task 06 (dnevnik bez ključeva) · task 07, tačka 4 (Safari na MacBook-u).
 
 ---
 
 ## Checkpoints
 
-*Samo kad je aktiviran (okidač slab oracle, ili plan ima granice rizika).*
+```
+Granica rizika: K1 — izlaz ka Google-u i dnevnik Caddy-ja (pre izrade prijave)
+Šta mora da važi: kontejner `hakaton-game` dobija HTTP odgovor sa https://oauth2.googleapis.com/token; Caddy ne beleži upit u adresi za hakaton.autoservisx.rs, ili se to isključi
+Oracle / provera: kaludev: `ssh SERVER docker exec hakaton-game node -e "fetch('https://oauth2.googleapis.com/token',{method:'POST'}).then(r=>console.log(r.status))"` → očekuje se 400; zatim `ssh SERVER grep -n "log" /root/AutoServisX/infra/Caddyfile` (samo čitanje)
+Uslov za stop ili rollback: nema izlaza → stop; član bira pravilo za izlaz ili odustajanje od Google-a
+Ishod:
+```
+
+```
+Granica rizika: K2 — Google klijent (kaludev, u Google Cloud Console)
+Šta mora da važi: OAuth klijent tipa „Web application" sa adresama za povratak https://hakaton.autoservisx.rs/api/op/callback i http://localhost:8080/api/op/callback; opsezi openid i email; status „In production", ili „Testing" uz admine kao test korisnike; ID, tajna i OWNER_EMAIL su u /srv/hakaton/.env i u lokalnoj ljusci za K3, a nisu u chatu
+Oracle / provera: kaludev potvrdi u chatu samo „K2 gotovo" i koji je status izabrao, bez vrednosti
+Uslov za stop ili rollback: bez K2 nema K3 ni objave; izrada i testovi bez mreže idu dalje
+Ishod:
+```
+
+```
+Granica rizika: K3 — prava prijava, lokalno, posle koraka 1–3 izrade
+Šta mora da važi: kaludev se prijavi na http://localhost:8080/operator/ svojim Google nalogom; doda drugog člana; drugi član uđe; imejl van spiska je odbijen; obrisan admin posle osvežavanja dobija poziv na prijavu; PKCE i nonce prolaze kod Google-a
+Oracle / provera: ruka i oči člana, uz `GET /api/op/admins`
+Uslov za stop ili rollback: Google odbije PKCE → PKCE se izbacuje (ostaju state i tajna klijenta) i to se beleži; svaki drugi pad → popravka pre objave
+Ishod:
+```
+
+```
+Granica rizika: K4 — vraćanje verzije na kopiji pravih podataka
+Šta mora da važi: v4 → v5 → v4 nad kopijom iz `node deploy/pull-backup.mjs`: v5 startuje i čita sve događaje; posle povratka v4 startuje sa istim .env (OPERATOR_KEY je tu) i panel v4 radi sa ključem; izvoz je isti na obe verzije; sa svežim DISPLAY_KEY stari link ne važi
+Oracle / provera: lokalno pokretanje oba commit-a nad istim DATA_DIR, poređenje `GET /api/op/export`
+Uslov za stop ili rollback: v4 ne startuje ili izvoz nije isti → nema objave
+Ishod:
+```
+
+```
+Granica rizika: K5 — objava i prva stvarna upotreba (rollout gate)
+Šta mora da važi: posle `node deploy/deploy.mjs` /healthz pokazuje nov commit; kaludev uđe preko Google-a; drugi član, na čistom uređaju, uđe za manje od 2 minuta i otvori link za iPad; opozvan link na otvorenom ekranu nestaje za oko 2 s
+Oracle / provera: štoperica, ekran drugog člana; `node deploy/status.mjs`
+Uslov za stop ili rollback: bilo koji pad → svež DISPLAY_KEY u .env, pa `node deploy/rollback.mjs`
+Ishod:
+```
 
 ---
 

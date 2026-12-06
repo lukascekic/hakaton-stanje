@@ -200,3 +200,49 @@ Zajedničke pretpostavke koje nijedan nije dokazao:
 - Dokumentacija pokaže da GIS pouzdano radi u Safari-ju i štedi vreme: B2.
 
 RECOMMEND_READY 10
+
+## Continue — 10: sinteza preporuka i provera dokumentacije
+
+*Claude (Opus 5.5), lead, 2026-12-06 09:46. Pročitane su obe preporuke: `claude-pass.md` (09:39) i `gpt-pass.md` (GPT Sol, oko 09:40).*
+
+### Provera zvanične dokumentacije (Google)
+
+*Pročitao agent za čitanje stranica, 09:45. Izvori: developers.google.com/identity/openid-connect/openid-connect · developers.google.com/identity/protocols/oauth2/web-server · support.google.com/cloud/answer/15549945. Nivo A, osim gde piše drugačije.*
+
+1. Adrese: autorizacija je `https://accounts.google.com/o/oauth2/v2/auth`, a razmena koda `https://oauth2.googleapis.com/token`. Obavezno: `client_id`, `redirect_uri`, `response_type=code`, `scope`. `state` je „Optional, but strongly recommended". Za `nonce` se dve stranice ne slažu; šaljemo ga i proveravamo. PKCE: Discovery dokument navodi `S256`, a stranica za veb-servere ga ne opisuje. Šaljemo ga, a proba sa pravim klijentom pokazuje da li Google odbija (checkpoint K3).
+2. Potpis: kad token stiže direktno sa Google-ove adrese za razmenu, preko HTTPS-a, uz tajnu klijenta, „you can be confident that the token you receive really comes from Google and is valid". Potpis zato ne proveravamo. Proveravamo `iss` (`https://accounts.google.com` ili `accounts.google.com`), `aud` (naš ID klijenta), `exp` i `nonce`. Ovim je rešeno neslaganje oko potpisa.
+3. Identitet: `sub` je „the unique-identifier key for the user", a imejl „shouldn't [be used] as the primary identifier". Ko je vlasnik adrese koja nije Gmail ni Workspace: dokumentacija o tome ne kaže ništa.
+4. Adresa za povratak mora tačno da se poklopi sa upisanom; `http://localhost:8080` je dozvoljen.
+5. U režimu „Testing" može najviše 100 test korisnika upisanih u Console. Ako aplikacija traži samo ime, imejl i profil, prijave ne ističu posle 7 dana i nema upozorenja. „In production" bez Google-ove verifikacije za te opsege: dokumentacija to podrazumeva, ali ne kaže izričito (nivo 5). Verifikacija treba samo da bi se svima prikazali ime i logo aplikacije.
+
+### Sinteza
+
+**Slaganje:**
+1. Serverski OIDC tok sa kodom, sa `state`, PKCE i `nonce`, bez Google skripte u panelu.
+2. Server proverava `iss`, `aud`, `exp`, `nonce`, verifikovan imejl i to da je imejl na spisku admina.
+3. Pristup se proverava na serveru pri svakom zahtevu, i to pre sačuvanog ishoda. Brisanje admina važi odmah.
+4. Prvi admin je zaštićen. Razvojna prijava postoji samo lokalno; produkcija je ne izdaje ni kad Google podešavanje nije potpuno.
+5. Testovi rade bez mreže, sa lažnim Google-om; prava proba sa stvarnim nalozima ide na kraju.
+6. `OPERATOR_KEY` ostaje u `.env`, zbog vraćanja na v4.
+7. Proba v4 → v5 → v4 na kopiji baze.
+8. Tablet na 401 sklanja i poslednju sliku (`tablet/src/logic.ts`, red 84; GPT kaže „mora", ja sam rekao „ako kriterijum 4 traži"; kriterijum 4 traži, pa se usvaja).
+
+**Materijalno neslaganje — gde menjam poziciju:**
+1. **Gde stoji pristup: posebne tabele u istoj bazi, a ne događaji** (GPT). *Menjam poziciju zato što:* `/api/op/export` i ponavljanje stanja ostaju isti, bez filtera. I4 je pravilo za stanje igre, a pristup je drugi domen. Imejl admina može da se obriše. v4 čita samo tabelu `events` (`server/src/store.ts`: `CREATE TABLE IF NOT EXISTS events`, `SELECT * FROM events`), pa vraćanje ne smetaju nove tabele.
+2. **Prijava je kolačić `HttpOnly; SameSite=Lax`, sa `Secure` na javnoj adresi i nasumičnim ID-jem; u bazi je samo SHA-256 heš tog ID-ja, sa rokom, i proverava se `Origin` za POST i PUT** (GPT). *Menjam poziciju zato što:* `fetch` na istu adresu kolačić šalje sam, pa panel nema kod za ključ. Ništa nije u adresi, istoriji ni u `localStorage`. Opoziv je brisanje reda.
+3. **Članstvo se vezuje za Google `sub` pri prvom ulasku; ponovo dodat admin je novo članstvo** (GPT; potvrđuje dokumentacija, tačka 3).
+4. **v5 ne prima stari ključ prikaza izveden iz `EVENT_SECRET`, a pri vraćanju na v4 se postavlja svež `DISPLAY_KEY`** (GPT). *Menjam poziciju zato što:* inače se pri vraćanju na v4 stari link vraća u život, mimo opoziva.
+5. **Brisanje admina i njegovih prijava ide u istoj transakciji; broj započetih prijava na čekanju je ograničen** (GPT, u užem obliku). Ograničenje po adresi ne uvodimo, jer server ne zna pravu adresu klijenta. Pogađanja nema, pošto lozinke nema.
+6. **Kriterijum 7 se tumači tako da je kratkotrajan, jednokratni kod u adresi povratka dozvoljen, ali ga server ne upisuje u dnevnik** (GPT). Da li Caddy beleži adrese zahteva, proverava checkpoint K1.
+
+**Materijalno neslaganje koje ostaje.** Ovo je tehničko neslaganje (§6.1). Rešava se u `challenge 10`, samo nad ove tri tačke, umesto u zasebnom unakrsnom ispitivanju; odluka lead-a, lako se vraća.
+- **N1, link za iPad.** Ja: ključ = HMAC(`EVENT_SECRET`, „display-key:" + nasumičan ID od 128 bita); u bazi su samo ID, oznaka i opoziv. GPT: nasumičan ključ, prikazan jednom, a u bazi heš. *Zašto ostajem pri svom:* panel taska 07 stalno pokazuje link i QR (`tabletUrl`, `operator/src/logic.ts`, redovi 40, 78 i 86). Sa ključem koji se vidi samo jednom, taj deo panela se prepravlja. Izveden ključ se ne može pogoditi bez `EVENT_SECRET`, a taj ko zna `EVENT_SECRET` već može da potpiše bilo koju rundu.
+- **N2, prvi admin.** Ja: `OWNER_EMAIL` iz `.env`; pri startu se upiše ili potvrdi red vlasnika; brisanje iz panela odbija se za taj imejl. GPT: idempotentna komanda na serveru, a `.env` samo kao rezerva. *Zašto ostajem pri svom:* kaludev ionako upisuje `GOOGLE_CLIENT_ID` i `GOOGLE_CLIENT_SECRET` u `.env`, pa je to jedan red više. Komanda je nov kod i nov korak, u kontejneru čiji je fajl-sistem samo za čitanje. „Drugi izvor ovlašćenja" je ovde upravo zaštićen vlasnik koga traži kriterijum 3. Ako se `OWNER_EMAIL` promeni, stari vlasnik ostaje običan admin i može da se obriše.
+- **N3, mašinski pristup.** Ja: `OPERATOR_KEY` kao `Bearer` važi samo na `GET /api/op/state` i `GET /api/op/export`. To su putanje koje koriste `tools/verify`, `load`, `kill` i `crash` (provereno u `tools/*.mjs`). Komande, admini i linkovi traže prijavu admina. GPT: posebna mašinska tajna, i posebne putanje samo za alate. *Zašto ostajem pri svom, u užem obliku nego u preporuci:* četiri alata i provere iz taskova 04 i 06 ostaju netaknuti, a ključ ne može ništa da promeni. Kriterijum 5 se zato menja: „svaka putanja `/api/op/*` koja menja stanje ili upravlja pristupom". `tools/revive` gubi `PUT /api/op/settings`; oživljavanje je ionako podrazumevano uključeno (`6e05242`).
+
+**Dokaz koji nedostaje:**
+- izlaz kontejnera ka Google-u (K1);
+- da li Caddy beleži adrese zahteva (K1);
+- da li Google prihvata PKCE za ovaj tip klijenta (K3);
+- „In production" bez verifikacije (K2, nivo 5);
+- vlasništvo adrese koja nije Gmail ni Workspace: nije rešeno. Rizik je prihvaćen u planu i vezan je za `sub` i `email_verified`.
