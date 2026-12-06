@@ -1,39 +1,38 @@
-## Za Luku — 2026-12-06 06:12 (task vodi kaludev)
+## Za Luku — 2026-12-06 06:15 (task vodi kaludev)
 
-**Do roka: 5 h 3 min (11:15, Lukina odluka iz 05:17; rokovi taskova se ne menjaju).** Po pravilu 5, manje od tri sata ostaje od 08:15, a manje od dva od 09:15.
+**Do roka: 5 h (11:15).** Sve što ne zavisi od drugih je urađeno i lokalno izmereno. Dalje me drže tri stvari, i nijednu ne mogu sam.
 
-**Od sada radi Claude (Opus 5.5).** Ti si prebacio model oko 05:25, u istoj sesiji. To se slaže sa Lukinom rečju od 03:00 (Opus i Sol). Sve ranije u ovom tasku pisao je Fable 5.2.
+**Treba od tebe, ovim redom:**
 
-**Uradi sada:** pošalji Codex-u (Sol), u istom folderu: `DIRECT nalog 06-1`. To su nezavisna provera izvoza (`tools/verify`) i testovi istovremenih zahteva (P2), koje po arhitekturi ne sme da piše autor servera. Sol dira samo tri nova fajla; ako ne može da commit-uje, commit radim ja.
+1. **Pošalji Codex-u (Sol): `DIRECT nalog 06-1`**, u istom folderu. To je nezavisna provera izvoza i testovi istovremenih zahteva (P2), koje po arhitekturi ne sme da piše autor servera. Bez toga nema ni pregleda.
+2. **Kapija puštanja, odluka E: kada prva objava taska 06 na javnu adresu?** Objava taska 06 menja verziju taska 04 na istoj adresi, a task 04 tamo tek treba da objavi svoje ispravke (`fec7dd0`) i uradi proveru gašenja i probu tima. Preporuka: **posle taska 04**. Kad Luka javi da je task 04 gotov na javnoj adresi, objavljuješ ti, istom komandom kao K-B, sa grane `task/06-server-i-sala`. Odgovor: `objava: posle 04`, ili `objava: sada`.
+3. **Prenesi Luki (task 05)** da je strana sale na telefonu gotova i da je igra treba pozvati. To je pitanje 21 niže. Dok to ne uradi, oživljavanje i upis na štandu ostaju ugašeni i kad ih operater uključi.
 
-**Upisano tvoje:** biblioteka za QR je instalirana (`qrcode-generator` 2.0.4, MIT, bez svojih zavisnosti; commit `4a3f448`) · Cloudflare: posebnog pravila Full (strict) nema; to je za Luku.
-
-**Odlučio lead (lako se vraća):** dok simulacija nema potez „nastavi", oživljavanje ostaje ugašeno i kad ga operater uključi; isto važi za upis na štandu dok nema njegove putanje (odluka plana 12, `server/src/hall/features.ts`) · sat se pri prijemu runde čita jednom, pa dobitnik sata uvek stoji pre runde koja stigne na granici · izvoz događaja ima tačno oblik iz ugovora.
-
-Stanje: `izrada, K-1 lokalno` — grana `task/06-server-i-sala`, `88201d6`, spojena sa pregledom taska 04 (`fec7dd0`). Testovi: server 98, telefon 39, svi prolaze; `tsc` čist.
-Od poslednjeg puta: Promena nadimka, položaj za kulu, tabela regruta na iPad-u, prekidač za probu P2, ekran pada sa QR kodom i regrutova strana (`client/src/hall/`), service worker. Luka je u tasku 05 (pitanje 7, „da") odlučio da potez „nastavi" u simulaciji piše task 05; serverska strana je ovde gotova.
+Stanje: `izrada, faze 1, 2a i 2b napisane` — grana `task/06-server-i-sala`, `f640107`, spojena sa pregledom taska 04. Testovi: server 103, telefon 42, svi prolaze; `tsc` čist.
+Od poslednjeg puta: Proba vraćanja verzije je našla rupu u podešavanjima; ispravljeno i ponovljeno, prolazi. · **Upis na štandu je napravljen ranije nego što plan kaže,** jer oživljavanje do kraja čeka task 05: kod od tri cifre na iPad-u, putanja, ekran sa tastaturom na telefonu, upisana runda ulazi na tabelu. Lako se vraća, i ostaje ugašen dok ga igra ne pozove. · Pet namerno pokvarenih pravila obaralo je baš svoje testove.
 
 **Izmereno lokalno, na MacBook-u, bez kontejnera (Docker ovde nema), simulacija golog skakača:**
 
-- Kriterijum 1, `tools/crash.mjs`: 200 rundi; pet `kill -9` dok je zahtev bio u letu, i jedan kontrolisani pad tačno posle upisa runde. 200 od 200 potvrđeno; u izvozu nijedna ne fali, nijedna nije dvaput, svaki odgovor isti kao sačuvan.
-- Kriterijum 3, `tools/load.mjs`: model A (30 igrača, runda na 5 s, 60 s): 360 od 360, 95% ispod 4,3 ms na serveru, 8 ms u skripti; prag je 300 ms. Model B, skraćen (100 igrača po 3 runde, položaj na 2 s, iPad čita svake sekunde): 300 rundi i 2.786 položaja, bez greške, 95% ispod 3,8 ms. Nalet od 30 rundi odjednom: 95% ispod 24 ms u skripti. Svih 660 potvrda je u izvozu tačno jednom. Memorija servera: 72 MB.
-- Kriterijum 6, `tools/offline.mjs`: 10 od 10 u Chromium-u i WebKit-u; kontrola bez service worker-a pada na istim proverama.
-- Kriterijum 1 ponovljen posle spajanja sa taskom 04 (`51546e7`): isti ishod, 200 od 200.
-- **Proba vraćanja verzije** (nalaz 1), `tools/rollback.mjs`: verzija koja sada radi na serveru (`93daa82`) primi runde, verzija taska 06 promeni podešavanja i sakrije igrača, pa se vrati `93daa82`. **Prvi put je pala:** stara verzija je posle vraćanja uključila oživljavanje, jer podešavanja čita iz poslatog zahteva. Isto bi se desilo sa upisom na štandu, i tabela bi posle vraćanja bila prazna. Ispravljeno (`88201d6`): u tabelu događaja ide već ugašena vrednost. Ponovljena proba prolazi: iste runde, ista tabela, ista podešavanja. Kad se uključi oživljavanje, proba se ponavlja, jer stara verzija događaje oživljavanja preskače.
+- Kriterijum 1, `tools/crash.mjs`: 200 rundi; pet `kill -9` dok je zahtev bio u letu, i jedan kontrolisani pad tačno posle upisa runde. 200 od 200 potvrđeno, nijedna ne fali, nijedna nije dvaput. Ponovljeno posle spajanja sa taskom 04: isto.
+- Kriterijum 3, `tools/load.mjs`: model A (30 igrača, runda na 5 s, 60 s): 95% ispod 4,3 ms na serveru, 8 ms u skripti; prag je 300 ms. Model B, skraćen (100 igrača, položaj na 2 s, iPad čita): 95% ispod 3,8 ms, bez greške. Svih 660 potvrda je u izvozu tačno jednom.
+- Kriterijum 6, `tools/offline.mjs`: 10 od 10 u Chromium-u i WebKit-u; kontrola bez service worker-a pada.
+- Proba vraćanja, `tools/rollback.mjs`: `93daa82` → task 06 → `93daa82`, iste runde, tabela i podešavanja.
+- **Ne pokazuje:** kontejner sa ograničenjima sa servera · simulaciju iz taska 05 · Safari na telefonu · javnu adresu.
 
-**Šta ovi brojevi ne pokazuju:** server u kontejneru sa ograničenjima sa servera (pola procesora, 256 MB) · simulaciju iz taska 05 · Safari na telefonu · javnu adresu.
-
-**Šta još ne radi:** oživljavanje do kraja (čeka potez „nastavi" iz taska 05, i da igra pozove `onFall`) · upis na štandu · nezavisna provera izvoza i P2 (nalog 06-1, Sol) · proba vraćanja na kopiji pravih podataka sa servera, pred prvu objavu. Na javnoj adresi je i dalje verzija taska 04.
+**Šta još ne radi:** oživljavanje do kraja (potez „nastavi" iz taska 05, i poziv iz igre) · P2 i nezavisna provera (nalog 06-1) · pregled (`review 06`, posle naloga) · proba na dva telefona (K-2, posle objave).
 
 Pitanja (doslovno):
 
 17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: još čeka Luku.*
 20. [Claude] Za Luku: Cloudflare za `hakaton.autoservisx.rs` je na „automatic" i proxied, bez posebnog pravila Full (strict) koje traži `deploy/README.md`. Da li je to dovoljno? Preporuka: da se pravilo doda, jer bez njega Cloudflare možda ne proverava sertifikat servera; kaludev to radi za minut. Odgovor treba lead-u taska 04.
+21. [Claude] Za Luku, kao lead-a taska 05: igra treba da pozove četiri funkcije iz `client/src/hall/index.ts`, opisane u samom fajlu: `onFall` pri prvom padu u rundi (ekran pada i QR; na „continue" igra dodaje potez `[fellAtStep, 3, 0]` i šalje rundu sa `permit` i istim `runId`) · `frozenRun` pri otvaranju stranice (vraćanje runde kroz `sim.restore`) · `recruitMission` pri otvaranju sa `?r=` (regrut igra 900 koraka, pa `report`) · `offerBank` posle potvrđene runde sa `why: "needs_bank"`. Uz to `reportPosition(height)` iz `client/src/net/`, svaki kadar; sama šalje na 2 s. Preporuka: nalog 05-3 (ekrani) ih poziva, a ja odmah posle toga uključujem oživljavanje i upis i ponavljam probu vraćanja.
 
-Odluke: nema novih.
+Odluke:
 
-Posle tvog odgovora: nastavljam bez čekanja: upis na štandu (putanja, kod na iPad-u, ekran sa tastaturom). Prva objava taska 06 traži tvoje odobrenje (kapija puštanja); predložiću je kad Sol završi nalog 06-1.
-Sledeća kapija: `continue 06` → Claude (Opus, ova sesija), kad hoćeš stanje. Uporedo: `DIRECT nalog 06-1` → Codex (Sol).
+- **E. Prva objava taska 06** — vidi tačku 2 gore. Preporuka: posle taska 04.
+
+Posle tvog odgovora: kad Sol završi nalog 06-1, commit-ujem njegove fajlove i pokrećem njegovu proveru nad izvozom; zatim `review 06` (faza 1 i 2) ide Sol-u. Kad igra pozove ekrane sale: uključujem oživljavanje i upis, pa K-2 na dva telefona posle objave.
+Sledeća kapija: `DIRECT nalog 06-1` → Codex (Sol), odmah. Zatim `continue 06` → Claude (Opus, ova sesija), sa odgovorom na E i kad Sol završi.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -42,7 +41,7 @@ Sledeća kapija: `continue 06` → Claude (Opus, ova sesija), kad hoćeš stanje
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** izrada, faza 1 i 2a — putanje panela, oživljavanja i prijem runde sa dozvolom gotovi; slede upis, ekrani, `sw.js`, opterećenje
+**Status:** izrada, faze 1, 2a i 2b napisane — čeka nalog 06-1 (Sol), odluku o objavi (E) i pozive iz igre (task 05)
 **Oznaka:** Deep — okidači: istovremeni zahtevi i stanje koje preživljava restart: I1, I2 i I9, kriterijumi 1, 3, 5 i 7 (oba pass-a) · ugovor u upotrebi, veliki domet: `server/` troše taskovi 05 i 07, a ovaj task prvi izvršava četiri nepotvrđene ispravke iz `Deferred` taska 01 (oba) · slab oracle i kasni signal: kriterijumi 6 i 7 su ručna proba, iPhone-a nema (oba) · tajne i bezbednost: ključ operatera, ključ prikaza, `EVENT_SECRET` (Gemini u punoj meri; Claude ga zove slabim i pita, odluka B) · sveže spoljno znanje: `node:sqlite` u Node-u 24, service worker u Safari-ju (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Opus 5.5) od 2026-12-06 oko 05:25, kad je kaludev u istoj sesiji prebacio model; ranije Claude (Fable 5.2), od `reveal 06` · **Reviewer:** GPT (Sol). Lukina reč od 03:00 je Opus i Sol.
 **Autor okvira:** Claude (Fable 5.2) — sealed pass na Lukinom računaru, `reveal 06` na kaludev-ovom, 2026-12-06 03:40. **Autor plana:** Claude (Fable 5.2), 2026-12-06 04:10; `challenge 06` zato radi GPT (Sol). **Autor isporuke:** Claude (Fable 5.2) za rani deo, od 2026-12-06 04:45; `tools/verify` i testove P2 piše Sol, pa `review 06` za njih ne radi Sol sam nad svojim kodom.
