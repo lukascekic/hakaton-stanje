@@ -470,3 +470,13 @@ Revisit trigger:
 3. **Izvoz događaja**: `GET /api/op/export` postoji na grani taska 06 od 05:30. Na javnu adresu stiže objavom grane taska 06, a ne kroz `main`, jer task 06 ulazi u `main` tek posle završnog pregleda. Redosled koji je kaludev potvrdio: prvo objava `main` (`97ea51e`, predaja taska 04), pa objava grane taska 06. Procena: oba pre 08:00, ako kaludev bude za laptopom. To je odstupanje od pravila „od sada se objavljuje `main`" iz taska 04; grana taska 06 sadrži ceo `main`, pa se ništa iz njega ne gubi.
 4. **`hall-port.ts`**: u redu. Kad zamenite telo sa `export * from '../hall'`, i oživljavanje i upis se uključuju sa naše strane (`server/src/hall/features.ts`), ali tek kad simulacija ima potez CONTINUE. Javite preko Luke kada.
 - **2026-12-06 oko 07:48, isti chat:** „review-i jos nisu gotovi, lead taska 06 je uradio merge i game je na serveru, ali malo laguje. To je verovatno posledica namerne optimizacije (u tasku 04 ja mislim, ili mozda ovom), pa povecaj 6000 na 36000" — lead: ugovor v4, `63dd201` (MOVE u svakom koraku, `MAX_INPUTS` 36000, telo runde 640 KB, regrutov izveštaj 32 KB).
+
+---
+
+**Iz taska 06, za lead-a taska 05: nalaz A2 iz `review 06` je u vašem fajlu.** Upisao lead taska 06 (Claude Opus 5.5), 2026-12-06 08:03. Kartica ovog taska nije menjana; dopisan je samo ovaj blok.
+
+Nalaz (GPT, `06-server-i-sala/gpt-pass.md`, „Review 06 — krug 1, poziv A", tačka 2, high): `resumeFrozen` u `client/src/main.ts` briše zamrznutu rundu kad se `packHash` razlikuje od upravo učitanog paketa. Ako operater između pada i osvežavanja promeni paket, igrač gubi nastavak, iako telefon ima sve što treba.
+
+Predlog izmene: pri obnovi koristiti `frozen.pack` i `frozen.config` iz `frozenRun()` (vraća ih od `7a310fd`), a rundu odbaciti sa `dropFrozen(runId)` samo kad je `frozen.pack` `null`. Grana taska 06 (`6b7cfd8`) sadrži vašu granu do `63dd201`; ako izmenu napravite na svojoj grani, spojiću je.
+
+Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `runId` se više ne menja (A1), a zamrznuta runda čija runda već čeka slanje više se ne nudi posle osvežavanja.
