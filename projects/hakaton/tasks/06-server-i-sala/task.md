@@ -1,10 +1,10 @@
-## Za Luku — 2026-12-06 08:14 (task vodi kaludev)
+## Za Luku — 2026-12-06 08:19 (task vodi kaludev)
 
-**Do roka: 3 h 1 min (11:15).** Spojen je i task 07 (stranica za iPad i panel operatera), po tvojoj reči. Od 08:15 do roka ostaje manje od tri sata; posle toga radim samo popravke na putu koji se pokazuje, i pitam za sve ostalo. Za demo nema nove izrade: sve je napravljeno i sada se samo popravlja ono što pregled nađe.
+**Do roka: 2 h 56 min (11:15).** Manje od tri sata: radim samo popravke onoga što pregled ili proba nađu. Oba poziva Sol-ovog pregleda su obrađena; sledi njegova potvrda.
 
-**Uradi sada, ovim redom.** Svaki blok kopiraj ceo.
+**Uradi sada, ovim redom. Svaki blok kopiraj ceo.**
 
-**1. Objava** (`689a177`: ispravke iz pregleda, ugovor v4 iz taska 05 „bez trzanja palca", i stranica za iPad i panel iz taska 07). Javi Jani jednom rečenicom da njen kod ide na javnu adresu pre njenog završnog pregleda.
+**1. Objava** (`5c1612a`: ispravke iz oba poziva pregleda, taskovi 05 i 07 spojeni). Javi Jani i Luki jednom rečenicom, ako još nisi.
 
 ```
 git pull
@@ -12,22 +12,20 @@ node deploy/deploy.mjs
 curl -s https://hakaton.autoservisx.rs/healthz; echo
 ```
 
-`/healthz` treba da vrati `"commit":"689a177"` i `"contractVersion":4`. Zatim otvori `/operator/` sa ključem iz `/srv/hakaton/.env` i stranicu za iPad sa linka na panelu.
+`/healthz` treba da vrati `"commit":"5c1612a"` i `"contractVersion":4`. Alat će kao prethodnu zapisati `6b7cfd8`, koja ume nove zapise, pa `node deploy/rollback.mjs` ostaje bezbedan. **Pravilo: od sada nikad ne vraćaj na `1d894e4` ili stariji**, jer oni ne umeju runde sa gustim potezima.
 
-**2. Proba na dva telefona (K-2)**, ako je još niste uradili: telefon A igra dok ne padne, pa GET REVIVED; telefon B, u novom privatnom prozoru, skenira QR i igra 15 s; telefon A nastavlja sa iste visine. Javi šta ste videli i na kojim telefonima.
+**2. Panel, iPad i dva telefona (K-2).** Otvori `/operator/` sa ključem iz `/srv/hakaton/.env` i stranicu za iPad sa linka na panelu. Telefon A igra dok ne padne, pa GET REVIVED; telefon B, u novom privatnom prozoru, skenira QR i igra 15 s; telefon A nastavlja sa iste visine. Javi šta ste videli i na kojim telefonima.
 
-**3. Sol: poziv B pregleda.** Pošalji Codex-u (Sol) `review 06`. Poziv A je urađen i obrađen; poziv B je ispravnost podataka sa četiri provere bezbednosti (odeljak „Review"). Kad završi: `apply 06` ovde, pa `confirm 06` Sol-u.
+**3. Pošalji Codex-u (Sol): `confirm 06`.** To je krug 2: potvrda ispravki iz oba poziva, nad `5c1612a`.
 
-**Upisano tvoje (oko 07:55 i 08:10):** Sol je završio poziv A · task 05 je poslao ispravku za trzanje (ugovor v4) · Sol radi poziv B · spojiti task 07.
+**Odlučio lead (lako se vraća):** odbijanje servera koji govori stariji ugovor telefon više ne smatra konačnim, pa runda ne nestaje posle vraćanja verzije · proces se zaustavlja kad upisan događaj ne može da se primeni, a kontejner ga vraća · ključevi zadati iz okruženja se više ne ispisuju pri pokretanju.
 
-**Odlučio lead (lako se vraća):** task 07 je spojen dok Sol radi poziv B, jer menja samo `tablet/` i `operator/`, a ne server koji Sol pregleda; probno spajanje nije imalo sukob; posle spajanja prolazi sve, i iPad 51 i panel 17 testova · panel šalje tačno šest podešavanja iz ugovora, sa istim granicama dužine kao server · nalaz A2 je u fajlu taska 05 (`client/src/main.ts`), pa je prosleđen tamo, sa tačnom izmenom; za demo ne smeta, jer se paket ne menja · ime igrača se i dalje ne uzima iz položaja na kuli, jer se položaji namerno ne čuvaju (deo nalaza A7, osporen).
-
-Stanje: `review, krug 1` — poziv A obrađen, poziv B radi Sol. Grana `task/06-server-i-sala`, `689a177`, spojena sa taskovima 05 i 07. Na javnoj adresi je `1d894e4`.
+Stanje: `review, krug 2` — čeka `confirm 06` kod Sol-a. Grana `task/06-server-i-sala`, `5c1612a`. Na javnoj adresi je `6b7cfd8`.
 Od poslednjeg puta:
 
-- **Sol, poziv A:** tri nalaza visoke težine i četiri srednje. Šest primenjeno, sa testovima; A2 prosleđen tasku 05; deo A7 osporen. Najvažnije: posle osvežavanja ista runda je mogla da se nastavi dvaput i pregazi sačuvan rezultat (A1); prva runda za zatvoren sat je stajala pre upisa dobitnika (A3). Za A1 i A3 test pada kad se ispravka ukloni. Detalji: `claude-pass.md`, „Apply — 06, krug 1, poziv A".
-- **Posle ispravki prolazi sve:** testovi (server 113, telefon 91, simulacija 40, iPad 24, panel 7), `tsc`, oživljavanje od kraja do kraja preko pravog servera.
-- **Javna adresa:** tvoja objava `1d894e4` (spojena verzija sa taskom 05) radi: `"simVersion":2`.
+- **Sol, poziv B** (ispravnost podataka i bezbednost): dva nalaza visoke težine i dva srednje, svi primenjeni. Najvažnije: regrutov izveštaj sa gustim potezima iz ugovora v4 bio je odbijen (B1); vraćanje na staru verziju moglo je da obriše rundu na telefonu (B2). Četiri provere bezbednosti iz odluke B su prošle. Za B1 i B2 test pada kad se ispravka ukloni. Detalji: `claude-pass.md`, „Apply — 06, krug 1, poziv B".
+- **Proba vraćanja** sa nove verzije na `6b7cfd8`, nad kopijom pravih podataka: iste runde, tabela i podešavanja.
+- **Testovi:** server 116, telefon 92, simulacija 40, iPad 51, panel 17; svi prolaze.
 
 Pitanja (doslovno):
 
@@ -35,8 +33,8 @@ Pitanja (doslovno):
 
 Odluke: nema novih.
 
-Posle tvog odgovora: upisujem ishod objave i K-2; posle poziva B `apply 06`, pa `confirm 06`.
-Sledeća kapija: kad Sol završi poziv B: `apply 06` → Claude (Opus, ova sesija). Uporedo: objava i K-2 (koraci 1 i 2).
+Posle tvog odgovora: posle `confirm 06` ide `apply 06`; ako je čisto, zatvaram task i spajam ga u `main`, po pravilu iz `CLAUDE.md`.
+Sledeća kapija: `confirm 06` → Codex (Sol). Uporedo objava i K-2 (koraci 1 i 2); zatim `apply 06` → Claude (Opus, ova sesija).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -45,7 +43,7 @@ Sledeća kapija: kad Sol završi poziv B: `apply 06` → Claude (Opus, ova sesij
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** review, krug 1 — poziv A obrađen (`6b7cfd8`); čeka poziv B, zatim `confirm 06`
+**Status:** review, krug 2 — oba poziva kruga 1 obrađena (`5c1612a`); čeka `confirm 06` → GPT (Sol)
 **Oznaka:** Deep — okidači: istovremeni zahtevi i stanje koje preživljava restart: I1, I2 i I9, kriterijumi 1, 3, 5 i 7 (oba pass-a) · ugovor u upotrebi, veliki domet: `server/` troše taskovi 05 i 07, a ovaj task prvi izvršava četiri nepotvrđene ispravke iz `Deferred` taska 01 (oba) · slab oracle i kasni signal: kriterijumi 6 i 7 su ručna proba, iPhone-a nema (oba) · tajne i bezbednost: ključ operatera, ključ prikaza, `EVENT_SECRET` (Gemini u punoj meri; Claude ga zove slabim i pita, odluka B) · sveže spoljno znanje: `node:sqlite` u Node-u 24, service worker u Safari-ju (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Opus 5.5) od 2026-12-06 oko 05:25, kad je kaludev u istoj sesiji prebacio model; ranije Claude (Fable 5.2), od `reveal 06` · **Reviewer:** GPT (Sol). Lukina reč od 03:00 je Opus i Sol.
 **Autor okvira:** Claude (Fable 5.2) — sealed pass na Lukinom računaru, `reveal 06` na kaludev-ovom, 2026-12-06 03:40. **Autor plana:** Claude (Fable 5.2), 2026-12-06 04:10; `challenge 06` zato radi GPT (Sol). **Autor isporuke:** Claude (Fable 5.2) za rani deo, od 2026-12-06 04:45; `tools/verify` i testove P2 piše Sol, pa `review 06` za njih ne radi Sol sam nad svojim kodom.
@@ -364,13 +362,13 @@ Ishod:
 ## Review
 
 Opseg: završni
-Review krug: 1
+Review krug: 2
 Fokus: dva poziva, po aktiviranim elementima.
 - **Poziv A — ugovor i invarijante.** I1, I2, I3, I4, I9 i I10 nad `server/src/` i `client/src/hall/` i `client/src/net/`. Četiri ispravke iz `Deferred` taska 01: granica sata i trenutak upisa dobitnika · sakrivanje posle granice · izjednačenje za `me` i `best` · telefon bez brave browsera se ne javlja kao regrut. Tabela „urađeno · isečeno · još nije" po putanji ugovora (17 putanja pod `/api`). Poznata odstupanja od teksta ugovora, da ne budu nalaz bez razloga: „nov igrač" po događaju (kaludev, 05:00; pitanje 17) · telo događaja `settings_changed` nosi prihvaćena podešavanja (proba vraćanja, 06:07) · POWER se prima (task 05).
 - **Poziv B — ispravnost podataka, uz četiri provere bezbednosti iz odluke B:** ključ operatera na svakoj putanji panela, i pre sačuvanog ishoda · potpis opisa runde na svakoj putanji koja ga prima · ključevi van adrese i van dnevnika · ista radnja dvaput, istovremeno, i preko restarta.
 - Šta je provereno i kako: `claude-pass.md`, „Izrada — 06" i kartica. `tools/verify.mjs` i `server/test/p2.test.ts` je pisao Sol; njih je proverio lead.
 Commit koda: `1d894e4`.
-Prepravka materijalna: da — poziv A obrađen u `apply 06` (08:02), kod `6b7cfd8`; obrada je u `claude-pass.md`, „Apply — 06, krug 1, poziv A". Poziv B još nije stigao.
+Prepravka materijalna: da — krug 1: poziv A obrađen u 08:02 (`6b7cfd8`), poziv B u 08:18 (`5c1612a`); obrada je u `claude-pass.md`, „Apply — 06, krug 1, poziv A" i „… poziv B". Krug 2 je `confirm 06`, nad `5c1612a`: potvrda ispravki iz oba poziva.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -619,3 +617,9 @@ DEPLOYED ea8d7dd. Previous: 7a310fd. Way back: node deploy/rollback.mjs
 > gpt review radi na 6 odradi ti merge sa 7 ako je to moguce
 
 *Čitanje modela:* Sol radi poziv B pregleda taska 06. Task 07 (`442debe`, grana `task/07-ipad-i-operater`) spojen je u granu taska 06 (`689a177`). Janina saglasnost nije preneta; na kartici je jedna rečenica za nju pre objave.
+
+**kaludev, 2026-12-06 08:14, isti chat:**
+
+> apply 06
+
+*Čitanje modela:* Sol je završio poziv B; upis je bio necommit-ovan u `gpt-pass.md` i commit-ovan je kao njegov (`afeea12`). Na javnoj adresi je tada radio `6b7cfd8`, pa je objava ispravki iz poziva A urađena.

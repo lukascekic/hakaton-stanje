@@ -335,3 +335,20 @@ Po kaludev-ovoj reči „kreni 06 bez 04" grana `task/06-server-i-sala` polazi o
 **Prepravka materijalna: da** — pet izmena u kodu servera i telefona, i spoj sa ugovorom v4. Po pravilu sledi `confirm 06`. Pre toga stiže poziv B.
 
 **Posle obrade, sve provere:** testovi: server 113, telefon 91, simulacija 40, iPad 24, panel 7, `tsc`. Oživljavanje od kraja do kraja preko pravog servera (`tools/revive.mjs`): pad na 1527, nastavak do 1534, isti broj na serveru, dozvola potrošena jednom. Za A1 i A3 test pada kad se ispravka ukloni.
+
+---
+
+## Apply — 06, krug 1, poziv B
+
+*`apply 06`, 2026-12-06 08:18. **Do roka je ostalo 2 h 57 min.** Verzija zahteva: `afeea12`. `gpt-pass.md` ima „Review 06 — krug 1, poziv B" i `REVIEW_READY 06 krug 1`. Kod posle obrade: `5c1612a` (spojeni su i taskovi 05 i 07). Lead: Claude (Opus 5.5). Ovo su popravke nalaza na putu koji se pokazuje; nove izrade nema.*
+
+| # | Nalaz | Ishod | Dokaz |
+|---|---|---|---|
+| B1 high | regrutov izveštaj sa više od 900 poteza (MOVE na svakom koraku i POWER uz njega, ugovor v4) dobija 400 | **primenjeno**: granica je dva poteza po koraku, 1800; telo ostaje do 32 KB | `revive.api.test.ts`, B1: 990 poteza, 200 i `ready`. Test pada bez ispravke |
+| B2 high | vraćanje sa v4 na v3 gubi potvrde i podešavanja; telefon briše rundu kad stariji server kaže 400 | **primenjeno u dva dela.** (1) Telefon: odbijanje servera koji govori stariji ugovor nije konačno; runda ostaje i šalje se ponovo. (2) Vraćanje: alat se vraća na zapisanu prethodnu verziju, a to je posle sledeće objave `6b7cfd8`, koja ume i v4 i polje `requested`. Pravilo: posle prvih rundi v4 server se nikad ne vraća na `1d894e4` ili stariji | `review06.test.ts`, B2; test pada bez ispravke. `tools/rollback.mjs --old 6b7cfd8` nad kopijom pravih podataka (`20261206T062838Z`): iste runde, tabela, podešavanja |
+| B3 medium | greška posle upisa ostavlja čitanja iza potvrđenog stanja | **primenjeno**: `record` hvata grešku pri primeni i zaustavlja proces (podrazumevano `exit 70`; kontejner ga vraća i stanje se gradi iz tabele). To je odluka plana 11, koja do sada nije bila napravljena | `revive.api.test.ts`, B3 |
+| B4 medium | razvojno pokretanje ispisuje ključeve, i kad su zadati iz okruženja | **primenjeno**: `startupLines` pokazuje ključ samo dok je razvojni podrazumevani | `player.api.test.ts`, B4 |
+
+Uz to: stari test mrežnog dela je lažnim serverom slao ugovor 3; sada šalje tekući, jer se odgovor starijeg ugovora posle B2 namerno ne briše.
+
+**Posle obrade:** testovi: server 116, telefon 92, simulacija 40, iPad 51, panel 17, `tsc`. **Prepravka materijalna: da.** Krug 1 je gotov, sa oba poziva. Sledi `confirm 06` (krug 2), kod Sol-a, za ispravke iz oba poziva.
