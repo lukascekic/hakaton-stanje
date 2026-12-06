@@ -246,3 +246,50 @@ Pokrenuto je 21 nezavisan Vitest test (`tablet/test/review-adversarial.test.ts`:
 *(Task vodi Jana; nema otvorenih pitanja — nalazi R1–R4 su jasne male ispravke od po 3–8 linija za `apply 07`, dok R5–R7 mogu u isti potez ili u `Deferred`.)*
 
 REVIEW_READY 07 krug 1
+
+---
+
+## Confirm 07 — krug 2
+
+- **Task:** `07-ipad-i-operater` · **Opseg:** `završni` · **Krug:** `2` (`confirm 07` nad `8e0002e..60648b4`: popravke kruga 1 `442debe` + rotacija 7 s / 3 s `60648b4`) · **Reviewer:** Gemini (zamena za GPT)
+- **Datum i vreme:** `2026-12-06 09:59 +01:00` · **Preostalo vreme do roka (`2026-12-06 11:15`, `decisions.md`):** **1 h 16 min**
+- **Verzija zahteva (stanje):** `60babc0` · **Commit koda:** `60648b4` (grana `task/07-ipad-i-operater`, diff protiv `97ea51e`: 26 fajlova, isključivo u `tablet/` i `operator/` — vlasništvo foldera očuvano).
+- **Nezavisno pokrenute provere nad `60648b4`:**
+  - `npm test -w tablet -w operator` — **prošlo (69/69)**: `tablet` 52/52 (`rotation.test.ts` 15, `tower.test.ts` 5, `qr.test.ts` 3, `tablet.test.ts` 29), `operator` 17/17 (`operator.test.ts` 17).
+  - `npm run check` (`tsc --noEmit`) — **prošlo bez greške**.
+  - `npm run build` (`vite build && node server/build.mjs`) — **prošlo**.
+  - **Dodatni confirm Vitest skup (5 testova za R1, 7 s/3 s rotaciju, R3 i R7(3), privremeni fajl uklonjen posle pokretanja):** **5/5 prošlo**.
+  - **Nije pokrenuto na ovoj mašini:** `node tablet/test/e2e.mjs` i `node operator/test/e2e.mjs` (Playwright browseri nisu instalirani lokalno; izmene e2e testova pregledane u kodu).
+
+### Status nalaza iz kruga 1
+
+| Nalaz | Težina | Status | Provera nad `60648b4` i `task.md` |
+|---|---|---|---|
+| **R1** (nov red na/posle granice tabele pojeden sa 0 ms prikaza) | medium | **zatvoren** | `tablet/src/rotation.ts:88-92` proverava `now < s.since + MAX_TABLE_MS` pre prebacivanja `pending` u `lit` i označava `forced: true` kad je tabela osvetlila red. Sva 3 nova testa u `tablet/test/rotation.test.ts` + naš confirm test (granica 6 s + 7 s kula + punih 3 s isticanja, i buđenje kartice posle granice) prolaze. |
+| **R2** (`fetchPlayers` bez timeout-a zamrzava panel) | medium | **zatvoren** | `operator/src/main.ts:91-101` drži jedan `AbortController` + `setTimeout(..., OP_TIMEOUT_MS)` sa `clearTimeout(stop)` u `finally` koji pokriva i `pollState()` i `fetchPlayers()`; `unauthorized` iz oba poziva vodi u `lostKey()`; `timer = setTimeout(...)` se uvek ponovo zakazuje. Dodat i e2e test (`stallPlayers = true`) u `operator/test/e2e.mjs:165-170`. |
+| **R3** (`Lock` i `401` ostavljaju `open.href` sa `#k=` i staro stanje) | medium | **zatvoren** | `operator/src/view.ts:221-230` pri `!data` radi `open.removeAttribute('href')`, prazni `hours`, `players`, `saveMsg`, `resetMsg`, `playersMsg` i zatvara `confirmRow` (`reset.hidden = false`); `operator/src/main.ts:78,116` prazni `playerList = []`. Potvrđeno našom confirm proverom (`5/5`) i novom proverom u `operator/test/e2e.mjs:180-181`. |
+| **R4** (`resetPending` ne čisti `changeId` posle rasta `epoch`-a) | medium | **zatvoren** | `operator/src/main.ts:41-63, 210, 215`: `noteEpoch(next)` na rast `server.epoch` uvek poziva `resetPending.done()` (i ako je operater već kliknuo `Cancel`), a uz `resetUnsure` zatvara `confirmRow` i ispisuje `New event started (event N).`. Pokriveno i e2e testom (`loseNextReset = true`) u `operator/test/e2e.mjs:153-164`. |
+| **R5** (širok `shoot()` filter i ` eval\(` u regex-u) | low | **zatvoren** | Deo 1 primenjen: `tablet/test/e2e.mjs:75-77` filtrira samo poruke koje sadrže `stylesheet|style-src`, dok sve ostale greške ostaju. Deo 2 (napomena): `operator/test/operator.test.ts:93` i dalje ima vodeći razmak (`\| eval\(`), ne `eval\(` bez `\b`, ali `operator/src/` je čist po našem strogom `\beval\s*\(` skenu pa ne blokira (ostaje `low`). |
+| **R6** (preklop rekorda/penjača na tačnim umnošcima 200 ≥ 1600) | low | **zatvoren (Deferred)** | Upisano u `task.md` `## Deferred` (linije 507–511) sa jasnim razlogom i revisit trigger-om. |
+| **R7** (forma iz 200 tela, `recordView`, predug `joinUrl`) | low | **zatvoren** | (1) `operator/src/main.ts:172-177` odmah popunjava `state.data.settings` i formu iz `200` odgovora `PUT /api/op/settings`. (2) `recordView` zadržan zbog testova iz taska 04. (3) `tablet/src/view.ts:375-380` hvata grešku iz `qrSvg()` i ostavlja prazan okvir bez rušenja ekrana (potvrđeno confirm testom). |
+
+### Provera dodatne izmene (`60648b4`: rotacija 7 s kula / 3 s tabela) i ivica regresije
+
+- **`tablet/src/rotation.ts`:** `TOWER_MS = 7000`, `TABLE_MS = 3000`, `HIGHLIGHT_MS = 3000`, `MAX_TABLE_MS = 6000`.
+  - Bez novih redova: kula tačno 7 s, tabela tačno 3 s; `progress(s, now)` deli sa `TOWER_MS` odnosno `tableEnds(s) - s.since` (potvrđeno na 0.5 za oba pogleda).
+  - Mirna sala: nov red na kuli odmah prebacuje na tabelu i svetli 3 s (ispod 3 s po kriterijumu 3).
+  - Gužva (Lukin i Janin izbor od 09:23): kula posle prinudne/osvetljene tabele traje punih 7 s (`interruptible: false`), pa nijedan red ne čeka duže od 7 s (+ 1 s čitanja = 8 s); `MAX_TABLE_MS = 6000` omogućava tabeli da drži red koji stigne pred kraj punih 3 s, a red na/posle 6 s prelazi u `pending` bez gubitka.
+  - Buđenje uspavane kartice posle dugog zastoja ne gubi nov red i ne upada u petlju.
+- **`tablet/src/view.ts:171`:** natpis pored kartica je `${TOWER_MS / 1000} s · ${TABLE_MS / 1000} s` (`"7 s · 3 s"`), izveden iz istih konstanti.
+- **`operator/src/main.ts`:** spajanje `pollState` i `fetchPlayers` pod jedan `try/finally` timeout čuva `generation` zaštitu od trke; `save()` bezbedno spaja `accepted` u postojeći `state.data.settings` pre `refresh()`.
+- **Bezbednost:** nijedna izmena u `8e0002e..60648b4` nije uvela `innerHTML`/markup, izmenila CSP, niti ugrozila `#k=`, `OPERATOR_KEY` ili `safeHttpUrl`.
+
+### Novi nalazi
+
+Nema novih nalaza (`nastalo prepravkom: ne`). Rollout gate pre spajanja u `main` (spoj sa taskom 06 / 05 i provera na MacBook Safari-ju) ostaje obavezan po kartici.
+
+### Pitanja za Luku
+
+Nema.
+
+CONFIRM_READY 07 krug 2
