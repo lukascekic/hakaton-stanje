@@ -1,25 +1,23 @@
-## Za Luku — 2026-12-06 08:31 (task vodi Luka)
+## Za Luku — 2026-12-06 08:51 (task vodi Luka)
 
-**Do roka (11:15): 2 h 44 min.** **Luka je u 08:25 svesno zaobišao pravilo 5** (nova izrada ispod tri sata): rad staje u **10:15**, sat pre predaje. U ovom tasku se to više ne pita.
+**Do roka (11:15): 2 h 24 min.** Rad staje u **10:15** (Lukin bypass pravila 5, 08:25).
 
-Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`63b7e06`**. Prolaze svi testovi (sim 80, od toga 33 adversarial; server 111; klijent 98), lint, tipovi, build i poklapanje telefona i servera 12/12.
+Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`d114814`**. Prolaze svi testovi (sim 83, od toga 33 adversarial; server 111; klijent 98), lint, tipovi, build i poklapanje telefona i servera 12/12. Na serveru je sada simulacija **verzije 3** (`/healthz`: `bda9d47`); kaludev je, dakle, već objavio raniju verziju grane.
 
-**Najnovije (08:30), provereno u pravom Chromium-u preko lokalnog servera:**
-- **Nadimak se menja u kodu:** dodirneš ime u redu `val player = "…"`, upišeš novo, pa Enter; ispod piše `// saved`. Server ga čuva (`POST /api/player`), a telefon ga zadržava tek kad server potvrdi. Ime koje pravila odbijaju se ne šalje.
-- **Zaštita prvih 15 s se vidi:** linija panela Problems je zelena, a pored broja piše `// protected 13 s` i odbrojava. Isto važi i 2 s posle oživljavanja.
+**Najnovije (08:49): oživljavanje, simulacija verzije 4:**
+- **Posle oživljavanja Kodee je zaštićen 7 s, a ne 2:** roj ga ne dira, a pad ga vraća na platformu za nastavak, kao u prvih 15 s. Znak `// protected 7 s` se vidi.
+- **Jači skok (boost):** kad iznad Kodee-ja nema prave platforme dohvatljive običnim skokom, odskok posle oživljavanja ili povratka je 1260 px/s, oko 441 px. Inače je običan.
+- Oba su pokrivena testovima. Novi broj je u `design/tuning.json` (`continue.graceMs` 7000, `continue.boostSpeed` 1260).
 
-**Ranije u krugu:**
-- simulacija verzije 3: oba high nalaza popravljena, platforme se više ne preklapaju (pre popravke 4864 preklapanja na 200 semena);
-- engleski tekstovi, Kodee bez skakanja pri promeni slike, AIR tačkicama;
-- oživljavanje podrazumevano uključeno;
-- ugovor v4, bez kašnjenja palca.
+**Ranije u krugu:** nadimak se menja u redu `val player`; znak zaštite; verzija 3 (oba high nalaza, bez preklapanja platformi); engleski; Kodee; AIR tačkicama; oživljavanje uključeno; ugovor v4.
 
 Pitanja (doslovno):
-1. [Claude] Da li kaludev sada objavljuje `63b7e06` (verzija 3 i sve izmene iznad), a `confirm 05` ide uporedo? Preporuka: da. Popravlja dve high greške pre nego što sala stvarno igra. Runde sa telefona na kojima je još verzija 2 dobiju `old_version`, a stranica se sama ponovo učita.
+1. [Claude] Da li kaludev sada objavljuje `d114814` (simulacija verzije 4 i sve izmene iznad), a `confirm 05` ide uporedo? Preporuka: da. Runde sa telefona na kojima je još verzija 3 dobiju `old_version`, a stranica se sama ponovo učita.
+2. [Claude] Duh prijatelja dok ga oživljavaš (replay njegove runde uz tvoju): da li ga radimo sada? Preporuka: **ne sada**. Menja ugovor (poteze palog igrača šalje server regrutu), server i salu taska 06 i crtanje taska 05. Procena: 60 do 90 min rada i jedan krug review-a, pre granice od 10:15. U intake-u taska 05 je izričito non-goal („duh" rivala i izazov), a u ugovoru piše da duh „nije u verziji 1". Ako ipak da: ide kao uzak dodatak iza prekidača, koji se gasi ako ne stigne do 10:00.
 
-Odluke: pitanje 1. Pitanje 2 („protected" znak) je odgovoreno „da" i urađeno.
-Posle tvog odgovora: na „da" javljaš kaludev-u da objavi `63b7e06`, ili kažeš meni, pa upisujem belešku tasku 06.
-Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`63b7e06`**. Šalješ ti ili Jana; ne čeka tvoje odgovore. Ako je Gemini već krenuo na `845e899`, razlika (nadimak i znak zaštite) ulazi u završni review.
+Odluke: pitanja 1 i 2.
+Posle tvog odgovora: na „da" za 1 javljaš kaludev-u da objavi `d114814`, ili kažeš meni, pa upisujem belešku tasku 06. Na „da" za 2 pišem nalog i za task 06, i javljam ti šta tačno menja.
+Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`d114814`**. Šalješ ti ili Jana; ne čeka tvoje odgovore. Ako je Gemini već krenuo na starijem commit-u, razlika ulazi u završni review.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -417,7 +415,7 @@ Prepravka materijalna: da — krug 1: 2 high, 2 medium, 2 low i 4 pala adversari
 - `maxHeight` je gruba granica, najveća brzina naviše × broj koraka.
 
 **Review krug: 2** (opseg: faza 1) · `confirm 05` → Gemini (Neon) · 2026-12-06 08:22
-Šta se pregleda: grana `task/05-igra`, commit `63b7e06` (ranije `845e899`; dodati su promena nadimka u redu `val player` i znak zaštite prvih 15 s), u odnosu na `e0a5d4c` (krug 1). Ulazi:
+Šta se pregleda: grana `task/05-igra`, commit `d114814` (ranije `845e899`, pa `63b7e06`; dodati su promena nadimka u redu `val player`, znak zaštite i simulacija verzije 4: 7 s zaštite posle oživljavanja i jači skok), u odnosu na `e0a5d4c` (krug 1). Ulazi:
 - **Primena nalaza kruga 1:**
   - simulacija verzije 3 (`efadbfc`, spojeno u `5f5871c`): R1, R2, R3, R4 i A1–A2; uz to nema preklapanja platformi (`CLEAR_PX`), testovi `sim/test/review.test.ts` i `sim/test/overlap.test.ts`;
   - klijent, R5 i R6 (`5f9d2d3`);
@@ -488,3 +486,5 @@ Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `run
 - **2026-12-06 oko 08:22, isti chat:** „Neka ozivljavanje podrazumevano bude ukljuceno" — lead: `DEFAULT_SETTINGS.reviveEnabled = true` u `server/src/state.ts`, `6e05242`.
 - **2026-12-06 oko 08:19, isti chat:** „Jos jedna stvar, na trenutnoj verziji koja je na serveru, kada kodi padne sa platforme (udari u crvenu liniju), prezivi par puta, ne umire odmah. Jel ovo namerno?" — lead: namerno u prvih 15 s (dizajn §1); ponovljeni povratak u prazninu je bio high nalaz, popravljen u verziji 3; pitanje 2 na kartici (vidljiv znak zaštite).
 - **2026-12-06 oko 08:25, isti chat:** „Jos jedna stvar, omoguci korisniku da menja nickname, i to u kodu (izmena val player); Radim bypass pravila, stajemo sat vremena pre predaje; 2. da;" — lead: pravilo 5 (nova izrada ispod tri sata) Luka svesno zaobilazi; rad staje u 10:15, sat pre predaje; u ovom tasku se više ne pita. Pitanje 2 („protected" znak) i promena nadimka: `63b7e06`.
+- **2026-12-06 oko 08:35, isti chat:** „posle ozivljavanja se brzo umre, dodaj zastitu 7 sekundi i mozda cak mali boost(skok), ako umrem a nemam platforme blizu sebe" — lead: simulacija v4, `d114814`.
+- **2026-12-06 oko 08:45, isti chat:** „Jos jedno pitanje, razgovarali smo o tome u tasku 00 ali mozda nije uslo u intake - kada revivujem prijatelja, hocu da vidim njegovog duha kako igra zajedno sa mnom (tj. replay njegovog gejma). Koliko ovo komplikuje stvari sada?" — lead: procena u chatu i pitanje 2 na kartici.
