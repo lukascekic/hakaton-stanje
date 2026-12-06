@@ -1,4 +1,4 @@
-# Pet Air sesija za slanje
+# Pet predatih Air sesija
 
 *Task 09. Šalje se najviše pet logova, kroz Google formu, do 11:15. Tim bira kojih pet, a svaki rad agenta je zasebna sesija. Lead piše, a članovi dopisuju polja označena sa „·".*
 
@@ -76,20 +76,22 @@ Zašto A: osnovica merila je „agenti su radili stvaran posao na igri, a mi smo
    Prolaz je kad ništa ne ispiše. Isto se pušta i nad oba repoa (`git log --all -p | grep -cF -f …` treba da da 0).
 5. Ishod svakog koraka ide u tabelu ispod i na K4 u `task.md`.
 
-## Izabranih pet
+## Predato (konačno)
 
-**Izbor (Luka, pre 08:00):** „obavezno ide task 00 claude, task 01 claude i gpt (ovde se donose odluke vezane za arhitekturu i pokazuje se rad agenata zajedno) i ostaju nam jos dve sesije, tu moze jedan task." To menja preporuku A iz tabele iznad. Za preostala dva mesta lead predlaže task 05 (kartica, 10:25); 4 i 5 važe tek kad Luka potvrdi.
+**Luka, 2026-12-06, posle predaje:** „Konacne air sesije koje smo predali su claude 00, claude 01, claude 06, codex 06, i gemini 05".
 
-Folder: `C:\Users\Luka\predaja-logovi\`, na Lukinom laptopu, van oba repoa. Fajl taska 05 se kopira ponovo neposredno pre slanja, jer sesija još raste.
+| # | Task | Agent | Laptop | Šta se vidi |
+|---|---|---|---|---|
+| 1 | 00, izbor igre | Claude, lead | Luka | Tri modela nezavisno boduju iste ideje, a lead ih spaja. Tim kaže „ne sviđaju nam se", pa dobija skakača. U ovoj sesiji je najviše usmeravanja. |
+| 2 | 01, arhitektura | Claude, lead | Luka | Lead poredi dva nezavisna pogleda na arhitekturu i nalaze drugog modela, a tim odlučuje. |
+| 3 | 06, server i sala | Claude, lead (Fable 5.2, pa Opus 5.5 u istoj sesiji) | kaludev | Server koji izdrži gašenje usred slanja rundi; lead obrađuje nalaze drugog modela. |
+| 4 | 06, server i sala | Codex (GPT Sol), drugi model | kaludev | Proverava server koji nije pisao. |
+| 5 | 05, igra | Gemini (Neon), `review 05` | Luka | U prvom krugu pregleda nalazi 2 high, 2 medium, 2 low i 4 pala adversarial testa; lead sve primenjuje. |
 
-| # | Task | Fajl u folderu | Izvor | Veličina | Sken, 10:20 | Bezbednosni pregled | Poslato |
-|---|---|---|---|---|---|---|---|
-| 1 | 00, Claude lead | `00-claude-lead.jsonl` | `~/.claude/projects/C--Users-Luka-hakaton/3da8f899-….jsonl` | 12,0 MB | bez nalaza | · | |
-| 2 | 01, Claude lead | `01-claude-lead.jsonl` | `~/.claude/projects/C--Users-Luka-hakaton/681ddaee-….jsonl` | 7,8 MB | bez nalaza | · | |
-| 3 | 01, GPT (Codex) | `01-gpt-codex.jsonl` | `~/.codex/sessions/2026/12/06/rollout-2026-12-06T00-00-53-01a24870-….jsonl`: sealed, recommend, falsify, review A i confirm A | 2,8 MB | bez nalaza | · | |
-| 4 | 05, Claude lead *(predlog)* | `05-claude-lead.jsonl` | `~/.claude/projects/C--Users-Luka-hakaton/282da60e-….jsonl` | 10,5 MB (10:19) | bez nalaza | · | |
-| 5 | 05, Gemini `review 05` *(predlog)* | `05-gemini-review.jsonl` | `~/.gemini/antigravity-acp/brain/f8e6d443-…/.system_generated/logs/transcript_full.jsonl`, od 07:34 | 0,45 MB | bez nalaza | · | |
+Sesije 3 i 4 su dve strane istog taska: agent koji gradi i agent koji proverava.
 
-Rezerva za mesto 5: Gemini `DIRECT nalog 05-4` (`brain/6e3ce9f7-…`, od 07:33).
+Sken tajni (10:20, Lukin laptop): sesije 1, 2 i 5 su bez nalaza. Sesije 3 i 4 su sa kaludev-ovog laptopa, i lead ih nije skenirao.
+
+Plan pre predaje (10:25) bio je 00 Claude, 01 Claude, 01 GPT, 05 Claude i 05 Gemini. Tim je na predaji zamenio 01 GPT i 05 Claude sesijama taska 06.
 
 Potvrda prijema forme (slika ili mejl): ·
