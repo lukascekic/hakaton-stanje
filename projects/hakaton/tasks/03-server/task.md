@@ -1,31 +1,29 @@
-## Za Luku — 2026-12-06 02:30 (task vodi kaludev)
+## Za Luku — 2026-12-06 02:40 (task vodi kaludev)
 
-**Do roka: 9 h 30 min.** `https://hakaton.autoservisx.rs` radi preko HTTPS-a, i iz sale. Za K1 fale tri stvari, sve tvoje: zamena žetona, merenje preko mobilnih podataka, kill test. Kraj taska oko 04:15 (procena).
+**Do roka: 9 h 20 min.** K1 je prošao u svemu osim jednog merenja: preko mobilnih podataka još nije mereno. `https://hakaton.autoservisx.rs` može da se da tasku 04. Kraj taska oko 04:15 (procena).
 
-Odlučio lead (lako se vraća; razlozi u dnevniku izrade): pretraga tajni sada traži i žeton u adresi, pregleda i repo stanja, i razlikuje zamenjenu vrednost od žive · žeton se menja iako otvara samo probni upis, jer je tako upisano u K1.
+Odlučio lead (lako se vraća; razlozi u dnevniku izrade): adresa ide tasku 04 odmah, a merenje preko mobilnih podataka ostaje otvorena stavka na ovoj kartici · zamenjeni žeton je upisan kao SHA-256 u `deploy/revoked.sha256`, pa ga pretraga prijavljuje, ali na njemu ne pada.
 
-Stanje: `izrada, faza 1` — K0b je prošao: Caddy je na našoj mreži, naš blok je učitan, svih pet tvojih kontejnera ima isto vreme pokretanja kao pre, i tri provere tvog sajta prolaze. **Žeton probe je nalepljen u chat (02:19), pa K1 stoji dok ga ne zameniš.**
-Od poslednjeg puta: Stigli izlazi koraka (c), (d), (e) i merenje sa Wi-Fi mreže sale: medijana 48 ms, 95. percentil 87 ms, bez grešaka. · Lead proverio spolja: `/health` vraća `c4d260b` uz `no-store`; upis bez žetona 401; 200 zahteva za 20 s iz sale bez ijedne provere za botove. · Broj sa telefona još nije upisan.
+Stanje: `izrada, faza 2` — faza 1 je gotova. Kill test: pet od pet ispod 5 s (najgori 1475 ms), broj 234543 upisan sa telefona je ostao. Žeton je zamenjen; stari vraća 401. Tvoji servisi prolaze sve tri provere. Lead piše fazu 2 u repou; server se ne dira do K2.
+Od poslednjeg puta: Stigao izlaz kill testa. · Lead proverio spolja zamenu žetona i postojeće servise. · Pretraga tajni: kod, stanje i zapis sesije bez živih nalaza; zamenjeni žeton stoji na četiri mesta u zapisu sesije.
 
 Pitanja (doslovno):
 
-1. [Claude] Zameni žeton na serveru: tri komande iz odeljka „K1, ostalo" niže. Novu adresu sa žetonom ne lepi u chat.
-2. [Claude] Telefon: otvori novu adresu, upiši broj. Zatim pređi na mobilne podatke, otvori je ponovo i meri sa oznakom `mobilni`. Pošalji red sa rezultatom.
-3. [Claude] Laptop: `node deploy/kill-test.mjs`, posle upisa broja. Nalepi izlaz.
-4. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Proba sa 200 zahteva je prošla, pa ovo više ne blokira; samo pročitaj i javi.
-5. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije.
-6. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
+1. [Claude] Telefon, mobilni podaci: otvori adresu sa žetonom, „Measure 50 pings" sa oznakom `mobilni`, i pošalji red sa rezultatom. Bez toga kriterijumi 1 i 6 nisu zatvoreni.
+2. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Proba sa 200 zahteva je prošla, pa ovo ne blokira; samo pročitaj i javi.
+3. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije.
+4. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
 
-Na 5 i 6 možeš reći „po preporuci".
+Na 3 i 4 možeš reći „po preporuci". Dok ne odgovoriš, faza 2 koristi preporučene vrednosti.
 
 Odluke:
 
-- **D** (odlučuje Luka): adresa već radi i može da se koristi za probu; zvanično se predaje tasku 04 kad K1 prođe. Preporuka: 04 kreće na K1.
-- **Dok igra radi, ne objavljuj AutoServisX.** U `/root/AutoServisX` fajl `infra/Caddyfile` sada ima naš blok i `git status` ga prikazuje kao izmenjen.
+- **D** (odlučuje Luka): javi mu da adresa radi i da je K1 prošao osim merenja preko mobilnih podataka. Preporuka: task 04 kreće sada.
+- **Dok igra radi, ne objavljuj AutoServisX.** U `/root/AutoServisX` fajl `infra/Caddyfile` ima naš blok i `git status` ga prikazuje kao izmenjen.
 - **Luka traži od tebe** jednu rečenicu potvrde da po ugovoru možeš da radiš svoj deo (kartica taska 01, kriterijum 6).
 
-Posle tvog odgovora: upisujem K1, javljam adresu, i krećem fazu 2 (objava i vraćanje jednom komandom, kopije, README).
-Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa redom merenja i izlazom kill testa.
+Posle tvog odgovora: upisujem merenje. Kad faza 2 bude gotova u repou, dobijaš korake za K2 (objava i vraćanje) i K3 (kopije).
+Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), kad lead javi da je faza 2 spremna za probu na serveru; red sa merenjem možeš poslati i ranije.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -34,7 +32,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa redom merenja 
 # Task: 03-server
 
 **Tip:** software
-**Status:** izrada, faza 1
+**Status:** izrada, faza 2
 **Oznaka:** Deep — okidači: tajne i bezbednost: ssh pristup serveru, ključ operatera, kriterijum 5 (oba pass-a) · veliki domet greške: na istom serveru rade tuđi servisi (oba) · kasni signal: Wi-Fi sale može da proveri samo neko u sali (GPT; kod Claude-a kao drugi način pucanja) · jaka zavisnost od korisnika: šta je na serveru zna samo kaludev (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Sol)
 **Autor okvira:** Claude (Fable) — u grafu je lead bio Claude (Opus); član je 2026-12-06 za `sealed 03` i `reveal 03` izabrao Fable. **Autor plana:** Claude (Fable), 2026-12-06. **Autor isporuke:** Claude (Fable); `review 03` zato radi GPT.
@@ -46,7 +44,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa redom merenja 
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** kaludev menja žeton, upisuje broj sa telefona, meri preko mobilnih podataka i pokreće `node deploy/kill-test.mjs`; zatim `continue 03` → Claude (Fable): K1, adresa za task 04, pa faza 2.
+**Next step:** lead piše fazu 2 u repou (objava, vraćanje, stanje, kopije, README) i javlja kad je spremna; zatim kaludev kuca korake K2 i K3, i `continue 03` → Claude (Fable). Otvoreno kod kaludev-a: merenje preko mobilnih podataka.
 
 ### Aktivirani elementi
 
@@ -338,6 +336,27 @@ Proverio lead, sa laptopa u sali, 02:21 do 02:25 (nivo 1):
 - Vrednost koju vlasnik zameni upisuje se kao SHA-256 u `deploy/revoked.sha256`. Pretraga je tada i dalje prijavljuje, ali ne pada na njoj. Upisuje se tek kad zahtev sa starim žetonom vrati 401.
 - Domet: žeton dozvoljava samo upis probnog broja, i nestaje sa probnim image-om u fazi 2. Kriterijum 5 za zapis sesije ostaje otvoren do zamene; i posle nje u zapisu ostaje mrtva vrednost, što ide reviewer-u na ocenu.
 
+**2026-12-06 02:40 · K1 · commit koda `2a90a62`**
+
+- **Kill test** (kaludev, laptop, 02:29; nivo 1). Izlaz, doslovno:
+
+```
+version c4d260b, number 234543 (written from the phone), 5 runs, limit 5000 ms
+run 1: 1475 ms from sending the kill (1322 ms after ssh returned) ok
+run 2: 530 ms from sending the kill (360 ms after ssh returned) ok
+run 3: 619 ms from sending the kill (438 ms after ssh returned) ok
+run 4: 693 ms from sending the kill (430 ms after ssh returned) ok
+run 5: 651 ms from sending the kill (429 ms after ssh returned) ok
+worst 1475 ms, all runs: 1475, 530, 619, 693, 651 ms
+kill test: pass, 5 of 5 under 5000 ms, number 234543 intact
+```
+
+  Meri se od slanja signala do prvog HTTPS odgovora novog procesa, kroz Cloudflare, sa istim brojem. Time je potvrđeno i da Docker sam diže kontejner kad proces u njemu dobije `kill -9` (pretpostavka iz plana). Prvi prolaz je sporiji od ostalih; uzrok nije ispitan, i ostaje daleko ispod granice.
+- **Zamena žetona** (kaludev, server, oko 02:27). Proverio lead u 02:31: zahtev sa starim žetonom vraća 401, a pre zamene je vraćao 400 (žeton prihvaćen, vrednost odbijena, ništa upisano). Broj `234543` je upisan sa telefona u 02:28, novim žetonom.
+- **Postojeći servisi** (lead, 02:31): sve tri provere prolaze.
+- **Pretraga tajni** (lead, 02:35): kod (29 fajlova, 17 commit-a), stanje (126 fajlova, 122 commit-a) i zapis sesije (6 fajlova): bez živih nalaza. Zamenjeni žeton stoji na četiri mesta u zapisu sesije: jednom kako ga je nalepio kaludev, tri puta u komandama kojima je lead proveravao da li još važi. Te tri su leadova greška u postupku: provera je mogla da ide bez ponavljanja vrednosti u komandi. Kriterijum 5, deo o zapisu sesije: mrtva vrednost ostaje u zapisu. Reviewer ocenjuje da li je to dovoljno.
+- Pretraga je usput dobila: obrazac za zaglavlje ili polje sa žetonom; heš po vrednosti, tako da jedan red u `revoked.sha256` pokriva sve oblike iste vrednosti; reči `value` i `vrednost` kao oznake mesta, jer je rečenica iz ovog dnevnika davala lažan nalaz.
+
 ---
 
 ## Checkpoints
@@ -533,7 +552,7 @@ Granica rizika: javna adresa se daje tasku 04.
 Šta mora da važi: `/health` odgovara sa telefona preko Wi-Fi mreže sale i preko mobilnih podataka; kill test prolazi pet puta ispod 5 s, sa brojem upisanim sa telefona; postojeći servisi su nepromenjeni; proba ne vidi bazu ni keš; pretraga tajni je čista i dokazana na podmetnutim vrednostima; brojevi kašnjenja su na kartici.
 Oracle / provera: telefon u sali; `deploy/kill-test.sh`; `deploy/check-existing.sh`; vremena pokretanja iz K0; `deploy/scan-secrets.sh`.
 Uslov za stop ili rollback: postojeći servis je promenjen → vraćanje Caddy bloka i gašenje našeg kontejnera. Wi-Fi sale ne propušta → adresa se ne daje tasku 04 dok se ne zna zašto. Nađena prava tajna → stop dok je kaludev ne zameni.
-Ishod: **nije prošao, 02:30 — čeka tri stvari.** Prošlo: `/health` preko HTTPS-a sa telefona na Wi-Fi mreži sale; postojeći servisi nepromenjeni; proba ne vidi bazu ni keš; brojevi za Wi-Fi. Fali: zamena žetona koji je nalepljen u chat · merenje preko mobilnih podataka · kill test sa brojem upisanim sa telefona.
+Ishod: **prošao 2026-12-06 02:32, osim jedne stavke: preko mobilnih podataka nije mereno.** Wi-Fi sale sa telefona: da. Kill test: pet od pet ispod 5 s, najgori 1475 ms, broj upisan sa telefona je ostao. Postojeći servisi nepromenjeni (02:31). Proba ne vidi bazu ni keš. Žeton zamenjen, stari vraća 401; pretraga bez živih nalaza. Adresa se daje tasku 04; otvorena stavka je na kartici, i kriterijumi 1 i 6 se ne zatvaraju bez nje.
 ```
 
 **K1, ostalo.** Zamena žetona, na serveru; ponovo se pravi samo naš kontejner:
@@ -554,6 +573,8 @@ Brojevi kašnjenja (kriterijum 6), do sada:
 | telefon, stranica probe | Wi-Fi sale | 50 | 48 ms | 87 ms | 104 ms | 0 | 02:17 |
 | telefon, stranica probe | mobilni podaci | — | — | — | — | — | čeka |
 | laptop, 200 zahteva za 20 s | Wi-Fi sale | 200 | 35 ms | 46 ms | 99 ms | 0 | 02:24 |
+
+Oporavak posle `kill -9` (kriterijum 2), kroz HTTPS: 1475, 530, 619, 693, 651 ms; granica 5000 ms.
 
 ```
 K2 — slanje i vraćanje verzije na pravom stack-u
@@ -651,3 +672,7 @@ Uz izlaze koraka (c), (d), (e) (u dnevniku izrade; adresa sa žetonom je izostav
 
 > wifi: n=50 failed=0 median=48 ms p95=87 ms max=104 ms
 > 2026-12-06T01:17:29.313Z
+
+**2026-12-06 02:30 · chat u sesiji Claude Code (Air), bez reči kapije · kaludev**
+
+Izlaz komande `node ./deploy/kill-test.mjs`, bez drugog teksta; doslovno u dnevniku izrade. Pre toga dva kratka pitanja o koracima (koji broj se upisuje; tačka viška u komandi), na koja je lead odgovorio u chatu. Lead ovo čita kao nastavak kapije `continue 03`.
