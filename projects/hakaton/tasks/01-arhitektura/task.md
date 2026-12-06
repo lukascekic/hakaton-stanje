@@ -1,25 +1,26 @@
-## Za Luku — 2026-12-06 00:51 (task vodi Luka)
+## Za Luku — 2026-12-06 01:02 (task vodi Luka)
 
-**Do roka: 11 h 09 min.** Granica ovog taska je 02:00; po računu se završava oko 02:40.
+**Do roka: 10 h 58 min.** Granica ovog taska je 02:00; po računu se završava oko 02:40.
 
 **Odlučio Luka: stack je TypeScript** („Biram typescript", 00:50, chat). Za task 03 to znači Node u Docker kontejneru.
 
-**Odlučio lead (lako se vraća):** prema tasku 03 aplikacija je jedan proces sa jednim HTTP portom i jednim folderom podataka, podešava se kroz promenljive okruženja, TLS ostaje proxy-ju, a isporučuje se kao Docker kontejner. Važi za oba jezika, pa task 03 ne čeka izbor stack-a. Detalji: `claude-pass.md`.
+**Odlučio lead (lako se vraća):**
 
-Stanje: `building` — obe preporuke su gotove (oba pass-a imaju `RECOMMEND_READY 01`). Sledeća je sinteza lead-a.
-Od poslednjeg puta: Upisana je tvoja odluka o stack-u. · Napisana je preporuka lead-a za proveru rezultata i čuvanje stanja (`claude-pass.md`, „Preporuka — 01").
+- Prema tasku 03: jedan proces, jedan HTTP port, jedan folder podataka, podešavanje kroz promenljive okruženja, TLS ostaje proxy-ju, Docker kontejner koji se sam vraća posle pada.
+- Čuvanje stanja: jedna SQLite tabela događaja u koju se samo dodaje. Promenio sam stav sa dnevnika u fajlu, zbog GPT-ove izvršene probe; razlog je u sintezi.
+- Stare verzije: paket i podešavanja server čuva sve; rundu sa drugom verzijom koda simulacije odbija sa razlogom.
 
-Pitanja (doslovno): nema. Pitanje 9 o memoriji servera je povučeno, jer je trebalo samo za Kotlin.
+Stanje: `building` — nacrt `docs/arhitektura.md` je gotov i čeka falsifier. Lead u istoj kapiji piše `docs/ugovor.md`.
+Od poslednjeg puta: Sinteza dve preporuke je u `claude-pass.md`, „Sinteza — 01"; materijalnog neslaganja posle nje nema. · Ciljana provera dokumentacije za Safari, sa datumima, je u nacrtu arhitekture. · Nacrt je na grani `task/01-arhitektura`, commit `972851e`.
 
-Odluke:
+Pitanja (doslovno): nema.
 
-- **C. Stack: TypeScript** — odlučeno, vidi gore.
-- **Upisano po tvojoj reči:** A, B (opcija 2) i D su prihvaćeni · pravila o zamrzavanju nema (4) · nadimak je slobodan tekst, a provera jezičkim modelom je u `Deferred` (5) · iPhone i iPad nemamo; proba ide u Safari-ju na tvom Mac mini-ju, a tvrdnja se sužava na probano (6) · obim rada bez mreže po preporuci (7) · oživljavanje: kod se koristi jednom, isti uređaj ne može dvaput (8).
+Odluke: nema novih za tebe. Ako želiš GPT-ov odgovor na promenu stava o čuvanju stanja pre pregleda, to je jedan kratak poziv; inače je vidi u falsifier-u i u pregledu.
 
-Za demo (pravilo 4): framing diff u `claude-pass.md`, deo „Odluke koje je video samo GPT", je stvaran primer poređenja dva agenta. Ako ova sesija teče u Air-u, sačuvaj sliku.
+Za demo (pravilo 4): dva stvarna primera poređenja dva agenta, oba u `claude-pass.md`. U framing diff-u deo „Odluke koje je video samo GPT". U sintezi lead menja stav o čuvanju stanja, jer je GPT izvršio probu, a lead nije. Ako ova sesija teče u Air-u, sačuvaj slike.
 
-Posle tvog odgovora: pišem sintezu dve preporuke, proveravam dokumentaciju i pišem nacrt arhitekture.
-Sledeća kapija: `continue 01` → Claude (Fable). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research, kad stigneš.
+Posle tvog odgovora: —
+Sledeća kapija: **odmah** `falsify 01` → GPT (Astra); šta čita piše u odeljku „Plan". Kad `gpt-pass.md` završi sa `FALSIFY_READY 01`: `continue 01` → Claude (Fable). Deep research ne blokira: `research/dr-10-prompt.md` → GPT deep research.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -39,7 +40,7 @@ Sledeća kapija: `continue 01` → Claude (Fable). Deep research ne blokira: `re
 **Dira:** `docs/arhitektura.md` i `docs/ugovor.md` u repou `hakaton`; `<state>/decisions.md`
 **Zavisi od:** odobrenog grafa · **Blokira:** 04, i format paketa za 08
 **Sesija za slanje:** kandidat — dva nezavisna pogleda na arhitekturu, pa poređenje i odluka
-**Next step:** obe preporuke su gotove. `continue 01` → Claude (Fable): sinteza, ciljana provera dokumentacije, zapis odluka, nacrt `docs/arhitektura.md`; pa `falsify 01` → GPT dok lead piše `docs/ugovor.md`. Stack je TypeScript (Lukina odluka, 00:50).
+**Next step:** nacrt arhitekture je gotov (`972851e`). `falsify 01` → GPT (Astra) odmah; lead uporedo piše `docs/ugovor.md` i zapise u `decisions.md`. Zatim `continue 01` → Claude (Fable): nalazi falsifier-a, pa `review 01`. Stack je TypeScript (Lukina odluka, 00:50).
 
 ### Aktivirani elementi
 
@@ -49,9 +50,9 @@ Sledeća kapija: `continue 01` → Claude (Fable). Deep research ne blokira: `re
 |---|---|---|
 | Sealed pass bez razrađenog rešenja | Deep, uvek | da — 2026-12-06, oba pass-a |
 | Luka odobrava okvir | Deep, uvek | da — 2026-12-06 00:38, chat uz `continue 01` (`Relayed human input`) |
-| `recommend 01`: nezavisne preporuke oba modela, pa sinteza lead-a. Obim: provera rezultata zajedno sa stack-om; čuvanje stanja | okidač: više razumnih alternativa (oba pass-a) | |
-| Unakrsno ispitivanje, samo o tački neslaganja | događaj: materijalno neslaganje u sintezi | uslovno; zna se posle sinteze |
-| Ciljana provera zvanične dokumentacije, sa datumom stranice: service worker, Wake Lock i čuvanje podataka u Safari-ju na iPhone-u i iPad-u; ugrađeni SQLite, ako se bira | okidač: sveže spoljno znanje (oba pass-a); kriterijum 4 | |
+| `recommend 01`: nezavisne preporuke oba modela, pa sinteza lead-a. Obim: provera rezultata zajedno sa stack-om; čuvanje stanja | okidač: više razumnih alternativa (oba pass-a) | da — 2026-12-06 00:54; sinteza u `claude-pass.md` |
+| Unakrsno ispitivanje, samo o tački neslaganja | događaj: materijalno neslaganje u sintezi | n/a — uslov nije aktiviran: lead je promenio stav o čuvanju stanja, pa materijalnog neslaganja nema (sinteza, tačke 1 i 2) |
+| Ciljana provera zvanične dokumentacije, sa datumom stranice: service worker, Wake Lock i čuvanje podataka u Safari-ju na iPhone-u i iPad-u; ugrađeni SQLite, ako se bira | okidač: sveže spoljno znanje (oba pass-a); kriterijum 4 | da — 2026-12-06; tabela sa datumima u `docs/arhitektura.md`. `node:sqlite`: „release candidate" u Node-u 24 |
 | Falsifier u zasebnom pozivu, `falsify 01` → GPT. Predmet: nacrt `docs/arhitektura.md`, jer je on plan za taskove 04 do 08. Teče dok lead piše ugovor (Lukina odluka B, opcija 2) | okidači: bezbednost (GPT; Claude u uskom obliku) i istovremeni zahtevi (oba) | |
 | Pregled sa fokusom na ugovor i invarijante, uz probu „lažni server i lažni klijent samo iz ugovora" | okidač: ugovor u upotrebi, veliki domet (oba pass-a); kriterijum 2 | |
 | Pregled sa fokusom na bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba), bezbednost (GPT) | |
@@ -138,6 +139,13 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 ## Plan
 
 *Samo kad je deliverable softver ili ima više faza; inače se deliverable pravi direktno.*
+
+**Predmet falsifier-a (`falsify 01`).** Ovaj task nema plan: deliverable su dva dokumenta. Falsifier čita nacrt arhitekture, jer je on plan za taskove 04 do 08.
+
+- Fajl: `docs/arhitektura.md`, repo `hakaton`, grana `task/01-arhitektura`, commit `972851e`.
+- Na Lukinom laptopu: `C:\Users\Luka\hakaton-wt\01-arhitektura\docs\arhitektura.md`.
+- Sa drugog računara: `git fetch origin`, pa `git show origin/task/01-arhitektura:docs/arhitektura.md`.
+- `docs/ugovor.md` se piše uporedo i nije predmet falsifier-a.
 
 *Faze: posle svake faze checkpoint. Ako reviewer ne može da pregleda celinu u jednom pozivu, review ide po fazi (`Opseg: faza N`) — ta faza i njeni ugovori sa već prihvaćenim fazama. Završni review (`Opseg: završni`) pokriva ugovore između svih faza i završni acceptance, i samo on zatvara task.*
 

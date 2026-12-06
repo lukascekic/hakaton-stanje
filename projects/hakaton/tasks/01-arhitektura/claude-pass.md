@@ -359,3 +359,57 @@ Ove izbore lead može da donese sam, jer se lako vraćaju. Navodim ih da GPT-ova
 - **Kontejner se sam vraća posle pada.** To je deo dokaza: posle `kill -9` niko ne kuca komandu. Ovo treba tasku 03.
 
 RECOMMEND_READY 01
+
+---
+
+## Sinteza — 01
+
+*`continue 01`, 2026-12-06 00:54. Do roka je ostalo 11 h 06 min. Verzija zahteva: `5727961`. Oba pass-a imaju `RECOMMEND_READY 01`.*
+
+### Slaganje
+
+- TypeScript na telefonu i Node na serveru, sa jednim deljenim modulom simulacije. Kod GPT-a je to preporuka, kod mene Lukina odluka koju podržavam.
+- Server ponavlja rundu i njegova visina je rezultat. Provera mogućeg je rezerva, uz užu tvrdnju.
+- Svaka radnja ima stabilan ID koji pravi telefon. Ishod se pamti uz ID, potvrda ide tek posle trajnog upisa, a ponovljen isti zahtev dobija isti ishod.
+- Jedan proces i jedan trajni Docker volumen.
+- Telefon čuva zapis do potvrde i „sačuvano" prikazuje tek kad lokalni upis uspe.
+- Prvi dokaz u tasku 04 je snimljena runda u Safari-ju na Mac mini-ju i na serveru.
+- Garancija za oživljavanje važi za sačuvani identitet, koji je uži od fizičkog uređaja.
+
+### Materijalno neslaganje
+
+**1. Čuvanje stanja.** GPT: SQLite sa transakcijama. Ja: dnevnik u fajlu.
+
+`Changing position because:` GPT ima izvršenu probu (nivo 1). Ubio je proces neposredno pre i neposredno posle `COMMIT` i dobio tačno ono što invarijanta traži. Ja za dnevnik u fajlu imam samo obrazloženje (nivo 5). Njegov argument stoji: sa fajlom sami pišemo oporavak nedovršenog reda i prepoznavanje duplikata, a SQLite to već radi i dokazano radi.
+
+Od svog predloga zadržavam oblik, jer ga GPT-ovi argumenti ne pogađaju: jedna tabela događaja u koju se samo dodaje, a stanje u memoriji se pri startu izračuna iz nje. Ključ radnje je jedinstven u tabeli, pa duplikat odbija sama baza. Time ostaju i moji razlozi: istina se ne prepisuje, šema se ne menja dok taskovi rade uporedo, a reset je nov red.
+
+Ovaj oblik ima još jednu korist: mesto čuvanja se svodi na tri operacije (dodaj događaj, nađi po ključu, pročitaj sve). Ako ugrađeni SQLite modul zakaže u kontejneru, zamena dnevnikom u fajlu je pedesetak redova. Modul je u Node-u 24 „release candidate", a lokalno na Node-u 22 radi, što pokazuje GPT-ova proba.
+
+Ostaje razlika u obliku: GPT je opisao tabele stanja, ja jednu tabelu događaja. Ona ne menja ugovor, invarijantu ni dokaz, i lako se vraća, pa je ne smatram materijalnom. GPT će je videti u nacrtu arhitekture i može da je ospori u falsifier-u ili u pregledu.
+
+**2. Stare verzije.** GPT: stare verzije pravila i paketa ostaju dostupne za već izdate runde. Ja: runda čija se verzija ne poklapa se odbija.
+
+Rešenje je podela. Paket i podešavanja su podaci: server čuva svaku verziju koju je ikad izdao i rundu ponavlja sa onom koju runda navodi. Tu je GPT u pravu, jer operater menja težinu usred događaja i to ne sme da obori runde u toku. Kod simulacije je drugo: server ima samo svoju verziju, pa rundu sa drugom verzijom koda odbija sa razlogom. To pogađa samo runde oko objave, a na pravom događaju i u demou objave nema.
+
+**3. Gde telefon čuva zapis.** GPT: IndexedDB. Ja: prosto čuvanje. Nije materijalno; zapis je 2 do 16 KB. Odlučuje lead u arhitekturi.
+
+Posle tačaka 1 i 2 materijalnog neslaganja nema, pa unakrsno ispitivanje nije aktivirano. Ako Luka želi GPT-ov odgovor na tačku 1 pre pregleda, to je jedan kratak poziv.
+
+### Šta uzimam od GPT-a, a nisam imao
+
+- **Sledeća runda se priprema unapred,** pri otvaranju sa mrežom, da igra bez mreže ima iz čega da krene.
+- **Isti ID sa drugačijim sadržajem je konflikt,** a ne tiho prepisivanje.
+- **Test je oštriji:** stanja neposredno pre i posle sudara, isti zapis uz drugačiji ritam crtanja, i jedan promenjen potez koji mora da promeni ishod. Bez trećeg dela test prolazi i kad simulacija ne radi ništa.
+- **Mera pre odluke o rezervi:** ponavljanje najduže dozvoljene runde pod opterećenjem.
+
+### Dokaz koji nedostaje
+
+| Šta | Čime se dobija | Gde |
+|---|---|---|
+| Ubijanje procesa pre i posle upisa, u pravom kontejneru sa pravim volumenom i fiksiranom verzijom Node-a | GPT-ova proba, ponovljena | prvi korak taska 04 |
+| Izgubljen odgovor, restart, pa dva ista zahteva u istom trenutku | GPT-ov test iz sealed pass-a | task 04 |
+| Ista simulacija u Chrome-u, Safari-ju i Node-u | snimljena runda sa otiscima, uz GPT-ova tri pooštrenja | prvi korak taska 04 |
+| Koliko traje trajni upis na kaludev-ovom disku | merenje u skripti opterećenja | task 06 |
+| Koliko traje ponavljanje najduže runde pod opterećenjem | ista skripta | task 06 |
+| Ponašanje na iPhone-u | nema uređaja; zvanična dokumentacija sa datumom (kriterijum 4) i Safari na Mac mini-ju | ovaj task i task 04 |
