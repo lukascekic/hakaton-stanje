@@ -1,34 +1,36 @@
-## Za Luku — 2026-12-06 10:18 (task vodi Luka)
+## Za Luku — 2026-12-06 10:25 (task vodi Luka)
 
-**Do roka (11:15): 57 min.** Kod se menja do **10:35** (Lukina reč, 10:10). Rezerva za demo, jedno izgovaranje prezentacije i provera predaje su na tasku 09.
+**Do roka (11:15): 50 min.** Kod se menja do **10:35**. **Sve tražene izmene su gotove i spojene, a objava čeka kaludev-a.**
 
-Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`3c508e7`** (simulacija **verzije 5**). Prolaze svi testovi (sim 84, od toga 33 adversarial; server 111; klijent 98), lint, tipovi, build, provera podešavanja i poklapanje telefona i servera 12/12. Na serveru je i dalje verzija 3 (`bda9d47`).
+Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`693c024`** (simulacija **verzije 6**). Prolaze svi testovi (sim 85, od toga 33 adversarial; server 111; klijent 101), lint, tipovi, build, provera podešavanja i poklapanje telefona i servera 12/12 (Chromium i WebKit prema Node-u). U pravom Chromium-u preko lokalnog servera: ulazni ekran sa uputstvom, promena imena i prvi probni red „select true" se vide, bez grešaka na stranici. Na serveru je i dalje verzija 3 (`bda9d47`).
 
-**Najnovije (10:18), po prvim korisnicima:**
-- **urađeno, `d38ace8`:** najviše 2 odgovora (tri ploče isključene u `tuning.json`); uputstvo na ulaznom ekranu (sijalica, AIR, ime); kod sa štanda je krupan i istaknut kad ga server traži, a PLAY AGAIN se tada povlači;
-- **urađeno, `9485395`:** posle pada odmah ekran sa QR kodom („Bring a friend to revive you", „They scan this code and play 15 s…"), u izgledu IDE-a, bez međuekrana; „Finish round" je malo dugme na dnu;
-- **u toku (pod-agent Opus, do 10:30):** prva dva reda su probni (`select true`: true/false, `select red`: red/blue), simulacija verzije 6.
-- Znak mesta pada se ne radi (tvoja reč).
+**Po prvim korisnicima (10:10), sve urađeno:**
+- **najviše 2 odgovora:** tri ploče su isključene u `tuning.json`;
+- **uputstvo na ulaznom ekranu:** sijalica, AIR, ime;
+- **prva dva reda su probni:** `select true` (true/false) i `select red` (red/blue), sa sijalicom; pravi parovi kreću od trećeg reda;
+- **posle pada odmah ekran sa QR kodom:** „Bring a friend to revive you", u izgledu IDE-a, bez međuekrana;
+- **kod sa štanda je krupan i istaknut** kad ga server traži.
 
-**Ranije (09:58):**
-- **Sijalica na prvom redu svakog para u rundi:** igrač prvi put vidi tačan odgovor, a sledeći put proba sam. Moć IDE ide povrh toga. Kriterijum 2 je ažuriran, a C2 i dalje meri redove bez sijalice.
-- **Sporija Kodee-jeva animacija:** poza na platformi traje 280 ms (bilo 140), a odskok na pogotku 360 ms (bilo 220). Fizika skoka se ne menja. Ako si mislio na brzinu samog skoka, javi; to je veća izmena.
-- **Duh se ne radi**, po tvojoj reči.
+Znak mesta pada i duh se ne rade, po tvojoj reči.
 
 **Ranije u ovom krugu:**
-- verzija 4: 7 s zaštite i jači skok posle oživljavanja;
-- tempo na Normal: sporiji početak, brže ubrzanje;
-- nadimak u redu `val player` i znak zaštite;
+- sijalica na prvom redu svakog para; sporija Kodee-jeva animacija;
+- 7 s zaštite i jači skok posle oživljavanja; tempo na Normal;
+- nadimak u redu `val player`; znak zaštite;
 - verzija 3, engleski, Kodee, AIR tačkicama, oživljavanje uključeno, ugovor v4;
 - kula 7 s i tabela 3 s: beleška tasku 07.
 
-Pitanja (doslovno):
-1. [Claude] Da li kaludev sada objavljuje `3c508e7` (simulacija verzije 5 i sve izmene iznad), a `confirm 05` ide uporedo? Preporuka: da, odmah. Ovo je poslednja verzija pre granice od 10:15. Runde sa telefona na kojima je još stara verzija dobiju `old_version`, a stranica se sama ponovo učita.
-2. [Claude] Znak na mestu gde je prijatelj pao (za regruta)? Server sada regrutu šalje samo ime, ne i visinu. Znak traži malu izmenu servera, ugovora i sale taska 06 i crtanje taska 05: oko 25 min plus provera. Preporuka: **ne**, jer ne staje pre 10:15.
+**Poznato, a nije popravljano** (ne blokira; javio pod-agent):
+- poruka „The invite expired." se jedva vidi;
+- tastatura za kod sa štanda je u starom izgledu;
+- probni pogoci pune Air i približavaju moć IDE.
 
-Odluke: pitanja 1 i 2.
-Posle tvog odgovora: na „da" za 1 javljaš kaludev-u da objavi `3c508e7`, ili kažeš meni, pa upisujem belešku tasku 06.
-Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`3c508e7`**. Šalješ ti ili Jana. Ako je Gemini već krenuo na starijem commit-u, razlika ulazi u završni review.
+Pitanja (doslovno):
+1. [Claude] Da li kaludev sada objavljuje `693c024`? Preporuka: **da, odmah**. To je poslednja verzija koda pre granice od 10:35. Runde sa telefona na kojima je još stara verzija dobiju `old_version`, a stranica se sama ponovo učita.
+
+Odluke: pitanje 1. Pitanje 2 (znak mesta pada) je odgovoreno „ne".
+Posle tvog odgovora: javljaš kaludev-u da objavi `693c024`, ili kažeš meni, pa upisujem belešku tasku 06.
+Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`693c024`**. Šalješ ti ili Jana. Task se zatvara tek posle čistog završnog review-a; ako ga vreme ne dozvoli, ti odlučuješ da li task ostaje otvoren uz prihvaćen rizik.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -426,7 +428,7 @@ Prepravka materijalna: da — krug 1: 2 high, 2 medium, 2 low i 4 pala adversari
 - `maxHeight` je gruba granica, najveća brzina naviše × broj koraka.
 
 **Review krug: 2** (opseg: faza 1) · `confirm 05` → Gemini (Neon) · 2026-12-06 08:22
-Šta se pregleda: grana `task/05-igra`, commit `3c508e7` (ranije `845e899`, `63b7e06`, `d114814`, `9fe7639`; poslednje: sim v5, sijalica na prvom redu svakog para, sporija Kodee-jeva animacija; poslednje: tempo roja na Normal u `tuning.json`; dodati su promena nadimka u redu `val player`, znak zaštite i simulacija verzije 4: 7 s zaštite posle oživljavanja i jači skok), u odnosu na `e0a5d4c` (krug 1). Ulazi:
+Šta se pregleda: grana `task/05-igra`, commit `693c024` (ranije `845e899`, `63b7e06`, `d114814`, `9fe7639`, `3c508e7`; poslednje: sim v6 sa probnim redovima, 2 odgovora, uputstvo, ekran posle pada sa QR, krupan kod sa štanda; poslednje: sim v5, sijalica na prvom redu svakog para, sporija Kodee-jeva animacija; poslednje: tempo roja na Normal u `tuning.json`; dodati su promena nadimka u redu `val player`, znak zaštite i simulacija verzije 4: 7 s zaštite posle oživljavanja i jači skok), u odnosu na `e0a5d4c` (krug 1). Ulazi:
 - **Primena nalaza kruga 1:**
   - simulacija verzije 3 (`efadbfc`, spojeno u `5f5871c`): R1, R2, R3, R4 i A1–A2; uz to nema preklapanja platformi (`CLEAR_PX`), testovi `sim/test/review.test.ts` i `sim/test/overlap.test.ts`;
   - klijent, R5 i R6 (`5f9d2d3`);
