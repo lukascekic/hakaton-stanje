@@ -1,27 +1,28 @@
-## Za Luku — 2026-12-06 09:14 (task vodi Luka)
+## Za Luku — 2026-12-06 10:00 (task vodi Luka)
 
-**Do roka (11:15): 2 h 01 min.** Rad staje u **10:15** (Lukin bypass pravila 5, 08:25).
+**Do roka (11:15): 1 h 15 min.** Rad staje u **10:15** (Lukin bypass pravila 5, 08:25). Podsetnik po pravilu 5 (manje od dva sata): rezerva za demo (slike ili snimak) treba da postoji, prezentacija se jednom izgovori naglas, i neko predaje rad i proverava da je primljen.
 
-Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`9fe7639`**. Prolaze svi testovi (sim 83, od toga 33 adversarial; server 111; klijent 98), lint, tipovi, build i poklapanje telefona i servera 12/12. Na serveru je sada simulacija **verzije 3** (`/healthz`: `bda9d47`); kaludev je, dakle, već objavio raniju verziju grane.
+Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`3c508e7`** (simulacija **verzije 5**). Prolaze svi testovi (sim 84, od toga 33 adversarial; server 111; klijent 98), lint, tipovi, build, provera podešavanja i poklapanje telefona i servera 12/12. Na serveru je i dalje verzija 3 (`bda9d47`).
 
-**Najnovije (08:49): oživljavanje, simulacija verzije 4:**
-- **Posle oživljavanja Kodee je zaštićen 7 s, a ne 2:** roj ga ne dira, a pad ga vraća na platformu za nastavak, kao u prvih 15 s. Znak `// protected 7 s` se vidi.
-- **Jači skok (boost):** kad iznad Kodee-ja nema prave platforme dohvatljive običnim skokom, odskok posle oživljavanja ili povratka je 1260 px/s, oko 441 px. Inače je običan.
-- Oba su pokrivena testovima. Novi broj je u `design/tuning.json` (`continue.graceMs` 7000, `continue.boostSpeed` 1260).
+**Najnovije (09:58):**
+- **Sijalica na prvom redu svakog para u rundi:** igrač prvi put vidi tačan odgovor, a sledeći put proba sam. Moć IDE ide povrh toga. Kriterijum 2 je ažuriran, a C2 i dalje meri redove bez sijalice.
+- **Sporija Kodee-jeva animacija:** poza na platformi traje 280 ms (bilo 140), a odskok na pogotku 360 ms (bilo 220). Fizika skoka se ne menja. Ako si mislio na brzinu samog skoka, javi; to je veća izmena.
+- **Duh se ne radi**, po tvojoj reči.
 
-**Tempo (09:12, `9fe7639`, samo brojevi u `tuning.json`, Normal):** roj kreće sporije (15 px/s umesto 45) i ubrzava češće (na svakih 6 s umesto 10). Model daje: početnik 47 s (bilo 42), prosečan 63 s (72), dobar 86 s (106), odličan 106 s (142). Tvojih 138 s bi bilo oko 100 s. Verzija simulacije se ne menja; menjaju se samo podešavanja koja server izdaje. Easy i Hard nisu menjani.
-
-**Kula 7 s, tabela 3 s:** to je ekran štanda taska 07; beleška je upisana tasku 07 (09:13).
-
-**Ranije u krugu:** nadimak se menja u redu `val player`; znak zaštite; verzija 3 (oba high nalaza, bez preklapanja platformi); engleski; Kodee; AIR tačkicama; oživljavanje uključeno; ugovor v4.
+**Ranije u ovom krugu:**
+- verzija 4: 7 s zaštite i jači skok posle oživljavanja;
+- tempo na Normal: sporiji početak, brže ubrzanje;
+- nadimak u redu `val player` i znak zaštite;
+- verzija 3, engleski, Kodee, AIR tačkicama, oživljavanje uključeno, ugovor v4;
+- kula 7 s i tabela 3 s: beleška tasku 07.
 
 Pitanja (doslovno):
-1. [Claude] Da li kaludev sada objavljuje `9fe7639` (simulacija verzije 4, novi tempo i sve izmene iznad), a `confirm 05` ide uporedo? Preporuka: da. Runde sa telefona na kojima je još verzija 3 dobiju `old_version`, a stranica se sama ponovo učita.
-2. [Claude] Duh prijatelja dok ga oživljavaš (replay njegove runde uz tvoju): da li ga radimo sada? Preporuka: **ne sada**. Menja ugovor (poteze palog igrača šalje server regrutu), server i salu taska 06 i crtanje taska 05. Procena: 60 do 90 min rada i jedan krug review-a, pre granice od 10:15. U intake-u taska 05 je izričito non-goal („duh" rivala i izazov), a u ugovoru piše da duh „nije u verziji 1". Ako ipak da: ide kao uzak dodatak iza prekidača, koji se gasi ako ne stigne do 10:00.
+1. [Claude] Da li kaludev sada objavljuje `3c508e7` (simulacija verzije 5 i sve izmene iznad), a `confirm 05` ide uporedo? Preporuka: da, odmah. Ovo je poslednja verzija pre granice od 10:15. Runde sa telefona na kojima je još stara verzija dobiju `old_version`, a stranica se sama ponovo učita.
+2. [Claude] Znak na mestu gde je prijatelj pao (za regruta)? Server sada regrutu šalje samo ime, ne i visinu. Znak traži malu izmenu servera, ugovora i sale taska 06 i crtanje taska 05: oko 25 min plus provera. Preporuka: **ne**, jer ne staje pre 10:15.
 
 Odluke: pitanja 1 i 2.
-Posle tvog odgovora: na „da" za 1 javljaš kaludev-u da objavi `9fe7639`, ili kažeš meni, pa upisujem belešku tasku 06. Na „da" za 2 pišem nalog i za task 06, i javljam ti šta tačno menja.
-Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`9fe7639`**. Šalješ ti ili Jana; ne čeka tvoje odgovore. Ako je Gemini već krenuo na starijem commit-u, razlika ulazi u završni review.
+Posle tvog odgovora: na „da" za 1 javljaš kaludev-u da objavi `3c508e7`, ili kažeš meni, pa upisujem belešku tasku 06.
+Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`3c508e7`**. Šalješ ti ili Jana. Ako je Gemini već krenuo na starijem commit-u, razlika ulazi u završni review.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -169,7 +170,7 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
    - najava je u varijanti C;
    - prava kapija lansira Kodee-ja, a ispravljen kod se vidi pola sekunde;
    - pogrešna kapija približi roj za 96 px, a pravo rešenje se vidi pola sekunde;
-   - pomoć je sijalica na prvom redu runde i kroz moć IDE.
+   - pomoć je sijalica na prvom redu **svakog para** u rundi (Luka, 2026-12-06 oko 09:50: „sijalica na svako novo pitanje prvi put kad se pojavi") i kroz moć IDE.
 3. **Medijana runde** je od 40 do 90 s za čoveka koji igra prvi put, na njegove prve tri runde. Medijana tima je najviše oko 120 s. Meri se iz izvoza servera alatom `sim/tools/report.ts`, na bar 15 rundi ukupno. Ako stranaca nema, meri se samo tim, i to se zapiše.
 4. **Moći IDE i Air** rade po dizajnu §1, „Moći". Air znači: tri agenta zidaju uporedo, a igrač izmišljenu stepenicu mora da prepozna i zaobiđe. To je tumačenje lead-a za „pregleda i ispravi".
 5. **Kraj runde** izgleda kao `tel-kraj` iz dizajna §4:
@@ -419,7 +420,7 @@ Prepravka materijalna: da — krug 1: 2 high, 2 medium, 2 low i 4 pala adversari
 - `maxHeight` je gruba granica, najveća brzina naviše × broj koraka.
 
 **Review krug: 2** (opseg: faza 1) · `confirm 05` → Gemini (Neon) · 2026-12-06 08:22
-Šta se pregleda: grana `task/05-igra`, commit `9fe7639` (ranije `845e899`, `63b7e06`, `d114814`; poslednje: tempo roja na Normal u `tuning.json`; dodati su promena nadimka u redu `val player`, znak zaštite i simulacija verzije 4: 7 s zaštite posle oživljavanja i jači skok), u odnosu na `e0a5d4c` (krug 1). Ulazi:
+Šta se pregleda: grana `task/05-igra`, commit `3c508e7` (ranije `845e899`, `63b7e06`, `d114814`, `9fe7639`; poslednje: sim v5, sijalica na prvom redu svakog para, sporija Kodee-jeva animacija; poslednje: tempo roja na Normal u `tuning.json`; dodati su promena nadimka u redu `val player`, znak zaštite i simulacija verzije 4: 7 s zaštite posle oživljavanja i jači skok), u odnosu na `e0a5d4c` (krug 1). Ulazi:
 - **Primena nalaza kruga 1:**
   - simulacija verzije 3 (`efadbfc`, spojeno u `5f5871c`): R1, R2, R3, R4 i A1–A2; uz to nema preklapanja platformi (`CLEAR_PX`), testovi `sim/test/review.test.ts` i `sim/test/overlap.test.ts`;
   - klijent, R5 i R6 (`5f9d2d3`);
@@ -494,3 +495,4 @@ Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `run
 - **2026-12-06 oko 08:45, isti chat:** „Jos jedno pitanje, razgovarali smo o tome u tasku 00 ali mozda nije uslo u intake - kada revivujem prijatelja, hocu da vidim njegovog duha kako igra zajedno sa mnom (tj. replay njegovog gejma). Koliko ovo komplikuje stvari sada?" — lead: procena u chatu i pitanje 2 na kartici.
 - **2026-12-06 oko 09:00, isti chat:** „Jos jedna izmena, neka sporije krece (jer novi ljudi nemaju vremena da procitaju pitanja), ali neka se brze ubrzava (jer sam ja uspeo da igram 138 sekundi jednom, to mi je rekord, score oko 2000)." — lead: Normal, roj kreće sa 15 px/s (bilo 45) i ubrzava na svakih 6 s (bilo 10 s), `9fe7639`.
 - **2026-12-06 oko 09:11, isti chat:** „I jos jedna stvar, umesto 5 sekundi kula 5 sekundi leaderboard, neka bude 7 sekundi kula a 3 sekunde leaderboard" — lead: to je ekran štanda taska 07; beleška upisana tasku 07.
+- **2026-12-06 oko 09:50, isti chat:** „Jos jedna stvar, malo uspori animaciju (prebrza je) kodija. Duha ne pravimo, ali jel mozemo samo da obelezimo mesto na kome je prijatelj umro? Neka ide pomoc (sijalica) na svako novo pitanje prvi put kad se pojavi (da osoba vidi tacan odgovor, da ne nagadja, a onda drugi put da proba da se seti)." — lead: animacija i sijalica u `3c508e7` (sim v5); duh se ne radi; znak za mesto pada: pitanje na kartici.
