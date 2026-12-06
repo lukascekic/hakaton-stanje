@@ -1,46 +1,35 @@
-## Za Luku — 2026-12-06 07:22 (task vodi Luka)
+## Za Luku — 2026-12-06 07:28 (task vodi Luka)
 
-**Do roka (11:15): 3 h 53 min.** Izrada teče na grani `task/05-igra`.
+**Do roka (11:15): 3 h 47 min.** **Faza 1 je izgrađena i spojena** na grani `task/05-igra`, commit `e0a5d4c`: sva tri naloga, 05-1 (simulacija), 05-2 (igra na ekranu) i 05-3 (ekrani i sala). To je pre roka od 08:30.
 
-| Nalog | Stanje |
-|---|---|
-| 05-2, igra na ekranu | **gotov i spojen**, `e998a84`: 47/47 testova klijenta; Playwright: spremno za potez za 851 ms uz usporenu mrežu, a WebKit 375×550 se crta bez preklapanja sa zonom za palac. Urađene su i stavke osećaja 5–7 |
-| 05-3, ekrani i sala | **gotov i spojen**, `d4a069c`. Lead je posle spajanja počistio privremene tipove, a `onFrame` sada predaje i poteze, pa regrut javlja tačno u koraku 900. Grana `task/05-igra` je na `600b65e`: `tsc`, lint, 67/67 testova klijenta i build prolaze. Playwright 05-3: od PLAY AGAIN do prvog poteza 1–2 ms, bez učitavanja. Pad i nastavak nisu probani rukom u pravom browseru |
-| 05-1, simulacija | radi, prvi commit (`cab42cf`, testovi još nisu ažurirani) |
+Provere na spojenoj grani prolaze: lint, `tsc`, svi testovi (simulacija 40/40, klijent 67/67) i build. Telefon i server daju isti rezultat i na rundama sa Air-om, nastavkom posle pada i najdužom rundom, u Chromium-u i WebKit-u (12/12). Bot koji pamti pogađa 47%, pa se kapije ne mogu proći napamet. Igrač koji ništa ne dira gubi rundu zbog roja za oko 19 s. Detalji su u checkpoint-u K-S.
 
-Nalog 05-4 za Gemini je spreman (`nalozi/05-4.md`, `951b66a`). Šalje se kad se 05-1 spoji.
-
-**Prekid u 06:55:** pod-agenti (Fable) stali su na limitu, koji se resetuje u 08:40. Od 07:00 nastavljaju pod-agenti **Claude Opus**, od zatečenog stanja. Procena: spajanje i review faze 1 oko 08:40. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
-
-**Task 06 je odgovorio na belešku** (07:15, po kaludev-ovoj potvrdi, blok na dnu ovog fajla):
-- server prima Air;
-- `frozenRun()` nosi paket;
-- izvoz postoji.
-
-Sve je na grani taska 06, `7a310fd`. Na javnu adresu stiže objavom njihove grane, po proceni pre 08:00, a ne kroz `main`. Tada je R-1 ispunjen i za našu objavu.
+**Još nije probano rukom:** igra sa pravim kapijama u pravom browseru, pad i nastavak.
 
 **Odlučio Luka:**
 - Oko 06:00: okvir i Deep su odobreni; pitanja 1–7 i 9 idu po preporuci; na pitanje 8 odgovor je „sve odmah".
-- Oko 06:28: preneo dva komentara lead-a taska 04. Oba su primenjena.
-- 06:42: „da, posalji beleske". Beleške su upisane na kraj `Relayed human input` taskova 06 i 07; njihove kartice nisu menjane. Lead-ovi tih taskova će pri sledećoj kapiji videti da im se kartica promenila i pitati svog člana. To je očekivano.
+- 06:28: komentari lead-a taska 04, primenjeni.
+- 06:42: beleške taskovima 06 i 07, upisane.
 
-**Odlučio lead (lako se vraća):**
-- „Sve odmah" znači da se cela igra gradi uporedo. Zato se C2 meri oko 08:30 do 09:00.
-- Na ulaznom ekranu nema promene nadimka ni rekorda sata, jer ih task 06 ne izvozi.
-- Najduža runda i runde sa Air-om i nastavkom proveravaju se pregledač prema Node-u, dok server ne počne da prima Air.
+**Odlučio lead (lako se vraća):** prihvatio je odluke izvršioca 05-1 koje nalog nije propisao (spisak je u odeljku „Review"). Na ulaznom ekranu nema promene nadimka ni rekorda sata.
 
-Stanje: `izrada, faza 1` — Gemini-jev challenge je imao 3 blocker-a, 3 high i 2 medium nalaza. Svi su primenjeni na plan, a dokazi su u `claude-pass.md`.
+Stanje: `izrada, faza 1, gotovo` — čeka se review faze 1 i objava.
 Od poslednjeg puta:
-- **Najvažnije:** server (u `main` i u tasku 06) odbija Air potez sa greškom 400. Simulacija verzije 2 zato ne sme na javnu adresu dok task 06 ne počne da prima Air (R-1).
-- Task 04 je zatvoren, pa i nalozi za telefon kreću odmah.
-- Rok je pomeren na 11:15 (zapis taska 09).
+- Task 06 je na svojoj grani (`7a310fd`) dodao prijem Air poteza, paket u zamrznutoj rundi i izvoz.
+- Probno spajanje grane taska 06 (`42a0160`) sa našom prolazi bez konflikta.
+- Prekid limitom u 06:55 je prebrođen: izradu su završili pod-agenti Opus.
 
-Pitanja (doslovno): nema. Pitanje 1 (beleške taskovima 06 i 07) je odgovoreno „da" i izvršeno.
+Pitanja (doslovno):
+1. [Claude] Objava. Oživljavanje, upis i prijem Air poteza postoje samo na grani taska 06. Predlog: spajam granu taska 06 u granu taska 05 (probno spajanje je bez konflikata), uključujem salu (`hall-port.ts` postaje `export * from '../hall'`) i pokrećem sve provere. Zatim kaludev objavljuje granu `task/05-igra` umesto grane taska 06; ona nosi i `main` i task 06. Može? Preporuka: da. Potrebna je i kaludev-ova saglasnost; ja mu je tražim preko beleške, na tvoju reč.
+2. [Claude] Da li igra ide na javnu adresu pre nego što se review faze 1 završi, da K-L i C2 počnu oko 08:00? Preporuka: da. Ako review nađe grešku u `sim/`, ide nova objava pre nego što sala počne da igra, a runde odigrane u međuvremenu dobijaju `old_version`.
 
-Nema akcije za Luku dok nalozi rade.
-Odluke: nema.
-Posle tvog odgovora: —
-Sledeća kapija: nema kapije dok nalozi rade. Kad se 05-1 spoji, `DIRECT nalog 05-4` → Gemini (Neon), na grani `task/05-igra`. Posle spajanja svih naloga: `review 05` → Gemini (Neon).
+Odluke: pitanja 1 i 2.
+Posle tvog odgovora: na „da" za pitanje 1 spajam, proveravam i upisujem belešku tasku 06 za objavu. Na „da" za pitanje 2 objava ne čeka review.
+Sledeća kapija: odmah, ne čekajući odgovor, mogu uporedo:
+- `DIRECT nalog 05-4` → Gemini (Neon), u jednoj sesiji;
+- `review 05` → Gemini (Neon), u drugoj sesiji.
+
+Šalješ ti ili Jana. Grana je `task/05-igra`, `e0a5d4c`.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -104,6 +93,7 @@ Sledeća kapija: nema kapije dok nalozi rade. Kad se 05-1 spoji, `DIRECT nalog 0
 | Checkpoint „prva stvarna upotreba" (C3 iz `00-init`, za igru u sali) | isto (oba) | ne |
 | Review fokus na ugovor i invarijante: isti ishod u Node-u, Chromium-u i WebKit-u (P5 ponovljen sa kapijama, rojem, Air-om i CONTINUE); `SIM_VERSION`; `configFor`; `height ≤ maxHeight(steps)`; zastoj samo u crtanju; granica `ui` i `hall` | ugovor u upotrebi, veliki domet (oba) | ne |
 | Rollout gate: nova verzija simulacije se objavljuje dok sala igra samo uz Lukino odobrenje | ugovor u upotrebi (oba) | ne |
+| Review faza 1 (Gemini), fokus ugovor i invarijante + granica `ui`–`hall` | Deep, ugovor u upotrebi | ne — čeka `review 05` |
 | Plan, pa `challenge` drugog modela (Gemini) | događaj: softver u više faza (oba) | da — plan 06:05; challenge Gemini 06:25 (3 blocker-a, 3 high, 2 medium), svi primenjeni u `continue 05`, 06:40 |
 | Autor koda ≠ autor adversarial testova za `sim/` | događaj: jak izvršni oracle za determinizam i invarijante (Gemini) | ne |
 | Falsifier | — | n/a — uslov nije aktiviran (nema okidača novac, nepovratnost, tajne, lični podaci, migracija ni konkurentnost) |
@@ -370,7 +360,16 @@ Granica rizika: nova simulacija (kapije, roj, moći, nastavak) daje drugačiji i
 Šta mora da važi: `tools/match.mjs --local` prolazi u Chromium-u i WebKit-u prema Node-u, na rundama sa kapijama, Air-om i CONTINUE; `tools/match.mjs --base` prolazi protiv lokalnog servera na rundama samo sa MOVE, a sa Air-om kad task 06 prima POWER; zlatna runda verzije 2 prolazi; adversarial testovi 05-4 prolaze; bot koji pamti ne pogađa preko 90%; `SIM_VERSION` je 2; lint, `tsc`, `vitest` i `npm run build` prolaze.
 Oracle / provera: `npm run lint`, `npm run check`, `npm test`, `npm run build`, `node tools/match.mjs --local`, `node tools/match.mjs --base <lokalni server>`, izlaz bot-testa.
 Uslov za stop ili rollback: bilo koje neslaganje → popravka pre objave; nema objave dok K-S ne prođe (R-1).
-Ishod:
+Ishod: delimično, 2026-12-06 07:27, na `e0a5d4c`. Prošlo je:
+- `npm run lint`, `npm run check` i `npm run build`;
+- `npm test`: sim 40/40, klijent 67/67, ostali workspace-ovi prolaze;
+- `node design/check-tuning.mjs`: „all rules hold";
+- `node tools/match.mjs --local`: „MATCH --local: PASS, 12 runs". Chromium i WebKit daju isto što i Node, i na rundama sa Air-om, sa CONTINUE i na najdužoj rundi (36000 koraka, 6000 poteza);
+- izvršilac 05-1 javlja `--base` protiv lokalnog servera: „PASS, 8 runs", samo MOVE;
+- bot koji pamti: 47,2% (607/1286), granica je 90%. Nasumičan bot: 52,5% na dve ploče, 34,2% na tri. Prava ploča levo 366, desno 379;
+- igrač koji ništa ne dira gubi rundu zbog roja za oko 19 s, a bot koji ne greši za 110 do 124 s.
+
+Ostaje: adversarial testovi 05-4, i `--base` sa Air-om kad se u granu spoji server taska 06.
 ```
 
 ```
@@ -397,10 +396,35 @@ Ishod:
 
 ## Review
 
-Opseg: završni | faza N *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: faza 1 *(samo završni review zatvara task; krugovi se broje unutar opsega)*
 Review krug: 1
-Fokus:
-Prepravka materijalna: da | ne
+Reviewer: Gemini (Neon), zamena za GPT
+Šta se pregleda: grana `task/05-igra`, commit `e0a5d4c`, u odnosu na `origin/main` `97ea51e`. To su nalozi 05-1, 05-2 i 05-3 i spajanje lead-a.
+Fokus 1, ugovor i invarijante `sim/`:
+- isti ishod na telefonu i serveru;
+- protokol CONTINUE (`nalozi/05-1.md`, tačka 4);
+- `maxHeight`, `hashOf` i `SIM_VERSION`;
+- pravila iz `docs/dizajn.md` §1 prema kodu;
+- mesto prave ploče se ne pamti.
+
+Fokus 2, granica `client/src/ui` i `client/src/hall`:
+- tok posle pada: isti `runId`, `[fellAtStep, 3, 0]`, `restore`;
+- `frozenRun`, `recruitMission`, `offerBank`, `reserveInputs`;
+- `ui/hall-port.ts` prema stvarnom `client/src/hall/index.ts` na `origin/task/06-server-i-sala`.
+
+Kriterijumi: odeljak „Acceptance kriterijumi — važeća verzija".
+Pravilo za ovaj task (config): novi krug traže blocker, high, neispunjen kriterijum ili medium koji utiče na kriterijum; ostali medium nalazi idu u Deferred.
+Prepravka materijalna: —
+
+**Odluke izvršioca 05-1 koje lead prihvata** (lako se vraćaju; reviewer ih sme osporiti):
+- `View.bestY` je sidro kamere: najviša tačka posle povratka u zaštiti ili posle CONTINUE. Rezultat je i dalje `height`.
+- Platforma za CONTINUE stoji na visini nogu u koraku pada.
+- AIR dok red kapija čeka: red se uklanja, a par i sijalica prelaze na sledeći red.
+- Sijalica posle greške je `max(1, preostalo)` i ne sabira se.
+- Na Hard roj kreće u 10. s, ali ne dodiruje do 15. s.
+- Platforma sa `gone` ostaje u `view` još 30 koraka.
+- Dozvola za CONTINUE nije u otisku.
+- `maxHeight` je gruba granica, najveća brzina naviše × broj koraka.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
