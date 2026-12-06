@@ -159,3 +159,42 @@ REVIEW_READY 01 krug 1
 **Pitanja za Luku.** Nema novih pitanja u pozivu B.
 
 REVIEW_READY 01 krug 1
+
+## Confirm 01 — krug 2, poziv A
+
+**Opseg:** završni. **Fokus:** nalazi poziva A, ugovor i invarijante. Verzija zahteva `15208a1`, pregledan commit `80df707` na grani `task/01-arhitektura`. Na početku kapije u 01:57 do roka je ostalo 10 h 03 min.
+
+**Ishod:** blokirajući A1 je zatvoren. Kriterijum 2 je i dalje otvoren. Prvo pitanje na koje novi ugovor nema odgovor jeste **iz kojih polja događaja klijent za proveru i server posle restarta čitaju istorijski sadržaj podešavanja i oblik paketa?** Pre zaključavanja ugovora potrebne su i usklađene odredbe za naknadni upis na tabelu i za odložene runde različitih verzija.
+
+### Ponovljena proba samo iz ugovora
+
+Lažni klijent preneo je opis runde, ponovio slanje sa istim ključem i za oživljavanje poslao `open → claim → ready`. Lažni server pamtio je prihvaćeni zahtev i odgovor pod ključem iz §1. Svaki prelaz i njegovo ponavljanje vratili su 200. Ostala su tri različita ključa oživljavanja. Posebno sam iz primera pročitao paket, prazan izvoz i izvoz sa dva događaja. Za tabelu sam koristio 11 igrača izjednačenih po visini i dodatnu rundu jednog igrača. Obrnut redosled čitanja dao je istog prvog i desetog igrača. Koristio sam zamene za HTTP i simulaciju. Ishodi opisuju proveru dokumenta; izvršavanje igre i P1–P7 pripada taskovima izrade.
+
+| Nalaz kruga 1 | Status i dokaz |
+|---|---|
+| **A1 · ključevi oživljavanja** | **Zatvoren.** `revive.open`, `revive.claim` i `revive.ready` razdvajaju tri radnje i njihove ponovljene isporuke (ugovor 29–49). |
+| **A2 · nadimak** | **Zatvoren za prethodno prihvaćenu izmenu.** U probi je posle potvrđenog imena „Mika“, novog imena „Ana“ i ponovljenog prvog zahteva ostalo „Ana“. `changeId`, poseban lokalni ključ za ime i čitanje iz `GET /api/round` su određeni (108–122, 160, 593–594). Granica pri drugačijem redosledu prvih isporuka je navedena ispod. |
+| **A3 · nastavak simulacije** | **Zatvoren.** Skica sa `shapeOf → restore → view → step` prenosi isti `Run` do sledećeg koraka. Tipovi paketa, podešavanja i obaveznih polja prikaza su navedeni (554–583); dodatna polja crtanja pripadaju istom vlasniku. |
+| **A4 · izvoz** | **Zatvoren za format i čitanje.** Čitač NDJSON-a dobio je 0 događaja za prazno telo, a iz drugog primera redom `server_started` i `run_accepted`, sa statusom 200 i visinom 842. Podatak o vremenu u tom novom primeru odstupa od pravila za `why` (nalaz A2.5). |
+| **A5 · rang i rekord** | **Zatvoren za izjednačenje i rekord.** Ugovor 249–275 određuje izbor runde, redosled po visini i rednom broju događaja, deset mesta i rekord sata. Podobnost naknadno upisane runde ostaje različito opisana u dva dokumenta (A2.2). |
+| **A6 · paket i vlasništvo** | **Zatvoren.** Primer sa jednim parom i jednom zamkom prolazi objavljene granice i daje `trapsPerPair: [1]`. Ugovor 9–15 i 534–548 navodi vlasnike, `contract/` i punu putanju `client/public/sw.js`. |
+
+### Nalazi na izmenjenim delovima
+
+1. **A2.1 · high · I4 i P3 · nastalo prepravkom: da.** Ugovor 159 i arhitektura 125 traže da se posle restarta koriste tačna podešavanja i oblik prethodno izdatog paketa. Za nove događaje `config_issued` i `pack_seen` ugovor 609–621 predviđa `key: null`, `body: {}` i `outcome: null` kao za događaje bez komande. Nema polja za otisak, sadržaj podešavanja ili `trapsPerPair`. Dva različita paketa iz istog događaja tako nemaju zapis iz kojeg bi se oba rekonstruisala. **Akcija:** navesti sadržaj i identifikator svakog od ta dva tipa, sa po jednim primerom izvoza. Prolaz je da nezavisan čitač obnovi dva izdata paketa i dve konfiguracije, pa pronađe baš verzije iz ranije izdatog opisa runde.
+2. **A2.2 · high · I10 i tabela · nastalo prepravkom: da.** Arhitektura 71 i poslednji zapis u `decisions.md` zaključavaju članstvo na tabeli pri prihvatanju. Ugovor daje za istu rundu najpre `onTable: false, why: needs_bank`, pa nakon upisa na štandu `onTable: true` (201–213, 243–258, 302–317). U probi sa jednim igračem doslovno zaključavanje je dalo praznu tabelu, a primena uspešnog upisa tabelu sa jednim igračem. **Akcija:** razdvojiti trajnu ocenu runde u trenutku prihvatanja od kasnijeg događaja `banked` i od skrivanja igrača. Sačuvana potvrda runde može ostati ista dok se trenutna tabela menja. Uskladiti arhitekturu, ugovor i registar sa tim pravilom.
+3. **A2.3 · high · I3 i I10 · nastalo prepravkom: ne za verzionisanje, da za novu tabelu ishoda.** Stara visina više ne prolazi kroz aktuelni `maxHeight` i stara verzija je van tabele u oba režima. Ostaje redosled za poteze: ugovor 197 dozvoljava novu vrstu sa novom verzijom, red 247 traži 400 za nepoznatu vrstu, a redovi 233–235 garantuju potvrdu za drugu verziju. Posle vraćanja prethodne verzije servera, uredno sačuvana runda novijeg telefona može ispuniti oba pravila. Pored toga, u redu 232 leva ćelija nalaže proveru `maxHeight`, a desna takođe beleži `bounds` i ne određuje ishod prekoračenja. **Akcija:** propisati validaciju zajedničkog formata pre grananja po verziji i verzijskih vrsta samo gde su primenljive. Za istu verziju i nevažeću dozvolu izričito odrediti značenje `bounds` i ishod prekoračenja. U P6/P7 dodati ta dva slučaja.
+4. **A2.4 · high · I3 i I5 · nastalo prepravkom: da.** Arhitektura 37 i 70–73 obećava da operater vidi način provere uz konkretan rezultat. Ugovor 443–463 za panel vraća samo zbirni `notReplayed` i trenutni režim. Lista igrača 465–469 daje `best` bez načina provere, a lični rezultat `me` na telefonu takođe nema `verify` (264–275). Iz tih polja se ne može pripisati zbir od jedne neponovljene runde konkretnom od dva rezultata. **Akcija:** definisati redove koje panel dobija jednim čitanjem i dodati `verify` uz svaki prikazani rezultat gde se to obećava, uključujući `me`. Proveriti dva kandidata različitog porekla posle promene režima. Ovaj nalaz se odnosi na dostupnost podataka za prikaz; poslovni izbor nagrade pripada pozivu B.
+5. **A2.5 · medium · primer za P3 · nastalo prepravkom: da.** U novom NDJSON primeru (625) `floor(1796520042113 / 3600000) = 499033`, a runda nosi sat `495922`. Stigla je daleko posle tolerancije od 120 s, pa po redovima 237–245 očekivani razlog glasi `late`. Primer daje `needs_bank`. **Akcija:** uskladiti vreme primera sa njegovim ishodom i proveriti da samostalni čitač ponovi isti razlog.
+6. **A2.6 · medium · redosled imena · nastalo prepravkom: da.** Ugovor 122 dosledno koristi redosled prijema. Arhitektura 145–149 i 306 iz toga izvodi jače obećanje da zakašnjela promena ne može pregaziti novu. Zatvaranje ekrana sprečava sledeći pokušaj, ali raniji zahtev može već biti poslat i prvi put stići nakon druge izmene. **Akcija:** ako ostaje redosled prijema, ograničiti obećanje na ponovljenu isporuku već prihvaćene izmene. Ako mora da pobedi poslednja namera igrača, obe strane treba da dele redni broj izmene.
+
+### Preostala potvrda
+
+- **I1–I2, I5–I9.** Redosled upisa i potvrde i jedinstveni ključevi ostaju usklađeni. Prvi neuspešan poziv iPad-a ima stanje „Povezivanje“ (ugovor 433). Osnovni put I7 bez skladišta i service worker-a dodat je u P4, a put za I6 ima obnovu koja vraća `Run`. Prikaz nadimka I8 ostaje određen. I9 sada daje izvodljiv ishod na mestu pada kad server ponavlja rundu i isključuje rezultat bez važeće dozvole kad je ne ponavlja. Otvorena pitanja o poreklu rezultata, obnovi i tabeli su A2.1–A2.4.
+- **Kriterijum 1:** prethodni nalaz za §6, §7 i §9 je zatvoren. Dopisani su razlog, alternative i osnov. **Kriterijum 3:** prethodni nalaz za P1 je zatvoren. Plan sada daje 100 igrača po 10 rundi i prag od 500 ms za 95% odgovora; to su uslovi budućeg merenja. Za potpunu primenu P3 ostaju A2.1 i A2.5.
+- **Kriterijum 4:** stručne ispravke o domenima u `WKWebView` i gornjoj kvoti su prihvaćene. Preostao je traženi datum za dva primarna izvora (arhitektura 282 i 285). **Delimično zatvoren, nastalo prepravkom: ne.** Proverena W3C izdanja imaju datume 23. i 24. novembar 2026. Prepisati ih uz odgovarajuće tvrdnje. [Service Workers, 23. novembar](https://www.w3.org/TR/2026/CRD-service-workers-20261123/) · [Screen Wake Lock, 24. novembar](https://www.w3.org/TR/2026/WD-screen-wake-lock-20261124/).
+- **Kriterijum 5:** tražena dopuna postoji u `decisions.md`, red 86. Stara verzija dobija potvrdu sa `verify: none` i ostaje van tabele. Evidencija odluke je zatvorena za prethodni nalaz. Formulaciju o naknadnom upisu treba uskladiti kroz A2.2.
+
+**Pitanja za Luku:** nema novih iz poziva A.
+
+CONFIRM_READY 01 krug 2
