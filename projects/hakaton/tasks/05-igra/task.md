@@ -1,6 +1,13 @@
-## Za Luku — 2026-12-06 06:43 (task vodi Luka)
+## Za Luku — 2026-12-06 07:02 (task vodi Luka)
 
-**Do roka (11:15): 4 h 32 min.** Challenge je primenjen, i izrada je počela u 06:35: tri naloga idu uporedo. Grana je `task/05-igra`, a nalozi su u commit-u koda `9d88d01`. Po proceni, spajanje i review faze 1 su oko 08:15, a završni review oko 09:45. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
+**Do roka (11:15): 4 h 13 min.** Challenge je primenjen, i izrada je počela u 06:35: tri naloga idu uporedo.
+
+**Prekid u 06:55 do 07:00:** sva tri pod-agenta (Fable) stala su na 5-časovnom limitu, koji se resetuje u 08:40. Sačuvano je:
+- 05-1: ništa;
+- 05-2: jedan commit (`6295f61`) i nekoliko necommit-ovanih fajlova;
+- 05-3: jedan commit (`e9ecdf5`) i necommit-ovane izmene.
+
+Od 07:00 nastavljaju novi pod-agenti, **Claude Opus**, u istim worktree-ima i od zatečenog stanja. Procena se pomera za oko 25 minuta: nalozi oko 08:00, spajanje i review faze 1 oko 08:40. Ako do 08:30 nema spojene faze 1, seče se po redu sečenja. Grana je `task/05-igra`, a nalozi su u commit-u koda `9d88d01`. Po proceni, spajanje i review faze 1 su oko 08:15, a završni review oko 09:45. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
 
 **Odlučio Luka:**
 - Oko 06:00: okvir i Deep su odobreni; pitanja 1–7 i 9 idu po preporuci; na pitanje 8 odgovor je „sve odmah".
@@ -68,7 +75,7 @@ Sledeća kapija: nema kapije dok nalozi rade. Kad 05-1 preda kod, `DIRECT nalog 
 **Vodi:** Luka
 **Otvoren:** 2026-12-05 23:38
 **Dira:** `sim/`, `client/src/game/`, `client/src/ui/`, `client/src/main.ts`, `client/index.html`, `client/test/`, `design/tuning.json`, `design/check-tuning.mjs`, `eslint.config.js`, `tsconfig.json`, `tools/match.mjs`, `nalozi/05-*.md` *(dopune u `continue 05`: `tuning.json` po dizajnu prelazi u task 05; `main.ts` povezuje igru sa salom; ostalo po challenge-u)*
-**Autor plana:** Claude (Fable) · **Autor isporuke:** pod-agenti Claude iz sesije lead-a (05-1..3), Gemini za adversarial testove (05-4)
+**Autor plana:** Claude (Fable) · **Autor isporuke:** pod-agenti Claude iz sesije lead-a (05-1..3): do 06:55 Fable, od 07:00 Opus, zbog Fable limita do 08:40; Gemini za adversarial testove (05-4)
 **Zavisi od:** 02 (dizajn) za sealed pass; 04 (najtanji put) za izradu · sadržaj stiže iz 08
 **Sesija za slanje:** kandidat — pregled i usmeravanje agenta na osećaju igre
 **Next step:** nalozi 05-1..3 teku (pod-agenti Claude Fable iz sesije lead-a); lead ih spaja u `task/05-igra`; zatim 05-4 → Gemini, K-S, `review 05` (`Opseg: faza 1`) → Gemini.
