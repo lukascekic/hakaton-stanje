@@ -77,3 +77,53 @@ Pitanja za Luku: *(task vodi Jana; pitanja idu njoj)*
 5. Da li se umesto posebnog `recommend` za izbor parova u review stavlja zadatak „nađi protivprimer za svaku zamku"? **Preporuka: da,** jer to štedi oko 20 do 30 minuta do 05:30, a izbor ionako odlučuje dokaz.
 
 SEALED_READY 08
+
+## Framing diff — 08
+
+*Claude (Opus), lead, 2026-12-06 04:40. Drugi pass je `gemini-pass.md` (Gemini umesto GPT-a). Oba završavaju sa `SEALED_READY 08`.*
+
+Odluke koje smo videli obojica:
+- Jezik tekstova u paketu: u ugovoru je primer na srpskom, a UI je na engleskom. Jana je odlučila: engleski.
+- Nacrt deset parova ne može da uđe ovakav. `suspend` i `fun T.f()` ne staju u 6 znakova. `val` znači referencu koja se ne menja, a ne objekat koji se ne menja. Par `==` je sporan.
+- Provera mora da pokrije i tvrdnje tipa „kompajler to hvata", ne samo pad pri pokretanju.
+- Fazu 1 zatvara provera paketa prema granicama ugovora. Učitavanje u igri (kriterijum 5) čeka task 05.
+- Svaka tvrdnja o Air-u traži zvaničan izvor.
+- Kompajler dokazuje tačnost, a ne čitljivost u brzini.
+- Okidači za Deep su isti kod oba: tim ne bi video grešku, slab oracle, više alternativa i sveže znanje o Air-u.
+
+Odluke koje sam video samo ja:
+- Svaka zamka dobija svoj fajl. Gemini u odluci 3 pominje „grešku na zamci", ali za njegov test su dovoljni „pre" i „posle". Jana je odlučila: i zamke (odgovor 3).
+- Tekst na ekranu (`fixed`, čipovi) mora doslovno da se nalazi u pokrenutom fajlu.
+- Neprijatelj mora da bude bug koji se vidi. Muke koje nisu bug se preformulišu ili ispadaju.
+- Konkretna dvosmislenost: protiv „null" rešava i `?:`, a dizajn baš taj par navodi kao zamku.
+- Ko ponovo pokreće proveru u review-u. Jana: Gemini, na njenom IntelliJ-u (odgovor 4).
+- Umesto `recommend`, drugi model traži protivprimere. Jana: po preporuci (odgovor 5).
+
+Odluke koje je video samo drugi model:
+- Task 02 nije zatvoren. Izgled koji se ponovo bira može da promeni širinu kapije ili skup sličica. Pitanje G2; odlučio lead.
+- Čipovi paketa „agenti i Air" kao reči, bez sličica koje task 05 još nije nacrtao. Pitanje G5; odlučio lead.
+- `suspend` sam ne oslobađa nit koju blokira poziv koji blokira. Tvrdnja o korutinama zato traži dispatcher, ili ne ulazi.
+- Proba čitanja od 5 minuta sa članom koji nije pisao parove. Janin odgovor 2 prebacuje čitljivost u task 05, pa se proba ovde ne radi.
+- Na Janinom računaru `kotlinc` i `java` nisu u `PATH`-u. Skripta zato prima putanju do kompajlera.
+
+Materijalno neslaganje: nema. Jedina razlika (proba čitanja ovde ili u tasku 05) rešena je Janinim odgovorom 2.
+
+Zajedničke pretpostavke koje nijedan nije dokazao, sa računom:
+
+1. **Faza 1 do 05:30.** Oba pass-a su rok uzela kao dat. Račun od 04:40, po aktiviranim elementima (procene, nisu merene):
+
+   | Korak | Trajanje | Kraj |
+   |---|---|---|
+   | Janino odobrenje okvira, preko Luke | 10 min | 04:50 |
+   | `continue 08`: plan, tabela parova sa objašnjenjem | 20 min | 05:10 |
+   | `challenge 08`: Gemini, preko Jane | 20 min | 05:30 |
+   | `continue 08`: izrada (oko 36 fajlova, skripta, provera paketa, paket) | 60 min | 06:30 |
+   | `review 08`, faza 1: Gemini, sa ponovnim pokretanjem | 25 min | 06:55 |
+   | `apply 08` | 15 min | 07:10 |
+
+   Faza 1 se zatvara **oko 07:10, ne u 05:30.** Ovo kašnjenje ne zadržava nikoga. Po kartici taska 04 (04:30), task 05 kreće sa izradom oko 06:05. Do tada može da koristi primer paketa iz ugovora, a pravi paket mu treba tek za kriterijum 5, pred kraj izrade (08:30).
+2. **Bar 8 parova, svaki sa svojom sličicom.** Sličica neprijatelja ima 9; `robot` pripada agentima. Bez ponavljanja sličice u paketu, Kotlin može da ima najviše 8 parova. To je tačno minimum iz kriterijuma 1, bez rezerve. Preporuka dizajna, 8 do 12 parova, iznad 8 traži novu sličicu od taska 02. Ponavljanje sličice ne biram: runda koristi 4 para, pa bi dva neprijatelja istog oblika mogla da se nađu u istoj rundi.
+3. **Cena provere.** Po paru četiri fajla („pre", „posle", dve zamke), ukupno 32. Uz to oko 4 fajla koji ne smeju da se prevedu, za tvrdnje tipa „kompajler to hvata". Ukupno oko 36 fajlova, po 4,4 s, je oko 2,6 minuta po celom pokretanju na Lukinom računaru. Izvodljivo, i za ponovno pokretanje u review-u.
+4. **Zamke koje se razlikuju samo poslednjim znakom.** Nacrt dizajna dozvoljava najviše 2 takva para. Pri 8 parova sa po 2 zamke, to je 16 zamki, a najviše 2 para smeju da imaju ovakvu zamku. To je ograničenje pri izboru parova.
+5. **Ista tvrdnja kod dva kompajlera.** Lead prevodi sa kotlinc 2.4.10 (IntelliJ 2026.3.1). Gemini će ponovo pokretati na Janinom IntelliJ-u 2026.2.3; verzija njegovog kotlinc-a nije poznata. Ovo je dobro: review menja jednu dimenziju okruženja. `REZULTAT.md` beleži verziju kompajlera za oba pokretanja. Ako se ishod razlikuje, par ne ulazi dok se razlika ne objasni.
+6. **Naziv od 12 znakova sužava problem dovoljno da je samo jedan čip pravi.** Ovo se ne može izračunati. To je glavni rizik iz mog pass-a, i proverava ga traženje protivprimera u challenge-u i review-u.

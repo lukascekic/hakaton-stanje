@@ -1,11 +1,18 @@
-## Za Luku — 2026-12-05 23:38 (task vodi Jana)
+## Za Luku — 2026-12-06 04:45 (task vodi Jana; Claude sesiju drži Luka)
 
-Stanje: `intake` — graf je odobren (2026-12-05 23:58); task kreće kad su ispunjene zavisnosti iz reda „Zavisi od".
-Od poslednjeg puta: Napravljen u `continue 00`, graf verzija 2.
-Pitanja (doslovno): nema.
-Odluke: nema.
-Posle tvog odgovora: —
-Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass može i ranije, čim je graf odobren, jer izbor parova ne zavisi od formata): `sealed 08` → Claude (Opus) i GPT (Sol).
+**Do roka: 7 h 15 min.** Faza 1 ne stiže do 05:30. Procena je oko 07:10 (račun je u `claude-pass.md`, „Framing diff", tačka 1). Kašnjenje nikoga ne zadržava: task 05 kreće sa izradom oko 06:05 i do tada koristi primer paketa iz ugovora.
+
+**Odlučio lead (lako se vraća; razlozi niže, u „Odluke lead-a"):** počinjemo odmah, po ugovoru i nacrtu dizajna · fazu 1 zatvara provera paketa prema granicama ugovora; učitavanje u igri (kriterijum 5) proverava završni review · paket Kotlin ima tačno 8 parova, svaki sa svojom sličicom · čipovi paketa „agenti i Air" su reči do 6 znakova.
+
+Stanje: `reveal` je gotov. Oznaka je **Deep**; oba pass-a predlažu Deep, iz istih okidača.
+Od poslednjeg puta: oba sealed pass-a su gotova (Claude i Gemini). Janinih pet odgovora je upisano. Po njenom odgovoru 5, `recommend` se ne radi; umesto njega Gemini traži protivprimere za zamke.
+Pitanja (doslovno):
+  1. [Claude] A — Odobravaš okvir: cilj, kriterijum uspeha i aktivirane elemente, niže u ovom fajlu? Preporuka: da.
+  2. [Claude] B — Prihvataš nov rok za fazu 1, oko 07:10 umesto 05:30? Preporuka: da. Može da se uštedi oko 20 minuta ako se preskoči `challenge` plana. Tada bi protivprimere za zamke tražili tek posle izrade svih 36 fajlova, kad je popravka skuplja.
+  *(Pitanja iz sealed pass-ova su odgovorena ili ih je odlučio lead. Doslovno, sa ishodom, stoje u odeljku „Pitanja iz sealed pass-ova".)*
+Odluke: A i B, iznad.
+Posle tvog odgovora: Claude (Opus) piše plan: 8 parova, uz svaki dva do tri reda objašnjenja, način provere i proveru paketa. Plan zatim proverava Gemini.
+Sledeća kapija: `continue 08` → Claude (Opus), uz Janine odgovore na A i B. Zatim `challenge 08` → Gemini (Neon); kapiju šalje Jana.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -14,9 +21,11 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass može i ranije, �
 # Task: 08-sadrzaj
 
 **Tip:** other
-**Status:** intake
-**Oznaka:** *(upisuje `reveal 08`)* — očekivani okidači: Luka ne bi mogao da vidi da je odgovor pogrešan (tačnost Kotlin tvrdnji pred ljudima iz JetBrains-a) · više razumnih alternativa (koji parovi)
-**Lead:** Claude (Opus) · **Reviewer:** GPT (Sol)
+**Status:** reveal
+**Oznaka:** Deep. Okidače imenuju oba sealed pass-a: (1) Jana ne bi mogla da vidi da je odgovor pogrešan (tačnost Kotlin tvrdnji pred ljudima iz JetBrains-a) · (2) slab oracle (čitljivost u brzini) · (3) više razumnih alternativa (koji parovi) · (4) sveže spoljno znanje (Air, faza 2)
+**Lead:** Claude (Opus) · **Reviewer:** Gemini (Neon)
+**Zamena:** Gemini za GPT — sealed, challenge i review. Razlog: GPT je blizu limita tokena, pa Jana šalje kapije Gemini-ju. Rekao Luka, 2026-12-06 03:14.
+**Autor plana:** Claude (Opus) · **Autor isporuke:** Claude (Opus) · **Challenge i review:** Gemini (Neon)
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
 **Radi:** sam
@@ -25,17 +34,42 @@ Sledeća kapija: kad su taskovi 01 i 02 zatvoreni (sealed pass može i ranije, �
 **Dira:** `content/`
 **Zavisi od:** 01 (format paketa) i 02 (ograničenja prikaza) · nacrt parova je u `00-init/task.md`, odeljak „Odgovori na 22–24 i Lukina ideja o Kotlinu"
 **Sesija za slanje:** kandidat — agent proverava svaki Kotlin par u IntelliJ IDEA
-**Next step:** graf je odobren; `sealed 08` → oba modela, kad su ispunjene zavisnosti.
+**Next step:** čeka se Janin odgovor na A (okvir) i B (rok faze 1). Zatim `continue 08` → Claude (Opus): plan.
 
 ### Aktivirani elementi
 
-*Popunjava `reveal 08`, iz okidača koje imenuju sealed pass-ovi.*
+*Upisao `reveal 08` (2026-12-06 04:45), iz okidača koje imenuju oba sealed pass-a. Kanonski dokument je verzija 0.4.0, ista kao bootstrap.*
 
 | Element | Aktivirao ga | Gotovo |
 |---|---|---|
-| | | |
+| Sealed pass, solution-light | Deep | da: Claude i Gemini |
+| Odobrenje okvira | Deep | čeka Janu (A) |
+| Teach-back pri izboru parova. U planu, uz svaki par dva do tri reda: zašto pravi čip rešava, zašto svaka zamka ne rešava, i gde tvrdnja prestaje da važi. Posle faze 1 reviewer daje 5 do 10 redova objašnjenja (§8.2) | okidač 1 (oba) | ne |
+| Nezavisan izvor koji nije model: kotlinc za Kotlin (prevođenje i pokretanje), zvanična dokumentacija za Air | okidač 1 (oba) | ne |
+| Nezavisne preporuke (`recommend`) | okidač 3 (oba) | **odbijeno** — Jana, 2026-12-06 04:25, odgovor 5. Umesto toga Gemini traži protivprimere za svaku zamku, u challenge-u i u review-u. Zapis je u `decisions.md` |
+| Sinteza lead-a, unakrsno ispitivanje | `recommend` | n/a — `recommend` nije rađen |
+| Ciljana provera zvanične dokumentacije, za svaku tvrdnju o Air-u, sa adresom i datumom | okidač 4 (oba) | ne (faza 2) |
+| Checkpoint sa pet polja posle faze 1, sa Janom | okidač 2 (oba) | ne |
+| Checkpoint „prvo pravo korišćenje": task 05 učita paket i runda se odigra. Tada se gleda i čitljivost, po Janinom odgovoru 2 | okidač 2 (oba) | ne (posle taska 05) |
+| Plan | događaj: isporuka ima dve faze | ne |
+| `challenge` plana, sa traženjem protivprimera za svaku zamku iz tabele parova | događaj: dve faze; Jana, odgovor 5 | ne |
+| Autor isporuke nije autor adversarial provere: Claude piše fajlove, Gemini traži protivprimere i ponovo pokreće proveru na Janinom računaru | događaj: jak oracle (prevođenje i pokretanje); Jana, odgovor 4 | ne |
+| Odluke u `decisions.md` | Jana je odbila `recommend`; jezik paketa važi i za druge taskove | da, 2026-12-06 04:45 |
+| Falsifier | — | n/a — uslov nije aktiviran (nema okidača za novac, bezbednost, nepovratnost, lične podatke, migraciju ili istovremenost) |
+| Pregled sa fokusom na ugovor | — | n/a — ugovor se ne menja, samo se koristi; granice paketa proverava skripta |
+| Rollout gate | — | n/a — uslov nije aktiviran |
 
 *Falsifier, ako je aktiviran: `isti poziv` (sa challenge-om) ili `zaseban poziv` (okidač novac, bezbednost ili nepovratnost).*
+
+### Odluke lead-a (reveal 08)
+
+*Tehničke, lako se vraćaju (pravilo dana 6). Prenete su na vrh kartice.*
+
+- **Počinjemo odmah, po ugovoru i nacrtu dizajna** (Gemini, pitanje 2). Granice paketa su u `docs/ugovor.md`, odeljak 9 (`main`, `0b82a61`). Verzija 2 ugovora na grani taska 04 odeljak 9 ne menja. Kad se task 02 zatvori, proveravamo samo imena sličica i dužine.
+- **Fazu 1 zatvara provera paketa prema granicama ugovora; kriterijum 5 proverava završni review** (Gemini, pitanje 3; Claude, odluka 7). Task 04 pravi šemu `Pack` u `contract/` (grana `task/04-najtanji-put`). Kad uđe u `main`, provera je koristi, uz naša dodatna pravila: dve reči u nazivu, ime sličice sa spiska, tekst sa ekrana doslovno u fajlu.
+- **Kotlin ima tačno 8 parova, svaki sa svojom sličicom.** Sličica je 9, a `robot` pripada agentima. Ponavljanje sličice u paketu ne biramo, jer runda koristi 4 para. Za više od 8 parova treba nova sličica od taska 02.
+- **Čipovi paketa „agenti i Air" su reči do 6 znakova, bez sličice uz čip** (Gemini, pitanje 5). Tako faza 2 ne čeka da task 05 nacrta sličice.
+- **`content/kotlin.json` iz taska 04 je samo primer iz ugovora.** Task 08 ga zamenjuje, a fajl pripada tasku 08.
 
 ---
 
@@ -56,6 +90,12 @@ Paketi sadržaja koji su tačni pred ljudima iz JetBrains-a i čitaju se za jedn
 5. Paket Kotlin je predat tasku 05 u formatu iz ugovora, i igra ga učita bez izmene koda.
 6. Paket „agenti i Air" ima najmanje 5 parova, sa sličicama. Uz svaku tvrdnju o Air-u stoji izvor: zvanična dokumentacija ili postavka. Tvrdnja bez izvora ne ulazi.
 7. Drugi model proverava svaki par: da li je tačan, i da li se neprijatelj i čipovi čitaju za jednu sekundu.
+
+**Izmene posle sealed pass-ova** (Jana, 2026-12-06 04:25, prenosi Luka u chatu; doslovno u „Relayed human input"):
+
+- **Kriterijum 2 se proširuje** (odgovor 3): i svaka zamka ima svoj fajl, sa ishodom koji se očekuje. Tvrdnja tipa „kompajler to hvata" ima fajl koji ne sme da se prevede.
+- **Kriterijum 7 sada glasi** (odgovor 2): drugi model proverava tačnost svakog para i granice iz ugovora. Stvarnu čitljivost u igri proverava task 05.
+- **Jezik** (odgovor 1): tekstovi u paketima su na engleskom, `lang: "en"`.
 
 ### Non-goals
 
@@ -95,6 +135,54 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 | Šta Air nudi | verified externally (zvanična dokumentacija, provera lead-a taska 00, 2026-12-05; `00-init/claude-pass.md`) |
 | Spisak agenata u Air-u | iz postavke (Codex, Gemini, GitHub Copilot, Claude, Junie); u dokumentaciji nije potvrđen |
 | Jana ima IntelliJ IDEA sa Kotlinom | unknown |
+
+*Stanje ulaza posle sealed pass-ova (reveal, 04:45):*
+
+| Ulaz | Status |
+|---|---|
+| Format paketa | verified locally: `docs/ugovor.md`, odeljak 9 (`main`, `0b82a61`); ugovor verzija 2 na grani taska 04 ga ne menja |
+| Ograničenja prikaza | nacrt: `docs/dizajn.md`, odeljak 9 (grana `task/02-dizajn`, `830c69a`); task 02 nije zatvoren. Iste granice su u ugovoru, a on važi |
+| Kompajler kod lead-a | verified locally: kotlinc 2.4.10 uz IntelliJ IDEA 2026.3.1, JDK Temurin 25.0.4, oko 4,4 s po fajlu (`claude-pass.md`) |
+| Jana ima IntelliJ IDEA | user assertion (Jana, 04:25) i verified locally na njenom računaru (Gemini pass: IntelliJ IDEA 2026.2.3, `kotlinc.bat` uz njega, nije u `PATH`-u) |
+
+---
+
+## Okvir za odobrenje (A)
+
+*Spojen iz oba sealed pass-a i Janinih odgovora. Odobrava Jana.*
+
+**Cilj:** paket Kotlin od 8 parova, u kome svaka tvrdnja sa ekrana ima zapisan dokaz pokretanjem. Zatim paket „agenti i Air" od bar 5 parova, u kome svaka tvrdnja ima zvaničan izvor.
+
+**Kriterijum uspeha:** za svaki par, čovek koji zna Kotlin ne može da nađe kratak primer u kome je zamka ispravno rešenje za neprijatelja kako piše na ekranu, ili u kome pravi čip ne rešava problem. Paket prolazi proveru granica iz ugovora. Proveru vrše skripta (prevođenje i pokretanje) i Gemini (protivprimeri, i ponovno pokretanje na Janinom računaru).
+
+**Faze:**
+
+1. Paket Kotlin. Plan sa tabelom parova i objašnjenjima → `challenge` (Gemini) → fajlovi i skripta → review faze 1 (Gemini) → checkpoint sa Janom. Procena: gotovo oko 07:10 (pitanje B).
+2. Paket „agenti i Air", sa izvorom za svaku tvrdnju. Posle faze 1; seče se po redu sečenja iz taska 00.
+3. Završni review: oba paketa, i učitavanje paketa Kotlin u igri taska 05 (kriterijum 5).
+
+**Non-goals:** kao u intake-u. Uz to, čitljivost u brzini se ovde ne meri (Jana, odgovor 2).
+
+**Glavni rizik:** zamka koja je u nekom kontekstu ispravna, ili naziv od 12 znakova koji ne sužava problem dovoljno. Proverava se fajlom za svaku zamku i traženjem protivprimera.
+
+---
+
+## Pitanja iz sealed pass-ova
+
+*Doslovno, sa izvorom i ishodom.*
+
+| # | Pitanje (doslovno) | Ishod |
+|---|---|---|
+| C1 | [Claude] Na kom su jeziku tekstovi u paketu (`label`, `why`, `fixed`, `ask`)? **Preporuka: engleski, `lang: "en"`,** jer je UI na engleskom i ekran onda ne meša jezike. | Jana: „tekst je na engleskom" |
+| C2 | [Claude] Kriterijum 7 traži da se neprijatelj i čipovi čitaju „za jednu sekundu". Lukina odluka od 02:00 je da se čitanje u brzini meri u tasku 05, a ne ovde. Da li kriterijum 7 postaje „drugi model proverava tačnost i granice iz ugovora; čitljivost u brzini proverava task 05"? **Preporuka: da.** | Jana: „stvarnu citljivost u igrici neka proverava task 05, a drugi model proverava tacnost i granice iz ugovora" |
+| C3 | [Claude] Da li i svaka zamka dobija fajl za proveru, a ne samo „pre" i „posle"? **Preporuka: da.** Inače 15 od 16 tvrdnji o zamkama ostaje bez dokaza, a cena je oko 2 do 3 minuta prevođenja. | Jana: „radi po preporuci" |
+| C4 | [Claude] Da li Jana ima IntelliJ IDEA ili kotlinc na svom računaru, da Gemini u review-u sam ponovo pokrene skriptu? **Preporuka: ako ima, Gemini pokreće skriptu.** Ako nema, Gemini proverava fajlove i `REZULTAT.md`, a skriptu ponovo pokreće Luka i ceo ispis šalje Jani. To će pisati na kartici kao slabija nezavisnost. | Jana: „ima IntelliJ idea, pokrenuce gemini review" |
+| C5 | [Claude] Da li se umesto posebnog `recommend` za izbor parova u review stavlja zadatak „nađi protivprimer za svaku zamku"? **Preporuka: da,** jer to štedi oko 20 do 30 minuta do 05:30, a izbor ionako odlučuje dokaz. | Jana: „radi po preporuci". Lead dodaje i protivprimere u `challenge` plana, pre izrade fajlova |
+| G1 | [Gemini] Na kom jeziku pišemo `why`, `ask` i `lang` u paketima (`ugovor.md` ima primer na srpskom, dok je UI na engleskom)? Preporuka: engleski (`"lang": "en"`), da ekran na kraju runde ne meša jezike. | Duplikat C1; odgovoreno |
+| G2 | [Gemini] Krećemo li sa izborom Kotlin parova i proof fajlovima odmah prema zaključanom `docs/ugovor.md` i nacrtu `docs/dizajn.md` (odeljci 3 i 9), ili čekamo zatvaranje taska 02? Preporuka: krenuti odmah po nacrtu (granica Faze 1 je 05:30), pa posle zatvaranja taska 02 samo proveriti da li su se promenila imena ikona ili granice dužine. | Odlučio lead po preporuci („Odluke lead-a") |
+| G3 | [Gemini] Ako task 05 još ne postoji do 05:30, da li Fazu 1 proveravamo automatskim JSON validatorom prema ugovoru i dizajnu, a kriterijum 5 (stvarno učitavanje u igri) potvrđujemo čim task 04/05 bude spreman? Preporuka: da, kako Faza 1 ne bi stajala zbog taska 05. | Odlučio lead po preporuci („Odluke lead-a") |
+| G4 | [Gemini] Da li radimo pun `recommend 08` na oba modela za izbor parova, ili zbog granice Faze 1 (05:30) idemo direktno na nacrt parova + obaveznu proveru u `kotlinc`-u i strogi review drugog modela? Preporuka: za Kotlin direktno u izradu plana i proof-a uz strogi review (ušteda ~30 min), a listu parova potvrditi kratkom probom čitljivosti od 5 min sa Lukom ili kaludev-om. | Prvi deo je odgovoren Janinim odgovorom na C5. Proba čitljivosti se ne radi u ovom tasku, po Janinom odgovoru na C2 |
+| G5 | [Gemini] Da li u Fazi 2 („agenti i Air") čipove pišemo isključivo kao reči do 6 znakova (rade odmah u igri bez novih ikona), ili se oslanjamo na čip-sličice iz nacrta `docs/dizajn.md` koje task 05 tek treba da nacrta? Preporuka: čiste reči do 6 znakova, da Faza 2 ne zavisi od crtanja novih ikona u tasku 05. | Odlučio lead po preporuci („Odluke lead-a") |
 
 ---
 
@@ -148,3 +236,15 @@ Revisit trigger:
 ## Relayed human input
 
 *(Lukini odgovori koje je model preneo doslovno, sa vremenom i kanalom. `luka.md` piše samo Luka.)*
+
+**2026-12-06 03:14 — Luka, terminal (Claude Code), uz kapiju `sealed 08`:**
+
+> sealed 08; Jana nema pristup claude max planu pa ja saljem kapije a ona odgovara na pitanja i salje ih meni pa ti prosledjujem, i ona salje kapije gemini-ju (gpt je blizu limita tokena)
+
+**2026-12-06 04:25 — Jana, prenosi Luka u terminalu (Claude Code), uz kapiju `reveal 08`.** Odgovori na pitanja 1 do 5 iz Claude-ovog sealed pass-a, koja je Luka dobio u chatu u 03:20 (u ovom fajlu C1 do C5):
+
+> 1. tekst je na engleskom
+> 2. stvarnu citljivost u igrici neka proverava task 05, a drugi model proverava tacnost i granice iz ugovora
+> 3. radi po preporuci
+> 4. ima IntelliJ idea, pokrenuce gemini review
+> 5. radi po preporuci
