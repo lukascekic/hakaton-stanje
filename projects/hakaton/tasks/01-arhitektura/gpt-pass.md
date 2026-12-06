@@ -227,3 +227,32 @@ CONFIRM_READY 01 krug 2
 **Dve kartice · high · Jedan profil još može poslati dva različita identiteta.** Ugovor 603 dodaje ponovno čitanje i osluškivanje promene ključa. U modelu je svaka kartica prvo pročitala ključ, po potrebi upisala svoj ID, ponovo pročitala i prvi put upotrebila rezultat. Kada obaveštenje o promeni stigne posle prve upotrebe, 16 od 70 mogućih redosleda daju različite prve ID-jeve. Broj opisuje rasporede u modelu. Učestalost u browseru nije merena. Kasnije usaglašavanje ne spaja već sačuvane runde. **nastalo prepravkom: ne** za ovu mogućnost, na koju je ukazao prvi pregled. **Predlog.** Ako se prihvati tvrdnja o jednom profilu, inicijalizaciju treba serijalizovati pre prve upotrebe identiteta i dodati P4 slučaj sa dve nove kartice i praznim skladištem. Sadašnji ugovor podržava užu tvrdnju o jednom evidentiranom `playerId`. Pitanje 10 ostaje Lukino. [WHATWG HTML, Web Storage §12.1](https://html.spec.whatwg.org/multipage/webstorage.html#introduction-15)
 
 CONFIRM_READY 01 krug 2
+
+## Confirm 01 — krug 3, poziv A
+
+**Opseg:** završni. **Fokus:** A2.1–A2.6, datumi izvora i proba samo iz ugovora. Verzija zahteva `b6eacac`, pregledan commit `8fab0e2` na grani `task/01-arhitektura`. Na početku kapije u 02:10 do roka je ostalo 9 h 50 min.
+
+**Ishod:** izmene rešavaju osnovne slučajeve iz svih šest prethodnih nalaza. Kriterijum 2 i dalje je otvoren na dva mesta u izmenjenim pravilima tabele. Prvo pitanje pri nezavisnoj izradi glasi **koji upisi ulaze u konačni obračun kada upis stigne tačno u trenutku zatvaranja sata?**
+
+### Ponovljena proba samo iz ugovora
+
+U memoriji sam napravio server koji vodi dnevnik i klijent koji šalje rundu i čita njen status. Učitao sam primer NDJSON-a, dodao drugo izdanje konfiguracije i paketa, pa obnovio obe verzije po otiscima. U skici za tabelu red je postao podoban posle upisa na štandu, a ponovljeno slanje runde zadržalo je prvobitno `onTable: false, why: needs_bank`. Proverio sam i grananje za različite verzije i čitanje oznaka provere u telefonu i panelu. Simulaciju i potpis sam zamenio zadatim ishodima. Ovo su provere ugovora, a P1–P7 se izvršavaju nad igrom.
+
+| Prethodni nalaz | Status i dokaz |
+|---|---|
+| **A2.1 · podaci za oporavak** | **Zatvoren.** Ugovor 159 i 650–676 određuje sadržaj `config_issued` i `pack_seen` i zahteva da se oba upišu pre izdavanja opisa. Posle ponovnog čitanja dnevnika dobio sam težinu 2 i oblik `[1]` za prve otiske, a težinu 3 i oblik `[1, 2]` za druge. |
+| **A2.2 · upis posle prihvatanja** | **Zatvoren u osnovnom toku.** Ocena i sačuvani odgovor ostaju isti, upis menja trenutni prikaz tabele, a promena režima ne menja podobnost runde (ugovor 224–227, 255–261, 328–336; arhitektura 71). Novo pravilo o zatvaranju sata ostavlja granični slučaj ispod. |
+| **A2.3 · druga verzija i granica visine** | **Zatvoren.** Lažni server prihvatio je strukturno ispravan zapis verzije 2 sa potezom nepoznatim serveru verzije 1 i vratio `verify: none`. Za isti potez uz verziju 1 vratio je 400. Zapis iste verzije bez važeće dozvole u režimu `lenient` vratio je 422 iznad granice, a na granici 200 sa `bounds` i `permit_invalid` (ugovor 55, 197–199, 233–239). |
+| **A2.4 · način provere na telefonu i u panelu** | **Zatvoren za oblik odgovora.** Polja postoje uz `me`, `hours[].top` i `players[].best`, a iPad ih već dobija (ugovor 275–292, 435–454, 473–503). Za dve najviše prihvaćene runde iste visine preostaje izbor runde čija se oznaka prikazuje. |
+| **A2.5 · vreme u primeru izvoza** | **Zatvoren.** Iz `1785319242113` izračunao sam sat `495922` i prijem 42,113 s posle početka sata. U primeru sa obaveznim upisom, `needs_bank` sada odgovara pravilima (ugovor 243–251 i 670–676). |
+| **A2.6 · redosled imena** | **Zatvoren.** Ugovor 122 i arhitektura 147 i 309 usvajaju redosled prvog prijema. Ponovljena potvrđena radnja i kasno poslata runda ne vraćaju raniji nadimak. |
+| **Kriterijum 4 · datumi izvora** | **Zatvoren.** Arhitektura 285 i 288 navodi fiksna W3C izdanja od 23. i 24. novembra 2026. [Service Workers](https://www.w3.org/TR/2026/CRD-service-workers-20261123/) · [Screen Wake Lock](https://www.w3.org/TR/2026/WD-screen-wake-lock-20261124/). |
+
+### Nalazi nastali prepravkom
+
+1. **High · I10 i konačni obračun · nastalo prepravkom: da.** Ugovor 246 i 336 označava rundu i upis kao kasne tek ako je proteklo vreme **više od 120 s**, dok 268–270 i 289 zaključavaju tabelu tačno na 120 s. U modelu sa jednim ponovljenim rezultatom koji čeka kod, isti upis na granici daje različit ishod. Kada je `banked` prvi, pobednik je igrač. Kada je `hour_final` prvi, dobitnik je `null`, a tabela ga ipak prikazuje posle još uvek dozvoljenog upisa. Dodatno, 224 i 261 dopuštaju da skrivanje promeni prikaz i posle zatvaranja, dok 268 tabelu zove konačnom. **Akcija:** koristiti jednu granicu za rundu, upis i konačni obračun. Preporučujem da uslov za ulaz bude `ts < krajSata + 120 s` i da `hour_final` sačuva dobitnika iz preseka na toj granici. Ako skrivanje posle nje menja javni prikaz, to izričito navesti i odvojiti prikaz od zapisa o nagradi. Ponoviti probu na granici, posle skrivenog dobitnika i posle restarta.
+2. **Medium · poreklo rezultata u čitanju · nastalo prepravkom: da.** Red 291 daje `me.verify` prema najvišoj prihvaćenoj rundi kad igrač nema rang, a 503 isto pravilo za `best.verify` u panelu. Pravilo izjednačenja 258 važi za runde koje su podobne za tabelu, pa ovde ne odlučuje. U probi dve prihvaćene runde od po 842, jedna `replay`, druga `bounds`, bez upisa na štandu, daju različito `verify` kada se obrne redosled čitanja. Izveštaj panela u 484 dodatno tvrdi da razlika između `winner` i `top` znači da `top` nije ponovljen. `winner` je, međutim, `null` i tokom sata sa ponovljenim prvim redom. **Akcija:** primeniti isti redosled po visini i rednom broju događaja i na `me` bez ranga i na `best`. Oznaku za `top` čitati iz njegovog `verify` polja. Prolaz je isti odgovor na oba redosleda čitanja i ispravna oznaka dok je sat još otvoren.
+
+**Pitanja za Luku:** nema novih iz poziva A.
+
+CONFIRM_READY 01 krug 3
