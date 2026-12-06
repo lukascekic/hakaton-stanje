@@ -158,3 +158,24 @@ Dvostruka provera: zamka `===` i pravi čip `data` se ne razlikuju samo poslednj
 **C6, prvi deo, još neprovereno kod mene.** Ranija proba lead-a („`final var` se prevodi, a nova dodela radi") rađena je nad svojstvom klase. Gemini kaže da se `final var` kao lokalna promenljiva ne prevodi. Ne zavisim od toga, jer par 6 sada svuda koristi svojstvo klase. Ishod se vidi u `REZULTAT.md`.
 
 Svi nalazi su primenjeni; nijedan nisam osporio. Blocker-a nema, a high i medium su rešeni u planu pre izrade.
+
+---
+
+## Apply 08 — review faze 1, krug 1
+
+*Claude (Opus), `apply 08`, 2026-12-06 06:50. Gemini-jev review je u `gemini-pass.md` (commit `ac093e7`, kraj `REVIEW_READY 08 krug 1`): 0 blocker, 0 high, 0 medium, 2 low. Do radnog roka 11:15 ostalo je 4 h 25 min.*
+
+| Nalaz | Ozbiljnost | Ishod | Šta je urađeno |
+|---|---|---|---|
+| L1 | low | primenjen | `check-pack.mjs` traži `fixed`, pravi čip i zamke u kodu bez komentara (`stripComments`). Test: zamka `sleep` koja ostane samo u komentaru prvog reda sada pada |
+| L2 | low | primenjen | Za paket `kotlin` folder sa dokazom je obavezan (`PROOF_REQUIRED`). Dva ista čipa u jednom paru su greška. Oba slučaja padaju na pokvarenoj kopiji |
+
+Commit koda je `31dcc04`, a izmena je samo u `check-pack.mjs`. Otisak fajlova za proveru ostaje `99df2471912e0f54`, pa `REZULTAT.md` važi bez novog pokretanja. Provera i dalje prolazi na pravom paketu.
+
+Izmena je mala i nije materijalna. Nju više niko ne pregleda u fazi 1. Pregleda je review faze 2, jer ista skripta proverava i paket „agenti i Air".
+
+**Nezavisna provera.** Gemini je pokrenuo `run.mjs` iz `git archive` commit-a `1c4f6fc` na Janinom računaru, sa kotlinc 2.4.0 i bez ikakvog podešavanja. Dobio je 35/35 i isti otisak. Svih 35 redova se poklapa sa `REZULTAT.md` lead-a. Razlika između dva kompajlera nema, pa otvoreni rizik 3 ne zadržava nijedan par.
+
+**Teach-back.** Gemini je dao šest redova objašnjenja iz stvarnog koda (§8.2), za Janu. Element je time gotov.
+
+Faza 1 je prihvaćena u krugu 1.

@@ -1,20 +1,18 @@
-## Za Luku — 2026-12-06 06:30 (task vodi Jana; Claude sesiju drži Luka)
+## Za Luku — 2026-12-06 06:50 (task vodi Jana; Claude sesiju drži Luka)
 
-**Do roka (11:15): 4 h 45 min.** Faza 1 je napravljena i čeka review. Kraj faze 1 je i dalje procenjen na oko 07:10.
+**Do roka (11:15): 4 h 25 min.** Faza 1 je prihvaćena u 06:50, ranije od procene (07:10). Faza 2 je procenjena na oko 08:15. To je posle odluke o sečenju u 08:00, ali faza 2 nikoga ne zadržava.
 
-**Odlučio lead (lako se vraća; razlozi u planu i u `claude-pass.md`):**
-- svih 6 nalaza iz challenge-a je primenjeno. Par 4 je sada `twins differ` (`data`, zamke `==` i `===`), jer je `toSet` stvarno rešenje za duplikate;
-- par 8 se dokazuje redosledom ispisa, a ne merenjem vremena;
-- kompajler se pokreće direktno preko Jave, bez `kotlinc.bat`, pa `JAVA_HOME` i `PATH` ne smetaju.
+**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`):**
+- oba sitna nalaza iz review-a su primenjena odmah (`check-pack.mjs`, `31dcc04`), umesto da čekaju fazu 2.
 
-*Ranije:* 8 parova, a `suspend` je pitanje za štand · tekstovi su na engleskom · čipovi za Air su reči do 6 znakova.
+*Ranije:* par 4 je `twins differ` · par 8 se proverava redosledom ispisa · 8 parova, a `suspend` je pitanje za štand · tekstovi su na engleskom · čipovi za Air su reči do 6 znakova.
 
-Stanje: faza 1 je na grani `task/08-sadrzaj` (`1c4f6fc`, sa spojenim `main`-om) i čeka review (Gemini).
-Od poslednjeg puta: Gemini je u challenge-u našao 6 stvari, i sve su primenjene. Svih 35 fajlova daje očekivan ishod (kotlinc 2.4.10). `check-pack.mjs` prolazi. Paket prolazi i test ugovora iz `main`-a („the pack in content/ is a valid pack"); svih 105 testova u repou prolazi.
+Stanje: faza 1 (paket Kotlin) je prihvaćena, na grani `task/08-sadrzaj` (`31dcc04`). Task 05 može odmah da uzme `content/kotlin.json` sa grane. U `main` paket ulazi tek pri završnom `apply`.
+Od poslednjeg puta: Gemini je proveru pokrenuo na Janinom računaru (kotlinc 2.4.0) i dobio isto: 35/35 i isti otisak fajlova. Protivprimer nije našao. Nalaza koji blokiraju nema; dva sitna su primenjena. Checkpoint 1 je prošao.
 Pitanja (doslovno): nema.
 Odluke: nema.
 Posle tvog odgovora: —
-Sledeća kapija: `review 08` → Gemini (Neon); šalje Jana, jednim redom: „Read .workflow/prompts/review.md and execute it for task 08." Zatim `apply 08` → Claude (Opus).
+Sledeća kapija: `continue 08` → Claude (Opus), šalje Luka: faza 2, paket „agenti i Air". Za Janu: šest redova objašnjenja za checkpoint 1 su u `gemini-pass.md`, odeljak „Objašnjenje za Janu".
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -23,7 +21,7 @@ Sledeća kapija: `review 08` → Gemini (Neon); šalje Jana, jednim redom: „Re
 # Task: 08-sadrzaj
 
 **Tip:** other
-**Status:** review, faza 1, krug 1
+**Status:** faza 1 prihvaćena; sledi faza 2
 **Oznaka:** Deep. Okidače imenuju oba sealed pass-a: (1) Jana ne bi mogla da vidi da je odgovor pogrešan (tačnost Kotlin tvrdnji pred ljudima iz JetBrains-a) · (2) slab oracle (čitljivost u brzini) · (3) više razumnih alternativa (koji parovi) · (4) sveže spoljno znanje (Air, faza 2)
 **Lead:** Claude (Opus) · **Reviewer:** Gemini (Neon)
 **Zamena:** Gemini za GPT — sealed, challenge i review. Razlog: GPT je blizu limita tokena, pa Jana šalje kapije Gemini-ju. Rekao Luka, 2026-12-06 03:14.
@@ -36,8 +34,8 @@ Sledeća kapija: `review 08` → Gemini (Neon); šalje Jana, jednim redom: „Re
 **Dira:** `content/`
 **Zavisi od:** 01 (format paketa) i 02 (ograničenja prikaza) · nacrt parova je u `00-init/task.md`, odeljak „Odgovori na 22–24 i Lukina ideja o Kotlinu"
 **Sesija za slanje:** kandidat — agent proverava svaki Kotlin par u IntelliJ IDEA
-**Next step:** `review 08` (`Opseg: faza 1`, krug 1) → Gemini (Neon), šalje Jana. Zatim `apply 08` → Claude (Opus).
-**Kod:** grana `task/08-sadrzaj`, commit `1c4f6fc` (worktree lead-a: `hakaton-wt/08-sadrzaj`).
+**Next step:** `continue 08` → Claude (Opus): faza 2, paket „agenti i Air" (tabela parova, izvori iz zvanične dokumentacije, paket, provera).
+**Kod:** grana `task/08-sadrzaj`, commit `31dcc04` (worktree lead-a: `hakaton-wt/08-sadrzaj`).
 
 ### Aktivirani elementi
 
@@ -47,16 +45,16 @@ Sledeća kapija: `review 08` → Gemini (Neon); šalje Jana, jednim redom: „Re
 |---|---|---|
 | Sealed pass, solution-light | Deep | da: Claude i Gemini |
 | Odobrenje okvira | Deep | da — Jana, 2026-12-06 05:00 (A: da; B: da) |
-| Teach-back pri izboru parova. U planu, uz svaki par dva do tri reda: zašto pravi čip rešava, zašto svaka zamka ne rešava, i gde tvrdnja prestaje da važi. Posle faze 1 reviewer daje 5 do 10 redova objašnjenja (§8.2) | okidač 1 (oba) | delimično: objašnjenja su u planu (05:20); ostaje deo reviewer-a posle faze 1 |
-| Nezavisan izvor koji nije model: kotlinc za Kotlin (prevođenje i pokretanje), zvanična dokumentacija za Air | okidač 1 (oba) | delimično: Kotlin je proveren kod lead-a (`run.mjs`, 35/35, kotlinc 2.4.10, 06:24). Ponovno pokretanje na Janinom računaru (kotlinc 2.4.0) je deo review-a faze 1. Air: faza 2 |
+| Teach-back pri izboru parova. U planu, uz svaki par dva do tri reda: zašto pravi čip rešava, zašto svaka zamka ne rešava, i gde tvrdnja prestaje da važi. Posle faze 1 reviewer daje 5 do 10 redova objašnjenja (§8.2) | okidač 1 (oba) | da za fazu 1: objašnjenja su u planu (05:20, dopunjena posle challenge-a); reviewer je dao šest redova (`gemini-pass.md`, review faze 1, 06:41) |
+| Nezavisan izvor koji nije model: kotlinc za Kotlin (prevođenje i pokretanje), zvanična dokumentacija za Air | okidač 1 (oba) | Kotlin: da — 35/35 kod lead-a (kotlinc 2.4.10, 06:24) i kod Gemini-ja na Janinom računaru (kotlinc 2.4.0, 06:41), isti otisak `99df2471912e0f54`. Air: ne (faza 2) |
 | Nezavisne preporuke (`recommend`) | okidač 3 (oba) | **odbijeno** — Jana, 2026-12-06 04:25, odgovor 5. Umesto toga Gemini traži protivprimere za svaku zamku, u challenge-u i u review-u. Zapis je u `decisions.md` |
 | Sinteza lead-a, unakrsno ispitivanje | `recommend` | n/a — `recommend` nije rađen |
 | Ciljana provera zvanične dokumentacije, za svaku tvrdnju o Air-u, sa adresom i datumom | okidač 4 (oba) | ne (faza 2) |
-| Checkpoint sa pet polja posle faze 1, sa Janom | okidač 2 (oba) | ne |
+| Checkpoint sa pet polja posle faze 1, sa Janom | okidač 2 (oba) | da — prošao (06:50); objašnjenje za Janu je na kartici i u `gemini-pass.md` |
 | Checkpoint „prvo pravo korišćenje": task 05 učita paket i runda se odigra. Tada se gleda i čitljivost, po Janinom odgovoru 2 | okidač 2 (oba) | ne (posle taska 05) |
 | Plan | događaj: isporuka ima dve faze | da — `continue 08`, 2026-12-06 05:20 |
 | `challenge` plana, sa traženjem protivprimera za svaku zamku iz tabele parova | događaj: dve faze; Jana, odgovor 5 | da — Gemini, 06:06 (`CHALLENGE_READY 08`). Svih 6 nalaza je primenjeno, nijedan nije osporen (`claude-pass.md`, 06:20) |
-| Autor isporuke nije autor adversarial provere: Claude piše fajlove, Gemini traži protivprimere i ponovo pokreće proveru na Janinom računaru | događaj: jak oracle (prevođenje i pokretanje); Jana, odgovor 4 | delimično: Claude je napisao fajlove; Gemini ponovo pokreće proveru u review-u faze 1 |
+| Autor isporuke nije autor adversarial provere: Claude piše fajlove, Gemini traži protivprimere i ponovo pokreće proveru na Janinom računaru | događaj: jak oracle (prevođenje i pokretanje); Jana, odgovor 4 | da za fazu 1: Claude je napisao fajlove; Gemini je tražio protivprimere i ponovo pokrenuo proveru na Janinom računaru (06:41) |
 | Odluke u `decisions.md` | Jana je odbila `recommend`; jezik paketa važi i za druge taskove | da, 2026-12-06 04:45 |
 | Falsifier | — | n/a — uslov nije aktiviran (nema okidača za novac, bezbednost, nepovratnost, lične podatke, migraciju ili istovremenost) |
 | Pregled sa fokusom na ugovor | — | n/a — ugovor se ne menja, samo se koristi; granice paketa proverava skripta |
@@ -355,7 +353,7 @@ Granica rizika: paket Kotlin ide tasku 05 i pred ljude iz JetBrains-a.
 Šta mora da važi: svih 35 fajlova daje očekivan ishod i kod lead-a (kotlinc 2.4.10) i kod Gemini-ja (Janin računar, kotlinc 2.4.0); check-pack.mjs prolazi; Gemini nije našao protivprimer po pravilu iz plana; nigde se ne pominje Java.
 Oracle / provera: run.mjs i REZULTAT.md (obe verzije kompajlera), check-pack.mjs, review faze 1.
 Uslov za stop ili rollback: par koji ne prođe ispada. Ako ostane manje od 8 parova, ulazi rezerva; ako ni ona ne prođe, pita se Jana.
-Ishod: —
+Ishod: prošao (06:50). 35/35 na oba kompajlera, isti otisak 99df2471912e0f54; check-pack.mjs prolazi; Gemini nije našao protivprimer (review faze 1, 0 blocker/high/medium); reč „Java" ne postoji u paketu. Rezerva nije bila potrebna.
 ```
 
 **Checkpoint 2: prvo pravo korišćenje, posle taska 05**
@@ -391,7 +389,9 @@ Fokus:
 4. **Granice iz ugovora i dizajna.** `docs/ugovor.md`, odeljak 9; `docs/dizajn.md`, odeljci 3 i 9. Da li `check-pack.mjs` proverava ono što tvrdi.
 
 Van opsega: paket „agenti i Air" (faza 2) i učitavanje u igri (kriterijum 5, završni review). Čitljivost u igri meri task 05.
-Prepravka materijalna: —
+Prepravka materijalna: ne. Krug 1: 0 blocker, 0 high, 0 medium, 2 low. Oba low su primenjena u `check-pack.mjs` (`31dcc04`), a dokaz se nije menjao (`claude-pass.md`, „Apply 08").
+
+**Faza 1: prihvaćena (krug 1)** — 2026-12-06 06:50.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
