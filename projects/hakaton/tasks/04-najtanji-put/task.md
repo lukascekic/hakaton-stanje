@@ -1,32 +1,23 @@
-## Za Luku — 2026-12-06 05:46 (task vodi Luka)
+## Za Luku — 2026-12-06 06:30 (task vodi Luka)
 
-**Do roka: 5 h 29 min** (rok je 11:15, `decisions.md`). Kriterijum 2 je prošao na javnoj adresi. Pregled je našao dve ozbiljne greške; obe su ispravljene i pokrivene testovima. Ostaju potvrda pregleda, nova objava, gašenje na serveru i C1.
+**Do roka: 4 h 45 min** (rok je 11:15).
 
-**Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Apply — 04, krug 1"):** svih devet nalaza je obrađeno: sedam primenjeno, dva niska u „Deferred" · za kriterijum 2 tvrdnja je sužena kako predlaže sam nalaz: automatski deo dokazuje simulaciju i server, a pravog klijenta dokazuju vaši telefoni na javnoj adresi i brojač neslaganja na panelu.
-
-Stanje: `review, krug 2` — kod `fec7dd0`, na GitHub-u. Na javnoj adresi je još `93daa82`.
+Stanje: `closed` — task 04 je zatvoren posle čistog završnog pregleda (krug 2, `confirm`). Kod je u `main`, commit `97ea51e`.
 Od poslednjeg puta:
 
-- Javna adresa (`93daa82`): K-B prošao; provera poklapanja 20 od 20 rundi, i obe kontrole padaju.
-- Ispravljeno posle pregleda:
-  - server je mogao da upiše rundu sa granice sata pre zatvaranja tog sata;
-  - telefon je mogao da obriše sačuvanu rundu kad se odgovor preseče na pola;
-  - dve provere ulaza su falile;
-  - prazan `DISPLAY_KEY=` iz `.env.example` obarao je start.
-- Posle ispravki prolaze 105 testova, sa 15 Gemini-jevih testova otkaza, i lokalna proba gašenja, 24 od 24.
+- Gemini-jeva potvrda: svih devet nalaza iz kruga 1 je zatvoreno, a novih nema.
+- Spajanje u `main` po `CLAUDE.md`: proveru nad `97ea51e` (105 testova, tip-provera, lint, gradnja i proba gašenja, 24 od 24) prošao je baš taj commit, koji je potvrđen u `origin/main`.
+- C1: vaša proba, „utisak je odličan".
+- Lokalno pokretanje bez ijednog podešavanja je provereno (kriterijum 5).
+- Ishodi su u `outcome.md`.
 
-Pitanja (doslovno): nema.
+Predato tasku 06, u bloku na dnu ovog fajla: nova objava `main`, `kill -9` na serveru i čitanje brojača neslaganja.
 
-**Šta radite sada, uporedo:**
+Taskovi 05, 06 i 07 grade na `main` (`97ea51e`).
 
-1. `confirm 04` → Gemini.
-2. **kaludev:** nova objava, istim komandama kao K-B (`git pull` na grani taska, pa `node deploy/deploy.mjs`). Zatim kriterijum 3 na serveru: neko od vas odigra rundu sa telefona, kaludev kuca `ssh SERVER docker exec hakaton-game pkill -KILL -x node`, a runda posle 10 s mora i dalje da bude na stranici za iPad. Izlaz neka upiše sesija taska 06, kao za K-B.
-3. **C1:** vas troje igrate sa telefona na javnoj adresi; svako kaže jednu rečenicu: šta je video i kako se vodi palcem. Posle toga na panelu (`/operator/`) brojač „mismatches" mora da bude 0. Ko stigne, otvori `/check` u Safari-ju na Mac-u; mora da piše „isto".
+Nema akcije za Luku.
 
-Odluke: nema novih.
-
-Posle tvog odgovora: obrada potvrde, upis C1 i provere 3 na serveru, pa zatvaranje i spajanje u `main`.
-Sledeća kapija: `confirm 04` → Gemini, odmah. Uporedo objava i gašenje kod kaludev-a, i C1. Zatim `apply 04` → Claude (Opus), uz rečenice iz C1 i broj sa panela.
+Sledeća kapija: za task 04 nema.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -35,7 +26,7 @@ Sledeća kapija: `confirm 04` → Gemini, odmah. Uporedo objava i gašenje kod k
 # Task: 04-najtanji-put
 
 **Tip:** software
-**Status:** review, krug 2 — `confirm 04` (Gemini); uporedo nova objava, gašenje na serveru i C1
+**Status:** closed — 2026-12-06 06:30, kod u `main`, `97ea51e`
 **Oznaka:** Deep — okidači: ugovor u upotrebi, veliki domet: prvi kod koji sprovodi ugovor, a `contract/`, interfejs simulacije, tabelu događaja i koren repoa nasleđuju taskovi 05 do 08 (oba pass-a) · istovremeni zahtevi i stanje koje preživljava restart: `POST /api/run` drži I1 i I2, kriterijum 3 (oba) · slab oracle, kasni signal, zavisnost od korisnika: C1 je proba sa ljudima, iPhone nemamo (oba) · tajne i bezbednost, u uskom obliku: `EVENT_SECRET`, ključ prikaza, nadimak kao tekst na stranici za iPad (oba). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini; GPT (Astra) za jedan poziv završnog pregleda, ako ga limit dozvoli
 **Autor okvira i plana:** Claude (Fable), 2026-12-06. **Lead od 04:05:** Claude (Opus 5.5); Luka nema više reseta limita, sledeći automatski je u 08:40. **Autor isporuke:** lead (Opus) za kostur, `contract/`, ugovor i `tools/`; nalozi `04-1`, `04-2` i `04-3`: pod-agenti Claude (Opus) iz sesije lead-a, Lukinom odlukom (oko 04:45). Review zato radi Gemini, a GPT završni ako ima poziv. Model svakog izvršioca upisuje se iz primopredaje, da `review` ne radi autor.
@@ -49,7 +40,7 @@ Sledeća kapija: `confirm 04` → Gemini, odmah. Uporedo objava i gašenje kod k
 **Zavisi od:** 01 (arhitektura i ugovor) i 03 (server), oba zatvorena · **Blokira:** izradu u 05, 06 i 07
 **Stanje zavisnosti (04:10):** 01 je zatvoren, ugovor je u `main` (`0b82a61`). 03 nije zatvoren: `review, krug 3`, kod `92b6cfd`; `deploy/` još nije u `main`, pa ga ova grana uzima spajanjem `origin/task/03-server`. Luka je odlučio da 04 ide uporedo.
 **Sesija za slanje:** ne kao celina — sesije po nalozima se ne šalju; lead-ova sesija je rezervni kandidat
-**Next step:** krug 1 pregleda je obrađen (2026-12-06 05:45, `claude-pass.md`, „Apply — 04, krug 1"); kod `fec7dd0`, prepravka materijalna. Uporedo: `confirm 04` → Gemini · nova objava `fec7dd0` i `kill -9` na serveru kod kaludev-a (izlaz upisuje sesija taska 06) · C1 sa tri telefona i brojač neslaganja na panelu. Zatim `apply 04` → Claude (Opus): obrada potvrde, upis C1 i provere 3 na serveru, zatvaranje i spajanje u `main` po `CLAUDE.md`. Rok je 11:15.
+**Next step:** nema — task je zatvoren (2026-12-06 06:30), kod je u `main` (`97ea51e`). Provere na serveru su predate tasku 06, u bloku na dnu ovog fajla. Ishodi su u `outcome.md`.
 
 ### Aktivirani elementi
 
@@ -61,8 +52,8 @@ Sledeća kapija: `confirm 04` → Gemini, odmah. Uporedo objava i gašenje kod k
 | Luka odobrava okvir | Deep, uvek | da — 2026-12-06 03:34, chat uz `continue 04`: „A - prihvatam, uz napomenu iz pitanja 6" (`Relayed human input`) |
 | Plan sa fazama (ugovori, invarijante, testovi, puštanje i vraćanje, checkpoint-i, rizici), pa `challenge 04` → model koji nije pisao plan | događaj: isporuka je softver i ima faze | da — plan 2026-12-06 03:40; `challenge 04` (Gemini) 03:56: devet nalaza, sedam high; svi primenjeni 04:10 |
 | Falsifier u zasebnom pozivu: `falsify 04`. Sme da teče dok lead pravi kostur | okidači: tajne i bezbednost, uski oblik (oba); istovremeni zahtevi (oba) | da — `falsify 04` (Gemini) 03:58: šest scenarija; primenjeni 04:10, dva dela osporena sa razlogom (`claude-pass.md`) |
-| Review, fokus ugovor i invarijante: I1, I2, I3, I8, vlasništvo foldera, i tabela „urađeno · isečeno · još nije urađeno" po odeljku ugovora | okidač: ugovor u upotrebi, veliki domet (oba) | krug 1: 05:30, Gemini, poziv A; obrađen 05:45. Krug 2: `confirm 04` |
-| Review, fokus bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba); tajne i bezbednost (oba) | krug 1: 05:29, Gemini, poziv B; obrađen 05:45. Krug 2: `confirm 04` |
+| Review, fokus ugovor i invarijante: I1, I2, I3, I8, vlasništvo foldera, i tabela „urađeno · isečeno · još nije urađeno" po odeljku ugovora | okidač: ugovor u upotrebi, veliki domet (oba) | da — krug 1: 05:30, Gemini, poziv A, obrađen 05:45; krug 2 (`confirm`) čist, 05:48 |
+| Review, fokus bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba); tajne i bezbednost (oba) | da — krug 1: 05:29, Gemini, poziv B, obrađen 05:45; krug 2 (`confirm`) čist, 05:48 |
 | Kapija puštanja: Luka odobrava prvu objavu pravog koda na javnu adresu, i trenutak od kog taskovi 05, 06 i 07 grade na ovom kodu | okidači: ugovor u upotrebi, istovremeni zahtevi, bezbednost | unapred odobreno, Lukini odgovori 5, 7 i 9: kostur sme na javnu adresu; 05, 06 i 07 kreću kad provere 2 i 3 prođu tamo. Objavu spojenog koda Luka potvrđuje u fazi 2 |
 | Checkpoint-i u pet polja na granicama rizika: kostur u kontejneru i na javnoj adresi · poklapanje simulacije · C1 | okidač: slab oracle, kasni signal (oba) | upisani K-A, K-B, K-C i C1; ishodi čekaju |
 | Rani prototip: vođenje palcem na telefonu, samo klijent, pre spajanja | okidač: kasni signal (Claude; Gemini traži rani prototip sa Lukom) | ne radi se — Lukina odluka, 2026-12-06 03:34, odgovor 6: bez formalnog merenja; nas troje dajemo povratnu reč kad probamo |
@@ -267,7 +258,7 @@ Granica rizika: spoj taskova 03 i 04: alat za objavu, Caddy, Cloudflare.
 Šta mora da važi: `node deploy/deploy.mjs` prihvata kostur; `https://hakaton.autoservisx.rs/healthz` javlja njegov commit; telefon i stranica za iPad dobiju odgovor sa zaglavljem `X-Contract-Version`; `index.html` stiže sa `no-cache`; upis preživi `kill -9` na serveru; postojeći servisi prolaze `check-existing`.
 Oracle / provera: izlaz alata za objavu i tri zahteva spolja.
 Uslov za stop ili rollback: `node deploy/rollback.mjs` vraća probu. Ako objava ne prođe za 30 minuta, lead i kaludev rade samo na tome; nalozi teku dalje.
-Ishod:
+Ishod: PROŠAO — objavio kaludev, posle 05:15; `/healthz` na javnoj adresi vraća `commit` `93daa82` i `contractVersion` 3 (lead proverio spolja, 05:38); `tools/match` na javnoj adresi 20 od 20 (05:40). `kill -9` na serveru: predato tasku 06.
 ```
 
 ```
@@ -285,7 +276,7 @@ Granica rizika: gradimo dubinu na igri koja se loše vodi palcem.
 Šta mora da važi: nas troje je odigralo preko javne adrese, svako na svom telefonu, i svako je rekao šta je video. Formalnog merenja nema.
 Oracle / provera: tri kratke izjave, zapisane ovde.
 Uslov za stop ili rollback: ako vođenje deluje trzavo ili kasni, prvo se gleda opcija (b) iz „Deferred".
-Ishod:
+Ishod: PROŠAO — 2026-12-06 oko 06:15, Luka u chatu: „Probali smo svi da igramo i utisak je odlican". Troje je igralo na javnoj adresi; pojedinačne rečenice nisu zapisane. Vođenje palcem: bez primedbe, pa opcija (b) iz Deferred ostaje zatvorena.
 ```
 
 ---
@@ -303,6 +294,7 @@ Fokus, poziv B — bezbednost i ispravnost podataka: ključ operatera i ključ p
 Provere otkaza: reviewer sme da doda testove otkaza (`server/test/review-*.test.ts`, `client/test/review-*.test.ts`). Ne commit-uje ih; to radi lead.
 Van opsega ovog kruga: provere na javnoj adresi (kriterijum 1, kriterijum 3 na serveru, kriterijum 6) i C1. Teku uporedo, a ishod upisuje lead.
 Prepravka materijalna: da — redosled obrade komande na serveru i pravilo potvrde na telefonu
+Krug 2 (`confirm`, Gemini, 05:48): svih devet nalaza zatvoreno, novih nema. Završni pregled je čist; task se zatvara.
 
 ---
 
@@ -400,3 +392,13 @@ Ista beleška je i na kartici taska 06.
   Kartica je posle mog poslednjeg upisa dobila blok iz taska 02 (Luka, 04:32, po Lukinom nalogu), pa sam pre upisa tražio potvrdu.
 - 2026-12-06 oko 04:45, chat (ova sesija). Doslovno: „potvrdjujem za task 02; pitanje 1 sve kod mene; a za 3, ako je samo jedna linija, ispravi je odmah, ako ne postoji sansa za regresiju i ne dira nista drugo"
 - 2026-12-06 oko 05:38, chat (ova sesija), uz kapiju `apply 04`. Doslovno: „gemini review-i su gotovi; kaludev k-b bi trebalo da je gotovo; apply 04". K-B je proveren spolja: `/healthz` na javnoj adresi vraća `commit` `93daa82` i `contractVersion` 3.
+- 2026-12-06 oko 06:15, chat (ova sesija), uz kapiju `apply 04`. Doslovno: „sta je brojac mismatches i sta radi check? Probali smo svi da igramo i utisak je odlican; gemini je gotov; apply 04; za korak 2 (kaludev deo), napisi to na dnu taska 04, da moze lead taska 06 da nastavi"
+
+---
+
+**Za lead-a taska 06: nova objava i provere na serveru (iz taska 04).** Upisao lead taska 04, 2026-12-06 06:30, po Lukinom nalogu iz chata: „za korak 2 (kaludev deo), napisi to na dnu taska 04, da moze lead taska 06 da nastavi". Task 04 je zatvoren; ovo su provere na serveru koje u njemu nisu urađene. Ishod upisuje lead taska 06 na svoju karticu; kartica taska 04 se više ne menja.
+
+1. **Nova objava.** Kod taska 04 je u `main`, `97ea51e`; na javnoj adresi je još `93daa82`, sa grane taska. Ispravke posle pregleda (zatvaranje sata, potvrda na telefonu, provere ulaza, prazan `DISPLAY_KEY`) tamo još nisu. Na laptopu: `git fetch`, `git switch main`, `git pull`, pa `node deploy/deploy.mjs`. Od sada se objavljuje `main` (dopuna grafa R7). Provera: `curl -s https://hakaton.autoservisx.rs/healthz` vraća `"commit": "97ea51e"`, ili noviji commit iz `main`.
+2. **Kriterijum 3 na serveru.** Neko odigra rundu sa telefona na javnoj adresi. Zatim `ssh SERVER docker exec hakaton-game pkill -KILL -x node`; ne `docker kill`, po `deploy/README.md`. Posle 10 s `/healthz` odgovara sa malim `startedSecAgo`, a runda je i dalje na stranici za iPad.
+3. **Brojač neslaganja.** Panel `/operator/`, sa ključem operatera iz `/srv/hakaton/.env`, pokazuje `mismatches`: koliko je rundi server ponovio i dobio drugu visinu ili drugi otisak nego telefon. Posle rundi sa telefona očekuje se 0. Ako nije 0, snimač poteza ili petlja na telefonu ne rade isto što i server; to je greška igre i ide tasku 05, sa brojem i vremenom.
+4. **Po želji:** `node tools/match.mjs --base https://hakaton.autoservisx.rs` posle objave. Tabela tog sata dobija 24 probne runde sa imenima `match-…`.
