@@ -246,3 +246,25 @@ RECOMMEND_READY 10
 - da li Google prihvata PKCE za ovaj tip klijenta (K3);
 - „In production" bez verifikacije (K2, nivo 5);
 - vlasništvo adrese koja nije Gmail ni Workspace: nije rešeno. Rizik je prihvaćen u planu i vezan je za `sub` i `email_verified`.
+
+## Continue — 10: obrada `challenge 10` (GPT Sol, falsifier u istom pozivu)
+
+*Claude (Opus 5.5), lead, 2026-12-06 10:09. Odgovori člana su u `task.md`, `Relayed human input`, oko 10:05.*
+
+1. **High, N3 — primenjeno, uz izuzetak koji je član odobrio.** `Bearer OPERATOR_KEY` i dalje važi samo na `GET /api/op/state` i `GET /api/op/export`. Na `state` je to mašinski pogled: bez `me`, `tabletLinks` i `tabletUrl` (`null`). `export` je pun, kao u v4. Član je odobrio taj izuzetak od kriterijuma 5, oko 10:05: „Da, samo čitanje". `closeHours` pri čitanju i dalje upisuje `hour_final` posle granice sata, kao u v4 sa istim ključem; to nije novo ovlašćenje. Testovi proveravaju sadržaj odgovora po vrsti pristupa, a ne samo status.
+2. **High, N1 — primenjeno.** U v5 tablet prima samo ključ aktivnog reda iz `tablet_links`. `DISPLAY_KEY` iz `.env` i stari ključ „v1" u v5 ne važe. Svež `DISPLAY_KEY` se upisuje u `.env` **pre** objave v5, pa i automatski povratak alata za objavu i ručni `rollback` dižu v4 sa novim ključem. K4 pokriva oba povratka, isti volumen i pravi događaj iz igre upisan u v5. Tablet test proverava DOM kad 401 stigne posle uspešnog čitanja.
+3. **High, vlasništvo adrese — primenjeno, uz odluku člana** („Samo Gmail i Workspace", oko 10:05). Prolazi samo identitet za koji je Google autoritativan: imejl na `@gmail.com`, ili `hd` prisutan i jednak domenu imejla, uz `email_verified === true`. To važi i za `OWNER_EMAIL`. Provera dozvole, prvo vezivanje `sub` i izdavanje prijave idu u jednoj SQLite transakciji, posle odgovora Google-a. Tri nova testa: spoljna adresa bez `hd`; dva različita `sub` za isti nevezan imejl; brisanje admina dok je prijava u toku. Izvor: developers.google.com/identity/gsi/web/guides/verify-google-id-token (nivo A, GPT-ov navod; slaže se sa onim što pamtim, a moja provera tu stranicu nije čitala).
+4. **High, N2 — primenjeno.** Vlasnik se upisuje jednom, pri prvoj inicijalizaciji: red u tabeli `meta` (`owner_email`) i oznaka `owner` u `admins`, u jednoj transakciji. Na kasnijim startovima `OWNER_EMAIL` mora da bude isti. Ako nije, server ne startuje, uz grešku „OWNER_EMAIL does not match the stored owner", i ništa se ne prepisuje; postupak (vrati vrednost) ide u `deploy/README.md`. Testovi: restart sa promenjenim `OWNER_EMAIL` ne pravi admina i ne startuje; običan restart čuva vlasnika i njegovu prijavu.
+5. **High, alati — primenjeno.**
+   - `tools/kill.mjs` uzima očekivanu verziju ugovora iz `contract/`.
+   - `tools/rollback.mjs` za stranu v5 koristi razvojnu prijavu (`/api/op/dev-login`, kolačić).
+   - `tools/load.mjs` model B uzima ključ prikaza preko razvojne prijave, a ne preko mašinskog ključa.
+   - `tools/revive` na javnoj adresi preskače `PUT /api/op/settings` i kaže da se oživljavanje uključuje iz panela.
+
+   U primopredaji ide spisak alata koji su stvarno pokrenuti nad v5.
+6. **Medium, prijave na čekanju — primenjeno, osim granice po adresi.** Istekli redovi se brišu pre brojanja; rok se proverava pri povratku; `state` se troši atomarno (`DELETE … WHERE state = ?`, uspeh samo ako je obrisan tačno jedan red). Testovi sa kontrolisanim satom: posle isteka kvote prijava ponovo radi; od dva istovremena povratka samo jedan troši zapis. *Osporeno: granica po adresi.* Server za sve klijente vidi adresu Caddy-ja (u `server/src` nema `trustProxy`), pa bi granica po adresi bila ista globalna granica. Ostaje globalna granica od 100, posle čišćenja isteklih. U K3 se greška lošeg podešavanja Google klijenta (`invalid_client`, `redirect_uri_mismatch`) razlikuje od odbijenog PKCE-a (`invalid_grant` uz `code_verifier`).
+7. **Medium, Caddy i dnevnik — primenjeno.** K1 se proširuje: na javnu adresu ide `GET /api/op/callback?code=K1PROBE&state=K1PROBE`, pa se ta vrednost traži u dnevniku Caddy-ja i u `docker logs hakaton-game`. `op_login` dobija `Secure` na https, kao i `op_session`. `Cache-Control: no-store` već nosi svaki odgovor pod `/api` (ugovor, odeljak 1); test to proverava i za 302 sa prijave i povratka.
+
+**Falsifier.** Sva četiri reda pokrivaju nalazi 2, 3, 4 i 6 i njihovi testovi, plus K1, K3 i K4. Kopije baze sa ličnim podacima su prihvaćen rizik iz plana. Na serveru su u `/srv/hakaton/backups/`, pod root-om, a na laptopu kod kaludev-a.
+
+**Neslaganja N1–N3 su zatvorena:** N1 i N2 je GPT prihvatio uz izmene, koje su gore primenjene; N3 je odlučio član.
