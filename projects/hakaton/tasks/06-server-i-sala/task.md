@@ -1,38 +1,56 @@
-## Za Luku — 2026-12-06 06:15 (task vodi kaludev)
+## Za Luku — 2026-12-06 07:15 (task vodi kaludev)
 
-**Do roka: 5 h (11:15).** Sve što ne zavisi od drugih je urađeno i lokalno izmereno. Dalje me drže tri stvari, i nijednu ne mogu sam.
+**Do roka: 4 h (11:15).** Manje od tri sata ostaje od 08:15. Odluka E je potvrđena: objava odmah, prvo `main`, pa grana taska 06.
 
-**Treba od tebe, ovim redom:**
+**Uradi sada, na laptopu, u folderu sa kodom.** Folder je čist i sve je poslato. `SERVER` je ssh adresa iz `deploy/local.env`, red `HAKATON_SSH`. Vrednosti iz `.env` ne lepi nigde.
 
-1. **Pošalji Codex-u (Sol): `DIRECT nalog 06-1`**, u istom folderu. To je nezavisna provera izvoza i testovi istovremenih zahteva (P2), koje po arhitekturi ne sme da piše autor servera. Bez toga nema ni pregleda.
-2. **Kapija puštanja, odluka E: kada prva objava taska 06 na javnu adresu?** Objava taska 06 menja verziju taska 04 na istoj adresi, a task 04 tamo tek treba da objavi svoje ispravke (`fec7dd0`) i uradi proveru gašenja i probu tima. Preporuka: **posle taska 04**. Kad Luka javi da je task 04 gotov na javnoj adresi, objavljuješ ti, istom komandom kao K-B, sa grane `task/06-server-i-sala`. Odgovor: `objava: posle 04`, ili `objava: sada`.
-3. **Prenesi Luki (task 05)** da je strana sale na telefonu gotova i da je igra treba pozvati. To je pitanje 21 niže. Dok to ne uradi, oživljavanje i upis na štandu ostaju ugašeni i kad ih operater uključi.
+**A. Objava `main` i provere koje je predao task 04**
 
-Stanje: `izrada, faze 1, 2a i 2b napisane` — grana `task/06-server-i-sala`, `f640107`, spojena sa pregledom taska 04. Testovi: server 103, telefon 42, svi prolaze; `tsc` čist.
-Od poslednjeg puta: Proba vraćanja verzije je našla rupu u podešavanjima; ispravljeno i ponovljeno, prolazi. · **Upis na štandu je napravljen ranije nego što plan kaže,** jer oživljavanje do kraja čeka task 05: kod od tri cifre na iPad-u, putanja, ekran sa tastaturom na telefonu, upisana runda ulazi na tabelu. Lako se vraća, i ostaje ugašen dok ga igra ne pozove. · Pet namerno pokvarenih pravila obaralo je baš svoje testove.
+```
+git switch main
+git pull
+node deploy/deploy.mjs
+curl -s https://hakaton.autoservisx.rs/healthz
+```
 
-**Izmereno lokalno, na MacBook-u, bez kontejnera (Docker ovde nema), simulacija golog skakača:**
+`/healthz` treba da vrati `"commit":"97ea51e"`. Zatim:
 
-- Kriterijum 1, `tools/crash.mjs`: 200 rundi; pet `kill -9` dok je zahtev bio u letu, i jedan kontrolisani pad tačno posle upisa runde. 200 od 200 potvrđeno, nijedna ne fali, nijedna nije dvaput. Ponovljeno posle spajanja sa taskom 04: isto.
-- Kriterijum 3, `tools/load.mjs`: model A (30 igrača, runda na 5 s, 60 s): 95% ispod 4,3 ms na serveru, 8 ms u skripti; prag je 300 ms. Model B, skraćen (100 igrača, položaj na 2 s, iPad čita): 95% ispod 3,8 ms, bez greške. Svih 660 potvrda je u izvozu tačno jednom.
-- Kriterijum 6, `tools/offline.mjs`: 10 od 10 u Chromium-u i WebKit-u; kontrola bez service worker-a pada.
-- Proba vraćanja, `tools/rollback.mjs`: `93daa82` → task 06 → `93daa82`, iste runde, tabela i podešavanja.
-- **Ne pokazuje:** kontejner sa ograničenjima sa servera · simulaciju iz taska 05 · Safari na telefonu · javnu adresu.
+1. Odigraj jednu rundu sa telefona na `https://hakaton.autoservisx.rs`.
+2. `ssh SERVER docker exec hakaton-game pkill -KILL -x node`. Ne `docker kill`.
+3. Posle 10 s ponovo `curl -s https://hakaton.autoservisx.rs/healthz`. `startedSecAgo` treba da bude mali.
+4. Otvori `/operator/` sa ključem operatera iz `/srv/hakaton/.env`. Runda je i dalje na stranici za iPad (link je na panelu), a `mismatches` je 0.
 
-**Šta još ne radi:** oživljavanje do kraja (potez „nastavi" iz taska 05, i poziv iz igre) · P2 i nezavisna provera (nalog 06-1) · pregled (`review 06`, posle naloga) · proba na dva telefona (K-2, posle objave).
+**B. Objava grane taska 06**
+
+```
+git switch task/06-server-i-sala
+git pull
+node deploy/deploy.mjs
+curl -s https://hakaton.autoservisx.rs/healthz
+```
+
+`/healthz` treba da vrati `"commit":"7a310fd"`. Nalepi mi izlaz `deploy.mjs` i oba `curl`-a, i šta si video u tačkama 1 do 4.
+
+**I dalje važi:** pošalji Codex-u (Sol) `DIRECT nalog 06-1`, kad folder bude na grani taska 06 i kad objava B prođe. Sol i ja radimo u istom folderu, pa ne za vreme objave.
+
+**Upisano tvoje (07:05 i 07:08):** odluka E, objava odmah · stavka 3 umesto u task 04 ide u task 05 · „potvrdjujem".
+
+**Odlučio lead (lako se vraća):** server prima potez POWER (moć Air iz taska 05) u rundi i u regrutovoj rundi · zamrznuta runda se vraća sa svojim paketom · objavljuje se grana taska 06, iako task 04 kaže „od sada `main`": grana sadrži ceo `main`, a izvoz za C2 taska 05 i proba na dva telefona traže task 06 na serveru pre njegovog zatvaranja. Isto je upisano tasku 05.
+
+Stanje: `izrada, sledi objava` — grana `task/06-server-i-sala`, `7a310fd`, spojena sa `main` (`97ea51e`). Testovi: server 103, telefon 42, svi prolaze.
+Od poslednjeg puta: Task 04 je zatvoren u 06:30 i predao je tasku 06 objavu i provere na serveru (tačka A). · Task 05 je tražio POWER, paket i izvoz; prva dva su urađena, a izvoz stiže objavom B. Odgovor je na dnu `05-igra/task.md`. · Proba vraćanja na `93daa82` važi i za `97ea51e`, jer obe verzije čitaju podešavanja iz tela događaja. Nije ponovljena.
+
+**Šta još ne radi:** oživljavanje do kraja (task 05: potez CONTINUE i poziv iz igre) · P2 i nezavisna provera (nalog 06-1) · pregled · proba na dva telefona (K-2, posle objave B i poteza CONTINUE).
 
 Pitanja (doslovno):
 
-17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: još čeka Luku.*
-20. [Claude] Za Luku: Cloudflare za `hakaton.autoservisx.rs` je na „automatic" i proxied, bez posebnog pravila Full (strict) koje traži `deploy/README.md`. Da li je to dovoljno? Preporuka: da se pravilo doda, jer bez njega Cloudflare možda ne proverava sertifikat servera; kaludev to radi za minut. Odgovor treba lead-u taska 04.
-21. [Claude] Za Luku, kao lead-a taska 05: igra treba da pozove četiri funkcije iz `client/src/hall/index.ts`, opisane u samom fajlu: `onFall` pri prvom padu u rundi (ekran pada i QR; na „continue" igra dodaje potez `[fellAtStep, 3, 0]` i šalje rundu sa `permit` i istim `runId`) · `frozenRun` pri otvaranju stranice (vraćanje runde kroz `sim.restore`) · `recruitMission` pri otvaranju sa `?r=` (regrut igra 900 koraka, pa `report`) · `offerBank` posle potvrđene runde sa `why: "needs_bank"`. Uz to `reportPosition(height)` iz `client/src/net/`, svaki kadar; sama šalje na 2 s. Preporuka: nalog 05-3 (ekrani) ih poziva, a ja odmah posle toga uključujem oživljavanje i upis i ponavljam probu vraćanja.
+17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: task 04 je zatvoren; ako Luka kaže „da", rečenicu menjam ja, u ovom tasku.*
+20. [Claude] Za Luku: Cloudflare za `hakaton.autoservisx.rs` je na „automatic" i proxied, bez posebnog pravila Full (strict) koje traži `deploy/README.md`. Da li je to dovoljno? Preporuka: da se pravilo doda, jer bez njega Cloudflare možda ne proverava sertifikat servera; kaludev to radi za minut. Odgovor treba lead-u taska 04. *Lead: task 04 je zatvoren; odgovor sada ide ovde.*
 
-Odluke:
+Odluke: nema novih.
 
-- **E. Prva objava taska 06** — vidi tačku 2 gore. Preporuka: posle taska 04.
-
-Posle tvog odgovora: kad Sol završi nalog 06-1, commit-ujem njegove fajlove i pokrećem njegovu proveru nad izvozom; zatim `review 06` (faza 1 i 2) ide Sol-u. Kad igra pozove ekrane sale: uključujem oživljavanje i upis, pa K-2 na dva telefona posle objave.
-Sledeća kapija: `DIRECT nalog 06-1` → Codex (Sol), odmah. Zatim `continue 06` → Claude (Opus, ova sesija), sa odgovorom na E i kad Sol završi.
+Posle tvog odgovora: upisujem ishod objava i provera, pa sa Sol-om nalog 06-1 i `review 06`.
+Sledeća kapija: `continue 06` → Claude (Opus, ova sesija), sa izlazima objava A i B.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -41,7 +59,7 @@ Sledeća kapija: `DIRECT nalog 06-1` → Codex (Sol), odmah. Zatim `continue 06`
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** izrada, faze 1, 2a i 2b napisane — čeka nalog 06-1 (Sol), odluku o objavi (E) i pozive iz igre (task 05)
+**Status:** izrada, sledi objava — `main` pa grana taska 06 (odluka E); zatim nalog 06-1 i pregled
 **Oznaka:** Deep — okidači: istovremeni zahtevi i stanje koje preživljava restart: I1, I2 i I9, kriterijumi 1, 3, 5 i 7 (oba pass-a) · ugovor u upotrebi, veliki domet: `server/` troše taskovi 05 i 07, a ovaj task prvi izvršava četiri nepotvrđene ispravke iz `Deferred` taska 01 (oba) · slab oracle i kasni signal: kriterijumi 6 i 7 su ručna proba, iPhone-a nema (oba) · tajne i bezbednost: ključ operatera, ključ prikaza, `EVENT_SECRET` (Gemini u punoj meri; Claude ga zove slabim i pita, odluka B) · sveže spoljno znanje: `node:sqlite` u Node-u 24, service worker u Safari-ju (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Opus 5.5) od 2026-12-06 oko 05:25, kad je kaludev u istoj sesiji prebacio model; ranije Claude (Fable 5.2), od `reveal 06` · **Reviewer:** GPT (Sol). Lukina reč od 03:00 je Opus i Sol.
 **Autor okvira:** Claude (Fable 5.2) — sealed pass na Lukinom računaru, `reveal 06` na kaludev-ovom, 2026-12-06 03:40. **Autor plana:** Claude (Fable 5.2), 2026-12-06 04:10; `challenge 06` zato radi GPT (Sol). **Autor isporuke:** Claude (Fable 5.2) za rani deo, od 2026-12-06 04:45; `tools/verify` i testove P2 piše Sol, pa `review 06` za njih ne radi Sol sam nad svojim kodom.
