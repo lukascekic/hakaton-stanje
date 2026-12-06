@@ -1,29 +1,28 @@
-## Za Luku — 2026-12-06 02:40 (task vodi kaludev)
+## Za Luku — 2026-12-06 02:50 (task vodi kaludev)
 
-**Do roka: 9 h 20 min.** K1 je prošao u svemu osim jednog merenja: preko mobilnih podataka još nije mereno. `https://hakaton.autoservisx.rs` može da se da tasku 04. Kraj taska oko 04:15 (procena).
+**Do roka: 9 h 10 min.** Faza 2 je napisana i lokalno proverena. Sledi proba na serveru (K2 i K3), oko 20 minuta tvog kucanja; zatim review kod GPT-a. Kraj taska oko 04:15 (procena).
 
-Odlučio lead (lako se vraća; razlozi u dnevniku izrade): adresa ide tasku 04 odmah, a merenje preko mobilnih podataka ostaje otvorena stavka na ovoj kartici · zamenjeni žeton je upisan kao SHA-256 u `deploy/revoked.sha256`, pa ga pretraga prijavljuje, ali na njemu ne pada.
+Odlučio lead (lako se vraća; razlozi u dnevniku izrade): **task 03 od sada ima svoj folder na tvom laptopu, `~/WebstormProjects/hakaton-03-server`**, jer je glavni folder usred probe prebačen na drugu granu · alati se podešavaju u `deploy/deploy.config.json`, pa task 04 menja tri reda kad stigne prava igra · vežbe pada imaju svoje oznake image-a i ne diraju pravu verziju.
 
-Stanje: `izrada, faza 2` — faza 1 je gotova. Kill test: pet od pet ispod 5 s (najgori 1475 ms), broj 234543 upisan sa telefona je ostao. Žeton je zamenjen; stari vraća 401. Tvoji servisi prolaze sve tri provere. Lead piše fazu 2 u repou; server se ne dira do K2.
-Od poslednjeg puta: Stigao izlaz kill testa. · Lead proverio spolja zamenu žetona i postojeće servise. · Pretraga tajni: kod, stanje i zapis sesije bez živih nalaza; zamenjeni žeton stoji na četiri mesta u zapisu sesije.
+Stanje: `izrada, faza 2` — u repou su objava, vraćanje, stanje, kopije, proba vraćanja kopije i README; commit `4dfbf65`. Proba na suvo: 18 od 18. Na serveru još radi verzija iz faze 1 (`c4d260b`); broj 234543 je tu.
+Od poslednjeg puta: Napisana faza 2. · Kopija SQLite baze proverena lokalno dok drugi proces upisuje: ispravna, 10113 redova. · Merenje preko mobilnih podataka i dalje fali.
 
 Pitanja (doslovno):
 
-1. [Claude] Telefon, mobilni podaci: otvori adresu sa žetonom, „Measure 50 pings" sa oznakom `mobilni`, i pošalji red sa rezultatom. Bez toga kriterijumi 1 i 6 nisu zatvoreni.
-2. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Proba sa 200 zahteva je prošla, pa ovo ne blokira; samo pročitaj i javi.
-3. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije.
-4. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
-
-Na 3 i 4 možeš reći „po preporuci". Dok ne odgovoriš, faza 2 koristi preporučene vrednosti.
+1. [Claude] Otkucaj korake iz odeljka „K2 i K3, koraci" niže, u folderu `~/WebstormProjects/hakaton-03-server`, i nalepi izlaze uz `continue 03`. Tokom vežbe sa pokvarenom verzijom igra je oko minut nedostupna; tvoj sajt nije.
+2. [Claude] Telefon, mobilni podaci: otvori adresu sa žetonom, „Measure 50 pings" sa oznakom `mobilni`, i pošalji red sa rezultatom. Bez toga kriterijumi 1 i 6 nisu zatvoreni.
+3. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Ne blokira; samo pročitaj i javi.
+4. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije. Dok ne odgovoriš, važi preporuka.
+5. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
 
 Odluke:
 
-- **D** (odlučuje Luka): javi mu da adresa radi i da je K1 prošao osim merenja preko mobilnih podataka. Preporuka: task 04 kreće sada.
-- **Dok igra radi, ne objavljuj AutoServisX.** U `/root/AutoServisX` fajl `infra/Caddyfile` ima naš blok i `git status` ga prikazuje kao izmenjen.
+- **D** (odlučuje Luka): javi mu da adresa radi i da task 04 može da krene. Za njega je i ovo: ugovor ima `GET /healthz` bez verzije izrade. Predlog: polje sa git SHA iz promenljive `APP_VERSION`, da se spolja vidi šta je objavljeno. Bez njega objava verziju proverava samo na serveru.
+- **Dok igra radi, ne objavljuj AutoServisX.**
 - **Luka traži od tebe** jednu rečenicu potvrde da po ugovoru možeš da radiš svoj deo (kartica taska 01, kriterijum 6).
 
-Posle tvog odgovora: upisujem merenje. Kad faza 2 bude gotova u repou, dobijaš korake za K2 (objava i vraćanje) i K3 (kopije).
-Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), kad lead javi da je faza 2 spremna za probu na serveru; red sa merenjem možeš poslati i ranije.
+Posle tvog odgovora: upisujem K2 i K3 i stajem za `review 03` → GPT (Sol).
+Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazima koraka K2 i K3.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -44,7 +43,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), kad lead javi da 
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** lead piše fazu 2 u repou (objava, vraćanje, stanje, kopije, README) i javlja kad je spremna; zatim kaludev kuca korake K2 i K3, i `continue 03` → Claude (Fable). Otvoreno kod kaludev-a: merenje preko mobilnih podataka.
+**Next step:** kaludev kuca korake K2 i K3 u folderu `~/WebstormProjects/hakaton-03-server` i šalje izlaze, uz merenje preko mobilnih podataka; zatim `continue 03` → Claude (Fable): ishodi K2 i K3, pa `review 03` → GPT (Sol).
 
 ### Aktivirani elementi
 
@@ -357,6 +356,17 @@ kill test: pass, 5 of 5 under 5000 ms, number 234543 intact
 - **Pretraga tajni** (lead, 02:35): kod (29 fajlova, 17 commit-a), stanje (126 fajlova, 122 commit-a) i zapis sesije (6 fajlova): bez živih nalaza. Zamenjeni žeton stoji na četiri mesta u zapisu sesije: jednom kako ga je nalepio kaludev, tri puta u komandama kojima je lead proveravao da li još važi. Te tri su leadova greška u postupku: provera je mogla da ide bez ponavljanja vrednosti u komandi. Kriterijum 5, deo o zapisu sesije: mrtva vrednost ostaje u zapisu. Reviewer ocenjuje da li je to dovoljno.
 - Pretraga je usput dobila: obrazac za zaglavlje ili polje sa žetonom; heš po vrednosti, tako da jedan red u `revoked.sha256` pokriva sve oblike iste vrednosti; reči `value` i `vrednost` kao oznake mesta, jer je rečenica iz ovog dnevnika davala lažan nalaz.
 
+**2026-12-06 02:50 · faza 2 u repou · commit koda `4dfbf65`**
+
+- Urađeno: `deploy/deploy.mjs`, `rollback.mjs`, `status.mjs`, `release.mjs` (zajednički koraci), `remote.sh` (deo koji radi na serveru), `backup/backup.js` i pomoćni kontejner u `compose.yml`, `pull-backup.mjs`, `restore-test.mjs`, `deploy.config.json`, `README.md` (71 red), `test/dry-run.sh` sa zamenom za Docker.
+- Kako radi objava: zaključavanje na serveru (`mkdir`, pa je druga objava odbijena) · provera rezerve · kopija podataka na laptop · gradnja iz `git archive` · `compose up` · tri provere (na serveru radi baš taj image; javna adresa je spremna i javlja tu verziju; postojeći servisi) · tek tada upis u `current`. Svaki pad vraća verziju iz `current` i proverava je isto. Ako ni to ne prođe, staje, ispisuje viđeno i očekivano, i ostavlja zaključavanje.
+- Provereno lokalno (nivo 1 za logiku alata, ne za server), `sh deploy/test/dry-run.sh`, 18 od 18: prva i druga objava · podatak preživljava objavu · verzija koja pada pri pokretanju se odbija i prethodna se vraća · verzija sa dobrim SHA uz pad provere postojećih servisa se odbija · druga objava u isto vreme staje · vraćanje čija provera padne ostavlja tekuću verziju · vraćanje bez gradnje · podatak preživljava vraćanje · rezerva diska · stanje. Provera postojećih servisa u probi je prava i čita prave adrese.
+- Kopije, provereno lokalno: SQLite baza u WAL režimu dok drugi proces upisuje 20 redova na 5 ms; tri kopije zaredom; poslednja ima `integrity ok` i 10113 redova bez rupe, a živa baza je stigla do 10940. Čuva se zadati broj kopija. Kad folder kopija nije upisiv, greška se ispisuje i ranije kopije ostaju.
+- Nije provereno, i tako ostaje do pravog stack-a: kopija SQLite-a na samom serveru (proba ima samo fajl sa brojem) · pun disk pri kopiranju · stari image nad podacima koje je pisala nova verzija (proba ima jedan format). Prva dva su predlog za provere otkaza u `review 03`; treće ide tasku 06.
+- Odstupanje od ugovora taska 01, za Luku: ugovor ima `GET /healthz` bez verzije izrade i bez oznake instance. Alati zato čitaju putanju i ime polja iz `deploy.config.json`; bez polja sa verzijom, verzija se potvrđuje samo na serveru, po oznaci image-a.
+- **Grana se promenila pod probom.** U 02:39:32 je u folderu `hakaton-jetbrains-2026` izabrana grana `task/01-arhitektura` (reflog), dok je proba na suvo radila. Fajlovi taska 03 su nestali iz radnog foldera, proba je pala, a umesto zamene se javio pravi `docker`, koji bez pokrenutog servisa ne radi ništa. Ništa nije izgubljeno: sve je bilo commit-ovano i poslato. Po pravilu repoa (drugi task u isto vreme ide u worktree) task 03 sada ima svoj folder: `/Users/lukam/WebstormProjects/hakaton-03-server`. Tamo su prepisani `deploy/local.env` i polazno stanje postojećih servisa. Proba je ponovljena tamo: 18 od 18.
+- Greške lead-a uhvaćene probom, pre servera: promenljiva za vežbu je u skripti probe ostala uključena posle poziva funkcije · `up` u `remote.sh` je vraćao izlazni kod komande `tail`, a ne `docker compose`. Obe ispravljene.
+
 ---
 
 ## Checkpoints
@@ -576,6 +586,39 @@ Brojevi kašnjenja (kriterijum 6), do sada:
 
 Oporavak posle `kill -9` (kriterijum 2), kroz HTTPS: 1475, 530, 619, 693, 651 ms; granica 5000 ms.
 
+**K2 i K3, koraci.** Sve na laptopu, u folderu task-a 03. Svaka komanda jednom traži lozinku ključa; `ssh-add ~/.ssh/id_ed25519_second` pre početka to skraćuje na jednom.
+
+```bash
+cd ~/WebstormProjects/hakaton-03-server
+node deploy/status.mjs                       # 1
+node deploy/deploy.mjs                       # 2
+node deploy/deploy.mjs --drill-broken        # 3
+node deploy/deploy.mjs --drill-existing      # 4
+node deploy/rollback.mjs                     # 5
+node deploy/deploy.mjs                       # 6
+```
+
+Šta treba da vidiš: (1) `container: hakaton-game:c4d260b running` · (2) `DEPLOYED <sha>. Previous: c4d260b` · (3) `NOT ACCEPTED`, pa `Restored and verified: <sha>`; igra je oko minut nedostupna · (4) `NOT ACCEPTED: <sha>-drill failed existing`, pa `Restored and verified: <sha>` · (5) `ROLLED BACK to c4d260b` · (6) `DEPLOYED <sha>`. Ako neka komanda stane sa „the lock stays held", ne ponavljaj je; nalepi izlaz.
+
+Dve objave u isto vreme, na serveru pa na laptopu:
+
+```bash
+# server
+HAKATON_DIR=/srv/hakaton sh /srv/hakaton/remote.sh lock 'vezba, kaludev'
+# laptop: mora da stane sa "another deploy or rollback holds the lock"
+node deploy/deploy.mjs --drill-existing
+# server
+HAKATON_DIR=/srv/hakaton sh /srv/hakaton/remote.sh unlock
+```
+
+K3, najranije šest minuta posle koraka 2, da postoje dve kopije:
+
+```bash
+node deploy/status.mjs          # backups: 2 kept ili više; backup: running healthy
+node deploy/restore-test.mjs    # number.json sa brojem 234543; restore test: pass
+node deploy/pull-backup.mjs     # pulled and readable
+```
+
 ```
 K2 — slanje i vraćanje verzije na pravom stack-u
 Granica rizika: `deploy.sh` postaje komanda kojom se objavljuje `main`.
@@ -676,3 +719,7 @@ Uz izlaze koraka (c), (d), (e) (u dnevniku izrade; adresa sa žetonom je izostav
 **2026-12-06 02:30 · chat u sesiji Claude Code (Air), bez reči kapije · kaludev**
 
 Izlaz komande `node ./deploy/kill-test.mjs`, bez drugog teksta; doslovno u dnevniku izrade. Pre toga dva kratka pitanja o koracima (koji broj se upisuje; tačka viška u komandi), na koja je lead odgovorio u chatu. Lead ovo čita kao nastavak kapije `continue 03`.
+
+**2026-12-06 02:39 · radnja u repou, ne u chatu · kaludev ili druga sesija na njegovom laptopu**
+
+U folderu `hakaton-jetbrains-2026` izabrana je grana `task/01-arhitektura` (reflog, 02:39:32). Lead nije pitao ko je to uradio; posledica i odgovor su u dnevniku izrade.
