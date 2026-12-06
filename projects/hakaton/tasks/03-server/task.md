@@ -1,30 +1,28 @@
-## Za Luku — 2026-12-06 02:55 (task vodi kaludev)
+## Za Luku — 2026-12-06 03:02 (task vodi kaludev)
 
-**Do roka: 9 h 10 min.** Faza 2 je napisana i lokalno proverena. Sledi proba na serveru (K2 i K3), oko 20 minuta tvog kucanja; zatim review kod GPT-a. Kraj taska oko 04:15 (procena).
+**Do roka: 9 h.** Izrada je gotova i ide na review kod GPT-a. Objava i vraćanje verzije rade na serveru, sa obe vežbe pada. Kraj taska oko 04:00 ako review prođe čisto (procena).
 
-Odlučio kaludev (02:52): task 03 radi u glavnom folderu `hakaton-jetbrains-2026`, na grani `task/03-server`; poseban folder je uklonjen.
-
-Odlučio lead (lako se vraća; razlozi u dnevniku izrade): alati se podešavaju u `deploy/deploy.config.json`, pa task 04 menja tri reda kad stigne prava igra · vežbe pada imaju svoje oznake image-a i ne diraju pravu verziju.
-
-Stanje: `izrada, faza 2` — u repou su objava, vraćanje, stanje, kopije, proba vraćanja kopije i README; commit `4dfbf65`. Proba na suvo: 18 od 18. Na serveru još radi verzija iz faze 1 (`c4d260b`); broj 234543 je tu.
-Od poslednjeg puta: Napisana faza 2. · Kopija SQLite baze proverena lokalno dok drugi proces upisuje: ispravna, 10113 redova. · Merenje preko mobilnih podataka i dalje fali.
+Stanje: `review, krug 1` — na serveru radi `4dfbf65`, isti commit koji se pregleda. Broj 234543 je preživeo pet zamena verzije. Tvoji servisi prolaze sve tri provere (03:00).
+Od poslednjeg puta: K2 prošao na serveru: objava, pokvarena verzija se sama vratila, verzija sa padom provere tvog sajta se sama vratila, vraćanje, ponovna objava. · K3 delom: kopija postoji, čita se na serveru i na laptopu; druga kopija zaredom još nije viđena. · Upisan je odeljak „Review" sa dva poziva.
 
 Pitanja (doslovno):
 
-1. [Claude] Otkucaj korake iz odeljka „K2 i K3, koraci" niže, u folderu `hakaton-jetbrains-2026` na grani `task/03-server`, i nalepi izlaze uz `continue 03`. Dok to traje, ne menjaj granu u tom folderu. Tokom vežbe sa pokvarenom verzijom igra je oko minut nedostupna; tvoj sajt nije.
-2. [Claude] Telefon, mobilni podaci: otvori adresu sa žetonom, „Measure 50 pings" sa oznakom `mobilni`, i pošalji red sa rezultatom. Bez toga kriterijumi 1 i 6 nisu zatvoreni.
+1. [Claude] Telefon, mobilni podaci: otvori adresu sa žetonom, „Measure 50 pings" sa oznakom `mobilni`, i pošalji red sa rezultatom. Bez toga kriterijumi 1 i 6 nisu ispunjeni i task se ne zatvara.
+2. [Claude] Pet kratkih komandi iz odeljka „Pre zatvaranja" niže, i nalepi izlaze: druga kopija, vremena pokretanja tvojih kontejnera, dnevnik, i vežba dve objave u isto vreme.
 3. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Ne blokira; samo pročitaj i javi.
-4. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije. Dok ne odgovoriš, važi preporuka.
+4. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: 5 GB diska i 1,5 GB memorije; to je sada upisano u alat.
 5. [Claude, po nalazu GPT-a] Do kada igra ostaje na serveru, i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona; kopija podataka ostaje kod tebe.
+
+Na 4 i 5 možeš reći „po preporuci".
 
 Odluke:
 
-- **D** (odlučuje Luka): javi mu da adresa radi i da task 04 može da krene. Za njega je i ovo: ugovor ima `GET /healthz` bez verzije izrade. Predlog: polje sa git SHA iz promenljive `APP_VERSION`, da se spolja vidi šta je objavljeno. Bez njega objava verziju proverava samo na serveru.
+- **D** (odlučuje Luka): adresa radi, task 04 može da krene. Za njega su i predlog o polju sa verzijom u `/healthz` i odeljak „Kad stigne prava igra" u `deploy/README.md`.
 - **Dok igra radi, ne objavljuj AutoServisX.**
 - **Luka traži od tebe** jednu rečenicu potvrde da po ugovoru možeš da radiš svoj deo (kartica taska 01, kriterijum 6).
 
-Posle tvog odgovora: upisujem K2 i K3 i stajem za `review 03` → GPT (Sol).
-Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazima koraka K2 i K3.
+Posle tvog odgovora: upisujem merenje i izlaze. Nalaze GPT-a obrađuje `apply 03`.
+Sledeća kapija: `review 03, poziv A` → GPT (Sol), u folderu `hakaton-jetbrains-2026` na grani `task/03-server`. Kad završi, `review 03, poziv B` → GPT (Sol), kao nov poziv; ne u isto vreme, jer oba pišu u `gpt-pass.md`. Zatim `apply 03` → Claude (Fable, ova sesija).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -33,7 +31,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazima korak
 # Task: 03-server
 
 **Tip:** software
-**Status:** izrada, faza 2
+**Status:** review, krug 1
 **Oznaka:** Deep — okidači: tajne i bezbednost: ssh pristup serveru, ključ operatera, kriterijum 5 (oba pass-a) · veliki domet greške: na istom serveru rade tuđi servisi (oba) · kasni signal: Wi-Fi sale može da proveri samo neko u sali (GPT; kod Claude-a kao drugi način pucanja) · jaka zavisnost od korisnika: šta je na serveru zna samo kaludev (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** GPT (Sol)
 **Autor okvira:** Claude (Fable) — u grafu je lead bio Claude (Opus); član je 2026-12-06 za `sealed 03` i `reveal 03` izabrao Fable. **Autor plana:** Claude (Fable), 2026-12-06. **Autor isporuke:** Claude (Fable); `review 03` zato radi GPT.
@@ -45,7 +43,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazima korak
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** kaludev kuca korake K2 i K3 u folderu `hakaton-jetbrains-2026`, na grani `task/03-server`, i šalje izlaze, uz merenje preko mobilnih podataka; zatim `continue 03` → Claude (Fable): ishodi K2 i K3, pa `review 03` → GPT (Sol).
+**Next step:** `review 03, poziv A` → GPT (Sol), pa `review 03, poziv B` → GPT (Sol), kao nov poziv; zatim `apply 03` → Claude (Fable). Uporedo kaludev: merenje preko mobilnih podataka i komande iz „Pre zatvaranja".
 
 ### Aktivirani elementi
 
@@ -57,14 +55,14 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazima korak
 | kaludev odobrava okvir | Deep, uvek | da — 2026-12-06 00:38: uz `continue 03` dao je svoj okvir (Docker kontejner, postojeći proxy, komande kuca on). Reč „odobravam" nije napisao; lead to čita kao odobrenje i tako piše na kartici |
 | Plan sa fazama, pa `challenge 03` → GPT | događaj: deliverable je softver i ima faze | da — plan 2026-12-06 00:46; `challenge 03` 00:46, sedam nalaza (četiri high, tri medium), svi primenjeni u reviziji 2 |
 | Falsifier u zasebnom pozivu: `falsify 03` → GPT | okidač: tajne i bezbednost (oba) | da — 2026-12-06 00:51, pet scenarija; primenjeni, osim probe gašenja pre puštanja (osporeno, razlog u `claude-pass.md`) |
-| Review, fokus bezbednost i tajne, u zasebnom pozivu | okidač: tajne i bezbednost (oba) | |
-| Review, fokus ugovori (sa 04 i 06) i invarijanta „ništa postojeće nije promenjeno" | okidač: veliki domet greške (oba) | |
-| Kapija pre puštanja (odluka C na kartici) | okidači: tajne i bezbednost; veliki domet greške | |
-| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | upisani K0, K0b, K1, K2, K3; ishodi čekaju |
-| Checkpoint sa kaludev-om pre prve izmene na serveru | okidač: zavisnost od korisnika (Claude) | |
-| Checkpoint „prva stvarna upotreba": telefon u sali, obe mreže | okidač: kasni signal iz sale (GPT) | |
-| Provera da član može doslovno da izvrši `deploy/README.md` | događaj: deliverable sadrži uputstvo za osobu (kriterijum 8) | |
-| Provere otkaza piše model koji nije pisao skripte, u `review 03`, bez posebne kapije | događaj: izrada sa čvrstom proverom (kriterijumi 2 i 3) | |
+| Review, fokus bezbednost i tajne, u zasebnom pozivu | okidač: tajne i bezbednost (oba) | čeka: `review 03, poziv A` |
+| Review, fokus ugovori (sa 04 i 06) i invarijanta „ništa postojeće nije promenjeno" | okidač: veliki domet greške (oba) | čeka: `review 03, poziv B` |
+| Kapija pre puštanja (odluka C na kartici) | okidači: tajne i bezbednost; veliki domet greške | da — K0 01:49 i K0b 02:21; svaku komandu na serveru kucao je kaludev |
+| Checkpoint-i u pet polja, na granicama rizika iz plana | okidači: kasni signal (GPT); zavisnost od korisnika (Claude) | K0, K0b prošli · K1 prošao osim merenja preko mobilnih podataka · K2 prošao osim vežbe zaključavanja na serveru · K3 delom |
+| Checkpoint sa kaludev-om pre prve izmene na serveru | okidač: zavisnost od korisnika (Claude) | da — K0, 2026-12-06 01:49 |
+| Checkpoint „prva stvarna upotreba": telefon u sali, obe mreže | okidač: kasni signal iz sale (GPT) | delom — Wi-Fi sale 02:17; mobilni podaci čekaju |
+| Provera da član može doslovno da izvrši `deploy/README.md` | događaj: deliverable sadrži uputstvo za osobu (kriterijum 8) | delom — kaludev je otkucao objavu, vraćanje, stanje, kopiju, probu vraćanja, kill test; dnevnik i gašenje su u „Pre zatvaranja". Drugi čitalac: GPT, poziv B |
+| Provere otkaza piše model koji nije pisao skripte, u `review 03`, bez posebne kapije | događaj: izrada sa čvrstom proverom (kriterijumi 2 i 3) | čeka: `review 03, poziv B` |
 
 *Falsifier: `zaseban poziv` (okidač bezbednost).*
 
@@ -376,6 +374,64 @@ kill test: pass, 5 of 5 under 5000 ms, number 234543 intact
 - Proba na suvo ponovljena iz glavnog foldera: 18 od 18.
 - Rizik koji ostaje: ako se grana u tom folderu promeni dok alat radi, alat pada kao u 02:39. Zato na kartici stoji da se grana ne menja dok traju koraci K2 i K3.
 
+**2026-12-06 03:02 · K2 i K3 na serveru · commit koda `4dfbf65`, isti koji radi na serveru**
+
+Kucao kaludev sa laptopa, 02:52 do 02:56; izlaz je stigao u chat. Ključni redovi, doslovno (nivo 1):
+
+```
+disk_free_gb=101 mem_available_mb=2668
+no recorded version yet; adopting the running one: c4d260b
+DEPLOYED 4dfbf65. Previous: c4d260b. Way back: node deploy/rollback.mjs
+
+NOT ACCEPTED: 4dfbf65-broken failed image, health.
+  seen image     hakaton-game:4dfbf65-broken, restarting
+  https://hakaton.autoservisx.rs/health: 502, version -
+  existing services: pass
+Restored and verified: 4dfbf65
+
+NOT ACCEPTED: 4dfbf65-drill failed existing.
+  seen image     hakaton-game:4dfbf65-drill, running
+  https://hakaton.autoservisx.rs/health: 200, version 4dfbf65-drill
+  existing services: FAIL (forced by HAKATON_FORCE_FAIL, a drill)
+Restored and verified: 4dfbf65
+
+ROLLED BACK to c4d260b. The version before it (4dfbf65) is now "previous".
+DEPLOYED 4dfbf65. Previous: c4d260b. Way back: node deploy/rollback.mjs
+
+current:   4dfbf65
+previous:  c4d260b
+lock:      free
+container: hakaton-game:4dfbf65 running healthy restarts=0
+backup:    running healthy
+backups:   1 kept, newest 20261206T015239Z
+network:   autoservisx-prod-caddy-1 hakaton-game
+
+data copy: 20261206T015239Z
+number.json: json, 55 bytes: {"value":234543,"writtenAt":"2026-12-06T01:28:20.904Z"}
+restore test: pass
+pulled and readable: 20261206T015239Z -> deploy/.state/backups/20261206T015239Z
+```
+
+- Proverio lead spolja u 03:00: `/health` vraća `4dfbf65`; `/number` vraća 234543, upisan u 02:28, pre svih pet zamena verzije; `check-existing.mjs` prolazi.
+- Kopija podataka je povučena na laptop pre svake zamene verzije, kako plan traži.
+- Lozinka ključa je tražena više puta zaredom kod vraćanja i kod povlačenja kopije. Uzrok nije ispitan; kod objave, koja ima više ssh poziva, tražena je jednom.
+- Rezerva: 101 GB diska i oko 2650 MB memorije pri svakoj objavi; prag u alatu je 5 GB i 1500 MB.
+
+**Pre zatvaranja**, kuca kaludev:
+
+```bash
+# laptop
+node deploy/status.mjs                       # backups: 2 kept ili više
+ssh SERVER docker logs --tail 20 hakaton-game
+# server: vremena tvojih pet kontejnera moraju i dalje biti 2026-10-18T11:46:15, restarts=0
+docker ps -q | xargs docker inspect --format '{{.Name}} started={{.State.StartedAt}} restarts={{.RestartCount}}'
+HAKATON_DIR=/srv/hakaton sh /srv/hakaton/remote.sh lock 'vezba, kaludev'
+# laptop: mora da stane sa "another deploy or rollback holds the lock"
+node deploy/deploy.mjs --drill-existing
+# server
+HAKATON_DIR=/srv/hakaton sh /srv/hakaton/remote.sh unlock
+```
+
 ---
 
 ## Checkpoints
@@ -634,7 +690,7 @@ Granica rizika: `deploy.sh` postaje komanda kojom se objavljuje `main`.
 Šta mora da važi: nova verzija se vidi na `/health`; vraćanje vraća tačan prethodni SHA; podatak upisan pre slanja postoji posle slanja i posle vraćanja; verzija koja pada pri pokretanju se sama vraća; verzija sa dobrim SHA uz pad provere postojećih servisa se sama vraća; dve objave u isto vreme: druga staje. Na kopiji podataka: stara verzija upiše, nova upiše, stari image čita i piše.
 Oracle / provera: `deploy.sh`, `rollback.sh`, `status.sh`, čitanje `/health` i upisanog podatka.
 Uslov za stop ili rollback: podatak nestane, ili `/health` ostane na pogrešnoj verziji → objave staju dok se ne popravi. Format nije kompatibilan unazad → zapis u primopredaji tasku 06.
-Ishod:
+Ishod: **prošao na serveru 2026-12-06 02:52 do 02:55, uz dve stavke koje nisu izvedene tamo.** Izvedeno: objava `4dfbf65` · verzija koja pada pri pokretanju odbijena i `4dfbf65` vraćen · verzija sa dobrim SHA uz pad provere postojećih servisa odbijena i `4dfbf65` vraćen · vraćanje na tačan prethodni SHA `c4d260b` · ponovna objava · broj 234543 isti posle svega. Nije izvedeno na serveru: dve objave u isto vreme (samo u probi na suvo; koraci su u „Pre zatvaranja") · stari image nad podacima nove verzije (proba ima jedan format; ide tasku 06).
 ```
 
 ```
@@ -643,17 +699,50 @@ Granica rizika: task 06 počinje da upisuje prave rezultate.
 Šta mora da važi: dve uzastopne kopije na 5 minuta; kopija nastala dok aplikacija piše vraća se na probno mesto i sadrži upisani podatak; kopija povučena na laptop se čita; kad nema mesta, prethodna kopija ostaje čitljiva i greška se vidi.
 Oracle / provera: proba vraćanja na probnom volumenu; `deploy/pull-backup.sh`; `deploy/status.sh`.
 Uslov za stop ili rollback: kopija se ne može vratiti → task 06 dobija lokaciju podataka tek kad proba prođe.
-Ishod:
+Ishod: **delom, 2026-12-06 02:56.** Prošlo: pomoćni kontejner radi i `healthy`; kopija `20261206T015239Z` se čita na serveru u odvojenom kontejneru bez mreže i sadrži broj 234543; ista kopija je povučena na laptop i čita se. Nije pokazano na serveru: druga kopija zaredom (stanje je čitano tri minuta posle prve) · kopija baze dok aplikacija piše (proba nema bazu; lokalno provereno) · ponašanje kad nema mesta.
 ```
 
 ---
 
 ## Review
 
-Opseg: završni | faza N *(samo završni review zatvara task; krugovi se broje unutar opsega)*
+Opseg: završni
 Review krug: 1
-Fokus:
-Prepravka materijalna: da | ne
+Prepravka materijalna: ne (prvi krug)
+
+*Upisao lead, 2026-12-06 03:02. Autor plana i isporuke je Claude (Fable); pregleda GPT (Sol). Pregleda se commit koda `4dfbf65` na grani `task/03-server`; isti commit radi na serveru. Verzija zahteva: commit stanja u kom je ovaj odeljak upisan.*
+
+**Dva poziva, jedan za drugim.** Oba pišu u `gpt-pass.md`, svaki pod svojim naslovom, i svaki se završava redom `REVIEW_READY 03 krug 1`.
+
+**Poziv A — fokus: bezbednost i tajne.** Naslov: `## Review 03 — krug 1, poziv A`.
+Čita: ovu karticu, Plan (I2, I3), dnevnik izrade (posebno „Tajna u zapisu sesije"), i u repou `deploy/scan-secrets.mjs`, `deploy/revoked.sha256`, `deploy/probe/server.js`, `deploy/compose.yml`, `deploy/remote.sh`, `deploy/.env.example`, `.gitignore`.
+Pitanja: da li je kriterijum 5 ispunjen kad u zapisu sesije ostaje zamenjena vrednost · šta pretraga i dalje ne bi našla · da li kontejner igre i kontejner kopija imaju više prava ili dometa nego što im treba · da li alat igde ispisuje tajnu ili je šalje gde ne treba · da li je red u Caddyfile-u i priključenje mreže jedino što je promenjeno na tuđem.
+
+**Poziv B — fokus: ugovori i invarijanta „ništa postojeće nije promenjeno"; uz to provere otkaza i čitanje uputstva.** Naslov: `## Review 03 — krug 1, poziv B`.
+Čita: ovu karticu, Plan (I1, I4, I5, I6, „Za task 01"), ishode K0 do K3, i u repou `deploy/deploy.mjs`, `rollback.mjs`, `release.mjs`, `remote.sh`, `check-existing.mjs`, `existing.txt`, `backup/backup.js`, `pull-backup.mjs`, `restore-test.mjs`, `deploy.config.json`, `README.md`, `test/dry-run.sh`.
+Traži se:
+1. Ugovor sa taskom 04: da li iz `README.md` i `deploy.config.json` može da objavi pravu igru bez pitanja; šta fali zato što `/healthz` iz ugovora taska 01 nema verziju izrade.
+2. Ugovor sa taskom 06: lokacija podataka, razmak kopija, vraćanje kopije; šta 06 mora da zna o formatu.
+3. I1 i I6: put kojim alat može da dirne tuđe, ili da ostavi `current` netačnim.
+4. Provere otkaza koje autor nije pisao: predlog ili skripta za pun disk pri kopiranju, ubijanje procesa usred upisa, prekinutu ssh vezu usred objave, dve objave u isto vreme na serveru.
+5. `README.md` pročitan doslovno, kao kaludev u 4 ujutru: prvo pitanje koje čitalac mora da postavi.
+
+**Šta reviewer može da pokrene:** `node deploy/scan-secrets.mjs --self-test` · `sh deploy/test/dry-run.sh` (traži mrežu, jer provera postojećih servisa čita prave adrese; bez mreže pada na tom koraku, i to nije nalaz). Server nije dostupan reviewer-u; dokazi sa servera su izlazi u dnevniku izrade.
+
+**Acceptance, stanje pred review** (lead; reviewer proverava):
+
+| # | Kriterijum | Stanje | Dokaz |
+|---|---|---|---|
+| 1 | HTTPS sa telefona, obe mreže, sertifikat važi | **nije ispunjen:** Wi-Fi da, mobilni podaci nisu mereni | K1; tabela kašnjenja |
+| 2 | `kill -9`, ispod 5 s, broj ostaje | ispunjen, na probnoj aplikaciji | kill test: 1475, 530, 619, 693, 651 ms |
+| 3 | Objava i vraćanje jednom komandom, obe isprobane | ispunjen | K2, izlaz sa servera |
+| 4 | Postojeći servisi rade; spisak i provera pre i posle | ispunjen do 03:00; završno čitanje vremena pokretanja je u „Pre zatvaranja" | `existing.txt`; polazno stanje 01:25; K0, K1 |
+| 5 | Tajne nisu u repou ni u zapisu; pretraga; sesija se ne šalje | **sporno:** kod i stanje čisti; u zapisu sesije ostaje zamenjeni žeton na četiri mesta | dnevnik izrade, 02:30 i 02:40 |
+| 6 | Kašnjenje izmereno na obe mreže, brojevi na kartici | **nije ispunjen:** fali merenje preko mobilnih podataka | tabela kašnjenja |
+| 7 | Podaci van foldera verzije; kopije u pravilnim razmacima | delom: volumen da; jedna kopija viđena, druga zaredom nije | K3 |
+| 8 | `deploy/README.md`, najviše jedna strana | ispunjen: 71 red | repo |
+
+**Poznata ograničenja, da se ne prijavljuju kao novi nalazi:** proba celog gašenja nije rađena (osporeno u odgovoru na falsifier, tačka 5; reviewer sme da ospori nazad) · kopija baze na serveru i pun disk nisu izvedeni · stari image nad podacima nove verzije ide tasku 06 · objava verziju prave igre potvrđuje spolja samo ako ugovor dobije polje sa verzijom.
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
@@ -738,3 +827,7 @@ U folderu `hakaton-jetbrains-2026` izabrana je grana `task/01-arhitektura` (refl
 > Task 03 zato sada ima svoj folder, i sve komande za njega kucaš tamo:
 >
 > cd ~/WebstormProjects/hakaton-03-server ne svidja mi se ovo vrati ga na granu, grana je vracena
+
+**2026-12-06 02:57 · chat u sesiji Claude Code (Air), uz kapiju `continue 03` · kaludev**
+
+Izlaz šest komandi K2 i tri komande K3, bez drugog teksta; ključni redovi su doslovno u dnevniku izrade.
