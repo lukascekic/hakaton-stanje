@@ -40,7 +40,7 @@ Sledeća kapija: tri poruke, sve odmah.
 **Status:** plan — čeka `challenge 04` i `falsify 04`; faza 0 (kostur) teče uporedo
 **Oznaka:** Deep — okidači: ugovor u upotrebi, veliki domet: prvi kod koji sprovodi ugovor, a `contract/`, interfejs simulacije, tabelu događaja i koren repoa nasleđuju taskovi 05 do 08 (oba pass-a) · istovremeni zahtevi i stanje koje preživljava restart: `POST /api/run` drži I1 i I2, kriterijum 3 (oba) · slab oracle, kasni signal, zavisnost od korisnika: C1 je proba sa ljudima, iPhone nemamo (oba) · tajne i bezbednost, u uskom obliku: `EVENT_SECRET`, ključ prikaza, nadimak kao tekst na stranici za iPad (oba). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini; GPT (Astra) za jedan poziv završnog pregleda, ako ga limit dozvoli
-**Autor okvira i plana:** Claude (Fable), 2026-12-06. **Autor isporuke:** lead za kostur, `contract/`, ugovor i `tools/`; izvršioci naloga za ostalo. Model svakog izvršioca upisuje se iz primopredaje, da `review` ne radi autor.
+**Autor okvira i plana:** Claude (Fable), 2026-12-06. **Lead od 04:05:** Claude (Opus 5.5); Luka nema više reseta limita, sledeći automatski je u 08:40. **Autor isporuke:** lead (Opus) za kostur, `contract/`, ugovor i `tools/`; izvršioci naloga za ostalo. Model svakog izvršioca upisuje se iz primopredaje, da `review` ne radi autor.
 **Zamena:** Gemini za GPT — sealed, challenge i falsify; razlog: GPT je blizu limita, ima možda jedan poziv, a limit se vraća u 07:00 (Luka, chat, 2026-12-06 03:34). Sealed pass je stigao sa Janinog računara, commit stanja `1146f01`.
 **Sealed:** da — Lukina odluka, 2026-12-05 oko 23:05: sealed pass se koristi, može i Deep
 **Graf:** 00-init
@@ -49,6 +49,7 @@ Sledeća kapija: tri poruke, sve odmah.
 **Otvoren:** 2026-12-05 23:38
 **Dira:** kostur repoa `hakaton`: `sim/`, `client/`, `server/`, `tablet/`, `operator/`, `nalozi/`, koren (README, podešavanja). `content/` pripada tasku 08. Dopunjeno u `continue 04`, uz Lukine odgovore 2 i 8: `contract/`, `tools/`, `docs/ugovor.md` (verzija 2), `content/kotlin.json` (primer iz ugovora). `deploy/Dockerfile` i dva reda u `deploy/deploy.config.json` čekaju odgovor na pitanje 14.
 **Zavisi od:** 01 (arhitektura i ugovor) i 03 (server), oba zatvorena · **Blokira:** izradu u 05, 06 i 07
+**Stanje zavisnosti (04:10):** 01 je zatvoren, ugovor je u `main` (`0b82a61`). 03 nije zatvoren: `review, krug 3`, kod `92b6cfd`; `deploy/` još nije u `main`, pa ga ova grana uzima spajanjem `origin/task/03-server`. Luka je odlučio da 04 ide uporedo.
 **Sesija za slanje:** ne kao celina — sesije po nalozima se ne šalju; lead-ova sesija je rezervni kandidat
 **Next step:** plan je napisan (2026-12-06 03:40), okvir je odobren. Uporedo idu tri stvari: `challenge 04` → Gemini · `falsify 04` → Gemini, zaseban poziv · `continue 04` → Claude (Fable): faza 0 iz plana, od koraka 1 (grana i worktree; kod još ne postoji). Kad oba Gemini-jeva odgovora stignu (`CHALLENGE_READY 04` i `FALSIFY_READY 04` u `gemini-pass.md`), sledeći `continue 04` prvo obrađuje nalaze; nalozi ne kreću pre toga. Ugovor po kom se radi: nacrt 5, `0b82a61` u `main`; verziju 2 piše faza 0.
 
@@ -60,8 +61,8 @@ Sledeća kapija: tri poruke, sve odmah.
 |---|---|---|
 | Sealed pass bez razrađenog rešenja | Deep, uvek | da — 2026-12-06, oba pass-a |
 | Luka odobrava okvir | Deep, uvek | da — 2026-12-06 03:34, chat uz `continue 04`: „A - prihvatam, uz napomenu iz pitanja 6" (`Relayed human input`) |
-| Plan sa fazama (ugovori, invarijante, testovi, puštanje i vraćanje, checkpoint-i, rizici), pa `challenge 04` → model koji nije pisao plan | događaj: isporuka je softver i ima faze | plan: da — 2026-12-06 03:40. `challenge 04` → Gemini: čeka se |
-| Falsifier u zasebnom pozivu: `falsify 04`. Sme da teče dok lead pravi kostur | okidači: tajne i bezbednost, uski oblik (oba); istovremeni zahtevi (oba) | `falsify 04` → Gemini: čeka se |
+| Plan sa fazama (ugovori, invarijante, testovi, puštanje i vraćanje, checkpoint-i, rizici), pa `challenge 04` → model koji nije pisao plan | događaj: isporuka je softver i ima faze | da — plan 2026-12-06 03:40; `challenge 04` (Gemini) 03:56: devet nalaza, sedam high; svi primenjeni 04:10 |
+| Falsifier u zasebnom pozivu: `falsify 04`. Sme da teče dok lead pravi kostur | okidači: tajne i bezbednost, uski oblik (oba); istovremeni zahtevi (oba) | da — `falsify 04` (Gemini) 03:58: šest scenarija; primenjeni 04:10, dva dela osporena sa razlogom (`claude-pass.md`) |
 | Review, fokus ugovor i invarijante: I1, I2, I3, I8, vlasništvo foldera, i tabela „urađeno · isečeno · još nije urađeno" po odeljku ugovora | okidač: ugovor u upotrebi, veliki domet (oba) | GPT (Astra) ako ima poziv; inače Gemini |
 | Review, fokus bezbednost i ispravnost podataka, u zasebnom pozivu | okidači: istovremeni zahtevi (oba); tajne i bezbednost (oba) | Gemini |
 | Kapija puštanja: Luka odobrava prvu objavu pravog koda na javnu adresu, i trenutak od kog taskovi 05, 06 i 07 grade na ovom kodu | okidači: ugovor u upotrebi, istovremeni zahtevi, bezbednost | unapred odobreno, Lukini odgovori 5, 7 i 9: kostur sme na javnu adresu; 05, 06 i 07 kreću kad provere 2 i 3 prođu tamo. Objavu spojenog koda Luka potvrđuje u fazi 2 |
@@ -142,7 +143,7 @@ Važe za svaki task. Kad praviš graf, prepiši ovaj odeljak doslovno, zajedno s
 ### Šta je odlučeno pre plana
 
 - **Luka (chat, 03:34; doslovno u „Relayed human input"):** okvir prihvaćen · ugovor, verzija 2, sve tri izmene, kod granice poteza opcija (a) · kostur ide prvi · taskovi 05, 06 i 07 smeju da krenu sa grane taska 04 čim provere 2 i 3 prođu na javnoj adresi · kaludev sme da objavljuje granu taska 04 · C1 je bez formalnog merenja: nas troje probamo i kažemo šta smo videli · `challenge` i `falsify` radi Gemini, a GPT ima možda jedan poziv do 07:00.
-- **Lead (lako se vraća):** `POST /api/pos` ne ulazi · `sim/` usvaja skalu taska 02 · mrežni kod klijenta ide u `client/src/net/` · ključ prikaza se izvodi iz `EVENT_SECRET`, bez nove promenljive okruženja · provere za kriterijume 2 i 3 piše lead u `tools/`, jer GPT nema poziva za to; provere otkaza dodaje reviewer.
+- **Lead (lako se vraća):** `POST /api/pos` ne ulazi · `sim/` usvaja skalu taska 02 · mrežni kod klijenta ide u `client/src/net/` · ključ prikaza je prva 32 heksadecimalna znaka `HMAC-SHA256(EVENT_SECRET, "display-key:v1")`, a opcioni `DISPLAY_KEY` ga zamenjuje ako zatreba hitna promena · provere za kriterijume 2 i 3 piše lead u `tools/`, jer GPT nema poziva za to; provere otkaza dodaje reviewer.
 
 ### Rez po odeljku ugovora
 
@@ -153,7 +154,7 @@ Tri stanja: **urađeno** · **isečeno** onako kako ugovor dozvoljava (odeljak 1
 | 1. Opšta pravila | Urađeno: tri zaglavlja na svakom odgovoru pod `/api`, oblik greške, granice veličine i koraka, ključ radnje i redosled obrade za `run`, učestalost runde po igraču |
 | 2. Igrač | Urađeno: identitet i nadimak nastaju na telefonu, server ih upoznaje iz prve runde. Još nije: `POST /api/player` (06) |
 | 3. Opis runde | Urađeno: `GET /api/round` sa potpisom, `config_issued` i `pack_seen` pre izdavanja, `lives` prazan; paket na `/content/{packId}.{packHash}.json` |
-| 4. Runda | Urađeno: `POST /api/run` za rundu iste verzije, ponavljanje na serveru, `mismatch`, isti ključ najviše jednom, 409 za drugo telo; runda druge verzije se potvrđuje kao `none`; `late`; pravila tabele sata 1 do 4 i 6. Još nije: potezi POWER (05) i CONTINUE (06), i server ih do tada odbija sa 400 `invalid`; `GET /api/table`, `hour_final`, sakrivanje (06) |
+| 4. Runda | Urađeno: `POST /api/run` za rundu iste verzije, ponavljanje na serveru, `mismatch`, isti ključ najviše jednom, 409 za drugo telo; runda druge verzije se potvrđuje kao `none`; `late`; pravila tabele sata 1 do 4 i 6. Još nije: potezi POWER (05) i CONTINUE (06). Do tada ih server odbija sa 400 `invalid`, ali samo u rundi iste verzije simulacije; runda druge verzije se ne tumači i potvrđuje se kao `none`. Runda koja se završi na granici koraka ili poteza ima `alive: true` i prima se; `GET /api/table`, `hour_final`, sakrivanje (06) |
 | 5. Položaj za kulu | Još nije (06). `tower` je prazan |
 | 6. Sloj za salu | Isečeno: `reviveEnabled: false`, `bankRequired: false` |
 | 7. Stranica za iPad | Urađeno: `GET /api/tablet` uz ključ prikaza; `table` i `record` su pravi, `tower` i `recruiters` prazni, `bank.code` je `null` |
@@ -163,7 +164,9 @@ Tri stanja: **urađeno** · **isečeno** onako kako ugovor dozvoljava (odeljak 1
 | 11. Čuvanje na telefonu | Urađeno: `game.player` pod bravom, `game.nick`, `game.round`, `game.pack.*`, `game.cmd.run:*`, `game.displayKey`, `game.opKey`. Isečeno: `game.frozen.*`, `game.life.*` |
 | 12. Server iznutra | Urađeno: tabela događaja po ugovoru; događaji `server_started`, `config_issued`, `pack_seen`, `run_accepted`; `/healthz`; `FAULT_EXIT_AFTER_COMMIT`. Još nije: izvoz i `FAULT_DROP_AFTER_COMMIT` (06) |
 
-Invarijante koje ovaj kod sprovodi: I1, I2, I3, I4, I5, I6, I8, I10. I7 važi sam po sebi, jer dodataka još nema. I9 nije u obimu.
+Za odeljke 7 i 8: odgovor ima sva polja iz ugovora; ono što još nije urađeno vraća praznu vrednost (`tower: []`, `recruiters: []`, `bank.code: null`, brojači 0). `hour.label` je u zoni `Europe/Belgrade`.
+
+Invarijante koje ovaj kod sprovodi: I1, I2, I3, I4, I5, I6, I7, I8, I10. I7 se ovde odnosi na čuvanje na telefonu: svaki pristup `localStorage`-u ima rezervu u memoriji, a igrač tada vidi „Ne zatvaraj stranicu dok se rezultat ne pošalje". I9 nije u obimu.
 
 ### Ugovor, verzija 2
 
@@ -179,10 +182,10 @@ Menja lead, u `docs/ugovor.md` i `contract/`, sa redom u dnevniku izmena. Oblik 
 
 1. Grana `task/04-najtanji-put` od svežeg `origin/main`, u worktree-u `hakaton-wt/04-najtanji-put`.
 2. Koren: npm radni prostori `contract/`, `sim/`, `server/`, `client/`, `tablet/`, `operator/`, `tools/`; sve zavisnosti i lockfile; `.gitattributes` sa `eol=lf`, da otisak paketa bude isti na Windows-u i na serveru; komande `npm run dev`, `npm run build`, `npm start`, `npm test`; README.
-3. Ugovor, verzija 2, i `contract/`: tipovi i provera ulaza za četiri poruke, granice kao konstante.
-4. `sim/` sa celim interfejsom i privremenim telom; `server/` koji služi tri stranice, `/healthz` i jedan trajan upis u SQLite; prazne stranice u `client/`, `tablet/`, `operator/`; `content/kotlin.json`.
-5. `deploy/Dockerfile` za pravu igru i dva reda u `deploy/deploy.config.json`, kako `deploy/README.md` taska 03 sam predviđa. Folder `deploy/` dolazi spajanjem `origin/main` kad se task 03 zatvori; ako do tada nije zatvoren, spajanjem `origin/task/03-server`.
-6. Checkpoint K-A, lokalno. Zatim tri naloga u `nalozi/`.
+3. Ugovor, verzija 2, i `contract/`: `CONTRACT_VERSION = 2`, opisi poruka za pet putanja (`/healthz`, `GET /api/round`, `POST /api/run`, `GET /api/tablet`, `GET /api/op/state`), telo greške i paket; granice kao konstante; jedna funkcija za kanonski JSON (rekurzivno sortirani ključevi), koju koriste i `configHash` i poređenje tela za 409.
+4. `sim/` sa celim interfejsom i telom golog skakača, u celim brojevima, pa `replay` radi i testovi servera ne čekaju nalog `04-1`; `server/` koji služi tri stranice, `/content/`, `/healthz` i upisuje `server_started` u `events.sqlite` po šemi iz odeljka 12; `client/index.html`, `client/src/main.ts` i `client/src/net/index.ts` sa zamrznutim potpisima i privremenim telom; prazne stranice u `tablet/` i `operator/`; `content/kotlin.json`.
+5. `deploy/Dockerfile` za pravu igru (bazni image `node:22.23.5-alpine`, isti kao kontejner za kopije; `ARG VERSION` → `ENV APP_VERSION`; `HEALTHCHECK` na `/healthz`; korisnik `node`, `PORT=8080`, `DATA_DIR=/data`), tri polja u `deploy/deploy.config.json` (`dockerfile`, `healthPath: "/healthz"`, `versionField: "commit"`) i red `PUBLIC_URL=` u `deploy/.env.example`, kako `deploy/README.md` taska 03 sam predviđa. Folder `deploy/` dolazi spajanjem `origin/main` kad se task 03 zatvori; ako do tada nije zatvoren, spajanjem `origin/task/03-server`.
+6. Checkpoint K-A, lokalno. Zatim tri naloga u `nalozi/`. Pre slanja lead na kosturu pokreće komandu provere iz svakog naloga, da se vidi da nalog može da se izvrši doslovno.
 7. Checkpoint K-B, na javnoj adresi. Objavu radi kaludev. Teče uporedo sa nalozima i ne zadržava ih.
 
 **Faza 1 — tri naloga uporedo.** Svaki izvršilac radi na grani taska, samo u svojim folderima, i ne menja koren ni lockfile. Kome treba nova zavisnost, javlja lead-u. Pre push-a `git pull --rebase`; bez `--force`.
@@ -195,6 +198,13 @@ Menja lead, u `docs/ugovor.md` i `contract/`, sa redom u dnevniku izmena. Oblik 
 
 Svaki nalog nosi: commit ugovora, svoje foldere, komandu za pokretanje, proveru, i šta ne dira. Primopredaja navodi reviziju naloga, commit koda, ishod provere i model koji je radio. Ko izvršava naloge `04-2` i `04-3` odlučuje se kad budu spremni: Jana i kaludev ako su slobodni, inače Luka u dva worktree-a.
 
+**Dopune naloga posle challenge-a i falsifier-a** (2026-12-06 04:10; odgovor po nalazu je u `claude-pass.md`):
+
+- **Svi nalozi:** `CONTRACT_VERSION`, granice i tipovi se uvoze iz `contract/`, nikad se ne kucaju. Interfejs `client/src/net/index.ts` je zamrznut u fazi 0; ko mora da ga menja, javlja lead-u.
+- **`04-1`:** u `sim/` ide samo izlaz snimača (`Input[]` za taj korak), nikad položaj palca · korak petlje je ograničen na najviše 100 ms po sličici, pa skrivena kartica pauzira igru umesto da preskoči · vođenje po zapisu taska 02: relativno prevlačenje u donjoj polovini ekrana, zid na ivicama · runda se završava na padu, na 36.000 koraka ili na 6000 poteza · testovi na granicama: `steps` 36.000 (`alive: true`), 6000 poteza, potez na koraku 0 i na `steps - 1`, `restore` na sredini · zlatni test snimljene runde sa otiscima na svakih 600 koraka, pre i posle sudara, koji pada kad se otisak promeni, a `SIM_VERSION` ne · lint u `sim/` zabranjuje `Math.*` osim `imul`, `clz32`, `abs`, `min`, `max`, zatim `**`, decimalne literale, `Date`, `performance`, i operator `/` van funkcije `idiv` · stranica `/check`: ponovi snimljenu rundu i pokaže otisak pored očekivanog.
+- **`04-2`:** obrada komande između koraka 3 i 7 nema nijedan `await`; stanje se menja samo kroz `applyEvent(state, event)`, koju zovu i start i živa obrada · `bodyLimit` po putanji (128 KB za `run`, 2 KB za ostalo) · ključ operatera i ključ prikaza se porede kroz `timingSafeEqual` · produkcija odbija start bez `OPERATOR_KEY`, `EVENT_SECRET` i `https://` adrese u `PUBLIC_URL` · `tabletUrl` i `joinUrl` dolaze iz `PUBLIC_URL`, nikad iz zaglavlja `Host`. Testovi: dva ista `POST /api/run` istovremeno, i sa drugim redom ključeva → oba 200, jedan događaj · isti `runId` sa izmenjenim poljem → 409 · stanje pre i posle ponovnog čitanja baze je isto, uključujući drugu rundu istog igrača sa drugim nadimkom (nadimak se ne menja) · telo od 200 KB → 413 · `POWER` u rundi iste verzije → 400, u rundi druge verzije → 200 `none` · bez ključa → 401 sa `no-store` · ključ prikaza je isti posle restarta i nije `EVENT_SECRET` · u `client/src/net/`: `localStorage` koji baca grešku → runda se i dalje šalje iz memorije; odgovor 200 ili 403 bez `X-Contract-Version` je greška mreže i ne briše sačuvanu rundu.
+- **`04-3`:** stranica za iPad posle čitanja `#k=` briše ga iz adrese (`history.replaceState`) · odgovor bez `X-Contract-Version` znači „nema veze", nikad prazan ekran · test sa odgovorom 502 u HTML-u.
+
 **Faza 2 — spajanje i provere.** Lead spaja, pokreće sve testove, pa provere iz `tools/`. Checkpoint K-C. Zatim kapija puštanja: Luka kaže „objavi", kaludev objavljuje granu, i provere 2 i 3 se ponavljaju na javnoj adresi. Od tog trenutka taskovi 05, 06 i 07 smeju da krenu sa ove grane.
 
 **Faza 3 — proba tima i završni review.** C1 i review teku uporedo.
@@ -203,8 +213,8 @@ Svaki nalog nosi: commit ugovora, svoje foldere, komandu za pokretanje, proveru,
 
 - **Izvršilac naloga** piše testove iz tabele iznad i potvrđuje da padaju iz očekivanog razloga pre nego što kod postoji.
 - **Lead, u `tools/`:**
-  - `tools/match` (kriterijum 2): Playwright vodi pravog klijenta u Chromium-u i WebKit-u, u dva ritma crtanja, i šalje runde pravom serveru. Prolaz: svaka runda ima `verify: "replay"`, `mismatch: false`, `onTable: true`. Dve kontrole moraju da padnu: runda sa jednim promenjenim potezom i runda sa lažnom visinom dobijaju `mismatch: true`. Zbir od 20 rundi: osam iz Chromium-a, osam iz WebKit-a i bar četiri sa naših telefona preko javne adrese; uz to po jedna runda iz Safari-ja na Mac mini-ju i na kaludev-ovom MacBook-u.
-  - `tools/kill` (kriterijum 3): kontejner sa ograničenjima iz `deploy/compose.yml`; runda je potvrđena, proces dobija `kill -9`, kontejner se sam vrati, runda je i dalje u `GET /api/tablet`. Jednom i sa `FAULT_EXIT_AFTER_COMMIT=1`: potvrda ne stigne, isti zahtev posle povratka dobija 200, i u tabeli je jedan događaj.
+  - `tools/match` (kriterijum 2): Playwright vodi pravog klijenta u Chromium-u i WebKit-u, u dva ritma crtanja, i šalje runde pravom serveru. Prolaz: svaka runda ima `verify: "replay"`, `mismatch: false`, `onTable: true`. Dve kontrole moraju da padnu: runda sa jednim promenjenim potezom i runda sa lažnom visinom dobijaju `mismatch: true`. Automatski deo je 20 rundi: deset iz Chromium-a i deset iz WebKit-a, svaka sa svojim `playerId`, visinom većom od nule i bar deset poteza; bar jedna runda ima pomeraje palca gušće od jednog na šest koraka. Uz to bar četiri runde sa naših telefona preko javne adrese, i stranica `/check` u Safari-ju na Mac mini-ju i na kaludev-ovom MacBook-u.
+  - `tools/kill` (kriterijum 3), dva režima. **Lokalni:** kontejner sa ograničenjima iz `deploy/compose.yml`; runda je potvrđena, proces `node` dobija `kill -9`, kontejner se sam vrati, runda je i dalje u `GET /api/tablet`; jednom i sa `FAULT_EXIT_AFTER_COMMIT=1`: potvrda ne stigne, isti zahtev posle povratka dobija 200, i u tabeli je jedan događaj; zatim `deploy/backup/backup.js --once` i `inspect.js` nad istim volumenom. **Javni:** samo `kill -9` procesa `node` preko ssh-a, bez probnih promenljivih; ključ prikaza se čita iz promenljive okruženja na laptopu, nikad iz argumenta komande.
 - **Reviewer** u `review 04` dodaje provere otkaza koje lead nije napisao.
 - **Šta svi testovi drže stalnim, i najmanji test koji to menja:** engine (zato WebKit i Safari) · ritam crtanja (zato dva ritma) · sat (testovi servera dobijaju sat spolja; jedna runda na granici sata) · kraj reda u fajlu paketa (zato `.gitattributes`) · težinu i paket: jedan `config` i jedan paket, i to ostaje tako do taska 05.
 
@@ -212,7 +222,8 @@ Svaki nalog nosi: commit ugovora, svoje foldere, komandu za pokretanje, proveru,
 
 - Objava: `node deploy/deploy.mjs`, kaludev, sa grane taska. Pre prve objave igre `--drill-health-path`, kako traži `deploy/README.md`. U `/srv/hakaton/.env` idu `OPERATOR_KEY` i `EVENT_SECRET`; `EVENT_SECRET` se posle toga ne menja.
 - Vraćanje: `node deploy/rollback.mjs` vraća prethodnu verziju; podatke ne dira.
-- Podaci: kostur piše u svoj fajl baze, prava igra u svoj, pa probni upisi kostura ne ulaze u tabelu događaja. Oblik tabele je od prve prave objave onaj iz ugovora, odeljak 12, pa task 06 ne menja format.
+- Podaci: jedan fajl, `/data/events.sqlite`, sa šemom iz odeljka 12 ugovora od prve objave kostura. Kostur upisuje samo `server_started`, događaj koji ugovor već poznaje, pa task 06 ne menja format. Žurnal je podrazumevani (`DELETE`), uz `synchronous = FULL`.
+- Pre K-B: u `/srv/hakaton/.env` idu i `PUBLIC_URL=https://hakaton.autoservisx.rs`; Cloudflare pravilo Full strict za naše ime, kako traži `deploy/README.md`. Server pod `NODE_ENV=production` odbija start bez `OPERATOR_KEY`, `EVENT_SECRET` i `https://` adrese u `PUBLIC_URL`.
 - Adresa stranice za iPad nosi ključ. Ne lepi se u chat, repo ni stanje.
 
 ### Otvoreni rizici
@@ -247,8 +258,8 @@ Taskovi 05, 06 i 07 kreću oko 06:05 i imaju oko 2 h 55 min do 09:00.
 ```
 K-A — kostur u lokalnom kontejneru (faza 0)
 Granica rizika: gradnja, kontejner i SQLite prvi put rade zajedno.
-Šta mora da važi: image se gradi iz `git archive HEAD` sa `deploy/Dockerfile`; kontejner radi pod ograničenjima iz `deploy/compose.yml` (koren samo za čitanje, korisnik `node`, 256 MB, pola jezgra); `/healthz` vraća `ok: true` i commit; jedan upis u SQLite na volumenu preživi `kill -9` procesa.
-Oracle / provera: komande u `tools/kill`; izlaz se lepi na karticu.
+Šta mora da važi: image se gradi iz `git archive HEAD` sa `deploy/Dockerfile`, bez lokalnih `node_modules`; kontejner radi pod ograničenjima iz `deploy/compose.yml` (koren samo za čitanje, korisnik `node`, 256 MB, pola jezgra); `/healthz` vraća `ok: true` i `commit` jednak doslovno vrednosti `--build-arg VERSION`; upis u `events.sqlite` na volumenu preživi `kill -9` procesa; `backup.js --once` i `inspect.js` prolaze nad tom bazom; zabeleženo je trajanje `replay` za 36.000 koraka i 6000 poteza unutar kontejnera; `npm start` bez ijedne promenljive služi sve tri stranice i `/api` na jednom portu (kriterijum 5).
+Oracle / provera: komande u `tools/kill` (lokalni režim) i jedna komanda merenja; izlaz se lepi na karticu.
 Uslov za stop ili rollback: ako SQLite ne radi pod ovim ograničenjima, čuvanje prelazi na dnevnik u fajlu pre nego što nalog `04-2` ode.
 Ishod:
 ```
@@ -302,7 +313,7 @@ Odluka za krug N (opseg): *(nastavi · promeni pristup · stani — prihvata riz
 ```
 Nalaz: granica od 6000 poteza. Izabrana je opcija (a): snimač upisuje najviše jedan potez MOVE na šest koraka, to jest deset u sekundi. Opcija (b) je odložena: granica raste na 36.000 poteza, oko 580 KB po rundi, uz izmenu ugovora i granice veličine zahteva na serveru.
 Zašto sada ne blokira: Lukina odluka B.3, 2026-12-06 03:34: „moze a, samo zabelezi negde da se vratimo na b ako bude potrebe". Uz (a) cela dozvoljena runda staje u granicu.
-Revisit trigger: u probi tima (C1) vođenje deluje trzavo ili kasni za palcem. Tada lead vraća Luki opciju (b) sa brojevima: veličina zahteva, trajanje ponavljanja na serveru.
+Revisit trigger: u probi tima (C1) vođenje deluje trzavo ili kasni za palcem. Tada lead vraća Luki opciju (b) sa brojevima: veličina zahteva, trajanje ponavljanja na serveru. Drugi okidač (challenge, N9): taskovi 05 i 06 dodaju poteze POWER i CONTINUE, koji dele isti budžet od 6000 poteza; ako runda duga deset minuta tada udari u granicu poteza pre granice koraka, vraća se isto pitanje.
 ```
 
 ---
@@ -335,3 +346,4 @@ Revisit trigger: u probi tima (C1) vođenje deluje trzavo ili kasni za palcem. T
   > B.1 - nije mi jasno zasto? ako postoji opravdan razlog, moze
   > B.2 - moze
   > B.3 - moze a, samo zabelezi negde da se vratimo na b ako bude potrebe
+- 2026-12-06 oko 04:05, chat (ova sesija), uz kapiju `continue 04`. Kartica je bila ista kao kad sam je napisao (`refs/kartice/04`), verzija zahteva `fcd8949`. Doslovno: „Pitanje 14: moze, kaludev se slaze; resetovao sam limit ali moramo da koristimo opus, zbog tokena, jer nemam vise reseta, a naredni automatski je u 8:40; continue 04"

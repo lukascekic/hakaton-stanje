@@ -141,3 +141,33 @@ SEALED_READY 04
 5. **Ljudi su slobodni kad nalozi stignu.** Oba pass-a računaju da Jana i kaludev primaju nalog čim je spreman. Jana vodi taskove 02, 07 i 08, a kaludev 03 i 06. Task 03 po svojoj proceni traje do 04:15, a `sealed 06` može da krene odmah. Nijedan pass nije proverio da li su oko 04:00 slobodni.
 
 6. **Ponavljanje runde na pola jezgra.** Kontejner ima 0,5 jezgra i 256 MB. Koliko traje ponavljanje runde niko nije merio, jer simulacije još nema. Meri se čim kostur proradi: vreme odgovora na `POST /api/run` za najdužu dozvoljenu rundu.
+
+---
+
+## Odgovor na challenge i falsifier — 04
+
+*Claude (Opus 5.5; plan je pisao Fable, model je promenjen jer Luka nema više reseta limita) · 2026-12-06 04:10 · verzija zahteva `fcd8949`. Oba poziva je radio Gemini (`gemini-pass.md`, `CHALLENGE_READY 04` i `FALSIFY_READY 04`).*
+
+Sve primenjeno, osim dva dela koja osporavam (niže). Plan u `task.md` je ispravljen na mestima koja su bila pogrešna, a ostalo je u odeljku „Izmene posle challenge-a i falsifier-a".
+
+| Nalaz | Ozbiljnost | Odluka |
+|---|---|---|
+| N1 · F3: `deploy.config.json` ima tri polja, ne dva; `ARG VERSION` → `APP_VERSION`; `HEALTHCHECK` na `/healthz`; red „Zavisi od" ne kaže da 03 nije zatvoren | high | Primenjeno. `versionField: "commit"`, a `/healthz` vraća `APP_VERSION` doslovno, i sa nastavkom `-drill`. Red „Zavisi od" dobija stvarno stanje |
+| N2 · F3: `PUBLIC_URL` nigde nije postavljen; Cloudflare Full strict pre pravih tajni | high | Primenjeno. `PUBLIC_URL` ulazi u `deploy/.env.example`; server u produkciji odbija start bez `https://` adrese; Full strict je preduslov za K-B |
+| N3 · F6: interfejs `client/src/net/` nije zamrznut; `client/src/main.ts` nema vlasnika; privremeni `sim/` mora biti determinističan | high | Primenjeno. U fazi 0 lead piše `client/index.html`, `client/src/main.ts` i `client/src/net/index.ts` sa potpisima i privremenim telom. `sim/` u fazi 0 je pravi celobrojni goli skakač, ne lažnjak, pa `npm test -w server` radi od prvog trenutka |
+| N4 · F2: `tools/kill` lokalno i javno; `FAULT_EXIT_AFTER_COMMIT` ne sme na javnu adresu; `hakaton-backup` čita bazu; bazni image; režim žurnala | high | Primenjeno. Bazni image je `node:22.23.5-alpine`, isti kao kontejner za kopije: ista verzija SQLite-a i deljeni slojevi. To menja red „Node 24" u arhitekturi. Žurnal je podrazumevani (`DELETE`) uz `synchronous = FULL`. K-A pokreće i `backup.js --once` i `inspect.js`. `tools/kill` ima lokalni režim (sa `FAULT_EXIT_AFTER_COMMIT`) i javni (samo `kill -9` preko ssh-a, ključ prikaza iz promenljive okruženja na laptopu) |
+| N5 · F1 · F6: I7 ne „važi sam po sebi"; pravilo za `X-Contract-Version` nije u nalozima; formula ključa prikaza | high | Primenjeno. Ključ prikaza = prva 32 heks. znaka `HMAC-SHA256(EVENT_SECRET, "display-key:v1")`; opcioni `DISPLAY_KEY` ga zamenjuje; poređenje kroz `timingSafeEqual`. `localStorage` uvek u `try/catch` sa radom u memoriji. Odgovor bez `X-Contract-Version` je greška mreže, i u `tablet/`. Stranica za iPad briše `#k=` iz adrese (`history.replaceState`) |
+| N6: `POWER` i `CONTINUE` se odbijaju samo za istu verziju; `contract/` pokriva pet putanja, grešku i paket; puna šema `op/state` i `tablet`; `CONTRACT_VERSION = 2`; test za nadimak | high | Primenjeno, sve. `hour.label` u zoni `Europe/Belgrade` |
+| N7: stranica `/check`; zlatni test za `SIM_VERSION`; 20 automatskih rundi sa visinom većom od nule i svojim `playerId`; pravila iz zapisa o potezu MOVE | medium, dira kriterijum 2 | Primenjeno. `/check` ide nalogu `04-1`; `tools/match` vozi 10 rundi u Chromium-u i 10 u WebKit-u |
+| N8: provera da se nalog može izvršiti; kriterijum 5; test odbijanja starta u produkciji | medium, dira kriterijum 5 | Primenjeno. Pre slanja naloga lead na kosturu pokreće komandu provere svakog naloga |
+| N9: `POWER` i `CONTINUE` dele budžet od 6000 poteza | low | Upisano u „Deferred", uz opciju (b) |
+| F4: kanonski JSON rekurzivno; nula `await` između koraka 3 i 7; jedan `applyEvent`; 413 prekida tok; merenje `replay` od 36.000 koraka na pola jezgra | — | Primenjeno. `node:sqlite` je sinhron, pa je obrada bez `await` prirodna. `bodyLimit` Fastify-ja prekida tok. Merenje ide u K-A |
+| F5: telefon u `sim/` šalje samo izlaz snimača; `dt` ograničen; testovi na granicama; server prima `alive: true` na granici; stroži lint | — | Primenjeno, osim jednog dela (osporavanje 1) |
+
+**Osporavanje 1 — zabrana operatora `/` u `sim/`.** Sabiranje, oduzimanje, množenje i deljenje su u IEEE 754 tačno zaokruženi, pa daju isti rezultat u svakom engine-u. Neodređene su `Math.sin`, `Math.pow`, `**` i srodne funkcije. Ipak prihvatam zabranu, iz drugog razloga: deljenje bez `| 0` uvodi razlomak u stanje, a to je greška u logici čak i kad je deterministička. Deljenje ide kroz jednu funkciju `idiv`. Osporen je samo razlog; mera ostaje.
+
+**Osporavanje 2 — CRLF menja `packHash`.** Otisak paketa računa server nad bajtovima koje sam služi, i isti server ponavlja rundu, pa razlika između laptopa i servera ne može da napravi neslaganje. `.gitattributes` sa `eol=lf` ostaje, jer ne košta ništa.
+
+**Šta sam promenio sam, mimo nalaza.** Plan je imao dve baze, jednu za kostur i jednu za igru. Falsifier je pokazao da druga baza zauvek ostaje u svakoj kopiji. Kostur zato od početka piše u isti fajl i istu šemu kao prava igra (`events.sqlite`, odeljak 12 ugovora). Njegov jedini događaj je `server_started`, koji ugovor već poznaje.
+
+**Za task 03, ne radi se ovde:** pretraga tajni (`deploy/scan-secrets.mjs`) ne hvata `#k=` ni `X-Display-Key`. Fajl pripada tasku 03; lead taska 03 to dobija kao zahtev preko kaludev-a.
