@@ -7,7 +7,7 @@
 - **Kodee-jeva animacija:** urađeno, `e399d84`. Dve zvanične slike nose lik u različitoj veličini: stara `regular` je 55 px sa stopalima 6 px ispod platforme, a `jumping` 39 px; izmereno u Chromium-u. Sada se svaka crta po okviru samog lika: 50 px, stopala na platformi, centrirano.
 - **Preklapanje platformi:** to je generisanje u `sim/`, pa je dato istom pod-agentu koji popravlja simulaciju (verzija 3), sa testom na 200 semena.
 - **Dugme AIR (08:18):** urađeno; „AIR" je ispisano tačkicama, koje igra crta sama, bez tuđeg fonta. Airov font i znak nisu dostupni.
-- **Oživljavanje (prijatelj te oživi):** ugrađeno i objavljeno (task 06), ali je podrazumevano **isključeno**. Uključuje se u panelu operatera („Revive" → ON → SAVE SETTINGS).
+- **Oživljavanje (prijatelj te oživi):** ugrađeno i objavljeno (task 06). Od `6e05242` je **podrazumevano uključeno**, po tvojoj odluci u 08:22. Ako je na serveru panel već jednom sačuvan sa isključenim oživljavanjem, važi sačuvano: tada ga uključi u panelu.
 
 Stanje: `apply, krug 1` — dva high nalaza su u simulaciji, i oba imaju reprodukciju:
 - **Povratak u zaštiti posle reda kapija** baca Kodee-ja u prazan prostor, odakle ne može dalje.
@@ -473,3 +473,4 @@ Predlog izmene: pri obnovi koristiti `frozen.pack` i `frozen.config` iz `frozenR
 Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `runId` se više ne menja (A1), a zamrznuta runda čija runda već čeka slanje više se ne nudi posle osvežavanja.
 - **2026-12-06 oko 08:10, isti chat, posle igranja objavljene verzije:** „- neka sve bude na engleskom (nije trenutno) - platforme se nekad preklapaju i to pogorsava ux - animacija kodija izgleda cudno, kao da se translira i resizuje pri promeni slike" — zatim „I jos jedno pitanje, jel dodata opcija za revive (da me ozivi prijatelj)?" i „mislio sam na tekst u komentarima, na telefonu, neka bas sve bude na engleskom". Lead: engleski i Kodee u `e399d84`; preklapanje platformi je dato pod-agentu koji popravlja `sim/` (verzija 3); odgovor o oživljavanju u chatu.
 - **2026-12-06 oko 08:18, isti chat:** „Jos jedna stvar, dugme air za aktiviranje moci neka ima font od Air-a (onaj font sa tackicama)" — lead: slova „AIR" na dugmetu crta igra od tačkica (5×7), bez fajla fonta; Airov font ni znak nisu u repou ni na stranici JetBrains brenda.
+- **2026-12-06 oko 08:22, isti chat:** „Neka ozivljavanje podrazumevano bude ukljuceno" — lead: `DEFAULT_SETTINGS.reviveEnabled = true` u `server/src/state.ts`, `6e05242`.
