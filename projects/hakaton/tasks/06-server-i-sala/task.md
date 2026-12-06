@@ -6,8 +6,8 @@
 
 **Odlučio lead (lako se vraća; razlozi u `claude-pass.md`, „Odgovor na challenge — 06"):** svih osam Sol-ovih nalaza je primenjeno, nijedan osporen · dobitnik sata se upisuje i kad stigne čitanje, da tabela i panel pokazuju isto · „nov igrač" se do Lukine odluke računa doslovno po ugovoru, kroz celu istoriju telefona · greška posle upisa gasi proces · prekidač za funkciju koja nije napravljena ostaje isključen · pre prve objave idu kopija volumena i proba vraćanja · iz plana je izašao dodatni život, a kod za upis su tri cifre (Lukina odluka iz taska 02).
 
-Stanje: `izrada, rani deo` — grana `task/06-server-i-sala`, od `e3a016c`. Pišu se samo novi fajlovi; server čeka da grana taska 04 prođe provere 2 i 3.
-Od poslednjeg puta: K-0 prošao: 3.720 od 3.720 zahteva za 60 s, 95% ispod 38 ms. · `challenge 06`: sedam nalaza visoke težine i jedan srednje, plus četiri reda falsifier-a. · Plan je usklađen sa kosturom taska 04: mrežni deo klijenta je tamo već zamrznut, pa od Luke tražimo samo dve dopune.
+Stanje: `izrada, rani deo` — grana `task/06-server-i-sala`, od `e3a016c`, sada `dc7111d`. Pišu se samo novi fajlovi; server čeka da grana taska 04 prođe provere 2 i 3.
+Od poslednjeg puta: Kod, 04:50: pravila oživljavanja i dozvole, kod i upis na štandu (`server/src/hall/`), i čuvanje zamrznute runde na telefonu (`client/src/hall/frozen.ts`). 39 novih testova prolazi, `tsc` prolazi; četiri namerno pokvarena pravila obaraju baš svoje testove. Nijedan postojeći fajl nije menjan. Putanja i ekrana još nema. · K-0 prošao: 3.720 od 3.720 zahteva za 60 s, 95% ispod 38 ms. · `challenge 06`: sedam nalaza visoke težine i jedan srednje, plus četiri reda falsifier-a. · Plan je usklađen sa kosturom taska 04: mrežni deo klijenta je tamo već zamrznut, pa od Luke tražimo samo dve dopune.
 
 **Tvoj folder sa kodom je sada na grani `task/06-server-i-sala`.** Ne pokreći u njemu nalog `04-2` niti menjaj granu dok ova sesija radi; ako moraš, reci, pa prvo commit-ujem.
 
@@ -18,10 +18,11 @@ Pitanja (doslovno):
 11. [Claude] Za Luku: sme li task 06 da napravi granu već od kostura taska 04, samo za nove fajlove u `tools/` i `server/`, i da je posle provera 2 i 3 prebaci na vrh njegove grane? Preporuka: da. Tako pravila sale i provere nastaju pre 06:05. *Lead: počelo tvojom rečju; Luka još nije odgovorio. Javi mu da je grana napravljena.*
 14. [Claude] Šta znači „nikako sinhrono zapravo"? Kostur taska 04 već čuva sinhrono, i nalog `04-2` to traži. (a) Ne tražimo ništa od Luke i ne diramo kostur. (b) Čuvanje treba da postane asinhrono; to je izmena koda taska 04 i odluke iz taska 01, pa odlučuje Luka. Preporuka: (a). Uradio sam (a) i povukao pitanje 12.
 15. [Claude] Za Luku, da zna: `hour_final` se upisuje i kad posle granice sata prvo stigne čitanje, a ne samo komanda. Ugovor navodi komandu i pokretanje. Sadržaj i redosled događaja su isti. Ako se ne slaže, vraćam na tekst ugovora, a tabela i panel se tada do prve komande razlikuju.
+16. [Claude] Za Luku, dve stvari u korenu repoa, koji je njegov: (a) ekran pada treba QR kod, a u repou nema biblioteke za njega; ko je dodaje u `package-lock.json`, i koju? Preporuka: jednu malu, bez svojih zavisnosti, i da je doda task 04, jer QR treba i stranici za iPad. (b) `vite.config.ts` ima `publicDir: false`, pa `client/public/sw.js` ne ulazi u gradnju. Preporuka: task 06 dobije dozvolu da to promeni kad dođe na red service worker.
 
 Odluke: nema novih.
 
-Posle tvog odgovora: nastavljam rani deo i commit-ujem posle svakog koraka koji radi.
+Posle tvog odgovora: sledeće u ranom delu su ekran pada i pozivi oživljavanja u `client/src/hall/`, pa kostur `tools/load`. Commit posle svakog koraka koji radi.
 Sledeća kapija: `continue 06` → Claude (Fable, ova sesija), kad god hoćeš stanje ili kad Luka javi da je grana taska 04 prošla provere 2 i 3.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
