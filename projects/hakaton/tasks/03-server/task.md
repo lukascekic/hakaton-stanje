@@ -1,15 +1,17 @@
-## Za Luku — 2026-12-06 02:50 (task vodi kaludev)
+## Za Luku — 2026-12-06 02:55 (task vodi kaludev)
 
 **Do roka: 9 h 10 min.** Faza 2 je napisana i lokalno proverena. Sledi proba na serveru (K2 i K3), oko 20 minuta tvog kucanja; zatim review kod GPT-a. Kraj taska oko 04:15 (procena).
 
-Odlučio lead (lako se vraća; razlozi u dnevniku izrade): **task 03 od sada ima svoj folder na tvom laptopu, `~/WebstormProjects/hakaton-03-server`**, jer je glavni folder usred probe prebačen na drugu granu · alati se podešavaju u `deploy/deploy.config.json`, pa task 04 menja tri reda kad stigne prava igra · vežbe pada imaju svoje oznake image-a i ne diraju pravu verziju.
+Odlučio kaludev (02:52): task 03 radi u glavnom folderu `hakaton-jetbrains-2026`, na grani `task/03-server`; poseban folder je uklonjen.
+
+Odlučio lead (lako se vraća; razlozi u dnevniku izrade): alati se podešavaju u `deploy/deploy.config.json`, pa task 04 menja tri reda kad stigne prava igra · vežbe pada imaju svoje oznake image-a i ne diraju pravu verziju.
 
 Stanje: `izrada, faza 2` — u repou su objava, vraćanje, stanje, kopije, proba vraćanja kopije i README; commit `4dfbf65`. Proba na suvo: 18 od 18. Na serveru još radi verzija iz faze 1 (`c4d260b`); broj 234543 je tu.
 Od poslednjeg puta: Napisana faza 2. · Kopija SQLite baze proverena lokalno dok drugi proces upisuje: ispravna, 10113 redova. · Merenje preko mobilnih podataka i dalje fali.
 
 Pitanja (doslovno):
 
-1. [Claude] Otkucaj korake iz odeljka „K2 i K3, koraci" niže, u folderu `~/WebstormProjects/hakaton-03-server`, i nalepi izlaze uz `continue 03`. Tokom vežbe sa pokvarenom verzijom igra je oko minut nedostupna; tvoj sajt nije.
+1. [Claude] Otkucaj korake iz odeljka „K2 i K3, koraci" niže, u folderu `hakaton-jetbrains-2026` na grani `task/03-server`, i nalepi izlaze uz `continue 03`. Dok to traje, ne menjaj granu u tom folderu. Tokom vežbe sa pokvarenom verzijom igra je oko minut nedostupna; tvoj sajt nije.
 2. [Claude] Telefon, mobilni podaci: otvori adresu sa žetonom, „Measure 50 pings" sa oznakom `mobilni`, i pošalji red sa rezultatom. Bez toga kriterijumi 1 i 6 nisu zatvoreni.
 3. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Ne blokira; samo pročitaj i javi.
 4. [Claude, po nalazu GPT-a] Koliko slobodnog prostora i memorije čuvamo za tvoje servise? Preporuka: objava se odbija ispod 5 GB diska ili 1,5 GB memorije. Dok ne odgovoriš, važi preporuka.
@@ -43,7 +45,7 @@ Sledeća kapija: `continue 03` → Claude (Fable, ova sesija), sa izlazima korak
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** kaludev kuca korake K2 i K3 u folderu `~/WebstormProjects/hakaton-03-server` i šalje izlaze, uz merenje preko mobilnih podataka; zatim `continue 03` → Claude (Fable): ishodi K2 i K3, pa `review 03` → GPT (Sol).
+**Next step:** kaludev kuca korake K2 i K3 u folderu `hakaton-jetbrains-2026`, na grani `task/03-server`, i šalje izlaze, uz merenje preko mobilnih podataka; zatim `continue 03` → Claude (Fable): ishodi K2 i K3, pa `review 03` → GPT (Sol).
 
 ### Aktivirani elementi
 
@@ -367,6 +369,13 @@ kill test: pass, 5 of 5 under 5000 ms, number 234543 intact
 - **Grana se promenila pod probom.** U 02:39:32 je u folderu `hakaton-jetbrains-2026` izabrana grana `task/01-arhitektura` (reflog), dok je proba na suvo radila. Fajlovi taska 03 su nestali iz radnog foldera, proba je pala, a umesto zamene se javio pravi `docker`, koji bez pokrenutog servisa ne radi ništa. Ništa nije izgubljeno: sve je bilo commit-ovano i poslato. Po pravilu repoa (drugi task u isto vreme ide u worktree) task 03 sada ima svoj folder: `/Users/lukam/WebstormProjects/hakaton-03-server`. Tamo su prepisani `deploy/local.env` i polazno stanje postojećih servisa. Proba je ponovljena tamo: 18 od 18.
 - Greške lead-a uhvaćene probom, pre servera: promenljiva za vežbu je u skripti probe ostala uključena posle poziva funkcije · `up` u `remote.sh` je vraćao izlazni kod komande `tail`, a ne `docker compose`. Obe ispravljene.
 
+**2026-12-06 02:55 · poseban folder uklonjen, po kaludev-ovoj reči**
+
+- kaludev ne želi poseban folder za task 03. Worktree `hakaton-03-server` je uklonjen; u njemu su bile samo kopije `deploy/local.env` i snimaka provera, bez ičega što nije u gitu ili u glavnom folderu.
+- Glavni folder je bio još na grani `task/01-arhitektura`; lead ga je vratio na `task/03-server`, commit `4dfbf65`. Radni folder je bio čist.
+- Proba na suvo ponovljena iz glavnog foldera: 18 od 18.
+- Rizik koji ostaje: ako se grana u tom folderu promeni dok alat radi, alat pada kao u 02:39. Zato na kartici stoji da se grana ne menja dok traju koraci K2 i K3.
+
 ---
 
 ## Checkpoints
@@ -586,10 +595,10 @@ Brojevi kašnjenja (kriterijum 6), do sada:
 
 Oporavak posle `kill -9` (kriterijum 2), kroz HTTPS: 1475, 530, 619, 693, 651 ms; granica 5000 ms.
 
-**K2 i K3, koraci.** Sve na laptopu, u folderu task-a 03. Svaka komanda jednom traži lozinku ključa; `ssh-add ~/.ssh/id_ed25519_second` pre početka to skraćuje na jednom.
+**K2 i K3, koraci.** Sve na laptopu, u folderu `hakaton-jetbrains-2026`, na grani `task/03-server`. Svaka komanda jednom traži lozinku ključa; `ssh-add ~/.ssh/id_ed25519_second` pre početka to skraćuje na jednom.
 
 ```bash
-cd ~/WebstormProjects/hakaton-03-server
+cd ~/WebstormProjects/hakaton-jetbrains-2026 && git branch --show-current   # mora: task/03-server
 node deploy/status.mjs                       # 1
 node deploy/deploy.mjs                       # 2
 node deploy/deploy.mjs --drill-broken        # 3
@@ -723,3 +732,9 @@ Izlaz komande `node ./deploy/kill-test.mjs`, bez drugog teksta; doslovno u dnevn
 **2026-12-06 02:39 · radnja u repou, ne u chatu · kaludev ili druga sesija na njegovom laptopu**
 
 U folderu `hakaton-jetbrains-2026` izabrana je grana `task/01-arhitektura` (reflog, 02:39:32). Lead nije pitao ko je to uradio; posledica i odgovor su u dnevniku izrade.
+
+**2026-12-06 02:52 · chat u sesiji Claude Code (Air) · kaludev**
+
+> Task 03 zato sada ima svoj folder, i sve komande za njega kucaš tamo:
+>
+> cd ~/WebstormProjects/hakaton-03-server ne svidja mi se ovo vrati ga na granu, grana je vracena
