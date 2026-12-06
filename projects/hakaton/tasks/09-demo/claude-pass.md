@@ -1,3 +1,72 @@
 # Claude — 09-demo
 
 Sealed pass, framing diff (ako je Claude lead), argumentacija i review krugovi.
+
+## Sealed pass — 09
+
+**Model:** Claude Opus 5.5. Na kartici piše „Claude (Fable)", a po `config.md` zajedničke taskove rade Fable i Astra. Ako to nije namerno, lead upisuje zamenu na karticu (ili Luka ponavlja kapiju na Fable-u).
+
+**Vreme (pravilo 5):** 2026-12-06 04:58. Do roka 12:00 ostaje 7 h 02 min. Do roka taska (11:00) ostaje 6 h, a do kraja nove izrade (09:00) 4 h.
+
+**Šta sam pročitao:** `task.md` i `luka.md` ovog taska. `luka.md` je prazan. Iz `00-init/task.md` sam pročitao odeljke na koje upućuje intake, plus „Šta su rekli organizator i mentori", „Odgovori organizatora…", „Novi odgovori organizatora…" i „Odgovori na 22–24". Pročitao sam i `postavka.md`, `TASKS.md`, postojeće fajlove u `prezentacija/` i `docs/ugovor.md` na `origin/main` (samo grep). `gpt-pass.md` nisam otvarao.
+
+**Stanje zavisnosti u 04:58 (iz `TASKS.md`; može da kasni za karticama):** 04 je u fazi 1, a rok mu je bio 04:00. 05 i 07 su u intake-u, a 06 je u ranom delu. Izrada kasni oko sat vremena ili više. Na tome stoji sve što sledi.
+
+---
+
+Odluke koje vidim:
+
+1. **Koji nastup tok pokriva.** Postoje dva kruga. Prvi je obilazak stolova i on je kapija: bez njega finala nema. Drugi je nastup pred svima. „Demo od 5 do 10 minuta" nije vezan ni za jedan od njih. Za stolom žiri sam igra na telefonu, a pred salom telefon člana žirija niko ne vidi, i oprema za binu je `unknown`. **Preporuka:** jedan kostur u dve dužine. Kratka verzija za sto (žiri igra odmah, a Air pokazujemo kad ga traže) je podskup pune verzije.
+2. **Air walkthrough je u toku uvek.** Postavka (A, `verified locally`) kaže da se projekat bez njega ne boduje. Organizatori su usmeno (`user assertion`) rekli da sesije gledaju posle i da to nije deo demoa. Ako ga uključimo, košta 60 do 90 s. Ako ga izostavimo, rizikujemo nula bodova. **Preporuka:** uvek je u toku, na fiksnom mestu. Otvara se stvarna sesija u Air-u na Lukinom laptopu: zahtev, izmena, greška koju smo uhvatili, provera. Slike u `prezentacija/air/` su samo rezerva.
+3. **Gde se gasi server.** Ako ugasimo javni server, na kome žiri igra, to je jak dokaz. Ali ako se ne podigne, pada i ostatak demoa. Lokalna kopija je bezbedna, ali ne dokazuje ništa o serveru sa kog telefoni igraju. **Preporuka:** gasi se javni server. To je poslednji segment pred Air, jer Air ne zavisi od servera. Dokaz nije reč „restartovali smo", nego tri stvari iz `GET /api/op/state`: `restarts` poraste za jedan, `startedSecAgo` krene od nule, a tabela na iPad-u je ista pre i posle. Runda koja je bila u toku stigne na tabelu. U repou već postoji `deploy/kill-test.mjs`. Nisam proveravao da li odgovara ovoj nameni.
+4. **Šta je dokaz za svako merilo** (ovo je potreban dokaz, a ne gotov tok):
+   - *Technical Execution (25%):* restart bez gubitka, sa brojevima iz tačke 3. Ako task 06 isporuči `tools/load`, ide i jedan broj izmeren na verziji koja se pokazuje. Ako postoji red čekanja bez mreže, i režim aviona na telefonu usred runde (bonus za rad bez interneta). Taj segment nije u kriterijumu 2; to je predlog.
+   - *Gameplay (25%):* član žirija skenira QR i povuče prvi potez bez objašnjenja. Merimo vreme do prvog poteza (cilj iz `00-init` je ispod 15 s). Kula na iPad-u pokazuje da se igra gleda.
+   - *Air (15%):* walkthrough iz tačke 2 i pet poslatih sesija, među njima bar jedna sa više agenata i poređenjem rezultata.
+   - *Operator (15%):* netehnička osoba radi start, promenu podešavanja i reset na iPad-u, a statistika se vidi. Najbolje je da to radi član žirija, a ne onaj ko je pravio.
+   - *Booth fit (10%):* trajanje runde izmereno na probama, a ne pretpostavljeno. Kotlin kapije i ekran sa pitanjem za čoveka sa štanda.
+   - *Presentation (10%):* sam demo koji radi, i rečenica „ovako ovo izgleda na štandu".
+5. **Svaki segment nosi svoj commit i svoju rezervu.** U `demo-tok.md` uz svaki segment piše: na kom objavljenom commit-u je proveren, ko ga izvodi, šta je pripremljeno (pravilo 3) i šta radimo kad ne radi. Kad segment ne radi, imamo dve mogućnosti: snimak kao rezervu, ili sečenje Lukinom odlukom po R5, pa kriterijum 2 otpada za taj segment.
+6. **„Operater menja paket" zavisi od nečega što se može iseći.** Paket „agenti i Air" je četvrti na listi za sečenje. U primeru `GET /api/op/state` u ugovoru postoji samo paket `kotlin`. Ako drugi paket ne stigne, ovaj segment nema šta da pokaže.
+7. **Pravilo za izbor pet sesija:** (a) sesija je vođena u Air-u i može da se izveze sa laptopa na kome je; (b) agent je u njoj radio na igri ili doneo odluku koju igra koristi; (c) u njoj se vidi čovek koji ispravlja smer običnim rečima, a ne samo kapija; (d) završava se proverom koja prolazi; (e) zatvorena je dovoljno rano da stigne do slanja; (f) prošla je sken tajni. Pet sesija zajedno pokriva pregled, usmeravanje, više agenata i poređenje rezultata. `reveal` sesija u kojoj lead poredi dva nezavisna sealed pass-a je bukvalno „poređenje rezultata više agenata".
+8. **Spisak „šta je rađeno u Air-u, a šta drugim alatom"** (pravilo 4) treba da postoji pre probe, jer je to pitanje 11 iz `pitanja-ziri.md`. Primeri koji verovatno nisu u Air-u: Gemini preko `agy`, deep research izveštaji. To nisam proverio.
+9. **Šta sme da bude pripremljeno:** iPad je otvoren na ekranu za iPad, QR je odštampan, drugi telefon je već u igri radi skeniranja za oživljavanje, a rezervni telefon čeka za člana žirija čiji telefon ne otvori igru. Šta ne sme: tabela ili statistika koju izdajemo za stvarnu upotrebu. Ako je tabela napunjena noćnim probama, to kažemo.
+10. **Postojeći fajlovi u `prezentacija/`** (od 2026-12-05 01:22) prave slajdove. Slajdovi su sada non-goal, pa `napravi.py` i `.pptx` ne koristimo. Iz `prica-i-demo.md` uzimamo samo redosled priče. `pitanja-ziri.md` vredi popuniti za pitanja 2, 3, 7 i 11, jer posle demoa idu pitanja. To nije u acceptance kriterijumima.
+
+Najvažnija pretpostavka:
+Da će do oko 09:00 na javnoj adresi raditi objavljena verzija sa svih pet obaveznih segmenata: igra sa kapijama na telefonu, pad i oživljavanje skeniranjem, restart bez gubitka, promena paketa i ekran za iPad. Samo tada tok pišemo i probamo na stvarnoj verziji, a ne po grafu. Kad nova izrada stane u 09:00, za proveru segmenata, probu naglas, snimke, slanje sesija i predaju ostaje oko dva sata (09:00–11:00). U 04:58 je 04 i dalje u fazi 1.
+
+Najverovatniji način na koji ovo pukne:
+`demo-tok.md` se piše po grafu, a prva proba na objavljenoj verziji dođe tek posle 10:00. Tada se vidi da jedan od segmenata koji zavise od 05, 06 ili 07 ne radi ili ne postoji. Najverovatnije je to oživljavanje skeniranjem (poslednje na listi za sečenje, ali najkompleksnije) ili promena paketa (drugi paket se može iseći). Za popravku i drugu probu tada nema vremena, pa demo uživo ide putem koji niko nije prošao do kraja.
+
+Jedan test ili provera koji bi to razlikovao:
+Suva proba na objavljenom commit-u u fiksno vreme. Predlažem 09:00, a delimično i ranije, čim 04 objavi igru. Pet segmenata ide jednom, redom, telefonom koji nije razvojni (pozajmljeni iPhone). Za svaki segment se u `demo-tok.md` upiše `radi`, `ne radi` ili `ne postoji`, uz commit iz `deploy/status` i vreme. Tok se zaključava samo od segmenata koji su prošli. Za ostale Luka bira između snimka i sečenja. Ako je u 09:00 ishod „5 od 5", pretpostavka je potvrđena. Ako je ishod „3 od 5" ili manje, pretpostavka je pala i tok se odmah sužava.
+
+Sigurnost (za prethodna dva reda): med. Kašnjenje taska 04 je činjenica iz indeksa. Da li 05, 06 i 07 nadoknade kašnjenje do 09:00, ne znam.
+
+Deep — okidač i razlog, ili "ne":
+**Da, dva okidača.**
+1. **Jaka zavisnost od korisnika, kasni signal i slab oracle.** Pravi signal je reakcija žirija, a stiže posle roka. Jedina zamena pre toga su proba i štoperica. Elementi: checkpoint-i sa pet polja (suva proba u tački „test" iznad je prvi), checkpoint sa Lukom posle prve suve probe, i generalna proba kao „prva stvarna upotreba".
+2. **Nepovratno, tajne i lični podaci.** Slanje pet sesija i predaja rada su spoljni koraci koji se ne vraćaju. Logovi sesija ovog projekta su čitali `deploy/`, ugovor sa ključem operatera i HMAC tajnom servera, adresu i pristup serveru, a mogu da nose i imena i imejl adrese članova. Ako predaja traži javan repo, isto važi za istoriju repoa. Elementi: rollout kapija pre slanja (sken tajni nad svakim izvezenim logom, pa Luka odobrava) i security fokus u zasebnom pozivu. Predlažem da se falsifier ograniči na jedno pitanje, „da li išta što šaljemo curi tajnu", da ostane jeftin. Da li `deploy/scan-secrets.mjs` može da se pusti nad logovima, nisam proverio.
+
+Nije okidač: „više razumnih alternativa" za izbor pet sesija. Pravilo iz tačke 7 je dovoljno objektivno, a `recommend` bi uzeo vreme koje nemamo.
+
+Pitanja za Luku:
+1. Da li `demo-tok.md` pokriva i obilazak stolova (prvi krug, kapija za finale) ili samo nastup pred svima? **Preporuka:** oba, iz istog kostura; verzija za sto je kraća i žiri u njoj odmah igra.
+2. Ko govori, ko gasi server, a ko radi deo sa operaterom? **Preporuka:** govori Luka, sa svog laptopa. Server gasi kaludev, jer su server i alat njegovi. iPad za deo sa operaterom dajemo članu žirija, a ako neće, radi Jana. Na pitanje o nekom delu odgovara onaj ko ga je pravio.
+3. Gasimo li javni server, na kome žiri igra, ili lokalnu kopiju? **Preporuka:** javni, kao poslednji segment pre Air-a, sa `restarts` +1 i istom tabelom pre i posle.
+4. Ako paket „agenti i Air" bude isečen, šta pokazuje segment „operater menja paket"? **Preporuka:** operater menja težinu i ime događaja i radi reset, a kriterijum 2 se za taj deo sužava tvojom odlukom.
+5. Da li odmah, jednom porukom, pitaš organizatora: kako se predaje rad, kako se šalju sesije, kako se potvrđuje prijem, i kada žiri kreće među stolove? **Preporuka:** da, sada. Od vremena dolaska žirija zavisi da li proba i snimci mogu da idu i posle 12:00, ili sve mora pre roka.
+6. Da li pozajmljeni iPhone proba igru čim je 04 objavi, a ne tek na generalnoj probi? **Preporuka:** da. Greška koja se pojavi samo na iOS-u, a otkrije se posle 09:00, više ne može da se popravi.
+
+---
+
+**Ostali načini pucanja (kraće, za `reveal`):**
+
+- **Usmeravanje se u logu ne vidi.** Naše sesije se pokreću kapijama (`continue 05`), a Lukini odgovori su često u `luka.md`, van loga. Žiri može da vidi agenta koji sve radi sam, a merilo traži suprotno („review and steer rather than accept everything"). *Provera:* za svaku sesiju-kandidata izbroj poruke člana koje menjaju smer i nisu kapija ni „da". Uzimaju se sesije sa bar dve takve poruke i jednim nalazom pregleda koji je ispravljen.
+- **Izvoz ne radi kod dva člana.** Slanje je probano (tako piše u `00-init`), ali ne znam na kom laptopu, ni da li ga Jana i kaludev mogu da urade za svoje sesije. *Provera:* do 08:00 svako od troje izveze jednu svoju sesiju.
+- **Telefon člana žirija ne otvori igru** (prijava na Wi-Fi, korporativni telefon, iOS). Prvi segment tada pada već u prvoj sekundi. *Rezerva:* pripremljen telefon, i na kartici piše da je pripremljen.
+- **Previše dug demo.** Deset minuta je gornja granica, a posle idu pitanja. *Predlog:* ciljamo oko 6 minuta na štoperici, da kašnjenje segmenta ne probije 10.
+- **Slike u `prezentacija/air/` se prave ponovnim izvođenjem.** To zabranjuje pravilo 4. *Pravilo:* slika se pravi iz sačuvane istorije sesije, ne ponovnim pokretanjem.
+
+SEALED_READY 09
