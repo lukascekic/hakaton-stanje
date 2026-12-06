@@ -1,10 +1,11 @@
-## Za Luku — 2026-12-06 06:36 (task vodi Luka)
+## Za Luku — 2026-12-06 06:43 (task vodi Luka)
 
-**Do roka (11:15): 4 h 39 min.** Challenge je primenjen, i izrada je počela u 06:35: tri naloga idu uporedo. Grana je `task/05-igra`, a nalozi su u commit-u koda `9d88d01`. Po proceni, spajanje i review faze 1 su oko 08:15, a završni review oko 09:45. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
+**Do roka (11:15): 4 h 32 min.** Challenge je primenjen, i izrada je počela u 06:35: tri naloga idu uporedo. Grana je `task/05-igra`, a nalozi su u commit-u koda `9d88d01`. Po proceni, spajanje i review faze 1 su oko 08:15, a završni review oko 09:45. Ako faza 1 ne bude spojena do 08:30, seče se po redu sečenja.
 
 **Odlučio Luka:**
 - Oko 06:00: okvir i Deep su odobreni; pitanja 1–7 i 9 idu po preporuci; na pitanje 8 odgovor je „sve odmah".
 - Oko 06:28: preneo dva komentara lead-a taska 04. Oba su primenjena.
+- 06:42: „da, posalji beleske". Beleške su upisane na kraj `Relayed human input` taskova 06 i 07; njihove kartice nisu menjane. Lead-ovi tih taskova će pri sledećoj kapiji videti da im se kartica promenila i pitati svog člana. To je očekivano.
 
 **Odlučio lead (lako se vraća):**
 - „Sve odmah" znači da se cela igra gradi uporedo. Zato se C2 meri oko 08:30 do 09:00.
@@ -17,11 +18,11 @@ Od poslednjeg puta:
 - Task 04 je zatvoren, pa i nalozi za telefon kreću odmah.
 - Rok je pomeren na 11:15 (zapis taska 09).
 
-Pitanja (doslovno):
-1. [Claude] Da li da upišem beleške drugim taskovima? Tasku 06: server neka prima potez Air (POWER) u `run.ts` i `revive.ts`; `Fall` i `frozenRun()` neka nose `pack`; izvoz `GET /api/op/export` treba u `main` do faze 2. Tasku 07: u `tablet/index.html` i `operator/index.html` je još ime „Kodee skače". Preporuka: da, obe, odmah.
+Pitanja (doslovno): nema. Pitanje 1 (beleške taskovima 06 i 07) je odgovoreno „da" i izvršeno.
 
-Odluke: pitanje 1. Izrada ne čeka tvoj odgovor; od njega zavisi samo objava.
-Posle tvog odgovora: na „da" upisujem beleške na kraj `Relayed human input` taskova 06 i 07. Njihove kartice ne diram.
+Nema akcije za Luku dok nalozi rade. Ako kaludev ranije doda prijem POWER na serveru, objava neće čekati.
+Odluke: nema.
+Posle tvog odgovora: —
 Sledeća kapija: nema kapije dok nalozi rade. Kad 05-1 preda kod, `DIRECT nalog 05-4` → Gemini (Neon). Posle spajanja: `review 05` → Gemini (Neon).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
@@ -410,3 +411,4 @@ Revisit trigger:
 - **2026-12-06 oko 05:50, isti chat:** „moras svih 9 pitanja da mi objasnis detaljnije, i gde se sta nalazi (kriterijumi, c2 i ostale oznake), jer sam dosta sleep deprived i context switchujem izmedju vise taskova, pa sam zaboravio sta je sta, a nemam vremena da trazim rucno" — lead je objasnio svih devet pitanja u chatu.
 - **2026-12-06 oko 06:00, isti chat, uz kapiju `continue 05`:** „continue 05; okvir odobren, sve po preporuci osim 8, ipak bih sve uradio odmah"
 - **2026-12-06 oko 06:28, isti chat, uz kapiju `continue 05`:** „continue 05; lead taska 04 je dao dva komentara:Za task 05 (tvoj): igrač koji ne vodi Kodee-ja odskače večno, pa runda ne mora da se završi. Kraj donose roj i brzina. U ekranima je još ime „Kodee skače", a ne „Kodee Jump".;"
+- **2026-12-06 06:42, isti chat, odgovor na pitanje 1 (beleške taskovima 06 i 07):** „da, posalji beleske"
