@@ -44,3 +44,98 @@ Da član koji nije pravio panel može bez pomoći i sa hladnog browsera za manje
 5. `[Gemini]` **Sužavanje okidača „tajne i bezbednost":** S obzirom na ~7 h do roka, da li sužavamo `secrets or security` kao u tasku 06 — falsifier u istom pozivu sa `challenge 07`, a bezbednosne provere (I8 bez `innerHTML`, `OPERATOR_KEY` van URL-a, provera `X-Contract-Version`, brisanje `#k=`, potvrda pre reseta) u glavnom `review 07` — uz zapis u `decisions.md`? **Preporuka:** da, jer su pravila ključeva i pristupa već prošla falsifier i 3 kruga pregleda u tasku 01.
 
 SEALED_READY 07
+
+---
+
+## Challenge — 07
+
+**Task:** `07-ipad-i-operater` · **Verzija zahteva (stanje):** `3e6a0c8` · **Commit koda (`main`):** `97ea51e` (provereno i `origin/task/06-server-i-sala`, `f640107`).
+**Do roka:** 4 h 35 min (2026-12-06 06:40 · radni rok: nedelja, 2026-12-06 11:15 po `decisions.md`).
+**Opseg:** Sočivo 1 (usklađenost plana sa kriterijumima, odlukama i kodom) + Sočivo 2 (falsifier u istom pozivu, odluka E).
+
+### Sočivo 1 — usklađenost plana
+
+1. **Nalaz C1 — Matematička protivrečnost u pravilu B (`rotation.ts`): grana „odmah prelazi" je nedostižan kod.**
+   - **Ozbiljnost:** blocker
+   - **Dokaz:** Plan u `task.md` (redovi 256–260) kaže istovremeno: (a) *„Kula je na ekranu: ako je bila bar 5 s, ekran odmah prelazi na tabelu; ako nije, prelazi kad kula navrši 5 s"* i (b) *„Bez novih redova pogledi se smenjuju strogo na 5 s."* Pri strogoj smeni na 5 s kula **nikad** nije na ekranu ≥ 5 s (u `t = 5 s` već je prešla na tabelu). Posledica: grana „odmah prelazi" nikad se ne izvršava, svaki nov upis tokom kule čeka do kraja njenih 5 s (do 6 s i kad je sala potpuno mirna — krši kriterijum 3 i odluku B iz `decisions.md`, koja traži *„bar 5 s između dva prebacivanja"*), a Playwright test u redu 284 (*„kad je kula bila 5 s"*) testira nemoguće stanje. Uz to, pravilo B ima dva nedefinisana granična slučaja: (i) kad upis stigne u `t = 1 s` kule i čeka do `t = 5 s`, 3 s isticanja mora početi tek kad tabela postane **vidljiva**, inače isticanje istekne pre prebacivanja; (ii) poređenje parova `(nick, height)` kao skupa propušta drugog igrača sa istim `(nick, height)` (nadimci nisu jedinstveni).
+   - **Predložena radnja:** U `rotation.ts` uvesti donju granicu samo posle **prinudnog** prebacivanja (npr. `minTowerUntil = returnedToTowerAt + 5000` kad se vratimo sa prinudno prikazane tabele, ili meriti vreme od poslednjeg prinudnog prebacivanja): kad nema aktivne zabrane, nov red tokom kule **odmah** prebacuje na tabelu (≤ 1–2 s); tek sledeći upis u gužvi čeka da kula navrši 5 s (≤ 6 s). Pokrenuti 3 s isticanja u trenutku kad tabela postane aktivna i porediti multiskup (broj pojavljivanja `(nick, height)`). Ažurirati Playwright test u redu 284 prema tome.
+
+2. **Nalaz C2 — Protivrečnost sa dizajnom na kuli („do 50" umesto najviše 12) i nespecifikovan raspored / granična stanja.**
+   - **Ozbiljnost:** high
+   - **Dokaz:** Plan u redu 243 kaže *„Kodee za svakog iz `tower` (do 50), na njegovoj visini"* (i test u redu 272: `50 igrača`). Suprotno tome, `docs/dizajn.md` §5 (red 338) i `design/ekrani-stand.html` (redovi 103, 285) izričito propisuju: **prikazuje se najviše 12 najviših igrača, a ostali kao broj pri dnu (`+38 more`)**. Crtanje 50 Kodee-ja (`10.6cqmin`) u levoj koloni od 58% pretvara kulu u nečitljivu gomilu i odstupa od skice (kriterijum 1, checkpoint 1). Uz to, plan ne definiše: (a) kako `tower.ts` računa horizontalni položaj (`left %`) kad `GET /api/tablet` šalje samo `{ nick, height }` bez `playerId` i bez X koordinate (a nadimci nisu jedinstveni; u skici je X ručno upisan); (b) ponašanje kad je `tower: []` ili `record: null` (u skici `Math.max(record.height, ...)` puca na `null`/`[]`); (c) visinu preko 2000 (u skici petlja po 200 crta više zasebnih „Air" sekcija umesto jedne `2000..top`).
+   - **Predložena radnja:** U `tower.ts` izabrati najviše 12 najviših igrača i izračunati `moreCount = Math.max(0, tower.length - 12)` (prikaz `+{moreCount} more` kad je > 0). Definisati deterministički raspored u 3–4 trake po širini (bez iskakanja nadimka van desne ivice i bez skakanja na svaku sekundu pri istom nadimku, uz indeks pojavljivanja za iste nadimke), bezbedan rad sa `record === null` i `tower.length === 0` (`top = 1600`), i jednu spojenu `Air` sekciju iznad 2000. Dodati unit testove za sve te slučajeve.
+
+3. **Nalaz C3 — Potpuno ponovno građenje DOM-a svake sekunde i nepotpuna provera oblika odgovora iz kostura 04-3.**
+   - **Ozbiljnost:** high
+   - **Dokaz:** Plan u redu 215 kaže *„Kostur se proširuje, ne piše se ponovo."* U kosturu `main` (`97ea51e`):
+     - `tablet/src/view.ts` (red 69) na svakom čitanju (1 s) poziva `root.replaceChildren(...parts)`. Ako ostane tako, svakih 1 s brišu se i ponovo stvaraju QR SVG, sve Kodee/IDE slike, traka od 5 s i istaknuti red — što kida 3 s animaciju (kriterijum 3), kvari klik na „Click for full screen" i gomila memoriju tokom 8 h (P1 u `docs/arhitektura.md` §7 i Framing diff #6).
+     - `tablet/src/logic.ts` (`isTabletResponse`, redovi 51–57) proverava samo `joinUrl`, `verifyMode`, `hour.label`, `table` i `record` — **ne proverava** `event`, `bank`, `tower`, `recruiters`, `stats`, `hour.closesInSec` ni `v`. Slično, `operator/src/logic.ts` (`isOpState`, red 36) proverava samo `tabletUrl`, `server`, `stats` — **ne proverava** `settings`, `packs`, `hours`. Nepotpun ili oštećen odgovor baca grešku u crtanju i ruši „nikad nije prazna" / sam oporavak (kriterijum 4).
+   - **Predložena radnja:** U planu faze 1 i 2 izričito uvesti: (a) postojanu DOM strukturu u `tablet/src/view.ts` gde se QR gradi samo kad se promeni `joinUrl`, sekcije kule samo kad se promeni `top`, a odbrojavanja, položaji i tekstovi ažuriraju na mestu (bez `replaceChildren` nad celim ekranom); (b) dopuniti `isTabletResponse` i `isOpState` (i dodati `isOpPlayersResponse`) za sva polja koja stranice čitaju, uz vitest za delimičan/pokvaren JSON.
+
+4. **Nalaz C4 — Panel operatera: `changeId` pri izmeni posle neuspeha (`409 id_conflict`), izostavljena provera `X-Contract-Version` na komandama, `crypto.randomUUID()`, sinhronizacija sa serverom iz 06 i beskonačni 401 polling.**
+   - **Ozbiljnost:** high
+   - **Dokaz:** Provereno u `origin/task/06-server-i-sala:server/src/routes/op.ts` (`f640107`) i `operator/src/main.ts` (`97ea51e`):
+     1. `op.ts` (red 44) vraća `409 id_conflict` ako isti `changeId` stigne sa drugačijim telom. Plan (red 301) kaže da ponovljen pokušaj šalje isti `changeId`, ali ne navodi da promena bilo kog polja pre ponovnog slanja mora napraviti **nov `changeId`** (niti zaključavanje dugmeta dok zahtev traje).
+     2. Plan ne navodi proveru zaglavlja `X-Contract-Version` na `PUT /api/op/settings`, `POST /api/op/reset` i `POST /api/op/hide` (ugovor §1, red 100: odgovor bez tog zaglavlja je greška mreže, pa `changeId` ostaje isti za ponavljanje).
+     3. `crypto.randomUUID()` (red 301) ne postoji u nebezbednom HTTP kontekstu (npr. lokalna mreža po IP adresi); ugovor §1 (red 25) izričito traži UUID v4 iz `crypto.getRandomValues`.
+     4. `op.ts` (redovi 20–27, 53–57) odbija `eventName` prazan ili > 60 znakova, `prizes` > 120 znakova (`400 invalid`), `unknown_pack` (`422`), i **spušta** `reviveEnabled`/`bankRequired` na `false` kad server nema te opcije uključene (`REVIVE_READY`/`BANK_READY`). Plan ne navodi ograničenja unosa, prikaz poruka greške/potvrde, ni osvežavanje forme iz prihvaćenog `settings` u 200 odgovoru.
+     5. Postojeći `operator/src/main.ts` (redovi 63–65) posle `401` nastavlja da čita na 5 s i u `pollState` zadržava stari `prev.data`, pa panel ostavlja prikazane stare komande umesto da stane i vrati fokus na polje ključa.
+   - **Predložena radnja:** (a) Vezati `pendingChangeId` za kanonski JSON tela komande (isto telo → isti `changeId`, izmena polja → nov `changeId`, 2xx ili konačan 4xx sa našim zaglavljem → brisanje, zaključano dugme dok zahtev traje); (b) UUID v4 praviti preko `crypto.getRandomValues`; (c) proveravati `X-Contract-Version` na svakom `POST`/`PUT` odgovoru; (d) dodati `maxlength`/ne-prazan `eventName`, prikaz statusa (`Saved` / `Error`) i sinhronizaciju forme iz 200 odgovora; (e) na `401` prekinuti polling, skloniti stare podatke iz prikaza i fokusirati unos ključa.
+
+5. **Nalaz C5 — Nepokriveni zahtevi iz `docs/dizajn.md` §5–6 i posluživanje sredstava iz `design/` kroz `server/src/files.ts`.**
+   - **Ozbiljnost:** medium
+   - **Dokaz:**
+     - `server/src/files.ts` (redovi 40–49) služi **samo** četiri HTML stranice i `dist/web/assets/*`; folder `design/` ne služi uopšte. U `design/ekrani-stand.html` (redovi 445, 462) putanje za 10 IDE ikona i 6 Kodee poza grade se spajanjem stringova (`brand/ide/${name}_icon.svg`). Ako se to prepiše u `tablet/`, Vite ih neće ugraditi u `/assets/` (14 od 18 SVG fajlova je ispod 4 KB pa idu u `data:`, 4 idu u `/assets/`), i slike će davati 404 pod `npm start`.
+     - Plan u redu 235 ostavlja nedorečen `bank.code === null` (*„ako tamo ne piše, ne prikazuje se"*) i ne pominje prazan `recruiters`, a `docs/dizajn.md` §5 (red 336) jasno kaže oba: `bank.code === null` → veći QR zauzima mesto koda; `recruiters` prazan → tabela sata zauzima celu širinu. Takođe treba izričito zadržati red o autoru Kodee-ja (`CC BY 4.0`), JetBrains logo na beloj pločici i `playingNow`/`playersThisHour` iz skice.
+     - U fazi 2 nedostaju: (i) red zdravlja servera u „Now" (`verifyMode`, `notReplayed`, `mismatches`, `rejected`, `late`, `restarts`, iz `docs/dizajn.md` §6 i I3); (ii) prikaz oba reda u `hours` kad se `winner` i `top` razlikuju (npr. `top.verify !== 'replay'` uz prazan krug i „received only", ili sakriven igrač posle granice sata — `docs/dizajn.md` §6, red 351); (iii) kad se poziva `GET /api/op/players` i kako radi pretraga po nadimku bez gaženja klika na `Hide`/`Unhide`.
+   - **Predložena radnja:** Statički uvesti svih 18 SVG fajlova (mapa statičkih ES `import`-a) i u Playwright testu proveriti `naturalWidth > 0` na svim `<img>` i 0 neuspešnih zahteva (404). Dodati eksplicitno u plan stanja `bank.code === null` (veći QR), `recruiters: []` (puna širina tabele), red zdravlja servera, dvoredni prikaz `winner` vs `top` u `hours` i osvežavanje/pretragu za `GET /api/op/players`.
+
+6. **Nalaz C6 — Neusklađeni natpisi za kriterijum 6, nejasna tvrdnja za `tabletUrl` i praktične rupe u testovima/checkpoint-ima.**
+   - **Ozbiljnost:** medium
+   - **Dokaz:**
+     - Plan u redu 295 kaže `link „Open stand screen"`, dok `design/ekrani-stand.html` (red 357) kaže `Open booth screen`. Pošto Playwright test za kriterijum 6 (red 173, 318) klikće doslovno po natpisima spiska (`getByRole`), svi natpisi moraju biti usklađeni (preporuka: po skici — `Open booth screen`, `SAVE SETTINGS`, `START NEW EVENT`).
+     - Plan u redu 319 kaže *„ključ nije u adresi ni u `tabletUrl` linku"*. `tabletUrl` po ugovoru §8 (i `server/src/routes/opState.ts` red 59) **sadrži** `#k={displayKey}`, a ne sme da sadrži **`OPERATOR_KEY`**.
+     - Checkpoint 3 (red 412) proverava promenu paketa nad pravim serverom, ali u `main` i na grani 06 u `content/` postoji samo `kotlin.json` dok task 08 ne spoji drugi paket — `<select>` tada ima jednu stavku.
+     - Plan traži Playwright u **tri engine-a (WebKit, Chromium, Firefox)** (redovi 279, 317, 327), dok postojeći `tools/match.mjs` koristi samo Chromium i WebKit; ako Firefox binarni fajl nije instaliran, faza 1 će zastati na preuzimanju.
+     - Postojeći testovi u `tablet/test/tablet.test.ts` i `operator/test/operator.test.ts` proveravaju srpske tekstove iz naloga 04-3 i pašće pri prelasku na engleski.
+   - **Predložena radnja:** Zaključati tačne engleske natpise prema skici; precizirati u testu reda 319 da se proverava izostanak **`OPERATOR_KEY`**; pre faze 1 proveriti da li je Playwright Firefox instaliran (ili zabeležiti komandu za instalaciju); za checkpoint 3 predvideti privremeni drugi paket u `CONTENT_DIR` ako task 08 još nije u `main`; pri ažuriranju testova iz 04-3 na engleski zadržati sve njihove pokrivene slučajeve (502 HTML bez zaglavlja, `safeHttpUrl`, I8).
+
+---
+
+### Sočivo 2 — Falsifier (isti poziv, odluka E)
+
+*Pretpostavimo da je ova izmena za tri meseca (ili tokom celodnevnog događaja/demoa) izazvala ozbiljan incident — naročito bezbednosni ili operativni.*
+
+1. **Incident F1 (Bezbednost — `high`): Curenje `OPERATOR_KEY` preko istog origina (`localStorage`) i preuzimanje panela usred događaja.**
+   - **Najverovatniji uzrok:** `/`, `/tablet/` i `/operator/` služe se sa iste adrese (`docs/arhitektura.md` §1), pa dele isti `localStorage`, uključujući `game.opKey`. Na demou (odluka C) oba taba (`/operator/` i `/tablet/`) otvorena su u istom Safari-ju na MacBook-u. Bilo kakav XSS u igri (`/`), ekranu štanda (`/tablet/`), ili u `tablet/src/vendor/`, ili nezaštićen `href` (`javascript:` iz `joinUrl`/`tabletUrl`), ili kratak fizički pristup MacBook-u na štandu odmah čita `game.opKey` i može da pozove `POST /api/op/reset` ili `POST /api/op/hide`.
+   - **Signali unapred:** `design/ekrani-stand.html` koristi `innerHTML` i inline `style=`; postojeći `tablet/index.html` i `operator/index.html` imaju inline `<style>`/`style=`; statički test u 04-3 proverava samo četiri uzorka (`innerHTML|outerHTML|insertAdjacentHTML|document.write`) i samo `.ts` fajlove (ne `.html`); panel nema opciju da obriše ključ iz `localStorage` kad operater završi podešavanje.
+   - **Provere i mere koje dodajemo:**
+     - Proširiti statički test u `tablet/` i `operator/` da skenira i `.ts` i `.html` za `innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment|DOMParser|srcdoc|eval\(|new Function|javascript:|<style|style=`.
+     - Obavezno propuštati `tabletUrl` (i `joinUrl` ako ikad postane link) kroz `safeHttpUrl()` i držati `rel="noopener noreferrer"` na `Open booth screen`.
+     - U Playwright testu ubaciti payload `<img src=x onerror=alert(1)>` u **sva** tekstualna polja sa servera (`event.name`, `event.prizes`, `tower[].nick`, `table[].nick`, `recruiters[].nick`, `record.nick`, `hours[].winner.nick`, `hours[].top.nick`, `players[].nick`, `packs[].title`) i potvrditi 0 `pageerror`, 0 CSP grešaka i 0 neplaniranih elemenata.
+     - Dodati malo dugme **„Lock / Clear key"** na panelu (briše `game.opKey` iz `localStorage` i čisti DOM) za slučaj da operater ostavi MacBook bez nadzora.
+
+2. **Incident F2 (Bezbednost — `high`): Curenje `#k=` (ključa prikaza) ili `OPERATOR_KEY` na ekranu / u istoriji, ili lomljenje CSP-a na Safari-ju.**
+   - **Najverovatniji uzrok:** (a) Ako ekran štanda pukne pre `history.replaceState` ili pri `hashchange`, `#k={displayKey}` ostaje u adresnoj traci velikog ekrana, pa prolaznik može da ga slika i daljinski čita `/api/tablet` (i dobija kod za upis na štandu izvan sale); (b) u `operator/` prikaz `tabletUrl` u punom tekstu nosi `#k=…`, pa ako se panel prikaže publici u demou, ključ prikaza je javan; (c) `<meta>` CSP sa `style-src 'self'` ili `form-action 'none'` u Safari-ju blokira neočekivan inline atribut (npr. iz SVG simbola kopiranih iz `ekrani-stand.html`, redovi 224, 250) ili nativni Enter u `<form>`, pa ekran štanda ostane poluprazan ili panel odbije čuvanje.
+   - **Signali unapred:** `ekrani-stand.html` ima inline `style=` na `<svg>` i `<text>`; plan koristi `<meta>` CSP uz `style-src 'self'` i `form-action 'none'`; postojeća logika `operator/src/main.ts` ne briše prikaz na `401`.
+   - **Provere i mere koje dodajemo:**
+     - `takeKeyFromAddress()` mora ostati prvi poziv pre crtanja i pre `fetch`-a; Playwright test proverava `location.hash === ''` i kad `/api/tablet` vrati 500 ili padne mreža.
+     - U Playwright testu nad izgrađenim `dist/web` (kroz `page.route` sa tačnim MIME tipovima!) hvatati `console` error, `pageerror` i `securitypolicyviolation` događaj u sva tri engine-a, uključujući Enter u formi panela.
+     - Ne oslanjati se na `form` submit bez `e.preventDefault()`; u `operator/` proveriti da se `OPERATOR_KEY` nikad ne pojavi u `document.body.textContent`, `a[href]`, `location.href` ni u `console` logovima. U uputstvu/demou napomenuti da `tabletUrl` sadrži ključ prikaza (ili ga po podrazumevanom sakriti iza dugmeta „Open booth screen" / maskiranog prikaza).
+
+3. **Incident F3 (Operativno — `high`): Slučajan ili dvostruki `START NEW EVENT` pod lošim Wi-Fi-jem briše aktivan događaj usred hakatona.**
+   - **Najverovatniji uzrok:** Operater klikne `START NEW EVENT`, potvrdi, server zapiše `epoch = 2`, a Wi-Fi ili Cloudflare vrati 502 HTML bez `X-Contract-Version` (P2 scenario). Panel pogrešno zaključi da zahtev nije prošao i ponudi ponovni pokušaj sa **novim** `changeId` (ili dopusti dupli klik), pa drugi zahtev podigne `epoch = 3` kad su igrači već počeli novu rundu. Alternativno, dugme za potvrdu se pojavi na tačno istom mestu gde je bilo `START NEW EVENT`, pa nervozan dvostruki klik na trackpad-u odmah potvrdi reset.
+   - **Signali unapred:** Plan ne opisuje zaključavanje dugmeta dok zahtev traje, ni prostorno razdvajanje dugmeta potvrde od dugmeta `START NEW EVENT`, ni `X-Contract-Version` proveru na mutirajućim komandama.
+   - **Provere i mere koje dodajemo:**
+     - Potvrda reseta otvara zaseban red sa dugmadima **Cancel** (levo / na mestu prvog klika) i **Confirm reset** (vizuelno odvojeno), uz isključena dugmad dok je zahtev u letu.
+     - Unit test: `POST /api/op/reset` dobija 502 HTML bez `X-Contract-Version` ili timeout → ponovljen pokušaj šalje **identičan `changeId`**; klik dok traje zahtev ne šalje drugi zahtev; tek posle 200 (sa našim zaglavljem) sledeći reset dobija nov `changeId`.
+
+4. **Incident F4 (Operativno — `medium`): Nečitljiv QR kod ili tiha degradacija ekrana štanda tokom višesatnog rada bez nadzora.**
+   - **Najverovatniji uzrok:** (a) Pošto odluka A ukida fizičko skeniranje QR-a telefonom, sitna greška u SVG renderu (npr. tamna pozadina umesto punog belog `<rect>`, pogrešan `viewBox` koji odseca mirnu zonu od 4 modula, mutno antialias skaliranje u Safari-ju) čini QR neskenirljivim u sali; (b) ako server tokom događaja dobije novu verziju ugovora (`X-Contract-Version` veći od našeg), `tablet/` zaglavi zauvek na `offline — showing last data`; (c) ako se `root.replaceChildren` zadrži, celodnevni rad na 1 s degradira Safari tab.
+   - **Signali unapred:** Odluka A ukida fizičku proveru QR-a; plan je ispustio automatsko osvežavanje pri promeni verzije ugovora koje je stajalo u Claude-ovom sealed pass-u i framing diff-u (#4); kostur 04-3 ruši ceo DOM na 1 s.
+   - **Provere i mere koje dodajemo:**
+     - Automatska provera QR SVG-a u vitest/Playwright-u: puna bela pozadina (`#fff`), čisto crni moduli (`#000`), `shape-rendering="crispEdges"`, mirna zona tačno 4 modula na sve 4 strane u `viewBox`-u, i poređenje matrice za `https://hakaton.autoservisx.rs/` (ECL M) sa poznatim referentnim vektorom.
+     - Vitest/Playwright provera stabilnosti DOM-a: posle 10 uzastopnih čitanja sa istim `joinUrl`, referenca na QR `<svg>` čvor ostaje identična (ne stvara se iznova).
+     - Ako odgovor nosi `X-Contract-Version` veći od `CONTRACT_VERSION` iz `@hakaton/contract`, jednom osvežiti stranicu (uz jednokratnu zaštitu u `sessionStorage` da ne uđe u petlju).
+
+CHALLENGE_READY 07
