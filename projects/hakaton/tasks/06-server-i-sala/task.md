@@ -9,7 +9,9 @@
 Stanje: `izrada, rani deo` — grana `task/06-server-i-sala`, od `e3a016c`, sada `dc7111d`. Pišu se samo novi fajlovi; server čeka da grana taska 04 prođe provere 2 i 3.
 Od poslednjeg puta: Kod, 04:50: pravila oživljavanja i dozvole, kod i upis na štandu (`server/src/hall/`), i čuvanje zamrznute runde na telefonu (`client/src/hall/frozen.ts`). 39 novih testova prolazi, `tsc` prolazi; četiri namerno pokvarena pravila obaraju baš svoje testove. Nijedan postojeći fajl nije menjan. Putanja i ekrana još nema. · K-0 prošao: 3.720 od 3.720 zahteva za 60 s, 95% ispod 38 ms. · `challenge 06`: sedam nalaza visoke težine i jedan srednje, plus četiri reda falsifier-a. · Plan je usklađen sa kosturom taska 04: mrežni deo klijenta je tamo već zamrznut, pa od Luke tražimo samo dve dopune.
 
-**Tvoj folder sa kodom je sada na grani `task/06-server-i-sala`.** Ne pokreći u njemu nalog `04-2` niti menjaj granu dok ova sesija radi; ako moraš, reci, pa prvo commit-ujem.
+**Čeka te Lukin zahtev, K-B:** prva objava grane taska 04 na javnu adresu. Koraci su na dnu ovog fajla, u bloku „Iz taska 04, za lead-a taska 06" (upisao lead taska 04 oko 04:50). Izlaz koraka 3 i 4 nalepi ovde, bez vrednosti iz `.env`; upisujem ga na ovu karticu.
+
+**Tvoj folder sa kodom je na grani `task/06-server-i-sala`, čist, sve je poslato (`dc7111d`).** Za K-B slobodno pređi na `task/04-najtanji-put`. Kad završiš, vrati se: `git switch task/06-server-i-sala`. Dok si na drugoj grani, ova sesija ne piše kod.
 
 Pitanja (doslovno):
 
