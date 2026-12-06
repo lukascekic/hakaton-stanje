@@ -1,48 +1,38 @@
-## Za Luku — 2026-12-06 07:30 (task vodi kaludev)
+## Za Luku — 2026-12-06 07:36 (task vodi kaludev)
 
-**Do roka: 3 h 45 min (11:15).** Manje od tri sata ostaje od 08:15. Task 06 je na javnoj adresi, a rad bez mreže je tamo dokazan.
+**Do roka: 3 h 39 min (11:15).** Manje od tri sata ostaje od 08:15. Provere koje je task 04 predao su gotove. Oživljavanje radi od kraja do kraja kad se spoje taskovi 05 i 06; to traži jednu odluku, F.
 
-**Uradi sada, u folderu sa kodom, na grani `task/06-server-i-sala`.** Ovaj blok kopiraj ceo, bez ostalog teksta. To je nova objava (`ea8d7dd`, sa dve ispravke niže), pa provera gašenja na serveru koju je predao task 04. Ssh adresu komanda čita iz `deploy/local.env` i ne ispisuje je.
+**F. Zajednička verzija taskova 05 i 06 za probu na telefonima** (odlučuju kaludev i Luka; Luka jer je task 05 njegov, i jer to objavljuje simulaciju verzije 2 pre završnog pregleda taska 05).
 
-```
-git pull
-node deploy/deploy.mjs
-curl -s https://hakaton.autoservisx.rs/healthz; echo
-curl -s "https://hakaton.autoservisx.rs/api/table?player=d1959977-bf64-4bda-9d77-a4fc3973978d&hour=499037"; echo
-ssh "$(grep '^HAKATON_SSH=' deploy/local.env | cut -d= -f2-)" docker exec hakaton-game pkill -KILL -x node
-sleep 10
-curl -s https://hakaton.autoservisx.rs/healthz; echo
-curl -s "https://hakaton.autoservisx.rs/api/table?player=d1959977-bf64-4bda-9d77-a4fc3973978d&hour=499037"; echo
-```
+- **Šta bih uradio:** spajam granu taska 05 (`e0a5d4c`) u granu taska 06. Fajl `client/src/ui/hall-port.ts` taska 05 postaje jedan red, `export * from '../hall'`, kako sam taj fajl kaže. Uključujem oživljavanje i upis (`server/src/hall/features.ts`). Zatim objava, istom komandom kao do sada, i proba na dva telefona (K-2, C3 iz taska 00).
+- **Već isprobano u privremenom folderu**, van tvog: spajanje nema nijedan sukob; `tsc` čist; testovi: simulacija 40, telefon 85, iPad 24, panel 7, server 103 od 105. Dva koja padaju su baš testovi koji proveravaju da su oživljavanje i upis ugašeni; prepravljam ih.
+- **Oživljavanje od kraja do kraja, preko pravog servera, simulacija verzije 2:** pad na koraku 6281 (visina 1516) → poziv → regrut odigra 900 koraka → spreman → nastavak do 1529. Server je ponovio rundu i dobio istu visinu (bez neslaganja), dozvola je potrošena, runda je na tabeli, poziv je „iskorišćen".
+- **Bez toga:** oživljavanje i upis na javnoj adresi čekaju da se oba taska zatvore i uđu u `main`, što po trenutnom tempu pada posle 09:00, posle C3.
+- **Preporuka: da.** Pregledi oba taska idu dalje na svojim granama; ništa se ne spaja u `main` mimo pravila.
+- Odgovor: `F: da` (kaludev) i Lukino „da" preneseno u chatu, ili `F: ne`.
 
-Nalepi ceo izlaz. Prvi `/healthz` treba da kaže `"commit":"ea8d7dd"`, drugi mali `startedSecAgo`. Oba čitanja tabele treba da pokažu istu rundu sa telefona (`Kodee-4805`, visina 3300, sat od 06:00 do 07:00).
+**Ishod provera koje je predao task 04 (pokrenuo kaludev, oko 07:33):**
 
-**Posle toga:** pošalji Codex-u (Sol) `DIRECT nalog 06-1`.
+- Objava `ea8d7dd`: `DEPLOYED ea8d7dd. Previous: 7a310fd`; `/healthz` vraća `"commit":"ea8d7dd"`, 36 događaja.
+- Kriterijum 3 taska 04 na serveru: runda sa telefona `Kodee-4805`, 3300, je na tabeli svog sata, sa zapisanim dobitnikom. Zatim `kill -9` procesa u kontejneru. Posle 10 s `startedSecAgo` je 9 i ima 37 događaja: jedan više, ponovno pokretanje. Runda, tabela i dobitnik su isti. **Prošao.**
+- Brojač neslaganja: 0 za runde sa telefona (iz podataka, 07:25).
 
-**Upisano tvoje (oko 07:15):** izlaz obe objave. Objava A: `DEPLOYED 97ea51e. Previous: 93daa82` · objava B: prvi pokušaj je pao na ssh ključu (`Permission denied (publickey)`), drugi je prošao: `DEPLOYED 7a310fd. Previous: 97ea51e` · tačke 1 do 4 iz A nisu urađene, jer su se uputstva nalepila u terminal.
+**I dalje važi:** `DIRECT nalog 06-1` → Codex (Sol). Bez njega nema pregleda.
 
-**Odlučio lead (lako se vraća):** service worker se služi i registruje na `/sw` (vidi niže) · tačku 3 koju je predao task 04 (brojač neslaganja) smatram ispunjenom iz podataka, bez panela (vidi niže).
+Stanje: `izrada, na javnoj adresi` — na `https://hakaton.autoservisx.rs` radi `ea8d7dd`, sa tabelom sata i service worker-om na `/sw`. Testovi: server 105, telefon 42, svi prolaze.
+Od poslednjeg puta: Objava `ea8d7dd` i gašenje na serveru su prošli. · Proba spajanja sa taskom 05 i oživljavanje od kraja do kraja, gore.
 
-Stanje: `izrada, na javnoj adresi` — `7a310fd` radi na `https://hakaton.autoservisx.rs`; grana je na `ea8d7dd`. Testovi: server 105, telefon 42, svi prolaze.
-Od poslednjeg puta:
-
-- **Rad bez mreže na javnoj adresi:** `tools/offline.mjs --base https://hakaton.autoservisx.rs`, 10 od 10, Chromium i WebKit, kroz Cloudflare i HTTPS.
-- **Brojač neslaganja:** u kopiji podataka sa servera (povučena pri objavi A, 06:13) ima 4 neslaganja na 27 rundi. Sva četiri su kontrolne runde iz `tools/match.mjs` (`match-…`, 05:39), koje po svojoj nameni moraju da daju neslaganje. Tri runde sa telefona (`Kodee-…`) nemaju nijedno. Ponovo se gleda posle prvih rundi sa igrom iz taska 05.
-- **Proba vraćanja na pravim podacima:** ista kopija, `97ea51e` → task 06 → `97ea51e`: iste runde, tabela i podešavanja.
-- **Našao sam svoj propust:** putanja `GET /api/table` (telefon iz nje čita svoje mesto na tabeli, kriterijum 4) nije postojala; pravila tabele jesu. Napravljena je, sa testovima (`ea8d7dd`). Na javnu adresu ide ovom objavom.
-- **Cloudflare i service worker:** server za `/sw.js` šalje `no-cache`, a telefon dobija `max-age=14400`, jer Cloudflare putanju sa `.js` tretira kao statičan fajl. Stranica i fajlovi igre imaju dobra zaglavlja. Ispravljeno: service worker je sada na `/sw`, koji Cloudflare prosleđuje kao stranicu.
-
-**Šta još ne radi:** oživljavanje do kraja (task 05: potez CONTINUE i poziv iz igre) · P2 i nezavisna provera (nalog 06-1) · pregled · proba na dva telefona (K-2).
+**Šta još ne radi na javnoj adresi:** oživljavanje i upis (odluka F) · P2 i nezavisna provera (nalog 06-1) · pregled.
 
 Pitanja (doslovno):
 
 17. [Claude] Za Luku: ugovor v3, odeljak 6, kaže „nikad ranije nije bio regrut". Po tvojoj reči „po dogadjaju" kod sada broji po događaju. Da li task 04 menja tu rečenicu u ugovoru? Preporuka: da. Bez toga će pregled prijaviti razliku između koda i ugovora. *Lead: task 04 je zatvoren; ako Luka kaže „da", rečenicu menjam ja, u ovom tasku.*
 20. [Claude] Za Luku: Cloudflare za `hakaton.autoservisx.rs` je na „automatic" i proxied, bez posebnog pravila Full (strict) koje traži `deploy/README.md`. Da li je to dovoljno? Preporuka: da se pravilo doda, jer bez njega Cloudflare možda ne proverava sertifikat servera; kaludev to radi za minut. Odgovor treba lead-u taska 04. *Lead: task 04 je zatvoren; odgovor sada ide ovde.*
 
-Odluke: nema novih.
+Odluke: F, gore.
 
-Posle tvog odgovora: upisujem ishod gašenja na serveru; kad Sol završi, commit-ujem njegove fajlove, pokrećem proveru nad izvozom, pa `review 06`.
-Sledeća kapija: `continue 06` → Claude (Opus, ova sesija), sa izlazom bloka gore.
+Posle tvog odgovora: na `F: da` spajam, prepravljam dva testa, pokrećem sve provere, i dajem ti jedan blok za objavu; zatim K-2 na dva telefona.
+Sledeća kapija: `continue 06` → Claude (Opus, ova sesija), sa odgovorom na F. Uporedo `DIRECT nalog 06-1` → Codex (Sol).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -51,7 +41,7 @@ Sledeća kapija: `continue 06` → Claude (Opus, ova sesija), sa izlazom bloka g
 # Task: 06-server-i-sala
 
 **Tip:** software
-**Status:** izrada, na javnoj adresi — `7a310fd` objavljen 07:15; slede nova objava (`ea8d7dd`), gašenje na serveru, nalog 06-1 i pregled
+**Status:** izrada, na javnoj adresi — `ea8d7dd`; gašenje na serveru prošlo; čeka odluku F (zajednička verzija sa taskom 05), nalog 06-1 i pregled
 **Oznaka:** Deep — okidači: istovremeni zahtevi i stanje koje preživljava restart: I1, I2 i I9, kriterijumi 1, 3, 5 i 7 (oba pass-a) · ugovor u upotrebi, veliki domet: `server/` troše taskovi 05 i 07, a ovaj task prvi izvršava četiri nepotvrđene ispravke iz `Deferred` taska 01 (oba) · slab oracle i kasni signal: kriterijumi 6 i 7 su ručna proba, iPhone-a nema (oba) · tajne i bezbednost: ključ operatera, ključ prikaza, `EVENT_SECRET` (Gemini u punoj meri; Claude ga zove slabim i pita, odluka B) · sveže spoljno znanje: `node:sqlite` u Node-u 24, service worker u Safari-ju (Claude). `decisions.md` nema odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Opus 5.5) od 2026-12-06 oko 05:25, kad je kaludev u istoj sesiji prebacio model; ranije Claude (Fable 5.2), od `reveal 06` · **Reviewer:** GPT (Sol). Lukina reč od 03:00 je Opus i Sol.
 **Autor okvira:** Claude (Fable 5.2) — sealed pass na Lukinom računaru, `reveal 06` na kaludev-ovom, 2026-12-06 03:40. **Autor plana:** Claude (Fable 5.2), 2026-12-06 04:10; `challenge 06` zato radi GPT (Sol). **Autor isporuke:** Claude (Fable 5.2) za rani deo, od 2026-12-06 04:45; `tools/verify` i testove P2 piše Sol, pa `review 06` za njih ne radi Sol sam nad svojim kodom.
@@ -592,3 +582,14 @@ DEPLOYED 7a310fd. Previous: 97ea51e. Way back: node deploy/rollback.mjs
 ```
 
 *Čitanje modela:* uz komande su u terminal nalepljena i uputstva („Treba da vrati…", „1. Odigraj…"), pa ih je ljuska odbila; tačke 1 do 4 iz objave A nisu urađene. Adresa servera je izostavljena iz zapisa, jer je Cloudflare skriva od javnosti (`03-server/task.md`).
+
+**kaludev, 2026-12-06 oko 07:33, isti chat, uz `continue 06`:** nalepljen izlaz bloka komandi sa kartice od 07:30. Doslovni redovi ishoda (bez upita ljuske i lozinke ključa):
+
+```
+data copy pulled before the change: 20261206T062838Z -> deploy/.state/backups/20261206T062838Z
+DEPLOYED ea8d7dd. Previous: 7a310fd. Way back: node deploy/rollback.mjs
+{"ok":true,"simVersion":1,"contractVersion":3,"commit":"ea8d7dd","startedSecAgo":1,"events":36}
+{"hour":499037,"closesInSec":0,"final":true,"verifyMode":"replay","top":[{"rank":1,"nick":"Kodee-4805","height":3300,"verify":"replay"}],"me":{"rank":1,"height":3300,"verify":"replay","onTable":true},"record":{"nick":"Kodee-4805","height":3300,"verify":"replay"},"winner":{"nick":"Kodee-4805","height":3300}}
+{"ok":true,"simVersion":1,"contractVersion":3,"commit":"ea8d7dd","startedSecAgo":9,"events":37}
+{"hour":499037,"closesInSec":0,"final":true,"verifyMode":"replay","top":[{"rank":1,"nick":"Kodee-4805","height":3300,"verify":"replay"}],"me":{"rank":1,"height":3300,"verify":"replay","onTable":true},"record":{"nick":"Kodee-4805","height":3300,"verify":"replay"},"winner":{"nick":"Kodee-4805","height":3300}}
+```
