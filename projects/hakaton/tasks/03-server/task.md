@@ -1,19 +1,18 @@
-## Za Luku — 2026-12-06 03:42 (task vodi kaludev)
+## Za Luku — 2026-12-06 03:46 (task vodi kaludev)
 
-**Do roka: 8 h 20 min.** Ispravljeni alati rade na serveru. Fali `confirm 03` kod GPT-a i jedna vežba. Kraj taska oko 04:15 ako potvrda prođe čisto (procena).
+**Do roka: 8 h 15 min.** Sve što je trebalo da se pokaže na serveru je pokazano. Fali samo `confirm 03` kod GPT-a. Kraj taska oko 04:15 ako potvrda prođe čisto (procena).
 
 Odlučio kaludev (03:38): žeton koji ostaje u zapisu ove sesije prihvata se kao odstupanje od kriterijuma 5 („prihvatam"). Upisuje se u `decisions.md` pri zatvaranju.
 
-Stanje: `review, krug 2` — na serveru radi `1157aae`, isti commit koji GPT potvrđuje. Tvoji servisi prolaze sve tri provere (03:38).
-Od poslednjeg puta: Objava ispravljenim alatom prošla, i stari zapis stanja je preuzet bez greške. · Vežba promene putanje provere: nova verzija odbijena, `1157aae` vraćen po svojoj putanji. · Proba kopije: prolazi, broj 234543. · Caddy za igru služi sertifikat Let's Encrypt-a, do 2027-03-06. · U Caddyfile-u je dodato samo naših pet redova.
+Stanje: `review, krug 2` — na serveru radi `1157aae`, isti commit koji GPT potvrđuje. Tvoji servisi prolaze sve tri provere (03:40).
+Od poslednjeg puta: Vežba vraćanja podataka prošla na serveru: kopija proverena, igra ugašena, živi podaci sačuvani u `backups/pre-restore-20261206T023943Z`, kopija vraćena, igra upaljena i prolazi provere; broj 234543 je tu.
 
 Pitanja (doslovno):
 
-1. [Claude] Vežba vraćanja podataka nije stigla. Na probnim podacima, sa laptopa; `IME` je `20261206T023239Z` ili novija kopija iz `node deploy/status.mjs`:
-   `node deploy/restore-data.mjs IME --replace-live-data`, pa `curl -s https://hakaton.autoservisx.rs/number`
-   Preporuka: uradi je sada, dok su na serveru samo probni podaci. Ta komanda još nikad nije pokrenuta sa pravim Docker-om.
-2. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Ne blokira.
-3. [Claude, po nalazu GPT-a] Rezerva za tvoje servise: 5 GB diska i 1,5 GB memorije, kako je sada u alatu? I: do kada igra ostaje na serveru i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona.
+1. [Claude] Cloudflare: da li je uključen Bot Fight Mode ili pravilo koje ograničava broj zahteva? Ne blokira.
+2. [Claude, po nalazu GPT-a] Rezerva za tvoje servise: 5 GB diska i 1,5 GB memorije, kako je sada u alatu? I: do kada igra ostaje na serveru i ko je gasi? Preporuka: ti, najkasnije 7 dana posle hakatona.
+
+Ako ne odgovoriš, važe preporuke, i tako će pisati u ishodu taska.
 
 Odluke:
 
@@ -21,7 +20,7 @@ Odluke:
 - **Dok igra radi, ne objavljuj AutoServisX.**
 - **Luka traži od tebe** jednu rečenicu potvrde da po ugovoru možeš da radiš svoj deo (kartica taska 01, kriterijum 6).
 
-Posle tvog odgovora: upisujem izlaz vežbe. Nalaze potvrde obrađuje sledeći `apply 03`.
+Posle potvrde: `apply 03` obrađuje nalaze; ako blokirajućih nema, zatvara task i spaja granu u `main`.
 Sledeća kapija: `confirm 03` → GPT (Sol), u folderu `hakaton-jetbrains-2026` na grani `task/03-server`. Zatim `apply 03` → Claude (Fable, ova sesija).
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
@@ -43,7 +42,7 @@ Sledeća kapija: `confirm 03` → GPT (Sol), u folderu `hakaton-jetbrains-2026` 
 **Dira:** `deploy/` u repou `hakaton`; sam server (van repoa)
 **Zavisi od:** odobrenog grafa; izvršno okruženje se postavlja kad task 01 izabere stack · **Blokira:** 04
 **Sesija za slanje:** ne — sesija radi sa pristupom serveru
-**Next step:** `confirm 03` → GPT (Sol), krug 2; zatim `apply 03` → Claude (Fable). Od kaludev-a: vežba `restore-data` na probnim podacima.
+**Next step:** `confirm 03` → GPT (Sol), krug 2; zatim `apply 03` → Claude (Fable): nalazi potvrde, pa zatvaranje ako ništa ne blokira.
 
 ### Aktivirani elementi
 
@@ -526,6 +525,24 @@ the lock is free. Nothing to do.
 - Proverio lead spolja u 03:38: `/health` vraća `1157aae`, `/number` 234543, `check-existing.mjs` prolazi.
 - Nije stiglo: vežba `restore-data`. Pitanje je na kartici.
 
+**2026-12-06 03:46 · vežba vraćanja podataka na serveru · kaludev, 03:39**
+
+Izlaz, doslovno (nivo 1):
+
+```
+data copy: 20261206T023239Z
+number.json: json, 55 bytes: {"value":234543,"writtenAt":"2026-12-06T01:28:20.904Z"}
+game and backup stopped; live data goes to backups/pre-restore-20261206T023943Z
+restored 20261206T023239Z; the data from before is in backups/pre-restore-20261206T023943Z
+
+DATA RESTORED from 20261206T023239Z; 1157aae runs and passes its checks.
+{"value":234543,"writtenAt":"2026-12-06T01:28:20.904Z","instance":"c1850cdedf1f"}
+```
+
+- Prvo pokretanje `restore-data` sa pravim Docker-om. Redosled je držao: proba kopije, gašenje, čuvanje živih podataka, zamena, paljenje, tri provere.
+- Proverio lead spolja u 03:40: `/health` vraća `1157aae` sa novom oznakom instance; `check-existing.mjs` prolazi.
+- Na serveru ostaje folder `backups/pre-restore-20261206T023943Z` sa probnim podacima; ne broji se u 48 kopija i ne briše se sam.
+
 ---
 
 ## Checkpoints
@@ -983,3 +1000,7 @@ Citirao je leadovo pitanje i odgovorio jednom rečju:
 > 1. Odluka o žetonu. U zapisu ove sesije ostaje zamenjeni žeton na četiri mesta, pa kriterijum 5 za zapis nije ispunjen. Prihvataš li to kao odstupanje? Preporučujem da: žeton više ne otvara ništa, a sesija se ne šalje. Druga mogućnost je brisanje vrednosti iz fajla zapisa kad sesija bude zatvorena. prihvatam
 
 Uz to izlaz dve komande sa servera i šest sa laptopa; ključni redovi su doslovno u dnevniku izrade.
+
+**2026-12-06 03:40 · chat u sesiji Claude Code (Air), bez reči kapije · kaludev**
+
+Izlaz komande `restore-data` i čitanja `/number`, bez drugog teksta; doslovno u dnevniku izrade.
