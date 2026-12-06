@@ -156,3 +156,26 @@ Provere otkaza koje je GPT tražio:
 - **Prekid tokom upisa — nije urađeno, osporavam potrebu.** Probni upis u fajl nestaje sa probnom aplikacijom; upis prave igre je SQLite, i task 01 ga je probao ubijanjem pre i posle `COMMIT` (`docs/arhitektura.md`, odeljak o čuvanju stanja, dokaz 1). Kill test na serveru je pet puta ubio proces sa upisanim brojem. Ako GPT smatra da proba treba i ovde, neka to kaže u `confirm 03`.
 
 Proba na suvo posle prepravke: 34 od 34. Na serveru prepravka još nije pokrenuta; koraci su na kartici.
+
+## Apply — 03, krug 2
+
+*Lead, Claude (Opus 5.5, po izboru člana; ranije kapije Fable), 2026-12-06 04:05. Do roka ostaje 7 h 55 min. Nalazi su u `gpt-pass.md`, „Confirm 03 — krug 2". Potvrđivan je kod `1157aae`; prepravka je u `92b6cfd` (10 fajlova, 313 redova dodato, 93 uklonjeno). Prepravka je materijalna i krug 2 je imao dva high nalaza, pa sledi `confirm 03`, krug 3.*
+
+Princip koji drže C1 i C2: kad alat završi, ili je brava slobodna i server radi tačno zapisanu verziju, koja prolazi provere; ili je brava zauzeta i alat je rekao zašto. Proba na suvo to proverava posle svakog slučaja (pomoćna funkcija `is` u `deploy/test/dry-run.sh` gleda i zapis, i verziju koja odgovara spolja, i bravu).
+
+1. **C1, high, posle upisa greška ostavlja pogrešan `current` — primenjeno.** Preimenovanje je trenutak prihvatanja; posle njega u `remote.sh accept` ništa više ne može da obori komandu (čišćenje starih fajlova ne prijavljuje grešku). Kad potvrda ne stigne, alat ponovo čita zapis: ako piše nova verzija, objava je prihvaćena (ona radi i prošla je provere); ako piše stara, vraća se stara; ako se ne može pročitati, brava ostaje i alat kaže šta dalje. Isto važi za `rollback`. Proba: potvrda izgubljena posle upisa → „it did record", `DEPLOYED`, zapis i verzija se slažu; isto za vraćanje; zapis nepoznat i nečitljiv → brava ostaje, izlaz 2; ista objava ponovo → „already the current version and passes its checks".
+2. **C2, high, izuzetak posle zamene; isti tag kao `current` — primenjeno.** Od prve zamene kontejnera svaki izuzetak vodi u povratak na prihvaćenu verziju; ako ni to ne uspe, brava ostaje. Kad se traži verzija koja je već `current`, alat više ne veruje zapisu: proveri stvarni image i adresu, i ako ne odgovaraju, vrati prihvaćenu verziju („RECONCILED"). Proba: izuzetak posle zamene → vraćena prethodna, brava slobodna; prekinuta objava → `MISMATCH`, pa objava prihvaćene verzije → „RECONCILED", pa prekinuta verzija normalno objavljena.
+3. **C3, medium, prekid tokom slanja ostavlja oštećene alate; `unlock` po starosti — primenjeno.** Fajlovi idu kao `<ime>.new`, provere se SHA-256 zbirom, i tek kad su svi celi stavljaju se na mesto u jednoj komandi; `backup.js`, montiran u kontejner kao pojedinačan fajl, kopira se na mesto, ostali se preimenuju. `unlock.mjs` sada uvek traži `--i-checked`; starost samo ispisuje. Proba: jedan fajl stigne do pola → objava staje pre ikakve izmene, fajlovi u upotrebi nedirnuti (zbir isti), nema ostatka `.new`, `status` radi. Ostaje: pad veze u milisekundama dok se četiri lokalna preimenovanja izvršavaju može ostaviti mešavinu celih starih i celih novih fajlova; sledeća objava ih šalje ponovo.
+4. **C4, medium, prazan folder zapisa daje uspeh — primenjeno.** Folder iz kog nije pročitan nijedan tekstualni fajl je „NOT CHECKED" i izlaz 5. U samoproveri. Ispis obuhvata sada broji pročitane fajlove.
+5. **C5, medium, gašenje proverava tek posle zamene — primenjeno.** Gašenje je izdvojeno u `deploy/teardown.md` (README ostaje 70 redova): kopija onoga što radi, kandidat, `diff`, `caddy validate` nad kandidatom, tek onda zamena na mestu, isti zbir u kontejneru, `reload`, provera; pri padu vraćanje tačno onoga što je radilo. Nije provereno: da `caddy validate --config /dev/stdin` radi u tom kontejneru; na kartici je bezopasna komanda kojom kaludev to proverava.
+
+Usputne napomene iz potvrde, primenjene:
+
+- **B3:** `status` sada za `current` i `previous` ispisuje kako se proveravaju, ili `NO RECORD`. Na serveru obe trenutne verzije imaju zapis (`1157aae` od objave, `4dfbf65` upisan pri objavi `1157aae`).
+- **B7:** vraćanje podataka ispisuje svaki od tri koraka („živi podaci sačuvani, još nepromenjeni" · „obrisani" · „kopija na mestu"), pa se po izlazu vidi dokle je stiglo. Unutrašnja skripta proverena lokalno nad folderima.
+
+Usput nađeno i ispravljeno pre servera:
+
+- **Moja greška u prepravci:** omotač komandi stavljao je `HAKATON_DIR=…` ispred komande, a shell to ne prihvata ispred zagrade. Nova provera zbira počinje zagradom, pa bi na serveru svaka objava pala sa „did not arrive intact". Proba na suvo je to pokazala odmah (3 od 50); ispravljeno, 50 od 50.
+- **Lažni nalaz pretrage:** red iz moje komande, `token: projects/hakaton/tasks/03-server/…`, bio je nalaz `token-field`. Vrednost sa `/` više se ne računa; red je dodat u samoproveru kao čist primer.
+- **Zamenjeni žeton je u zapisu na pet mesta, ne četiri.** Peto je kopija starog konteksta koju alat za sesije sam čuva (zapis tipa `api-request-blob`), bez nove upotrebe. Broj može da raste dok sesija traje. Kaludev-ovo prihvatanje (03:38) važi za tu vrednost, ne za broj mesta.
