@@ -192,3 +192,86 @@ Dva neblokirajuća zapažanja (`low`):
 Nema (nema pitanja za Janu ni Luku).
 
 REVIEW_READY 08 krug 1
+---
+
+## Review 08 — faza 2, krug 1
+
+**Task:** `08-sadrzaj` · **Opseg:** faza 2 (`content/air.json`, `content/air/IZVORI.md`, izmene u `content/check-pack.mjs`) · **Review krug:** 1  
+**Verzija zahteva:** `9f7a862` (`hakaton-stanje`) · **Verzija koda:** `0e1f77203d400028a8924c6f7d166044082a994c` (`0e1f772`, `origin/task/08-sadrzaj`; dif `1c4f6fc..0e1f772` = 3 fajla)  
+**Preostalo do radnog roka:** 4 h 1 min (nedelja, `2026-12-06 11:15`, po `decisions.md` / task `09-demo`; provereno u `07:14`).
+
+### 1. Fokus 1 — Izvori, nezavisno (`content/air/IZVORI.md` i `content/air.json`)
+
+Svih 6 zvaničnih stranica dokumentacije JetBrains Air-a iz `content/air/IZVORI.md` nezavisno je preuzeto preko HTTP-a (`2026-12-06` oko `07:11`) i provereno reč po reč protiv svih 18 citata i svih tvrdnji na ekranu (`right.chip`, `fixed`, `ask`):
+
+| Par | Zvanična stranica (provereno uživo) | Citati u `IZVORI.md` | Podrška tvrdnji na ekranu |
+|---|---|---|---|
+| `claims-done` | `air-in-ides-review-changes.html`, `air-in-ides-overview.html` | 3/3 doslovno prisutna | Podržano: Air otvara diff izmena agenta u `Code Review` tabu za pregled, izmenu/vraćanje i commit (`Review`, `Review diff, then commit`). |
+| `lost-edits` | `air-in-ides-start-a-session.html`, `air-in-ides-interact-with-the-agent.html` | 4/4 doslovno prisutna | Podržano: Git worktree je doslovno opisan kao „separate working copy of a repository" / „its own copy of the repository" koji ne menja fajlove aktivnog checkout-a, dok je podrazumevano `Local` (`Copy`, `New session in worktree`). |
+| `acts-unasked` | `air-in-ides-interact-with-the-agent.html` | 2/2 doslovno prisutna (u prvom citatu reč `mode` je link na stranici) | Podržano: režim rada bira koje akcije agent sme bez potvrde, a u suprotnom traži dozvolu i čeka odgovor (`Ask`, `Agent asks before acting`). Napomena: `"Full access"` u zamci `why` nije imenovan Air mod na toj stranici, ali `IZVORI.md` eksplicitno ograđuje da `why` opisuje ponašanje agenata, a ne tvrdnju o Air-u. |
+| `self-review` | `air-in-ides-overview.html`, `air-in-ides-interact-with-the-agent.html`, `air-in-ides-manage-agents.html` | 4/4 doslovno prisutna | Podržano: Air otkriva i pokreće više različitih agenata na istoj mašini (Codex, Junie, Claude Code CLI, OpenCode Agent, ACP preko `acp.json`), pa drugi agent može da pregleda izmene (`Other`, `Another agent reviews it`, `ask`). Ne tvrdi se ugrađeno automatsko poređenje dva agenta (`00-init`, Air tabela). |
+| `both-waiting` | `air-in-ides-manage-sessions.html` | 2/2 doslovno prisutna | Podržano: Agent Sessions lista/stablo prikazuje sve sesije i da li sesija još radi (`In Progress`) ili čeka tvoj odgovor (`Input Required`), uključujući filtriranje i grupisanje po `Status` (`Status`, `Check the session list`). |
+| `wrong-line` | `air-in-ides-review-changes.html` | 3/3 doslovno prisutna | Podržano: beleške se ostavljaju u gutter-u uz liniju ili izbor linija, zakače na sesiju (`Finish & Attach Comments`) i agent odgovara ili menja kod (`Note`, `Attach line comments`); radi i za terminal sesije putem `Attach notes to a terminal session`. |
+
+**Lokalna napomena (Janin laptop):** u `WebStorm 2026.3.0.1` plugin `air-plugin` jeste ugrađen (`plugins\air-plugin`, u skladu sa `air-in-ides-overview.html`: od verzije `2026.3` Air plugin dolazi uz IDE), dok u `IntelliJ IDEA 2026.2.3` nije ugrađen. Sva verifikacija tvrdnji urađena je nezavisno protiv 6 zvaničnih stranica pomoći. **Nema nijedne nepodržane tvrdnje o Air-u.**
+
+### 2. Fokus 2 — Protivprimeri (svih 6 parova, 12 zamki i 6 tačnih čipova)
+
+Provereno je za svaku zamku da li postoji kratak realan slučaj gde tačno taj potez sam rešava neprijatelja prikazanog na ekranu (labela ≤ 12 znakova), i da li tačan čip zataji:
+
+- **`Merge` (`lost-edits`, par 2):** nema protivprimera. Kad paralelne sesije rade u jednom deljenom radnom direktorijumu (podrazumevani `Local` režim), izmene se prepišu direktno na disku pre nego što postoje odvojene grane/commit-i za spajanje; `Merge` ne sprečava prepisivanje niti vraća pregažene fajlove. `Save` takođe ne sprečava drugu sesiju da prepiše fajl.
+  - *Napomena za probu (neblokirajuća):* tačan čip `Copy` prati zvaničan izraz iz dokumentacije (*„its own copy of the repository"*), jer `Worktree` (8 znakova) ne staje u granicu od 6 znakova; na prvoj probi (Checkpoint 2/3) vredi pratiti da li igrači u brzini čitaju `Copy` kao „kopija repoa/worktree" ili kao „copy-paste" pre nego što vide `New session in worktree`.
+- **`Watch` (`acts-unasked`, par 3):** nema protivprimera. Iako Air ima `Stop` (`Ctrl+F2`), pasivno gledanje je reaktivno — kad agent ne traži dozvolu, komanda ili izmena krene pre ljudske reakcije. `Full` ide u suprotnom smeru (manje pitanja, ne više). `Ask` direktno sprečava neprijatelja `acts unasked`.
+- **`Again` (`self-review`, par 4):** nema protivprimera. Čak i ako ponovni prolaz istog agenta u novoj sesiji ponekad uhvati sitan previd, pokretanje istog agenta `Again` po definiciji ostaje `self review` (isti model i slepe tačke), pa ne rešava neprijatelja prikazanog na ekranu. `Skip` potpuno preskače pregled. `Other` neposredno uklanja `self review`.
+- **`Wait` (`both-waiting`, par 5):** nema protivprimera. `both waiting` je deadlock: ti čekaš agenta, a sesija je pauzirana dok ne dobije odgovor (`The agent waits until you answer` / `The session pauses until you submit or dismiss the form`). Duže čekanje nikad ne prekida deadlock. `Kill` prekida sesiju i odbacuje rad kome je trebao samo odgovor. `Status` neposredno rešava problem uvidom u listu sesija.
+- **`claims-done` (par 1) i `wrong-line` (par 6):** `Commit` čuva nepregledane izmene; `Rerun` daje novu neproverenu tvrdnju (ni ponovno pokretanje postojećih testova ne pregleda diff niti hvata oslabljene/izostavljene testove). `Accept` zadržava pogrešnu liniju; `Redo` na višelinijskoj izmeni rizikuje da pokvari dobre delove, a `why` pošteno kaže *„can break"* bez preterivanja. `Review` i `Note` direktno rešavaju oba neprijatelja.
+
+**Ishod:** 0 važećih protivprimera na svih 12 zamki i svih 6 tačnih čipova.
+
+### 3. Fokus 3 — Granice i provera (`check-pack.mjs` i izmene `31dcc04`, `0e1f772`)
+
+- **Opseg grane (`origin/main..0e1f772`):** menjani su isključivo fajlovi unutar `content/` (44 fajla ukupno; u Fazi 2 samo `content/air.json`, `content/air/IZVORI.md`, `content/check-pack.mjs`). Sva 3 fajla su LF-only bez BOM-a.
+- **Nezavisno pokretanje iz čistog `git archive` ekstrakta `0e1f772` (van radnog stabla repoa):**
+  ```
+  node content/check-pack.mjs content/kotlin.json content/air.json
+  OK   content/kotlin.json
+       8 pairs, 8 with two traps, last-character traps: reassigned
+       proof: hash 99df2471912e0f54 matches REZULTAT.md
+  OK   content/air.json
+       6 pairs, 6 with two traps, last-character traps: none
+       sources: 6 sections in IZVORI.md
+  EXIT=0
+  ```
+- **Granice (`docs/ugovor.md` §9, `docs/dizajn.md` §3 i §9, kriterijum 6):** 6 parova (≥ 5), svih 6 sa 2 zamke (≥ 4), 0 zamki na poslednjem znaku (≤ 2), 6 različitih dozvoljenih `enemy.icon` (`mask`, `clone`, `robot`, `ghost`, `clock`, `bomb`), čipovi bez sličica 3–6 znakova (≤ 6), labele 10–12 znakova / 2 reči (≤ 12), `why` 44–69 znakova (≤ 80), `fixed` 20–24 znaka (≤ 24), `ask` 39–50 znakova (≤ 60), `lang: "en"`, bez pominjanja `java`.
+- **Pregled izmena u `content/check-pack.mjs` (`31dcc04` + `0e1f772`) i 9 adversarial testova:**
+  - `31dcc04` je uredno rešio Faza 1 nalaze L1 i L2: potvrđeno adversarial testovima da `missing-proof-dir`, `dup-chip` i `chip-only-in-comment` (`//`) sada svi padaju (`EXIT=1`).
+  - `0e1f772` (`checkSources`) uredno hvata `missing-izvori`, `missing-section` i `section-no-https` (`EXIT=1`).
+  - Dva neblokirajuća propusta pronađena adversarial testovima navedena su ispod kao L1 i L2.
+
+### 4. Fokus 4 — Ton (`00-init`, odeljak „2. Air kao osnova")
+
+Pregledan je svaki tekst u `content/air.json`: svih 6 neprijatelja su greške agenata ili toka rada sa agentima (`claims done`, `lost edits`, `acts unasked`, `self review`, `both waiting`, `wrong line`), a svih 6 rešenja predstavljaju stvarne funkcije i prakse u Air-u. Nijedan tekst ne ismeva JetBrains Air, niti curi interni žargon tima (`sealed pass`, `kapija`).
+
+### Nalazi
+
+**Nema blokirajućih, high ni medium nalaza (0 blocker · 0 high · 0 medium).** Faza 2 ispunjava sve kriterijume opsega (`3`, `4`, `6`, `7`) i spremna je za prihvatanje i Checkpoint 3.
+
+Dva neblokirajuća zapažanja (`low`) u `content/check-pack.mjs`:
+
+- **Nalaz L1:** `MIN_PAIRS` u `content/check-pack.mjs` (linija 19) glasi `{ default: 4, kotlin: 8 }` i ne navodi `air: 5`, iako `SOURCES_REQUIRED = ['air']` već sprovodi kriterijum 6 taska 08 za Air paket. · **Težina:** `low` · **Dokaz:** Adversarial test `air-only-4-pairs` (skraćeni `air.json` sa samo 4 para) prošao je sa `OK content/air.json` (`EXIT=0`), iako kriterijum 6 traži bar 5 parova. Trenutni `content/air.json` ima 6 parova, pa prihvatanje nije ugroženo. · **Predložena akcija:** Ne blokira Fazu 2; ako se `check-pack.mjs` bude dirao u završnom koraku, dodati `air: 5` u `MIN_PAIRS`.
+- **Nalaz L2:** `stripComments` u `content/check-pack.mjs` zatvara blok-komentar `/*` na prvom `*/` (`indexOf('*/')`) umesto da prati ugnežđene `/* /* */ */` komentare (koje Kotlin podržava), i tretira raw string `"""..."""` kao jednolinijski `"..."`. · **Težina:** `low` · **Dokaz:** Adversarial test `nested-block-comment` pao je samo zbog hash-a `REZULTAT.md`, a nije prijavio čip ostavljen unutar ugnežđenog blok-komentara. Nijedan od 35 trenutnih `.kt` fajlova u `content/kotlin/proof/` ne koristi ugnežđene blok-komentare niti raw stringove, pa trenutno nema uticaja. · **Predložena akcija:** Ne blokira Fazu 2; ostaviti kako jeste dok proof fajlovi ne koriste takvu sintaksu.
+
+### Objašnjenje za Janu iz stvarnog koda (§8.2, za Checkpoint 3)
+
+1. `content/air.json` nosi 6 parova o radu sa agentima u JetBrains Air-u (svi sa po 2 zamke, jedinstvenom sličicom i čipovima od čistih reči 3–6 znakova), za 1 par iznad minimuma iz kriterijuma 6.
+2. Svaka tvrdnja o Air-u (`Review`, `Copy`/worktree, `Ask`/dozvole, `Other`/više agenata, `Status`/lista sesija, `Note`/linijske beleške) vezana je u `content/air/IZVORI.md` za 6 živih stranica zvanične dokumentacije (`jetbrains.com/help/air-ides/`) sa 18 doslovnih citata nezavisno potvrđenih uživo.
+3. Skripta `content/check-pack.mjs` automatski proverava sve granice ugovora i dizajna i zahteva da svaki par u `air.json` ima svoj `## <id>` odeljak sa `https://` adresom u `IZVORI.md`, kao i da se čipovi ne ponavljaju i da u Kotlin dokazima stoje u izvršnom kodu, ne samo u komentarima.
+4. **Šta puca ako pretpostavka padne:** (a) da neki kratki čip bez sličice (posebno `Copy` za worktree) ne bude dovoljno jasan igraču za 2 sekunde dok ne vidi `fixed` na kraju runde; (b) da se dokumentacija Air-a promeni ako JetBrains preimenuje neki korak UI-ja (zato su uz citate upisani datumi stranica).
+5. **Koji signal to pokazuje:** nizak procenat tačnih odgovora na paru `lost-edits` (ili bilo kom drugom paru) pri prvoj probi igre u tasku 05 (Checkpoint 2/3) ili pad `check-pack.mjs` ako se menja par bez ažuriranja `IZVORI.md`.
+6. **Kako se oporavlja:** pošto imamo 6 parova (rezerva od 1 iznad minimuma 5), sporan par se može zameniti ili izbaciti izmenom samo `content/air.json` i `content/air/IZVORI.md`, pa ponovnim pokretanjem `node content/check-pack.mjs content/kotlin.json content/air.json` bez diranja koda igre.
+
+### Pitanja za Luku
+
+Nema (nema pitanja za Janu ni Luku).
+
+REVIEW_READY 08 krug 1
