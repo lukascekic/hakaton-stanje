@@ -95,3 +95,118 @@ Pitanja za Luku:
 5. Ako oživljavanje ne prođe probu na dva telefona do 09:00, gasi se prekidačem (`reviveEnabled: false`), a upis se i ne počinje? Preporuka: da. To je red sečenja iz taska 00, a 09:00 je tri sata pre roka, posle čega pravilo 5 ne dozvoljava novu izradu bez pitanja.
 
 SEALED_READY 06
+
+---
+
+## Framing diff — 06
+
+*`reveal 06`, 2026-12-06 03:40. **Do roka je ostalo 8 h 20 min.** Verzija zahteva: `5bee136`. Pisao Claude (Fable 5.2) na kaludev-ovom računaru; kartica imenuje Opus (vidi „Ko je radio reveal" na dnu). Drugi pass je Gemini-jev, na mestu GPT-a (`gemini-pass.md`); `gpt-pass.md` je prazan obrazac.*
+
+*Pročitano: oba sealed pass-a · `docs/ugovor.md` i `docs/arhitektura.md` sa `origin/main`, `0b82a61` · kartice taskova 03 (03:36) i 04 (02:44) i framing diff taska 04 · `research/dr-10-po-taskovima.md` · `Deferred` taska 01. Sealed pass iznad nije pisala ova sesija.*
+
+**Šta se promenilo otkad su pass-ovi pisani** (provereno, nije iz pass-ova):
+
+- Task 04 i dalje stoji u `reveal`. Kartica je od 02:44, Lukinih odgovora u stanju nema (03:35), a grana taska 04 ne postoji na GitHub-u. U `main` koda su samo `docs/` i workflow fajlovi.
+- Task 03: `apply` kruga 1 je gotov u 03:30, prepravka je materijalna, sledi `confirm 03`. Procena kraja je 04:30. Server je otključan. Folder sa kodom na ovom računaru je do tada na grani `task/03-server`.
+- Stigao je DR-10 (03:05), sa četiri pravila za ovaj task: browser unutar druge aplikacije nema service worker i ima odvojeno čuvanje · service worker se registruje samo ako postoji i nijedan ekran ga ne čeka · ekran sa QR kodom traži Wake Lock, i ponovo kad stranica postane vidljiva · runda koja čeka šalje se čim stranica postane vidljiva. Nijedno ne menja ugovor.
+- Izmereno u tasku 03 (nivo 1, laptop na Wi-Fi-ju sale): zahtev do servera traje 45 ms (medijana), najviše 52 ms. Posle `kill -9` server odgovara ponovo za 0,5 do 1,5 s.
+
+**Odluke koje smo videli obojica:**
+
+1. Kriterijumi 2, 3, 7 i 9 su pisani pre ugovora i sada se čitaju po ugovoru (nacrt 5).
+2. Prag opterećenja: kriterijum 3 (30 klijenata, 300 ms) ili P1 iz arhitekture (100 igrača, 500 ms), i gde se meri.
+3. Granica unutar klijenta prema tasku 05: gde se `net/` i `hall/` kače na igru (pad, zamrzavanje, `restore`, potez CONTINUE, regrutova runda). Nije u ugovoru ni u `Dira`.
+4. `tools/` nije u `Dira`, a po arhitekturi (odeljak 6) pripada tasku 06. `tools/verify` i testove P2 piše model koji nije pisao server.
+5. Obrada komande ostaje jedan neprekinut korak. Svako „ubrzanje" (ponavljanje van tog koraka, više događaja u jednom upisu) otvara I1, I2 i I9.
+6. Trajnost upisa naspram brzine: podešavanje SQLite-a.
+7. Dobitnik sata između granice i prve komande posle nje.
+8. Service worker: šta je u kešu i šta telefon dobije posle objave nove verzije.
+9. Red rada i sečenje: faza 2 ima prekidače (`reviveEnabled`, `bankRequired`).
+10. Deep, sa ista četiri okidača.
+
+**Odluke koje je video samo Claude-ov pass:**
+
+1. **Ugovor traži od servera više nego devet kriterijuma.** Prebrojano: ugovor ima 17 putanja pod `/api`. Okvir taska 04 koji čeka odobrenje isporučuje tri (`GET /api/round`, `POST /api/run`, `GET /api/tablet`), uz `/healthz` i paket. Ostalih 14 pada na task 06: nadimak, tabela, položaj, upis, četiri putanje oživljavanja i šest putanja panela. Uz njih idu dobitnik sata (`hour_final`) i dva probna prekidača `FAULT_*`.
+2. Sat u testovima: kako test pomera sat servera, a da to ne postane treći probni prekidač van ugovora.
+3. Greške koje pravi sam okvir (neispravan JSON, 404, 413) nemaju naše zaglavlje, pa bi telefon istu rundu slao bez kraja.
+4. Rad bez mreže posle jedne jedine posete: service worker se instalira pošto su fajlovi već preuzeti.
+5. „Nov igrač": telefon sa jednom prihvaćenom rundom ne može da oživi drugog, a ugovor ne kaže da li to važi po događaju ili zauvek.
+6. Merenje na serveru ne vidi čekanje u redu ispred obrade.
+7. Objava: isti volumen i ista tajna preko svih objava, probni događaji pre demoa, na šta se vraća.
+8. Račun vremena.
+9. Test istovremenosti važi tek kad padne na namerno pokvarenoj verziji.
+
+**Odluke koje je video samo drugi model:**
+
+1. **Kriterijum 4 prema ugovoru.** Tačno: tabela zavisi od `bankRequired` u podešavanjima te runde, a ne od opšteg „samo upisani"; granica je kraj sata plus 120 s (ugovor, „Tabela sata").
+2. **Cloudflare i jedna adresa sale.** Claude-ov pass to ne pominje. Izračunato niže, tačka 3.
+3. **Četiri nepotvrđene ispravke iz `Deferred` taska 01** (granica sata i trenutak upisa dobitnika · sakrivanje posle granice · izjednačenje · telefon bez brave browsera) prvi put se izvršavaju ovde. Proverio sam `Deferred`: stoje tamo, sa okidačem „task 04 ili 06 pri izradi naiđe na mesto koje mora da pretpostavi". Svaka dobija svoju proveru u planu.
+4. **Lažan 409 zbog redosleda ključeva u JSON-u.** Ugovor to već odlučuje (odeljak 1: „redosled ključeva nije bitan"), pa je ovo test, a ne odluka.
+5. **Ključ prikaza nema promenljivu okruženja.** Tačno: tabela u arhitekturi (odeljak 9) ga ne navodi. Isto pita i framing diff taska 04 („odakle iPad dobija ključ prikaza"). Odlučuje task 04, jer on isporučuje `GET /api/tablet`.
+6. **Čitanje koje upisuje.** Prvi `GET /api/round` upisuje `config_issued` i `pack_seen`. To je jedino čitanje koje menja tabelu događaja, pa mora u isti neprekinut korak kao komande.
+7. `appVersion` u `/healthz`. Kartica taska 04 (odluka B.1) već predlaže polje `commit`. Ne odlučuje se ovde.
+8. Faza 1 „potpuno zatvorena i proverena" pre faze 2.
+9. Ograničenje učestalosti po `playerId`, a ne po adresi, jer cela sala izlazi sa jedne adrese.
+
+**Gde se pass-ovi razilaze.**
+
+- **Prag.** Claude bira P1, Gemini oba, u lokalnom kontejneru. Gemini-jevo sadrži Claude-ovo; račun 2 pokazuje zašto broj bez modela dolazaka ne znači ništa.
+- **Okidač „tajne i bezbednost".** Claude ga zove slabim i predlaže da ga kaludev suzi. Gemini traži punu meru: falsifier u zasebnom pozivu i svoj fokus pregleda. Po pravilu okidač važi čim ga imenuje jedan pass, a odbiti ga može samo onaj ko vodi task. Element je zato upisan kao aktiviran, a pita odluka B na kartici.
+- **Faze.** Gemini traži zatvorenu fazu 1 pre faze 2. Po računu 1 faza 2 tada ne počinje pre 09:00. Pita odluka C.
+- **Najverovatniji lom.** Claude: čekanje između provere i upisa, koje test restarta ne vidi. Gemini: zagušenje jednog procesa, pa ubrzanje koje razbije neprekinut korak. Drugo vodi u prvo i hvata ih isti test. Sigurnost je kod oba `med`.
+
+Materijalnog neslaganja nema, pa unakrsno ispitivanje nije aktivirano.
+
+**Zajedničke pretpostavke koje nijedan nije dokazao** (izračunato gde može):
+
+1. **Task 04 isporučuje osnovu na vreme.** Trajanja su iz framing diff-a taska 04 i nisu merena. T0 je trenutak Lukinog odgovora na kartici taska 04.
+
+   | Događaj u tasku 04 | Od T0 | Ako Luka odgovori u 03:50 |
+   |---|---|---|
+   | Plan | 25 min | 04:15 |
+   | Kostur u kontejneru i na javnoj adresi (`challenge` i falsifier teku uporedo) | 1 h 10 min | 05:00 |
+   | Tri naloga uporedo | 2 h 10 min | 06:00 |
+   | Provere 2 i 3 prošle | 2 h 40 min | 06:30 |
+   | Task 04 zatvoren, uz jedan krug pregleda | 3 h 15 min | 07:05 |
+
+   Do 09:00, posle čega pravilo 5 traži pitanje za svaku novu izradu, tasku 06 ostaje: 1 h 55 min ako čeka zatvaranje taska 04, ili 2 h 30 min ako krene sa njegove grane čim provere 2 i 3 prođu. Svakih 10 minuta bez Lukinog odgovora skida 10 minuta sa oba broja.
+
+   Potrebno (sve nivo 5): faza 1 oko 1 h 30 min (graf daje tasku 4 h 30 min, a task 00 sloju za salu 3 h; razlika je moje izvođenje) · oživljavanje 2 h · upis 1 h · pregled sa dva fokusa i primena 35 min po krugu. Ukupno 5 h 05 min.
+
+   Šta može pre 06:30, bez koda taska 04:
+   - plan, `challenge` i falsifier: odmah, pišu se samo u stanje;
+   - `tools/` samo iz ugovora: od zatvaranja taska 03 (oko 04:30), jer kaludev radi u jednom folderu (njegova reč u tasku 03, oko 01:50);
+   - pravila sale kao čiste funkcije sa testovima, bez HTTP-a i bez čuvanja: prelazi oživljavanja, dozvole, kod iz tajne i minuta. Procena: oko 1 h od 3 h sloja za salu. Da li se radi ovako odlučuje plan.
+
+   **Zaključak:** faza 1 staje u oba slučaja. Oživljavanje staje samo ako važe sve tri stvari: rani početak sa grane taska 04, čista pravila unapred, i pregled faze 1 uporedo sa fazom 2. Upis ne staje pre 09:00 ni u jednom slučaju. Završni pregled pada posle 09:00.
+
+2. **Jedan proces drži prag odziva.** Obrada ide jedna po jedna, pa je ključni broj trajanje jedne obrade runde (čitanje zahteva, ponavljanje, upis).
+
+   | Model dolazaka | Koliko sme da traje jedna obrada runde |
+   |---|---|
+   | Kriterijum 3 kao nalet: 30 rundi u istom trenutku. 29. odgovor (95%) čeka 29 obrada: 300 / 29 | oko 10 ms |
+   | Kriterijum 3 uz granicu iz ugovora „runda jednom u 5 s po igraču": najviše 6 rundi u sekundi. Pri 50 ms zauzetost je 30%, a prosečno čekanje oko 11 ms | oko 50 ms |
+   | P1: 1,3 runde i 50 položaja u sekundi. Uz položaj od 0,2 ms (pretpostavka) zauzetost ostaje ispod 30% | oko 220 ms |
+
+   Za ponavljanje to znači: u naletu najduža runda (36.000 koraka) mora ispod 0,29 µs po koraku, a srednja runda od 40 do 90 s ispod 1,9 do 4,3 µs po koraku. U P1 najduža runda sama mora ispod 500 ms, to jest 13,9 µs po koraku.
+
+   Koliko obrada stvarno traje ne zna se dok nema simulacije taska 05. Broj izmeren na golom skakaču važi samo za golog skakača. Zato uz svaki broj na kartici stoje model dolazaka i verzija simulacije. Telefon uz to vidi još 45 ms puta od sale do servera.
+
+3. **Cloudflare ne zaustavlja salu.** Arhitektura računa oko 62 zahteva u sekundi u najjačem satu, od toga 50 položaja. Sa jedne adrese sale to je 3.720 zahteva u minutu. Task 03 planira probu od 200 zahteva za 20 s, to jest 10 u sekundi: šest puta manje. Da li je uključena zaštita od botova pita kartica taska 03 (pitanje 4, bez odgovora).
+
+   Fali proba od 60 s na 62 zahteva u sekundi, iz sale, preko javne adrese. Dovoljan je `/health`, pa ne čeka ničiji kod. Predlažem je kao prvi checkpoint plana. Ako Cloudflare seče, izlaz je pravilo samo za naše ime (R1 iz taska 03). Ređe javljanje položaja bi bilo izmena ugovora, pa ide Luki.
+
+4. **Proba na dva telefona može da se ponovi.** Jedan pokušaj traje najmanje oko 30 s: pad, QR, 900 koraka regrutove runde, čitanje na 2 s, odbrojavanje. Svaki pokušaj troši identitet na drugom telefonu, jer regrut posle toga više nije „nov". Ponavljanje traži privatni prozor ili brisanje čuvanja. Za privatni prozor Safari-ja nije potvrđeno da čuvanje radi (arhitektura, „Nije potvrđeno"), a browser bez brave se ne javlja kao regrut. Uz odgovor „po događaju" na pitanje 2 dovoljan je reset događaja između pokušaja.
+
+5. **Granica unutar klijenta biće dogovorena pre izrade.** Ne može da se izračuna. Nema je ni u ugovoru ni u `Dira`, a taskovi 05 i 06 rade uporedo. Pitanje 8 na kartici.
+
+6. **Safari na iPhone-u se ponaša kao u dokumentaciji.** Ne može da se izračuna; uređaja nema. Tvrdnja ostaje u granicama tabele iz arhitekture.
+
+**Odlučio lead** (lako se vraća):
+
+- Opterećenje se meri u lokalnom kontejneru sa ograničenjima iz `deploy/compose.yml`. Upisuju se oba vremena, u skripti i na serveru. Na javnoj adresi ide samo kratak dimni test. Razlog: sa jedne adrese kroz Cloudflare merili bismo Cloudflare, a ne server (račun 3).
+- Pitanje o `appVersion` u `/healthz` se ne odlučuje ovde. Ugovor pripada tasku 04; ovaj task sprovodi ono što tamo bude odlučeno.
+- Četiri pravila iz DR-10 ulaze u plan kao pravila za `hall/` i `net/`.
+- Rezervni režim provere se ne pravi. To nije moja odluka nego ugovor (odeljak 13), dok P5 prolazi.
+
+**Ko je radio reveal.** Kapija `reveal 06` je stigla u Fable 5.2 sesiju na kaludev-ovom računaru u 03:29. Sesija je neposredno pre toga napisala da kartica imenuje Opus. Lukina reč od 03:00 je da nastavak rade Opus i Sol, pa `Sledeća kapija` ostaje na Opus-u. Sve što nastavak treba je u fajlovima.
