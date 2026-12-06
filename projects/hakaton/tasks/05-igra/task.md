@@ -1,8 +1,8 @@
-## Za Luku — 2026-12-06 10:25 (task vodi Luka)
+## Za Luku — 2026-12-06 10:28 (task vodi Luka)
 
-**Do roka (11:15): 50 min.** Kod se menja do **10:35**. **Sve tražene izmene su gotove i spojene, a objava čeka kaludev-a.**
+**Do roka (11:15): 47 min.** Kod se menja do **10:35**. **Sve tražene izmene su gotove i spojene, a objava čeka kaludev-a: commit `cdef3a3`.**
 
-Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`693c024`** (simulacija **verzije 6**). Prolaze svi testovi (sim 85, od toga 33 adversarial; server 111; klijent 101), lint, tipovi, build, provera podešavanja i poklapanje telefona i servera 12/12 (Chromium i WebKit prema Node-u). U pravom Chromium-u preko lokalnog servera: ulazni ekran sa uputstvom, promena imena i prvi probni red „select true" se vide, bez grešaka na stranici. Na serveru je i dalje verzija 3 (`bda9d47`).
+Stanje: `review krug 2` — sve je na `task/05-igra`, commit **`cdef3a3`** (simulacija **verzije 6**; poslednja izmena: prilazna platforma pod svakim redom kapija je široka 200 px umesto 96, pa igrač stane pod kapiju koju bira; samo `tuning.json`, sve provere prolaze). Prolaze svi testovi (sim 85, od toga 33 adversarial; server 111; klijent 101), lint, tipovi, build, provera podešavanja i poklapanje telefona i servera 12/12 (Chromium i WebKit prema Node-u). U pravom Chromium-u preko lokalnog servera: ulazni ekran sa uputstvom, promena imena i prvi probni red „select true" se vide, bez grešaka na stranici. Na serveru je i dalje verzija 3 (`bda9d47`).
 
 **Po prvim korisnicima (10:10), sve urađeno:**
 - **najviše 2 odgovora:** tri ploče su isključene u `tuning.json`;
@@ -26,11 +26,11 @@ Znak mesta pada i duh se ne rade, po tvojoj reči.
 - probni pogoci pune Air i približavaju moć IDE.
 
 Pitanja (doslovno):
-1. [Claude] Da li kaludev sada objavljuje `693c024`? Preporuka: **da, odmah**. To je poslednja verzija koda pre granice od 10:35. Runde sa telefona na kojima je još stara verzija dobiju `old_version`, a stranica se sama ponovo učita.
+1. [Claude] Da li kaludev sada objavljuje `cdef3a3`? Preporuka: **da, odmah**. To je poslednja verzija koda pre granice od 10:35. Runde sa telefona na kojima je još stara verzija dobiju `old_version`, a stranica se sama ponovo učita.
 
 Odluke: pitanje 1. Pitanje 2 (znak mesta pada) je odgovoreno „ne".
-Posle tvog odgovora: javljaš kaludev-u da objavi `693c024`, ili kažeš meni, pa upisujem belešku tasku 06.
-Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`693c024`**. Šalješ ti ili Jana. Task se zatvara tek posle čistog završnog review-a; ako ga vreme ne dozvoli, ti odlučuješ da li task ostaje otvoren uz prihvaćen rizik.
+Posle tvog odgovora: javljaš kaludev-u da objavi `cdef3a3`, ili kažeš meni, pa upisujem belešku tasku 06.
+Sledeća kapija: **`confirm 05` → Gemini (Neon)**, krug 2, opseg faza 1, commit **`cdef3a3`**. Šalješ ti ili Jana. Task se zatvara tek posle čistog završnog review-a; ako ga vreme ne dozvoli, ti odlučuješ da li task ostaje otvoren uz prihvaćen rizik.
 
 *(Piše samo lead. Kad ništa ne treba: `Nema akcije za Luku`.)*
 
@@ -428,7 +428,7 @@ Prepravka materijalna: da — krug 1: 2 high, 2 medium, 2 low i 4 pala adversari
 - `maxHeight` je gruba granica, najveća brzina naviše × broj koraka.
 
 **Review krug: 2** (opseg: faza 1) · `confirm 05` → Gemini (Neon) · 2026-12-06 08:22
-Šta se pregleda: grana `task/05-igra`, commit `693c024` (ranije `845e899`, `63b7e06`, `d114814`, `9fe7639`, `3c508e7`; poslednje: sim v6 sa probnim redovima, 2 odgovora, uputstvo, ekran posle pada sa QR, krupan kod sa štanda; poslednje: sim v5, sijalica na prvom redu svakog para, sporija Kodee-jeva animacija; poslednje: tempo roja na Normal u `tuning.json`; dodati su promena nadimka u redu `val player`, znak zaštite i simulacija verzije 4: 7 s zaštite posle oživljavanja i jači skok), u odnosu na `e0a5d4c` (krug 1). Ulazi:
+Šta se pregleda: grana `task/05-igra`, commit `cdef3a3` (posle `693c024` još i šira prilazna platforma u `tuning.json`; ranije `845e899`, `63b7e06`, `d114814`, `9fe7639`, `3c508e7`; poslednje: sim v6 sa probnim redovima, 2 odgovora, uputstvo, ekran posle pada sa QR, krupan kod sa štanda; poslednje: sim v5, sijalica na prvom redu svakog para, sporija Kodee-jeva animacija; poslednje: tempo roja na Normal u `tuning.json`; dodati su promena nadimka u redu `val player`, znak zaštite i simulacija verzije 4: 7 s zaštite posle oživljavanja i jači skok), u odnosu na `e0a5d4c` (krug 1). Ulazi:
 - **Primena nalaza kruga 1:**
   - simulacija verzije 3 (`efadbfc`, spojeno u `5f5871c`): R1, R2, R3, R4 i A1–A2; uz to nema preklapanja platformi (`CLEAR_PX`), testovi `sim/test/review.test.ts` i `sim/test/overlap.test.ts`;
   - klijent, R5 i R6 (`5f9d2d3`);
@@ -505,3 +505,4 @@ Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `run
 - **2026-12-06 oko 09:11, isti chat:** „I jos jedna stvar, umesto 5 sekundi kula 5 sekundi leaderboard, neka bude 7 sekundi kula a 3 sekunde leaderboard" — lead: to je ekran štanda taska 07; beleška upisana tasku 07.
 - **2026-12-06 oko 09:50, isti chat:** „Jos jedna stvar, malo uspori animaciju (prebrza je) kodija. Duha ne pravimo, ali jel mozemo samo da obelezimo mesto na kome je prijatelj umro? Neka ide pomoc (sijalica) na svako novo pitanje prvi put kad se pojavi (da osoba vidi tacan odgovor, da ne nagadja, a onda drugi put da proba da se seti)." — lead: animacija i sijalica u `3c508e7` (sim v5); duh se ne radi; znak za mesto pada: pitanje na kartici.
 - **2026-12-06 oko 10:10, isti chat:** „Znak mesta pada onda ne; dodatne stvari, na osnovu feedbacka od prvih korisnika: 1. 2 odgovora max (ne tri), nekakvo uputstvo u pocetku (za menjanje imena, za koriscenje Air moci i za slicicu sijalice sta znaci, i prve 2 platforme neka budu trivijalne nevezano za programiranje (tipa select true i onda polja true i false, i isto tako za drugu samo red i blue), i skloni medjuekran izmedju umiranja i revieovanja, neka odmah bude review screen sa qr kodom i neka bude jasnije da treba da dovedes prijatelja da te ozivi, i neka ekran ne bude skroz plain (neka bude u jetbrains temi). Kada umres drugi put (ili odustanes posle prve smrti), treba da bude jasnije da treba da se ukuca booth code, slova za to su previse mala, a za ovo ostalo privlace vise paznje; Sto se tice vremena, pomeramo na 10:35 (do tada menjamo kod)" — lead: 2 odgovora, uputstvo i kod sa štanda u `d38ace8`; probni redovi i ekran posle pada rade dva pod-agenta (Opus), spajanje do 10:35.
+- **2026-12-06 oko 10:26, isti chat:** „Jos jedna stvar, da pre kapije uvek stoji platforma lepo postavljena, da moze lakse da se izabere kroz koju kapiju da se prodje." — lead: prilazna platforma pod svakim redom kapija je 200 px (bilo 96), `cdef3a3`, samo `tuning.json`.
