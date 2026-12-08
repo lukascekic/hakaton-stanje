@@ -1,4 +1,12 @@
-## Za Luku — 2026-12-06 10:47 (task vodi Luka)
+## Za Luku — 2026-12-08 (task vodi Luka)
+
+**Task je zatvoren** (Lukina reč 2026-12-08: „Hakton je gotov, zatvori task."). Kod je u `main`: `cdef3a3` je u `origin/main` preko kaludev-ovog spajanja `717b284`. Nalaz C1 (high) nije popravljen: rizik je prihvaćen i zapisan u `decisions.md` i u „Deferred". Ishod je u `outcome.md`.
+
+Nema akcije za Luku.
+
+---
+
+### Prethodna kartica — 2026-12-06 10:47 (arhiva)
 
 **Do roka (11:15): 28 min.** Kod je zamrznut (10:35). Po tvojoj reči lead **ništa ne menja u kodu**. Podsetnik: rezerva za demo, jedno izgovaranje prezentacije, predaja i provera prijema.
 
@@ -48,7 +56,7 @@ Sledeća kapija: tvoj odgovor na pitanje 1, pa `apply 05` → Claude.
 # Task: 05-igra
 
 **Tip:** software
-**Status:** izrada, faza 1 — challenge primenjen; nalozi 05-1..3 teku uporedo
+**Status:** closed — 2026-12-08, kod u `main` (`cdef3a3`, u `origin/main` preko `717b284`); C1 prihvaćen rizik
 **Grana:** `task/05-igra`, od `origin/main` `97ea51e`; nalozi na `task/05-igra-1..3`, worktree-i `C:\Users\Luka\hakaton-wt\05-1..3`
 **Oznaka:** Deep. Okidači: (1) slab oracle, kasni signal i zavisnost od korisnika: čitanje kapija u brzini, zabava i trajanje runde vide se tek kad ljudi igraju (oba pass-a); (2) ugovor u upotrebi i veliki domet: `sim/` (`SIM_VERSION`, `configFor`, `maxHeight`, CONTINUE) koriste server taska 06 i telefoni u sali, a `client/src/ui/` deli ekrane pada i kraja runde sa `client/src/hall/` (oba). `decisions.md` nema Lukino odbijanje; Luka je 2026-12-05 rekao da može i Deep.
 **Lead:** Claude (Fable) · **Reviewer:** Gemini (Neon)
@@ -436,6 +444,8 @@ Provere lead-a na `845e899`, sve prolaze:
 
 *(Od trećeg kruga, ako treba još jedan krug, lead ovde piše izveštaj o konvergenciji i staje za Luku. Lukina odluka se vezuje za krug:)*
 
+**Odluka za krug 2 (ceo task): stani ceo task** — Luka, chat, 2026-12-08: „Hakton je gotov, zatvori task." Lead to čita kao `krug 2: stani ceo task`: C1 se ne popravlja, rizik je prihvaćen (`decisions.md`, „Deferred"); završni review nije urađen, pa task nije zatvoren čistim krugom nego Lukinom odlukom.
+
 Odluka za krug N (opseg): *(nastavi · promeni pristup · stani — prihvata rizik samo za ovaj opseg · stani ceo task — lead doslovno prepisuje Lukin odgovor `krug N: …` iz `luka.md` ili `Relayed human input`, sa izvorom i vremenom)*
 
 ---
@@ -454,6 +464,12 @@ Revisit trigger:
 Nalaz: confirm krug 2, C2 (low) — `tools/match.mjs`, red 97, Node strana zove `replay` sa `simVersion: 2` umesto `SIM_VERSION` (6).
 Zašto sada ne blokira: simulacija ne grana po `round.simVersion`, pa poklapanje i dalje prolazi 12/12; menja se samo alat za proveru, ne igra.
 Revisit trigger: prva izmena simulacije koja zavisi od `simVersion`, ili sledeći rad na `tools/match.mjs`.
+```
+
+```
+Nalaz: confirm krug 2, C1 (high) — `server/src/routes/revive.ts`, šema `ReadyBody`, `maxItems: RECRUIT_STEPS` (900) odbija regrutov izveštaj sa 901+ potezom pod ugovorom v4; prijatelj tada ne bude oživljen.
+Zašto sada ne blokira: hakaton je gotov; Luka je zatvorio task (2026-12-08). Dešava se samo ako regrut u prvih 15 s pritisne AIR i pomera palac skoro u svakom koraku (retko na Normal, verovatno na Easy).
+Revisit trigger: svaka upotreba igre posle hakatona, ili sledeći rad na oživljavanju. Popravka: `maxItems: RECRUIT_STEPS * 2` i test.
 ```
 
 ```
@@ -506,3 +522,4 @@ Uz to, iz istog pregleda, kod taska 06 sada: telo runde sačuvano pod istim `run
 - **2026-12-06 oko 10:10, isti chat:** „Znak mesta pada onda ne; dodatne stvari, na osnovu feedbacka od prvih korisnika: 1. 2 odgovora max (ne tri), nekakvo uputstvo u pocetku (za menjanje imena, za koriscenje Air moci i za slicicu sijalice sta znaci, i prve 2 platforme neka budu trivijalne nevezano za programiranje (tipa select true i onda polja true i false, i isto tako za drugu samo red i blue), i skloni medjuekran izmedju umiranja i revieovanja, neka odmah bude review screen sa qr kodom i neka bude jasnije da treba da dovedes prijatelja da te ozivi, i neka ekran ne bude skroz plain (neka bude u jetbrains temi). Kada umres drugi put (ili odustanes posle prve smrti), treba da bude jasnije da treba da se ukuca booth code, slova za to su previse mala, a za ovo ostalo privlace vise paznje; Sto se tice vremena, pomeramo na 10:35 (do tada menjamo kod)" — lead: 2 odgovora, uputstvo i kod sa štanda u `d38ace8`; probni redovi i ekran posle pada rade dva pod-agenta (Opus), spajanje do 10:35.
 - **2026-12-06 oko 10:26, isti chat:** „Jos jedna stvar, da pre kapije uvek stoji platforma lepo postavljena, da moze lakse da se izabere kroz koju kapiju da se prodje." — lead: prilazna platforma pod svakim redom kapija je 200 px (bilo 96), `cdef3a3`, samo `tuning.json`.
 - **2026-12-06 oko 10:43, isti chat:** „confirm 05, ali nemoj nista da kreces da implementiras, i reci mi jel ima blockera koji bi opravdali izmene sad. Proverili smo app i radi okej" — lead: pročitao Gemini-jev confirm (krug 2), ništa ne menja u kodu; procena u chatu i pitanje 1 na kartici.
+- **2026-12-08, isti chat:** „Hakton je gotov, zatvori task." — lead: `krug 2: stani ceo task`; C1 prihvaćen rizik (`decisions.md`, „Deferred"), `outcome.md`, `TASKS.md` → `closed`. Kod je već u `origin/main` (`717b284`), pa spajanje nije potrebno.
